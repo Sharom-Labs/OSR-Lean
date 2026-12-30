@@ -1,0 +1,207 @@
+module
+
+public import OSR.Rubi.Chapter04.Section04_05_02_01.StatedRule035
+public import OSR.Toolkit.RationalHalfAngle
+public import OSR.Toolkit.VariantCoverage
+import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Toolkit.ComplexSquareRoots
+import OSR.Toolkit.ConstantPrimitive
+import OSR.Toolkit.EllipticPi
+import OSR.Toolkit.EllipticPiComplex
+import OSR.Toolkit.SubstitutionValues
+import OSR.Toolkit.UndefinedWrittenResult
+
+@[expose] public section
+noncomputable section
+
+/-! Cosecant radical ratios without a path restriction in an auxiliary elliptic integral. -/
+
+namespace OSR.Rubi
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+private def cscRatioSample {𝕜 : Type} [Field 𝕜] (pi : 𝕜) (s : String) : 𝕜 :=
+  if s = "a" then 2 else if s = "c" then 3 else if s = "e" then pi / 2 else if s = "f" then 0 else 1
+
+/-- Keep just the three printed discriminant tests. -/
+def rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted : CalculusRule :=
+  { rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm with
+    id := rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm.id ++ "AsPrinted"
+    legacyId := some "rubi:4 Trig functions/4.5 Secant/4.5.2.1 (a+b sec)^m (c+d sec)^n:34"
+    conditions := rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm.conditions.take 3
+    offCutComplex := [] }
+
+def rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted.heads : List HeadSemantics := rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm.heads
+
+/-- Use the original source value as a constant when the phase is stationary. -/
+def rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAtConstantPhase : CalculusRule :=
+  { rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted with
+    id := rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm.id ++ "AtConstantPhase"
+    legacyId := some "rubi:4 Trig functions/4.5 Secant/4.5.2.1 (a+b sec)^m (c+d sec)^n:34"
+    conditions := [.eq (.var "f") (.int 0)]
+    result := .app2 .mul (.var "x") rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm.body }
+
+private theorem csc_ratio_source_0_real (E : HeadInterpretation ℝ) :
+    (CoverageReading.real E).SourceAt rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted (cscRatioSample (Real.pi)) 0 := by
+  refine ⟨?_, .of_forall fun v => ?_⟩
+  · intro c hc
+    simp only [rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted, rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm, List.take_succ_cons, List.take_zero, List.mem_cons,
+      List.not_mem_nil, or_false] at hc
+    rcases hc with rfl | rfl | rfl <;> norm_num [rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted, rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm, cscRatioSample, Real.sin_pi_div_two, RealFunctions.csc, Int.reduceNeg, intValue?_eq_some_iff, CoverageReading.real, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, ConditionHoldsWithPowers, ConditionHoldsWithPrincipalValues, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, HasValueOffCuts, Expr.closed, Function.update]
+  · norm_num [rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted, rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm, cscRatioSample, Real.sin_pi_div_two, RealFunctions.csc, Int.reduceNeg, intValue?_eq_some_iff, CoverageReading.real, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, ConditionHoldsWithPowers, ConditionHoldsWithPrincipalValues, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, HasValueOffCuts, Expr.closed, Function.update]
+
+/-- `a=2, b=d=1, c=3, e=π/2, f=0` gives a regular source and a zero displayed divisor. -/
+theorem rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted_not_holds_real :
+    ¬ rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted.HoldsForAllExponentsWithHeads rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted.heads .real := by
+  intro h
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  have hr := h.2 E hE
+  refine not_holdsOnDomain_of_closed_form_undefined (r := rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted) rfl (cscRatioSample (Real.pi)) 0
+    (csc_ratio_source_0_real E).1 (csc_ratio_source_0_real E).2 ?_ hr
+  norm_num [rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted, rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm, cscRatioSample, Real.sin_pi_div_two, RealFunctions.csc, Int.reduceNeg, intValue?_eq_some_iff, CoverageReading.real, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, ConditionHoldsWithPowers, ConditionHoldsWithPrincipalValues, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, HasValueOffCuts, Expr.closed, Function.update]
+
+private theorem csc_ratio_source_0_complex (E : HeadInterpretation ℂ) :
+    (CoverageReading.complex E).SourceAt rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted (cscRatioSample ((Real.pi : ℂ))) 0 := by
+  refine ⟨?_, .of_forall fun v => ?_⟩
+  · intro c hc
+    simp only [rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted, rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm, List.take_succ_cons, List.take_zero, List.mem_cons,
+      List.not_mem_nil, or_false] at hc
+    rcases hc with rfl | rfl | rfl <;> norm_num [rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted, rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm, cscRatioSample, Complex.sin_pi_div_two, complex_sqrt_four, Complex.mem_slitPlane_iff, ArgumentsHaveValuesOffCuts, ComplexFunctions.csc, CoverageReading.complex, intValue?_eq_some_iff, Expr.variesWith, Expr.varList, CalculusRule.varyingVariables,
+      CalculusRule.residualIntegralHoles, PrincipalDomain.complex, PowerExtension.complex, Complex.cpow_neg_one,
+      FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads, ConditionHoldsWithPowers, ConditionHoldsWithPrincipalValues, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, HasValueOffCuts, Expr.closed, Function.update]
+  · norm_num [rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted, rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm, cscRatioSample, Complex.sin_pi_div_two, complex_sqrt_four, Complex.mem_slitPlane_iff, ArgumentsHaveValuesOffCuts, ComplexFunctions.csc, CoverageReading.complex, intValue?_eq_some_iff, Expr.variesWith, Expr.varList, CalculusRule.varyingVariables,
+      CalculusRule.residualIntegralHoles, PrincipalDomain.complex, PowerExtension.complex, Complex.cpow_neg_one,
+      FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads, ConditionHoldsWithPowers, ConditionHoldsWithPrincipalValues, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, HasValueOffCuts, Expr.closed, Function.update]
+
+/-- `a=2, b=d=1, c=3, e=π/2, f=0` gives a regular source and a zero displayed divisor. -/
+theorem rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted_not_holds_complex :
+    ¬ rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted.HoldsForAllExponentsWithHeads rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted.heads .complex := by
+  intro h
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  have hr := (h.2 E hE).2.2
+  refine not_holdsOnDomain_of_closed_form_undefined (r := rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted) rfl (cscRatioSample ((Real.pi : ℂ))) 0
+    (csc_ratio_source_0_complex E).1 (csc_ratio_source_0_complex E).2 ?_ hr
+  norm_num [rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted, rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm, cscRatioSample, Complex.sin_pi_div_two, complex_sqrt_four, Complex.mem_slitPlane_iff, ArgumentsHaveValuesOffCuts, ComplexFunctions.csc, CoverageReading.complex, intValue?_eq_some_iff, Expr.variesWith, Expr.varList, CalculusRule.varyingVariables,
+      CalculusRule.residualIntegralHoles, PrincipalDomain.complex, PowerExtension.complex, Complex.cpow_neg_one,
+      FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads, ConditionHoldsWithPowers, ConditionHoldsWithPrincipalValues, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, HasValueOffCuts, Expr.closed, Function.update]
+
+def rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormHalfAngleForm : CalculusRule :=
+  { rationalSineHalfAngleRule rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm (fun s =>
+    let S := .pow s (.int (-1))
+    let A := .app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") S)) (.int 2)
+    let B := .app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") S)) (.int 2)
+    .app2 .mul A (.pow B (.int (-1)))) with
+    legacyId := some "rubi:4 Trig functions/4.5 Secant/4.5.2.1 (a+b sec)^m (c+d sec)^n:34" }
+
+private theorem rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormHalfAngleForm_holds_of_laws {𝕜 : Type} [RCLike 𝕜] [CharZero 𝕜]
+    {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) (hM : NonzeroDerivativeMapsAreOpen 𝕜) :
+    SubstitutionHoldsForAllExponents I P "x"
+      rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormHalfAngleForm.conditions
+      rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormHalfAngleForm.body
+      rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormHalfAngleForm.result
+      rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormHalfAngleForm.integrals
+      rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormHalfAngleForm.substs := by
+  refine L.substitution_holds_of_locally_constant_factor hM (zs := [])
+    (fun _ _ _ h => ⟨h, rfl, by simp⟩) _ (by rfl) (by decide) fun env hc t ht _ => ?_
+  simp only [List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true, forall_true_left]
+  simp only [rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormHalfAngleForm, rationalSineHalfAngleRule] at hc ht ⊢
+  slope_values [rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm] at hc ht ⊢
+  generalize env "a" = a, env "b" = b, env "e" = e, env "f" = f, env "c" = c, env "d" = d at *
+  have hf : f ≠ 0 := hc
+  refine ⟨2*f⁻¹, .of_forall fun x hx => ?_⟩
+  let u := 2⁻¹ * (e+f*x)
+  have hu : 2*u = e+f*x := by dsimp [u]; ring
+  have hsin : I.sin (e+f*x) = 2 * I.sin u * I.cos u := hu ▸ L.fn.sin_two u
+  have hs : I.sin (e+f*x) ≠ 0 := L.fn.csc_ne _ hx.1.1
+  obtain ⟨hC, hQ, hSeq, hDy, hDy0⟩ := rational_sine_half_angle_values (I.sin u) (I.cos u) f (L.fn.sq u) (hsin ▸ hs) hf
+  dsimp [u] at hSeq hDy hDy0 hQ hC hsin
+  simp only [hSeq, ← hsin, ← L.fn.csc_eq, one_mul]
+  refine ⟨hC, by tauto, hf, trivial, ?_, hDy0⟩
+
+  rw [hDy]
+  generalize 1 + (I.sin u * (I.cos u)⁻¹)^2 = q at hQ ⊢
+  field_simp
+
+theorem rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormHalfAngleForm_holds_real : rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormHalfAngleForm.HoldsForAllExponents .real :=
+  rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormHalfAngleForm_holds_of_laws InterpretationLaws.real nonzeroDerivativeMapsAreOpen_real
+
+theorem rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormHalfAngleForm_holds_complex : rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormHalfAngleForm.HoldsForAllExponents .complex :=
+  .of_off_all_cuts (by decide) <| rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormHalfAngleForm_holds_of_laws InterpretationLaws.complex nonzeroDerivativeMapsAreOpen_complex
+
+
+theorem rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAtConstantPhase_holds_real : rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAtConstantPhase.HoldsForAllExponents .real := by
+  change rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAtConstantPhase.HoldsOnDomain FieldInterpretation.real PowerExtension.real (DefinedWithPowers _ _) (ConditionHoldsWithPowers _ _) rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAtConstantPhase.body
+  apply holds_constant_body_primitive rfl
+  · intro env t hD
+    exact ⟨trivial, hD⟩
+  · intro env hc v t
+    have hf := hc _ (List.mem_of_getElem? (i := 0) rfl)
+    simp [ConditionHoldsWithPowers, ConditionHoldsWithPrincipalValues, DefinedWithPowers, HasValueOffCuts,
+      FieldInterpretation.real, evalWithPowers] at hf
+    simp [rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAtConstantPhase, rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted, rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm, evalWithPowers, Function.update, hf]
+  · intro env v
+    simp [rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAtConstantPhase, rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted, rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm, evalWithPowers, Function.update]
+
+/-- The rational half-angle chart and its stationary case cover the release source. -/
+theorem rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted_covered_by_variants_real :
+    rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted.CoveredByVariants rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted.heads [rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAtConstantPhase, rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormHalfAngleForm] .real := by
+  refine ⟨by simp, ?_, ?_, ?_⟩
+  · intro v hv
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hv
+    rcases hv with rfl | rfl <;> exact ⟨rfl, rfl, rfl⟩
+  · obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning HeadSemantics.real rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted.heads
+      (by simpa [rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted.heads, rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm.heads] using ellipticPi_allHeadsHaveMeaning_real)
+    exact ⟨E, (cscRatioSample Real.pi), 0, hE, csc_ratio_source_0_real E⟩
+  · intro E _
+    apply CoverageReading.coversAt_of_eq_or_ne (fun env => env "f")
+    · intro env t h hf
+      refine ⟨?_, h.2⟩
+      intro c hc
+      obtain rfl := List.mem_singleton.1 hc
+      simp [CoverageReading.real, ConditionHoldsWithPowers, ConditionHoldsWithPrincipalValues, HasValueOffCuts,
+        DefinedWithPowers, evalWithPowers, hf]
+    · intro env t h hf
+      refine ⟨?_, h.2⟩
+      intro c hc
+      obtain rfl := List.mem_singleton.1 hc
+      simp [CoverageReading.real, ConditionHoldsWithPowers, ConditionHoldsWithPrincipalValues, HasValueOffCuts,
+        DefinedWithPowers, evalWithPowers, hf]
+
+theorem rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAtConstantPhase_holds_complex : rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAtConstantPhase.HoldsForAllExponents .complex := by
+  change rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAtConstantPhase.HoldsOnDomain FieldInterpretation.complex PowerExtension.complex (HasValueOffCuts _ _ PrincipalDomain.complex rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAtConstantPhase.varyingVariables) (ConditionHoldsWithPrincipalValues _ _ PrincipalDomain.complex) rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAtConstantPhase.body
+  apply holds_constant_body_primitive rfl
+  · intro env t hD
+    exact ⟨trivial, hD⟩
+  · intro env hc v t
+    have hf := hc _ (List.mem_of_getElem? (i := 0) rfl)
+    simp [ConditionHoldsWithPowers, ConditionHoldsWithPrincipalValues, DefinedWithPowers, HasValueOffCuts,
+      FieldInterpretation.complex, evalWithPowers] at hf
+    simp [rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAtConstantPhase, rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted, rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm, evalWithPowers, Function.update, hf]
+  · intro env v
+    simp [rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAtConstantPhase, rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted, rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm, evalWithPowers, Function.update]
+
+/-- The rational half-angle chart and its stationary case cover the release source. -/
+theorem rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted_covered_by_variants_complex :
+    rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted.CoveredByVariants rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted.heads [rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAtConstantPhase, rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormHalfAngleForm] .complex := by
+  refine ⟨by simp, ?_, ?_, ?_⟩
+  · intro v hv
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hv
+    rcases hv with rfl | rfl <;> exact ⟨rfl, rfl, rfl⟩
+  · obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning HeadSemantics.complex rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted.heads
+      (by simpa [rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAsPrinted.heads, rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm.heads] using ellipticPi_allHeadsHaveMeaning_complex)
+    exact ⟨E, (cscRatioSample (Real.pi : ℂ)), 0, hE, csc_ratio_source_0_complex E⟩
+  · intro E _
+    apply CoverageReading.coversAt_of_eq_or_ne (fun env => env "f")
+    · intro env t h hf
+      refine ⟨?_, h.2⟩
+      intro c hc
+      obtain rfl := List.mem_singleton.1 hc
+      simp [CoverageReading.complex, ConditionHoldsWithPowers, ConditionHoldsWithPrincipalValues, HasValueOffCuts,
+        DefinedWithPowers, evalWithPowers, hf]
+    · intro env t h hf
+      refine ⟨?_, h.2⟩
+      intro c hc
+      obtain rfl := List.mem_singleton.1 hc
+      simp [CoverageReading.complex, ConditionHoldsWithPowers, ConditionHoldsWithPrincipalValues, HasValueOffCuts,
+        DefinedWithPowers, evalWithPowers, hf]
+
+end OSR.Rubi

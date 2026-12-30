@@ -2,16 +2,18 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedLocallyConstantFactor
 public import OSR.Toolkit.VariantCoverage
+import OSR.FractionalPower.RealCounterexample
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.RealRootSigns
+import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section
 noncomputable section
 
 namespace OSR.Rubi
-open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 namespace SineNormalizedQuotient
 
@@ -89,5 +91,25 @@ theorem rubi04_01_02_01Rule075OneOverProductOfLinearInSinAndSqrtOfLinearInSinRew
     refine ⟨rubi04_01_02_01Rule075OneOverProductOfLinearInSinAndSqrtOfLinearInSinRewritingWithAbsoluteNormalization, by simp, ?_, ht⟩
     simpa [rubi04_01_02_01Rule075OneOverProductOfLinearInSinAndSqrtOfLinearInSinRewritingWithAbsoluteNormalization, CoverageReading.real, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
       SineNormalizedQuotient.sum, SineNormalizedQuotient.add] using hv
+
+private def sineSample (k : String) : ℝ := if k = "a" ∨ k = "c" then 1 else if k = "d" then -2 else 0
+
+def rubi04_01_02_01Rule075OneOverProductOfLinearInSinAndSqrtOfLinearInSinRewritingAsPrinted.heads : List HeadSemantics := []
+
+/-- The source radicals are positive, but the written residual takes the root of a negative base. -/
+theorem rubi04_01_02_01Rule075OneOverProductOfLinearInSinAndSqrtOfLinearInSinRewritingAsPrinted_not_holds_real : ¬ rubi04_01_02_01Rule075OneOverProductOfLinearInSinAndSqrtOfLinearInSinRewritingAsPrinted.HoldsForAllExponentsWithHeads rubi04_01_02_01Rule075OneOverProductOfLinearInSinAndSqrtOfLinearInSinRewritingAsPrinted.heads .real := by
+  intro H
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ H.1
+  have hp := H.2 E hE
+  let r := rubi04_01_02_01Rule075OneOverProductOfLinearInSinAndSqrtOfLinearInSinRewritingAsPrinted
+  refine not_holdsOnDomain_of_reduction_residual_undefined (r := r) rfl sineSample 0 ?_ ?_
+    (r.integrals.head!) (by simp [r, rubi04_01_02_01Rule075OneOverProductOfLinearInSinAndSqrtOfLinearInSinRewritingAsPrinted, rubi04_01_02_01Rule075OneOverProductOfLinearInSinAndSqrtOfLinearInSinRewriting]) ?_ hp
+  · intro c hc
+    simp only [r, rubi04_01_02_01Rule075OneOverProductOfLinearInSinAndSqrtOfLinearInSinRewritingAsPrinted, SineNormalizedQuotient.selectors, List.mem_cons, List.not_mem_nil, or_false] at hc
+    rcases hc with rfl | rfl | rfl | rfl | rfl <;>
+      real_defined [SineNormalizedQuotient.add, SineNormalizedQuotient.mul, SineNormalizedQuotient.diffSq, SineNormalizedQuotient.sum, rubi04_01_02_01Rule075OneOverProductOfLinearInSinAndSqrtOfLinearInSinRewritingAsPrinted, rubi04_01_02_01Rule075OneOverProductOfLinearInSinAndSqrtOfLinearInSinRewriting, sineSample, Function.update, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, intValue_real_neg_one, intValue_real_two, Real.rpow_two]
+  · refine .of_forall fun x => ?_
+    real_defined [r, rubi04_01_02_01Rule075OneOverProductOfLinearInSinAndSqrtOfLinearInSinRewritingAsPrinted, rubi04_01_02_01Rule075OneOverProductOfLinearInSinAndSqrtOfLinearInSinRewriting, sineSample, Function.update, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, intValue_real_neg_one, intValue_real_two, Real.sin_pi_sub, Real.cos_pi_sub, Real.sin_pi_div_six, Real.cos_pi_div_six, Real.sqrt_pos.2 (by norm_num : (0 : ℝ) < 3)]
+  · real_defined [r, rubi04_01_02_01Rule075OneOverProductOfLinearInSinAndSqrtOfLinearInSinRewritingAsPrinted, rubi04_01_02_01Rule075OneOverProductOfLinearInSinAndSqrtOfLinearInSinRewriting, sineSample, Function.update, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, intValue_real_neg_one, intValue_real_two, Real.sin_pi_sub, Real.cos_pi_sub, Real.sin_pi_div_six, Real.cos_pi_div_six, Real.sqrt_pos.2 (by norm_num : (0 : ℝ) < 3)]
 
 end OSR.Rubi
