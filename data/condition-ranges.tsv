@@ -11463,3 +11463,7 @@ integration.rubi01_02_03_04Rule067XPowerTimesTrinomialPowerOverBinomialExpansion
 integration.rubi04_03_01_02Rule004SecOverSqrtOfLinearInTanSubstitutionStationary	written	EqQ[f, 0]	-	-	The tangent phase is constant when f=0. The original integrand is unchanged; its local complex definedness suffices.
 integration.rubi04_03_02_01Rule025SqrtOfLinearInTanOverSqrtOfLinearInTanSubstitutionStationary	written	EqQ[f, 0]	-	-	The tangent phase is constant when f=0. The original integrand is unchanged; its local complex definedness suffices.
 integration.rubi04_03_02_01Rule038PowerOfLinearInTanTimesSqrtOfLinearInTanReductionStationary	written	EqQ[f, 0]	-	-	The tangent phase is constant when f=0. The original integrand is unchanged; its local complex definedness suffices.
+integration.rubi04_03_10Rule009OneOverProductOfLinearSquaredAndLinearInTanReductionWithoutAffineDivisor	written	EqQ[Add[Power[a, 2], Power[b, 2]], 0]	-	-	Same source body as the written rule.
+integration.rubi04_03_10Rule012OneOverProductOfLinearAndLinearInTanReductionWithoutAffineDivisor	written	EqQ[Add[Power[a, 2], Power[b, 2]], 0]	-	-	Same source body as the written rule.
+integration.rubi06_01_12Rule020CoshOfXPowerOverXClosedFormAtZeroParameter	written	Or[EqQ[d, 0], EqQ[n, 0]]	-	-	Same source body as the written rule.
+integration.rubi07_02_03Rule006PowerOfLinearInArccoshOverTwoSqrtsOfLinearClosedFormConstantWeight	written	EqQ[e1, Multiply[c, d1]]; EqQ[e2, Multiply[-1, c, d2]]; EqQ[b, 0]	-	-	Same source body as the written rule.
