@@ -11544,3 +11544,6 @@ integration.rubi01_01_02_05Rule027TwoQuadraticBinomialPowersOverQuadraticBinomia
 integration.rubi01_01_02_05Rule027TwoQuadraticBinomialPowersOverQuadraticBinomialExpansionAsPrintedByRaisingQuadraticOrder	written	And[NeQ[c, 0], NeQ[Plus[q, 1], 0]]	-	-	The variant requires no new condition on the source pattern.
 integration.rubi01_01_02_05Rule030OneOverProductOfQuadraticBinomialSquaredAndTwoSqrtsOfQuadraticBinomialReductionAsPrinted	*	-	-	-	Written mathematical selectors and nonzero coefficients in the pattern.
 integration.rubi01_01_02_05Rule030OneOverProductOfQuadraticBinomialSquaredAndTwoSqrtsOfQuadraticBinomialReductionAsPrintedByLoweringPoleOrder	written	NeQ[a, 0]	-	-	The variant requires no new condition on the source pattern.
+integration.rubi01_01_03_01Rule003BinomialPowerReductionAsPrinted	*	-	-	-	Exact source selectors; the degree divisor is already positive.
+integration.rubi01_01_03_01Rule048TwoBinomialPowersReductionAsPrinted	*	-	-	-	Exact source selectors; the degree divisor is already positive.
+integration.rubi01_01_03_01Version4_16Rule007BinomialPowerReductionAsPrinted	*	-	-	-	Exact source selectors; the degree divisor is already positive.
