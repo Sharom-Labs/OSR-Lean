@@ -77,8 +77,7 @@ def set_up(whole: bool) -> None:
     shutil.rmtree(COPY, ignore_errors=True)
     COPY.mkdir(parents=True)
     layout = export_parts.table_rows(ROOT / "data/layout-v2.tsv")
-    header, rows = layout[0], [r for r in layout[1:] if whole or r[2] in SECTIONS]
-    ids = {r[0] for r in rows}
+    rows = [r for r in layout[1:] if whole or r[2] in SECTIONS]
     # The modules: what the sections and the exporter import.
     todo = [aggregate.module_name(p) for d in ("OSRExport", "OSRText") for p in sorted(Path(ROOT / d).glob("*.lean"))]
     todo += aggregate.osr_modules() if whole else [r[i] for r in rows for i in (2, 3)]
@@ -92,11 +91,14 @@ def set_up(whole: bool) -> None:
         if m not in modules and m.split(".")[0] in ("OSR", "OSRExport", "OSRText", "OSRTest") and source.exists():
             modules.add(m)
             todo += export_parts.imports_of(source)
-    here = [Path(f) for f in ("lakefile.toml", "lake-manifest.json", "lean-toolchain", "scripts/aggregate.py",
-                              "scripts/export.py", "scripts/export_parts.py", "scripts/rule_names.py", "scripts/Export.lean",
-                              "scripts/source-digest.sh", "scripts/validate.py", "schemas/ruleset.schema.json")]
-    here += [Path(p.name) for p in sorted(ROOT.glob("OSR*.lean"))]
-    copy_files(here + [path_of(m).with_suffix(".lean") for m in sorted(modules)])
+    # Everything else that decides what is exported, as the export itself lists it.
+    listed = subprocess.run(["bash", "scripts/source-digest.sh", "--files"], cwd=ROOT, check=True, capture_output=True,
+                            text=True).stdout.splitlines()
+    tables = [f for f in listed if f.startswith("data/")]
+    here = {f for f in listed if not f.startswith(("OSR/", "data/"))} | set(export_parts.CODE)
+    here |= {"scripts/aggregate.py", "scripts/source-digest.sh", "scripts/validate.py", "schemas/ruleset.schema.json"}
+    here |= {p.name for p in ROOT.glob("OSR*.lean")} | {str(path_of(m).with_suffix(".lean")) for m in modules}
+    copy_files([Path(f) for f in sorted(here)])
     if whole:
         for part in ("lib", "ir"):
             (COPY / ".lake/build").mkdir(parents=True, exist_ok=True)
@@ -114,16 +116,10 @@ def set_up(whole: bool) -> None:
     (COPY / ".lake/packages").symlink_to((ROOT / ".lake/packages").resolve())
     (COPY / "data").mkdir()
 
-    def write(name: str, keep: list[list[str]]) -> None:
-        (COPY / "data" / name).write_text("".join("\t".join(r) + "\n" for r in keep), encoding="utf-8")
-
-    write("layout-v2.tsv", [header, *rows])
-    write("rule-notes.tsv", [r for r in export_parts.table_rows(ROOT / "data/rule-notes.tsv")
-                             if r[0].startswith("=") or r[0] in ids])
-    for name in ("no-instance.tsv", "no-common-domain.tsv"):
-        table = export_parts.table_rows(ROOT / "data" / name)
-        write(name, table[:1] + [r for r in table[1:] if r[0] in ids])
-    shutil.copy(ROOT / "data/not-migrated.tsv", COPY / "data")
+    left_out = {r[0] for r in layout[1:]} - {r[0] for r in rows}
+    for name in tables:
+        keep = [r for r in export_parts.table_rows(ROOT / name) if r[0] not in left_out]
+        (COPY / name).write_text("".join("\t".join(r) + "\n" for r in keep), encoding="utf-8")
 
 
 def run(*command: str) -> subprocess.CompletedProcess:
