@@ -7347,6 +7347,16 @@
 =4dcc93cb5a	strengthened: The written residual uses the derivative of the inner function. Restrict the differentiability test to points where the printed power weight and the inverse function both have a value; do not change the integrand.
 =33e882579e	strengthened: for each constant under a root, or under a power whose exponent need not be an integer, in the integrand or in a condition, there is a condition that it is off the cut (-∞, 0]; for a root it may also be 0, and for a power the exponent may also be an integer. Over ℂ the root and the power have their principal value on the cut too, and the parent formula now also handles principal square roots there.
 =b6a8f1104e	strengthened: Uses the written degree bound instead of asking separately for a defined centering shift. The coverage proof works even without the remaining selection tests.
+=1cdae0e3f7	result: Split the first binomial power into two residual integrals after an integer order shift. The source is unchanged; no extra condition or source exclusion is needed.
+=1c2d6f6e6f	strengthened: Removes nonzero parameter approximations without changing the printed result or residuals. All written coefficient and order selectors are retained.
+=bd51266762	strengthened: Removes nonzero parameter approximations without changing the printed result or residuals. The coverage proof uses a superset that omits Not[LtQ[q, -1]].
+=1ef7a0303d	result: At base one, the primitive is the coordinate wherever the original source is defined. The exponent is not evaluated across any original pole.
+=c38e2a7f1a	result: Split the affine power after an integer order shift. The source is unchanged; no order denominator or point exclusion is needed.
+=705177c87c	strengthened: On the existing coefficient chart the two written integer tests imply that the order denominator is nonzero.
+=afd80ad26b	strengthened: Uses only the written coefficient and order selectors; the printed result and residuals are unchanged.
+=e3906e99cd	corrected: At base one, the primitive is the coordinate wherever the original source is defined. The exponent is not evaluated across any original pole.
+=16d30dcb99	corrected: Split the affine power after an integer order shift. The source is unchanged; no order denominator or point exclusion is needed.
+=d82743132b	corrected: Split the first binomial power into two residual integrals after an integer order shift. The source is unchanged; no extra condition or source exclusion is needed.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -26301,3 +26311,24 @@ integration.rubi03_03Rule018LinearInLogOfLinearPowerOverSqrtQuadraticBinomialRew
 integration.rubi03_01_04Rule020XPowerTimesQuadraticBinomialPowerTimesLinearInLogOfXPowerRewritingWithLeadingScale	strengthened: The nonpositive intercept and nonintegral order give the chart containing the release’s half-integer orders; a nonzero intercept and an auxiliary split order are unnecessary.	corrected: Take the positive leading coefficient e out of the power. The residual uses d/e+x², and the prefactor is e^q. This keeps the original integrand.
 integration.rubi01_03_03Rule008PolynomialPowerSubstitutionOnWrittenDegree	=b6a8f1104e
 integration.rubi01_03_03Rule011PolynomialPowerTimesPolynomialSubstitutionOnWrittenDegree	=b6a8f1104e
+integration.rubi01_02_02_03Rule060QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionAsWritten	=1c2d6f6e6f
+integration.rubi01_02_02_03Rule060QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionAsWrittenByBinomialOrderSplitting	=d82743132b
+integration.rubi01_02_02_03Rule061QuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsWritten	=1c2d6f6e6f
+integration.rubi01_02_02_03Rule061QuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsWrittenByBinomialOrderSplitting	=d82743132b
+integration.rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionAsWritten	=bd51266762
+integration.rubi01_02_02_03Rule011QuadraticBinomialPowerTimesQuarticTrinomialPowerReductionAsWrittenByBinomialOrderSplitting	=d82743132b
+integration.rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsWritten	=bd51266762
+integration.rubi01_02_02_03Rule012QuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsWrittenByBinomialOrderSplitting	=d82743132b
+integration.rubi01_02_01_02Rule032LinearPowerTimesQuadraticPowerReductionAsWritten	=afd80ad26b
+integration.rubi01_02_01_02Rule032LinearPowerTimesQuadraticPowerReductionAsWrittenByBinomialOrderSplitting	=16d30dcb99
+integration.rubi01_02_01_02Rule033LinearPowerTimesQuadraticPowerReductionAsWritten	=afd80ad26b
+integration.rubi01_02_01_02Rule033LinearPowerTimesQuadraticPowerReductionAsWrittenByBinomialOrderSplitting	=16d30dcb99
+integration.rubi01_02_01_02Version4_16Rule031LinearPowerTimesQuadraticPowerReductionWithWrittenOrderTests	=705177c87c
+integration.rubi01_02_01_02Version4_16Rule032LinearPowerTimesQuadraticBinomialPowerReductionWithWrittenOrderTests	=705177c87c
+integration.rubi01_02_01_02Version4_16Rule031LinearPowerTimesQuadraticPowerReductionAsWritten	=afd80ad26b
+integration.rubi01_02_01_02Version4_16Rule031LinearPowerTimesQuadraticPowerReductionAsWrittenByBinomialOrderSplitting	=16d30dcb99
+integration.rubi01_02_01_02Version4_16Rule032LinearPowerTimesQuadraticBinomialPowerReductionAsWritten	=afd80ad26b
+integration.rubi01_02_01_02Version4_16Rule032LinearPowerTimesQuadraticBinomialPowerReductionAsWrittenByBinomialOrderSplitting	=16d30dcb99
+integration.rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormWithUnitBase	=e3906e99cd
+integration.rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithUnitBase	=e3906e99cd
+integration.rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormWithStationaryArgument	corrected: At zero slope the original power is constant, and the primitive is that power times the coordinate.
