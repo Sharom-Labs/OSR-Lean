@@ -17,27 +17,35 @@ abbrev logRadicalComplexU (env : String → ℂ) (z : ℂ) : ℂ :=
 abbrev logRadicalComplexWeight (weighted : Bool) (env : String → ℂ) (z : ℂ) : ℂ :=
   if weighted then (env "g"*z)^env "m" else 1
 
+/-- A holomorphic radicand that stays in the slit plane or at zero is
+locally zero if it takes the value zero at the center. -/
+theorem eventually_zero_of_analytic_slit_or_zero {Q : ℂ → ℂ} {t : ℂ} (hQ : AnalyticAt ℂ Q t)
+    (hroot : ∀ᶠ z in 𝓝 t, Q z ∈ Complex.slitPlane ∨ Q z = 0) (hz : Q t = 0) :
+    ∀ᶠ z in 𝓝 t, Q z = 0 := by
+  rcases hQ.eventually_constant_or_nhds_le_map_nhds_aux with h | h
+  · exact h.mono fun _ he => he.trans hz
+  · have hp : ∀ᶠ w in 𝓝 (0 : ℂ), w ∈ Complex.slitPlane ∨ w = 0 := by
+      rw [← hz]
+      apply h
+      change ∀ᶠ z in 𝓝 t, Q z ∈ Complex.slitPlane ∨ Q z = Q t
+      simpa only [hz] using hroot
+    have hneg : Tendsto (fun u : ℝ => ((-u : ℝ) : ℂ)) (𝓝[>] 0) (𝓝 0) := by
+      have H : ContinuousAt (fun u : ℝ => ((-u : ℝ) : ℂ)) 0 := by fun_prop
+      simpa using H.tendsto.mono_left nhdsWithin_le_nhds
+    have hn : ∀ᶠ u : ℝ in 𝓝[>] 0, 0 < u := self_mem_nhdsWithin
+    obtain ⟨r, hr, hρ⟩ := ((hneg.eventually hp).and hn).exists
+    rcases hr with hslit | hzero
+    · simp [Complex.mem_slitPlane_iff, not_lt.mpr hρ.le] at hslit
+    · exact False.elim (hρ.ne' (by simpa using hzero))
+
 private theorem analytic_sqrt_of_written_root {Q : ℂ → ℂ} {t : ℂ} (hQ : AnalyticAt ℂ Q t)
     (hroot : ∀ᶠ z in 𝓝 t, Q z ∈ Complex.slitPlane ∨ Q z = 0) :
     AnalyticAt ℂ (ComplexFunctions.sqrt ∘ Q) t := by
   rcases hroot.self_of_nhds with hs | hz
   · exact analyticAt_cpow_const hQ (Or.inr hs)
-  · rcases hQ.eventually_constant_or_nhds_le_map_nhds_aux with h | h
-    · apply (analyticAt_const (v := ComplexFunctions.sqrt (Q t))).congr
-      exact h.mono fun _ hz => (congrArg ComplexFunctions.sqrt hz).symm
-    · have hp : ∀ᶠ w in 𝓝 (0 : ℂ), w ∈ Complex.slitPlane ∨ w = 0 := by
-        rw [← hz]
-        apply h
-        change ∀ᶠ z in 𝓝 t, Q z ∈ Complex.slitPlane ∨ Q z = Q t
-        simpa only [hz] using hroot
-      have hneg : Tendsto (fun u : ℝ => ((-u : ℝ) : ℂ)) (𝓝[>] 0) (𝓝 0) := by
-        have H : ContinuousAt (fun u : ℝ => ((-u : ℝ) : ℂ)) 0 := by fun_prop
-        simpa using H.tendsto.mono_left nhdsWithin_le_nhds
-      have hn : ∀ᶠ u : ℝ in 𝓝[>] 0, 0 < u := self_mem_nhdsWithin
-      obtain ⟨r, hr, hρ⟩ := ((hneg.eventually hp).and hn).exists
-      rcases hr with hslit | hzero
-      · simp [Complex.mem_slitPlane_iff, not_lt.mpr hρ.le] at hslit
-      · exact False.elim (hρ.ne' (by simpa using hzero))
+  · apply (analyticAt_const (v := ComplexFunctions.sqrt 0)).congr
+    exact (eventually_zero_of_analytic_slit_or_zero hQ hroot hz).mono
+      fun _ h => (congrArg ComplexFunctions.sqrt h).symm
 
 local macro "complex_log_radical" "[" ts:Lean.Parser.Tactic.simpLemma,* "]"
     l:(Lean.Parser.Tactic.location)? : tactic =>
@@ -51,7 +59,7 @@ local macro "complex_log_radical" "[" ts:Lean.Parser.Tactic.simpLemma,* "]"
     rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReduction,
     rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReduction, -eventually_and] $[$l]?)
 
-private theorem written_radical_log_values (E : HeadInterpretation ℂ) (weighted : Bool)
+theorem written_radical_log_values (E : HeadInterpretation ℂ) (weighted : Bool)
     (env : String → ℂ) (z : ℂ)
     (h : (CoverageReading.complex E).defined (foldSource weighted)
       (Function.update env (foldSource weighted).x z) (foldSource weighted).body) :
