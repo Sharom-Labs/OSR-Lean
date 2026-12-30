@@ -7443,6 +7443,8 @@
 =90300153ba	corrected: Extract the inverse of the constant denominator. The source already requires d to be nonzero.
 =92d21e5d84	refutation: Take x = -1, f = -1, m = 1/2, n = 2, mn = -2, n2 = 4 and the remaining parameters one. The source uses f x = 1 but the printed residual requires the real square root of -1.
 =3d9b3d6be8	refutation: With a = -1, c = 1, m = 6, p = -2, and all other parameters one, the source at x = 2 is regular but the coefficient divides by zero.
+=6a2c7c4280	corrected: Use a signed half-angle coordinate and keep the fold inside the residual. The substitution has a nonzero derivative at the fold and needs neither a positive cosine-integral argument nor a nonzero integration point.
+=e22103e880	degenerate: With zero quadratic coefficient the source is constant, so multiply the source by x.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -27157,3 +27159,13 @@ integration.rubi07_05_01Rule013LinearInArccschOverLinearReductionAtZeroSlope	cor
 integration.rubi07_05_01Rule013LinearInArccschOverLinearReductionByArccschSubstitution	corrected: Use the source arccsch value as the integration coordinate. The residual uses only sinh and cosh and needs neither logarithm cuts nor an extra denominator test.
 integration.rubi05_03_04Rule137OneOverProductOfQuadraticBinomialAndLinearInArccotAndLinearInArctanClosedFormAsPrinted	refuted (complex): The printed divisor can vanish at a regular source point because the two nonzero angle factors sum to zero.
 integration.rubi05_03_04Rule137OneOverProductOfQuadraticBinomialAndLinearInArccotAndLinearInArctanClosedFormByArctanSubstitution	corrected: Substitute the arctangent coordinate without taking logarithms or dividing by the sum of the two angle factors.
+integration.rubi05_01_06Rule015OneOverLinearInArccosOfQuadraticBinomialClosedFormBySignedHalfAngle	=6a2c7c4280
+integration.rubi05_01_06Rule015OneOverLinearInArccosOfQuadraticBinomialClosedFormAtZeroQuadraticCoefficient	=e22103e880
+integration.rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormBySignedHalfAngle	=6a2c7c4280
+integration.rubi05_01_06Rule016OneOverLinearInArccosOfQuadraticBinomialClosedFormAtZeroQuadraticCoefficient	=e22103e880
+integration.rubi05_01_06Rule024OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormBySignedHalfAngle	=6a2c7c4280
+integration.rubi05_01_06Rule024OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormAtZeroQuadraticCoefficient	=e22103e880
+integration.rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormBySignedHalfAngle	=6a2c7c4280
+integration.rubi05_01_06Rule025OneOverSquareOfLinearInArccosOfQuadraticBinomialClosedFormAtZeroQuadraticCoefficient	=e22103e880
+integration.rubi05_01_06Rule014OneOverLinearInArcsinOfQuadraticBinomialClosedFormBySignedHalfAngle	=6a2c7c4280
+integration.rubi05_01_06Rule023OneOverSquareOfLinearInArcsinOfQuadraticBinomialClosedFormBySignedHalfAngle	=6a2c7c4280
