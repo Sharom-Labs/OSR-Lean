@@ -46,7 +46,7 @@ private def coverageSample {𝕜 : Type} [RCLike 𝕜] (s : String) : 𝕜 :=
   if s = "b" ∨ s = "d" then 2 else if s = "p" then -2 else if s = "q" then 1/2 else 1
 
 theorem rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted_covered_by_variants_real :
-    CalculusRule.CoveredByVariants rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtDistinctQuadraticRoots] .real := by
+    CalculusRule.CoveredByVariants rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtDistinctQuadraticRoots] .real := by
   refine ⟨by simp, ?_, ?_, ?_⟩
   · simp only [List.mem_cons, List.not_mem_nil, or_false]
     rintro r (rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
@@ -89,7 +89,7 @@ theorem rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinte
       have hc := hs.1 degreeNonzero (by simp [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted, degreeNonzero])
       refine ⟨?_, hs.2⟩
       intro c h
-      simp only [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtDistinctQuadraticRoots, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReduction, List.mem_cons, List.not_mem_nil, or_false] at h
+      simp only [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtDistinctQuadraticRoots, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReduction, List.mem_cons, List.not_mem_nil, or_false] at h
       rcases h with rfl | rfl | rfl | rfl | rfl
       · exact hPoly
       · coverage_read [degreeTest] at hdeg ⊢
@@ -100,7 +100,7 @@ theorem rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinte
         linarith
 
 theorem rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted_covered_by_variants_complex :
-    CalculusRule.CoveredByVariants rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtDistinctQuadraticRoots] .complex := by
+    CalculusRule.CoveredByVariants rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtDistinctQuadraticRoots] .complex := by
   refine ⟨by simp, ?_, ?_, ?_⟩
   · simp only [List.mem_cons, List.not_mem_nil, or_false]
     rintro r (rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
@@ -145,7 +145,7 @@ theorem rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinte
       have hc := hs.1 degreeNonzero (by simp [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted, degreeNonzero])
       refine ⟨?_, hs.2⟩
       intro c h
-      simp only [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtDistinctQuadraticRoots, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReduction, List.mem_cons, List.not_mem_nil, or_false] at h
+      simp only [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtDistinctQuadraticRoots, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReduction, List.mem_cons, List.not_mem_nil, or_false] at h
       rcases h with rfl | rfl | rfl | rfl | rfl
       · exact hPoly
       · coverage_read [degreeTest] at hdeg ⊢
@@ -159,7 +159,7 @@ theorem rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinte
         linarith [hord.2]
 
 theorem rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted_covered_by_variants_real :
-    CalculusRule.CoveredByVariants rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtDistinctQuadraticRoots] .real := by
+    CalculusRule.CoveredByVariants rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtDistinctQuadraticRoots] .real := by
   refine ⟨by simp, ?_, ?_, ?_⟩
   · simp only [List.mem_cons, List.not_mem_nil, or_false]
     rintro r (rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
@@ -202,7 +202,7 @@ theorem rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomia
       have hc := hs.1 degreeNonzero (by simp [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted, degreeNonzero])
       refine ⟨?_, hs.2⟩
       intro c h
-      simp only [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtDistinctQuadraticRoots, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction, List.mem_cons, List.not_mem_nil, or_false] at h
+      simp only [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtDistinctQuadraticRoots, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction, List.mem_cons, List.not_mem_nil, or_false] at h
       rcases h with rfl | rfl | rfl | rfl | rfl
       · exact hPoly
       · coverage_read [degreeTest] at hdeg ⊢
@@ -213,7 +213,7 @@ theorem rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomia
         linarith
 
 theorem rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted_covered_by_variants_complex :
-    CalculusRule.CoveredByVariants rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtDistinctQuadraticRoots] .complex := by
+    CalculusRule.CoveredByVariants rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtDistinctQuadraticRoots] .complex := by
   refine ⟨by simp, ?_, ?_, ?_⟩
   · simp only [List.mem_cons, List.not_mem_nil, or_false]
     rintro r (rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
@@ -258,7 +258,7 @@ theorem rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomia
       have hc := hs.1 degreeNonzero (by simp [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted, degreeNonzero])
       refine ⟨?_, hs.2⟩
       intro c h
-      simp only [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtDistinctQuadraticRoots, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction, List.mem_cons, List.not_mem_nil, or_false] at h
+      simp only [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtDistinctQuadraticRoots, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction, List.mem_cons, List.not_mem_nil, or_false] at h
       rcases h with rfl | rfl | rfl | rfl | rfl
       · exact hPoly
       · coverage_read [degreeTest] at hdeg ⊢

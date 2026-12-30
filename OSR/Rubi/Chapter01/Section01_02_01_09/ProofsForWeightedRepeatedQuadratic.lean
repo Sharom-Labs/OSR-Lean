@@ -146,227 +146,227 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 open WeightedRepeatedQuadratic
 
 /-- Raise the first quadratic order by integration by parts at a repeated root. -/
-def rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic : CalculusRule :=
+def rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic : CalculusRule :=
   { rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted with
-    id := rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReduction.id ++ "AtRepeatedQuadratic"
+    id := rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReduction.id ++ "AsPrintedAtRepeatedQuadratic"
     conditions := discrTest :: rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted.conditions
     result := RepeatedQuadraticOrderShift.shiftedResult (weight false)
     integrals := [("I1", RepeatedQuadraticOrderShift.shiftedResidual (dweight false))] }
 
-noncomputable def rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic.heads : List HeadSemantics := rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads
+noncomputable def rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic.heads : List HeadSemantics := rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads
 
-theorem rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic_holds_real :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic.heads rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic .real :=
-  ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic.heads, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
+theorem rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic_holds_real :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic.heads rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic.heads, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialDegree, Heads.polynomialCoefficient], fun E hE => by
-    have hP := hE Heads.isPolynomial (by simp [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic.heads, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReduction.heads]) _ rfl
-    have hX := hE Heads.polynomialDegree (by simp [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic.heads, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReduction.heads]) _ rfl
-    have hC := hE Heads.polynomialCoefficient (by simp [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic.heads, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReduction.heads]) _ rfl
-    have hh := assumptions (I := FieldInterpretation.real.withHeadInterpretation E) (P := PowerExtension.realWithHeads E) (cs := rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic.conditions) hP (rate_real)
-      (by simp [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted, polyTest, px, Expr.args])
-      (by simp [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted, degreeTest, px, Expr.args])
-      (by simp [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted, orderTest])
-      (by simp [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted, degreeNonzero]) (by simp [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic])
+    have hP := hE Heads.isPolynomial (by simp [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic.heads, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReduction.heads]) _ rfl
+    have hX := hE Heads.polynomialDegree (by simp [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic.heads, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReduction.heads]) _ rfl
+    have hC := hE Heads.polynomialCoefficient (by simp [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic.heads, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReduction.heads]) _ rfl
+    have hh := assumptions (I := FieldInterpretation.real.withHeadInterpretation E) (P := PowerExtension.realWithHeads E) (cs := rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic.conditions) hP (rate_real)
+      (by simp [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted, polyTest, px, Expr.args])
+      (by simp [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted, degreeTest, px, Expr.args])
+      (by simp [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted, orderTest])
+      (by simp [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted, degreeNonzero]) (by simp [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic])
     exact holds_of_laws (PolynomialLawsNearPoint.realWithHeads E) false hC hX
       (fun env h => (hh env h).1) (fun env h => (hh env h).2)⟩
 
-theorem rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic.heads rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic .complex := .of_off_all_cuts (by decide) <|
-  ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic.heads, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
+theorem rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic.heads rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic .complex := .of_off_all_cuts (by decide) <|
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic.heads, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialDegree, Heads.polynomialCoefficient], fun E hE => by
-    have hP := hE Heads.isPolynomial (by simp [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic.heads, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReduction.heads]) _ rfl
-    have hX := hE Heads.polynomialDegree (by simp [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic.heads, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReduction.heads]) _ rfl
-    have hC := hE Heads.polynomialCoefficient (by simp [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic.heads, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReduction.heads]) _ rfl
-    have hh := assumptions (I := FieldInterpretation.complex.withHeadInterpretation E) (P := PowerExtension.complexWithHeads E) (cs := rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic.conditions) hP (rate_complex)
-      (by simp [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted, polyTest, px, Expr.args])
-      (by simp [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted, degreeTest, px, Expr.args])
-      (by simp [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted, orderTest])
-      (by simp [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted, degreeNonzero]) (by simp [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic])
+    have hP := hE Heads.isPolynomial (by simp [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic.heads, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReduction.heads]) _ rfl
+    have hX := hE Heads.polynomialDegree (by simp [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic.heads, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReduction.heads]) _ rfl
+    have hC := hE Heads.polynomialCoefficient (by simp [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic.heads, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReduction.heads]) _ rfl
+    have hh := assumptions (I := FieldInterpretation.complex.withHeadInterpretation E) (P := PowerExtension.complexWithHeads E) (cs := rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic.conditions) hP (rate_complex)
+      (by simp [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted, polyTest, px, Expr.args])
+      (by simp [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted, degreeTest, px, Expr.args])
+      (by simp [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted, orderTest])
+      (by simp [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted, degreeNonzero]) (by simp [rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic])
     exact holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E) false hC hX
       (fun env h => (hh env h).1) (fun env h => (hh env h).2)⟩
 
 /-- Raise the first quadratic order by integration by parts at a repeated root. -/
-def rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic : CalculusRule :=
+def rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic : CalculusRule :=
   { rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted with
-    id := rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.id ++ "AtRepeatedQuadratic"
+    id := rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.id ++ "AsPrintedAtRepeatedQuadratic"
     conditions := discrTest :: rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.conditions
     result := RepeatedQuadraticOrderShift.shiftedResult (weight true)
     integrals := [("I1", RepeatedQuadraticOrderShift.shiftedResidual (dweight true))] }
 
-noncomputable def rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic.heads : List HeadSemantics := rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads
+noncomputable def rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic.heads : List HeadSemantics := rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads
 
-theorem rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic_holds_real :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic.heads rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic .real :=
-  ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic.heads, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
+theorem rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic_holds_real :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic.heads rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic.heads, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialDegree, Heads.polynomialCoefficient], fun E hE => by
-    have hP := hE Heads.isPolynomial (by simp [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic.heads, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl
-    have hX := hE Heads.polynomialDegree (by simp [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic.heads, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl
-    have hC := hE Heads.polynomialCoefficient (by simp [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic.heads, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl
-    have hh := assumptions (I := FieldInterpretation.real.withHeadInterpretation E) (P := PowerExtension.realWithHeads E) (cs := rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic.conditions) hP (rate_real)
-      (by simp [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted, polyTest, px, Expr.args])
-      (by simp [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted, degreeTest, px, Expr.args])
-      (by simp [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted, orderTest])
-      (by simp [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted, degreeNonzero]) (by simp [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic])
+    have hP := hE Heads.isPolynomial (by simp [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic.heads, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl
+    have hX := hE Heads.polynomialDegree (by simp [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic.heads, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl
+    have hC := hE Heads.polynomialCoefficient (by simp [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic.heads, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl
+    have hh := assumptions (I := FieldInterpretation.real.withHeadInterpretation E) (P := PowerExtension.realWithHeads E) (cs := rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic.conditions) hP (rate_real)
+      (by simp [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted, polyTest, px, Expr.args])
+      (by simp [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted, degreeTest, px, Expr.args])
+      (by simp [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted, orderTest])
+      (by simp [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted, degreeNonzero]) (by simp [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic])
     exact holds_of_laws (PolynomialLawsNearPoint.realWithHeads E) true hC hX
       (fun env h => (hh env h).1) (fun env h => (hh env h).2)⟩
 
-theorem rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic.heads rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic .complex := .of_off_all_cuts (by decide) <|
-  ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic.heads, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
+theorem rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic.heads rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic .complex := .of_off_all_cuts (by decide) <|
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic.heads, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialDegree, Heads.polynomialCoefficient], fun E hE => by
-    have hP := hE Heads.isPolynomial (by simp [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic.heads, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl
-    have hX := hE Heads.polynomialDegree (by simp [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic.heads, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl
-    have hC := hE Heads.polynomialCoefficient (by simp [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic.heads, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl
-    have hh := assumptions (I := FieldInterpretation.complex.withHeadInterpretation E) (P := PowerExtension.complexWithHeads E) (cs := rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic.conditions) hP (rate_complex)
-      (by simp [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted, polyTest, px, Expr.args])
-      (by simp [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted, degreeTest, px, Expr.args])
-      (by simp [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted, orderTest])
-      (by simp [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted, degreeNonzero]) (by simp [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic])
+    have hP := hE Heads.isPolynomial (by simp [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic.heads, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl
+    have hX := hE Heads.polynomialDegree (by simp [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic.heads, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl
+    have hC := hE Heads.polynomialCoefficient (by simp [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic.heads, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl
+    have hh := assumptions (I := FieldInterpretation.complex.withHeadInterpretation E) (P := PowerExtension.complexWithHeads E) (cs := rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic.conditions) hP (rate_complex)
+      (by simp [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted, polyTest, px, Expr.args])
+      (by simp [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted, degreeTest, px, Expr.args])
+      (by simp [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted, orderTest])
+      (by simp [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted, degreeNonzero]) (by simp [rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic])
     exact holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E) true hC hX
       (fun env h => (hh env h).1) (fun env h => (hh env h).2)⟩
 
 /-- Raise the first quadratic order by integration by parts at a repeated root. -/
-def rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic : CalculusRule :=
+def rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic : CalculusRule :=
   { rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted with
-    id := rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReduction.id ++ "AtRepeatedQuadratic"
+    id := rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReduction.id ++ "AsPrintedAtRepeatedQuadratic"
     conditions := discrTest :: rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted.conditions
     result := RepeatedQuadraticOrderShift.shiftedResult (weight false)
     integrals := [("I1", RepeatedQuadraticOrderShift.shiftedResidual (dweight false))] }
 
-noncomputable def rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic.heads : List HeadSemantics := rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads
+noncomputable def rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic.heads : List HeadSemantics := rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads
 
-theorem rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic_holds_real :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic.heads rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic .real :=
-  ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic.heads, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
+theorem rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic_holds_real :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic.heads rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic.heads, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialDegree, Heads.polynomialCoefficient], fun E hE => by
-    have hP := hE Heads.isPolynomial (by simp [rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic.heads, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReduction.heads]) _ rfl
-    have hX := hE Heads.polynomialDegree (by simp [rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic.heads, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReduction.heads]) _ rfl
-    have hC := hE Heads.polynomialCoefficient (by simp [rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic.heads, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReduction.heads]) _ rfl
-    have hh := assumptions (I := FieldInterpretation.real.withHeadInterpretation E) (P := PowerExtension.realWithHeads E) (cs := rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic.conditions) hP (rate_real)
-      (by simp [rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted, polyTest, px, Expr.args])
-      (by simp [rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted, degreeTest, px, Expr.args])
-      (by simp [rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted, orderTest])
-      (by simp [rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted, degreeNonzero]) (by simp [rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic])
+    have hP := hE Heads.isPolynomial (by simp [rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic.heads, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReduction.heads]) _ rfl
+    have hX := hE Heads.polynomialDegree (by simp [rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic.heads, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReduction.heads]) _ rfl
+    have hC := hE Heads.polynomialCoefficient (by simp [rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic.heads, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReduction.heads]) _ rfl
+    have hh := assumptions (I := FieldInterpretation.real.withHeadInterpretation E) (P := PowerExtension.realWithHeads E) (cs := rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic.conditions) hP (rate_real)
+      (by simp [rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted, polyTest, px, Expr.args])
+      (by simp [rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted, degreeTest, px, Expr.args])
+      (by simp [rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted, orderTest])
+      (by simp [rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted, degreeNonzero]) (by simp [rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic])
     exact holds_of_laws (PolynomialLawsNearPoint.realWithHeads E) false hC hX
       (fun env h => (hh env h).1) (fun env h => (hh env h).2)⟩
 
-theorem rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic.heads rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic .complex := .of_off_all_cuts (by decide) <|
-  ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic.heads, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
+theorem rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic.heads rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic .complex := .of_off_all_cuts (by decide) <|
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic.heads, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialDegree, Heads.polynomialCoefficient], fun E hE => by
-    have hP := hE Heads.isPolynomial (by simp [rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic.heads, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReduction.heads]) _ rfl
-    have hX := hE Heads.polynomialDegree (by simp [rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic.heads, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReduction.heads]) _ rfl
-    have hC := hE Heads.polynomialCoefficient (by simp [rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic.heads, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReduction.heads]) _ rfl
-    have hh := assumptions (I := FieldInterpretation.complex.withHeadInterpretation E) (P := PowerExtension.complexWithHeads E) (cs := rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic.conditions) hP (rate_complex)
-      (by simp [rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted, polyTest, px, Expr.args])
-      (by simp [rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted, degreeTest, px, Expr.args])
-      (by simp [rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted, orderTest])
-      (by simp [rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted, degreeNonzero]) (by simp [rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtRepeatedQuadratic])
+    have hP := hE Heads.isPolynomial (by simp [rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic.heads, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReduction.heads]) _ rfl
+    have hX := hE Heads.polynomialDegree (by simp [rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic.heads, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReduction.heads]) _ rfl
+    have hC := hE Heads.polynomialCoefficient (by simp [rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic.heads, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted.heads, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReduction.heads]) _ rfl
+    have hh := assumptions (I := FieldInterpretation.complex.withHeadInterpretation E) (P := PowerExtension.complexWithHeads E) (cs := rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic.conditions) hP (rate_complex)
+      (by simp [rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted, polyTest, px, Expr.args])
+      (by simp [rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted, degreeTest, px, Expr.args])
+      (by simp [rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted, orderTest])
+      (by simp [rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted, degreeNonzero]) (by simp [rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtRepeatedQuadratic])
     exact holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E) false hC hX
       (fun env h => (hh env h).1) (fun env h => (hh env h).2)⟩
 
 /-- Raise the first quadratic order by integration by parts at a repeated root. -/
-def rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic : CalculusRule :=
+def rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic : CalculusRule :=
   { rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted with
-    id := rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.id ++ "AtRepeatedQuadratic"
+    id := rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.id ++ "AsPrintedAtRepeatedQuadratic"
     conditions := discrTest :: rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.conditions
     result := RepeatedQuadraticOrderShift.shiftedResult (weight true)
     integrals := [("I1", RepeatedQuadraticOrderShift.shiftedResidual (dweight true))] }
 
-noncomputable def rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic.heads : List HeadSemantics := rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads
+noncomputable def rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic.heads : List HeadSemantics := rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads
 
-theorem rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic_holds_real :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic.heads rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic .real :=
-  ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic.heads, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
+theorem rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic_holds_real :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic.heads rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic.heads, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialDegree, Heads.polynomialCoefficient], fun E hE => by
-    have hP := hE Heads.isPolynomial (by simp [rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic.heads, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl
-    have hX := hE Heads.polynomialDegree (by simp [rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic.heads, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl
-    have hC := hE Heads.polynomialCoefficient (by simp [rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic.heads, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl
-    have hh := assumptions (I := FieldInterpretation.real.withHeadInterpretation E) (P := PowerExtension.realWithHeads E) (cs := rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic.conditions) hP (rate_real)
-      (by simp [rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted, polyTest, px, Expr.args])
-      (by simp [rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted, degreeTest, px, Expr.args])
-      (by simp [rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted, orderTest])
-      (by simp [rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted, degreeNonzero]) (by simp [rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic])
+    have hP := hE Heads.isPolynomial (by simp [rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic.heads, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl
+    have hX := hE Heads.polynomialDegree (by simp [rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic.heads, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl
+    have hC := hE Heads.polynomialCoefficient (by simp [rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic.heads, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl
+    have hh := assumptions (I := FieldInterpretation.real.withHeadInterpretation E) (P := PowerExtension.realWithHeads E) (cs := rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic.conditions) hP (rate_real)
+      (by simp [rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted, polyTest, px, Expr.args])
+      (by simp [rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted, degreeTest, px, Expr.args])
+      (by simp [rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted, orderTest])
+      (by simp [rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted, degreeNonzero]) (by simp [rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic])
     exact holds_of_laws (PolynomialLawsNearPoint.realWithHeads E) true hC hX
       (fun env h => (hh env h).1) (fun env h => (hh env h).2)⟩
 
-theorem rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic.heads rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic .complex := .of_off_all_cuts (by decide) <|
-  ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic.heads, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
+theorem rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic.heads rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic .complex := .of_off_all_cuts (by decide) <|
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic.heads, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads, Heads.isPolynomial, Heads.polynomialQuotient, Heads.polynomialRemainder,
       Heads.polynomialDegree, Heads.polynomialCoefficient], fun E hE => by
-    have hP := hE Heads.isPolynomial (by simp [rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic.heads, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl
-    have hX := hE Heads.polynomialDegree (by simp [rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic.heads, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl
-    have hC := hE Heads.polynomialCoefficient (by simp [rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic.heads, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl
-    have hh := assumptions (I := FieldInterpretation.complex.withHeadInterpretation E) (P := PowerExtension.complexWithHeads E) (cs := rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic.conditions) hP (rate_complex)
-      (by simp [rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted, polyTest, px, Expr.args])
-      (by simp [rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted, degreeTest, px, Expr.args])
-      (by simp [rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted, orderTest])
-      (by simp [rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted, degreeNonzero]) (by simp [rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtRepeatedQuadratic])
+    have hP := hE Heads.isPolynomial (by simp [rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic.heads, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl
+    have hX := hE Heads.polynomialDegree (by simp [rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic.heads, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl
+    have hC := hE Heads.polynomialCoefficient (by simp [rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic.heads, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted.heads, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads]) _ rfl
+    have hh := assumptions (I := FieldInterpretation.complex.withHeadInterpretation E) (P := PowerExtension.complexWithHeads E) (cs := rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic.conditions) hP (rate_complex)
+      (by simp [rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted, polyTest, px, Expr.args])
+      (by simp [rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted, degreeTest, px, Expr.args])
+      (by simp [rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted, orderTest])
+      (by simp [rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic, rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted, degreeNonzero]) (by simp [rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtRepeatedQuadratic])
     exact holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E) true hC hX
       (fun env h => (hh env h).1) (fun env h => (hh env h).2)⟩
 
 /-- On the distinct-root chart the ordinary reduction has exactly the printed result. -/
-def rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtDistinctQuadraticRoots : CalculusRule :=
+def rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtDistinctQuadraticRoots : CalculusRule :=
   { rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrinted with
-    id := rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReduction.id ++ "AtDistinctQuadraticRoots"
+    id := rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReduction.id ++ "AsPrintedAtDistinctQuadraticRoots"
     conditions := rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReduction.conditions }
 
-noncomputable def rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtDistinctQuadraticRoots.heads : List HeadSemantics := rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReduction.heads
+noncomputable def rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtDistinctQuadraticRoots.heads : List HeadSemantics := rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReduction.heads
 
-theorem rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtDistinctQuadraticRoots_holds_real :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtDistinctQuadraticRoots.heads rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtDistinctQuadraticRoots .real :=
+theorem rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtDistinctQuadraticRoots_holds_real :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtDistinctQuadraticRoots.heads rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtDistinctQuadraticRoots .real :=
   rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReduction_holds_real
 
-theorem rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtDistinctQuadraticRoots_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtDistinctQuadraticRoots.heads rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAtDistinctQuadraticRoots .complex :=
+theorem rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtDistinctQuadraticRoots_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtDistinctQuadraticRoots.heads rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtDistinctQuadraticRoots .complex :=
   rubi01_02_01_09Rule007PolynomialTimesTwoQuadraticPowersReduction_holds_complex
 
 /-- On the distinct-root chart the ordinary reduction has exactly the printed result. -/
-def rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtDistinctQuadraticRoots : CalculusRule :=
+def rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtDistinctQuadraticRoots : CalculusRule :=
   { rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted with
-    id := rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.id ++ "AtDistinctQuadraticRoots"
+    id := rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.id ++ "AsPrintedAtDistinctQuadraticRoots"
     conditions := rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.conditions }
 
-noncomputable def rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtDistinctQuadraticRoots.heads : List HeadSemantics := rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads
+noncomputable def rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtDistinctQuadraticRoots.heads : List HeadSemantics := rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads
 
-theorem rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtDistinctQuadraticRoots_holds_real :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtDistinctQuadraticRoots.heads rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtDistinctQuadraticRoots .real :=
+theorem rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtDistinctQuadraticRoots_holds_real :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtDistinctQuadraticRoots.heads rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtDistinctQuadraticRoots .real :=
   rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction_holds_real
 
-theorem rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtDistinctQuadraticRoots_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtDistinctQuadraticRoots.heads rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtDistinctQuadraticRoots .complex :=
+theorem rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtDistinctQuadraticRoots_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtDistinctQuadraticRoots.heads rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtDistinctQuadraticRoots .complex :=
   rubi01_02_01_09Rule009PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction_holds_complex
 
 /-- On the distinct-root chart the ordinary reduction has exactly the printed result. -/
-def rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtDistinctQuadraticRoots : CalculusRule :=
+def rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtDistinctQuadraticRoots : CalculusRule :=
   { rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrinted with
-    id := rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReduction.id ++ "AtDistinctQuadraticRoots"
+    id := rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReduction.id ++ "AsPrintedAtDistinctQuadraticRoots"
     conditions := rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReduction.conditions }
 
-noncomputable def rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtDistinctQuadraticRoots.heads : List HeadSemantics := rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReduction.heads
+noncomputable def rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtDistinctQuadraticRoots.heads : List HeadSemantics := rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReduction.heads
 
-theorem rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtDistinctQuadraticRoots_holds_real :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtDistinctQuadraticRoots.heads rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtDistinctQuadraticRoots .real :=
+theorem rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtDistinctQuadraticRoots_holds_real :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtDistinctQuadraticRoots.heads rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtDistinctQuadraticRoots .real :=
   rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReduction_holds_real
 
-theorem rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtDistinctQuadraticRoots_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtDistinctQuadraticRoots.heads rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAtDistinctQuadraticRoots .complex :=
+theorem rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtDistinctQuadraticRoots_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtDistinctQuadraticRoots.heads rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReductionAsPrintedAtDistinctQuadraticRoots .complex :=
   rubi01_02_01_09Rule010PolynomialTimesTwoQuadraticPowersReduction_holds_complex
 
 /-- On the distinct-root chart the ordinary reduction has exactly the printed result. -/
-def rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtDistinctQuadraticRoots : CalculusRule :=
+def rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtDistinctQuadraticRoots : CalculusRule :=
   { rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrinted with
-    id := rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.id ++ "AtDistinctQuadraticRoots"
+    id := rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.id ++ "AsPrintedAtDistinctQuadraticRoots"
     conditions := rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.conditions }
 
-noncomputable def rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtDistinctQuadraticRoots.heads : List HeadSemantics := rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads
+noncomputable def rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtDistinctQuadraticRoots.heads : List HeadSemantics := rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction.heads
 
-theorem rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtDistinctQuadraticRoots_holds_real :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtDistinctQuadraticRoots.heads rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtDistinctQuadraticRoots .real :=
+theorem rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtDistinctQuadraticRoots_holds_real :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtDistinctQuadraticRoots.heads rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtDistinctQuadraticRoots .real :=
   rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction_holds_real
 
-theorem rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtDistinctQuadraticRoots_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtDistinctQuadraticRoots.heads rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAtDistinctQuadraticRoots .complex :=
+theorem rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtDistinctQuadraticRoots_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtDistinctQuadraticRoots.heads rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReductionAsPrintedAtDistinctQuadraticRoots .complex :=
   rubi01_02_01_09Rule012PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerReduction_holds_complex
 
 end OSR.Rubi
