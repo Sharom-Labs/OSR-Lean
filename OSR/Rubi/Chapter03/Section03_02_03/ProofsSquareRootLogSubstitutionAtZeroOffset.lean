@@ -14,7 +14,6 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 def rubi03_02_03Rule016PowerOfLinearInLogOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticBinomialSubstitutionAsPrinted : CalculusRule :=
   { rubi03_02_03Rule016PowerOfLinearInLogOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticBinomialSubstitution with
     id := "integration.rubi03_02_03Rule016PowerOfLinearInLogOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticBinomialSubstitutionAsPrinted"
-    legacyId := none
     conditions := rubi03_02_03Rule016PowerOfLinearInLogOfQuotientOfSqrtLinearBySqrtLinearOverQuadraticBinomialSubstitution.conditions.take 2 }
 
 private def zeroOffsetSample {K : Type} [Zero K] [One K] (s : String) : K :=

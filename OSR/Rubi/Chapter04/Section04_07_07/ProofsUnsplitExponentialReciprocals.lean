@@ -37,7 +37,6 @@ def denominator (sine shift : Bool) : Expr :=
 def chart (r : CalculusRule) (sine shift : Bool) : CalculusRule :=
   { r with
     id := r.id ++ "UnsplitExponentialReciprocal"
-    legacyId := none
     shape := .antiderivRec
     conditions := []
     result := .var "I1"

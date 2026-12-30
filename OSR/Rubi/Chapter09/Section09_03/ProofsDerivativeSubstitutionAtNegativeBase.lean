@@ -14,7 +14,6 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 def rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitutionAsPrinted : CalculusRule :=
   { rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitution with
     id := "integration.rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitutionAsPrinted"
-    legacyId := none
     conditions := [] }
 
 def rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitutionAsPrinted.heads : List HeadSemantics := rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitution.heads

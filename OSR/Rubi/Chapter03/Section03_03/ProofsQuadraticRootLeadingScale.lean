@@ -16,7 +16,6 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 def rubi03_03Rule018LinearInLogOfLinearPowerOverSqrtQuadraticBinomialRewritingWithLeadingScale : CalculusRule :=
   { rubi03_03Rule018LinearInLogOfLinearPowerOverSqrtQuadraticBinomialRewriting with
     id := "integration.rubi03_03Rule018LinearInLogOfLinearPowerOverSqrtQuadraticBinomialRewritingWithLeadingScale"
-    legacyId := none
     conditions := [.ge (.int 0) (.var "f")]
     result := .app2 .mul (.pow (.app2 .root (.var "g") (.int 2)) (.int (-1))) (.var "I1")
     integrals := [("I1", .app2 .mul

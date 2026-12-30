@@ -14,7 +14,6 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 def rubi01_03_01Rule008PolynomialPowerSubstitutionAsPrinted : CalculusRule :=
   { rubi01_03_01Rule008PolynomialPowerSubstitution with
     id := "integration.rubi01_03_01Rule008PolynomialPowerSubstitutionAsPrinted"
-    legacyId := none
     conditions := rubi01_03_01Rule008PolynomialPowerSubstitution.conditions.dropLast }
 
 def rubi01_03_01Rule008PolynomialPowerSubstitutionAsPrinted.heads : List HeadSemantics :=

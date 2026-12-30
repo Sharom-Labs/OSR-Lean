@@ -19,7 +19,6 @@ private def sample018 (s : String) : ℝ :=
 /-- The printed source tests, without the added positive-scale guard. -/
 def rubi03_01_03Rule018LinearInLogOfXPowerOverTwoSqrtsOfLinearRewritingAsPrinted : CalculusRule := { rubi03_01_03Rule018LinearInLogOfXPowerOverTwoSqrtsOfLinearRewriting with
   id := "integration.rubi03_01_03Rule018LinearInLogOfXPowerOverTwoSqrtsOfLinearRewritingAsPrinted"
-  legacyId := none
   conditions := [.eq (.app2 .add (.app2 .mul (.var "d2") (.var "e1")) (.app2 .mul (.var "d1") (.var "e2"))) (.int (0))] }
 
 def rubi03_01_03Rule018LinearInLogOfXPowerOverTwoSqrtsOfLinearRewritingAsPrinted.heads : List HeadSemantics := []

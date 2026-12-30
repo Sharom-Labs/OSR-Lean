@@ -18,7 +18,6 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 /-- The released formula before the added nonzero-root test. -/
 def rubi04_03_02_01Rule017LinearInTanOverSqrtOfLinearInTanExpansionAsPrinted : CalculusRule := { rubi04_03_02_01Rule017LinearInTanOverSqrtOfLinearInTanExpansion with
   id := "integration.rubi04_03_02_01Rule017LinearInTanOverSqrtOfLinearInTanExpansionAsPrinted"
-  legacyId := none
   conditions := [.ne (.app2 .add (.pow (.var "a") (.int 2)) (.pow (.var "b") (.int 2))) (.int 0),
     .ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0),
     .ne (.app2 .add (.pow (.var "c") (.int 2)) (.pow (.var "d") (.int 2))) (.int 0),
@@ -70,7 +69,6 @@ theorem rubi04_03_02_01Rule017LinearInTanOverSqrtOfLinearInTanExpansionAsPrinted
 /-- Split the numerator linearly instead of dividing by the coefficient norm. -/
 def rubi04_03_02_01Rule017LinearInTanOverSqrtOfLinearInTanExpansionByNumerator : CalculusRule := { rubi04_03_02_01Rule017LinearInTanOverSqrtOfLinearInTanExpansion with
   id := "integration.rubi04_03_02_01Rule017LinearInTanOverSqrtOfLinearInTanExpansionByNumerator"
-  legacyId := none
   conditions := []
   result := .app2 .add (.app2 .mul (.var "c") (.var "I1")) (.app2 .mul (.var "d") (.var "I2"))
   integrals := [("I1", (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .tan (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.int 2)) (.int (-1)))), ("I2", .app2 .mul (.app1 .tan (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .tan (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.int 2)) (.int (-1))))] }

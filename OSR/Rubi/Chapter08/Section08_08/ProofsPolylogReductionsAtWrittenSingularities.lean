@@ -32,7 +32,6 @@ local macro "poly_defined" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : tactic =>
 def rubi08_08Rule010PowerOfLogOfXPowerTimesPolylogOfXPowerOverXReductionAsPrinted : CalculusRule :=
   { rubi08_08Rule010PowerOfLogOfXPowerTimesPolylogOfXPowerOverXReduction with
     id := "integration.rubi08_08Rule010PowerOfLogOfXPowerTimesPolylogOfXPowerOverXReductionAsPrinted"
-    legacyId := none
     conditions := [.gt (.var "r") (.int 0)] }
 
 def rubi08_08Rule010PowerOfLogOfXPowerTimesPolylogOfXPowerOverXReductionAsPrinted.heads : List HeadSemantics := [Heads.polyLog]
@@ -104,7 +103,6 @@ theorem rubi08_08Rule010PowerOfLogOfXPowerTimesPolylogOfXPowerOverXReductionAsPr
 def rubi08_08Rule016XPowerTimesPolylogOfLinearPowerReductionAsPrinted : CalculusRule :=
   { rubi08_08Rule016XPowerTimesPolylogOfLinearPowerReduction with
     id := "integration.rubi08_08Rule016XPowerTimesPolylogOfLinearPowerReductionAsPrinted"
-    legacyId := none
     conditions := [.gt (.var "n") (.int 0), .int (.var "m"), .ne (.var "m") (.int (-1))] }
 
 def rubi08_08Rule016XPowerTimesPolylogOfLinearPowerReductionAsPrinted.heads : List HeadSemantics := [Heads.polyLog]

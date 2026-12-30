@@ -72,7 +72,6 @@ theorem rubi04_03_04_02Rule016TwoPowersOfLinearInTanTimesQuadraticInTanReduction
 /-- Multiply the source by x when the source is constant. -/
 def rubi04_03_04_02Rule016TwoPowersOfLinearInTanTimesQuadraticInTanReductionConstantPhase : CalculusRule := { rubi04_03_04_02Rule016TwoPowersOfLinearInTanTimesQuadraticInTanReduction with
   id := "integration.rubi04_03_04_02Rule016TwoPowersOfLinearInTanTimesQuadraticInTanReductionConstantPhase"
-  legacyId := none
   shape := .antideriv
   conditions := [.eq (.var "f") (.int 0)]
   result := .app2 .mul (.var "x") rubi04_03_04_02Rule016TwoPowersOfLinearInTanTimesQuadraticInTanReduction.body
@@ -184,7 +183,6 @@ theorem rubi04_03_04_02Rule017TwoPowersOfLinearInTanTimesQuadraticBinomialInTanR
 /-- Multiply the source by x when the source is constant. -/
 def rubi04_03_04_02Rule017TwoPowersOfLinearInTanTimesQuadraticBinomialInTanReductionConstantPhase : CalculusRule := { rubi04_03_04_02Rule017TwoPowersOfLinearInTanTimesQuadraticBinomialInTanReduction with
   id := "integration.rubi04_03_04_02Rule017TwoPowersOfLinearInTanTimesQuadraticBinomialInTanReductionConstantPhase"
-  legacyId := none
   shape := .antideriv
   conditions := [.eq (.var "f") (.int 0)]
   result := .app2 .mul (.var "x") rubi04_03_04_02Rule017TwoPowersOfLinearInTanTimesQuadraticBinomialInTanReduction.body

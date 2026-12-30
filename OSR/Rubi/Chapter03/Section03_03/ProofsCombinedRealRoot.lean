@@ -16,7 +16,6 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 /-- Under the written balance, combine the real roots before any normalization by the intercepts. -/
 def rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewritingWithCombinedRealRoot : CalculusRule := { rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting with
   id := "integration.rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewritingWithCombinedRealRoot"
-  legacyId := none
   conditions := [.eq (.app2 .add (.app2 .mul (.var "f2") (.var "g1")) (.app2 .mul (.var "f1") (.var "g2"))) (.int 0)]
   result := .var "I1"
   integrals := [("I1",

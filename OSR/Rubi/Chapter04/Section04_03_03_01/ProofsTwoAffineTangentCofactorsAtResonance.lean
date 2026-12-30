@@ -98,7 +98,6 @@ theorem rubi04_03_03_01Rule010TwoPowersOfLinearInTanTimesLinearInTanReduction_no
 /-- Multiply the source by x when the source is constant. -/
 def rubi04_03_03_01Rule021TwoPowersOfLinearInTanTimesLinearInTanReductionConstantPhase : CalculusRule := { rubi04_03_03_01Rule021TwoPowersOfLinearInTanTimesLinearInTanReduction with
   id := "integration.rubi04_03_03_01Rule021TwoPowersOfLinearInTanTimesLinearInTanReductionConstantPhase"
-  legacyId := none
   shape := .antideriv
   conditions := [.eq (.var "f") (.int 0)]
   result := .app2 .mul (.var "x") rubi04_03_03_01Rule021TwoPowersOfLinearInTanTimesLinearInTanReduction.body
@@ -132,7 +131,6 @@ theorem rubi04_03_03_01Rule021TwoPowersOfLinearInTanTimesLinearInTanReductionCon
 /-- Multiply the source by x when the source is constant. -/
 def rubi04_03_03_01Rule010TwoPowersOfLinearInTanTimesLinearInTanReductionConstantPhase : CalculusRule := { rubi04_03_03_01Rule010TwoPowersOfLinearInTanTimesLinearInTanReduction with
   id := "integration.rubi04_03_03_01Rule010TwoPowersOfLinearInTanTimesLinearInTanReductionConstantPhase"
-  legacyId := none
   shape := .antideriv
   conditions := [.eq (.var "f") (.int 0)]
   result := .app2 .mul (.var "x") rubi04_03_03_01Rule010TwoPowersOfLinearInTanTimesLinearInTanReduction.body

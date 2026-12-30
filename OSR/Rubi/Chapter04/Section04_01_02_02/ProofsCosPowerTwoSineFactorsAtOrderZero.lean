@@ -33,7 +33,6 @@ def sineReductionFinalSelector : Expr := .app2 .add
 def rubi04_01_02_02Rule014CosPowerTimesTwoPowersOfLinearInSinReductionAsPrinted : CalculusRule :=
   { rubi04_01_02_02Rule014CosPowerTimesTwoPowersOfLinearInSinReduction with
     id := "integration.rubi04_01_02_02Rule014CosPowerTimesTwoPowersOfLinearInSinReductionAsPrinted"
-    legacyId := none
     conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "a") (.var "d"))) (.int 0),
       .eq (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0),
       .int (sineReductionShiftedOrder "m"), .gt (sineReductionShiftedOrder "m") (.int 0), .ge (.var "n") (.int (-1)),

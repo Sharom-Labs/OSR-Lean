@@ -49,7 +49,6 @@ def Section05_01_06.negativeScaleFresnel (r : CalculusRule) (id : String) (order
       (mul (mul (mul (mul c (inv d)) (mul (inv b) (inv b))) (inv m)) Gp))
   { r with
     id := id
-    legacyId := none
     result := result
     conditions := r.conditions ++ [.ne d (.int 0), .gt (.int 0) (mul c b)] }
 

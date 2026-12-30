@@ -22,7 +22,6 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation �
 
 /-- `rubi07_01_06Rule018LinearPowerTimesLinearInArcsinhOfFunctionReduction` where the inverse function is differentiable on the domain of the printed weight. -/
 def rubi07_01_06Rule018LinearPowerTimesLinearInArcsinhOfFunctionReductionDifferentiableOnSource : CalculusRule := {rubi07_01_06Rule018LinearPowerTimesLinearInArcsinhOfFunctionReduction with
-  legacyId := none
   id := rubi07_01_06Rule018LinearPowerTimesLinearInArcsinhOfFunctionReduction.id ++ "DifferentiableOnSource"
   conditions := rubi07_01_06Rule018LinearPowerTimesLinearInArcsinhOfFunctionReduction.conditions ++ [.pred ⟨"osr1", "differentiable"⟩ "x" (.args [(.app2 .add (.app1 .arcsinh
       (.fn "u" (.args [(.var "x")])))

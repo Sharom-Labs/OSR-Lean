@@ -20,7 +20,6 @@ private def sample018 (s : String) : ℝ :=
 /-- The printed source tests, without the added positive-scale guard. -/
 def rubi03_03Rule018LinearInLogOfLinearPowerOverSqrtQuadraticBinomialRewritingAsPrinted : CalculusRule := { rubi03_03Rule018LinearInLogOfLinearPowerOverSqrtQuadraticBinomialRewriting with
   id := "integration.rubi03_03Rule018LinearInLogOfLinearPowerOverSqrtQuadraticBinomialRewritingAsPrinted"
-  legacyId := none
   conditions := [.ge (.int (0)) (.var "f")] }
 
 def rubi03_03Rule018LinearInLogOfLinearPowerOverSqrtQuadraticBinomialRewritingAsPrinted.heads : List HeadSemantics := []
@@ -56,7 +55,6 @@ private def sample019 (s : String) : ℝ :=
 /-- The printed source tests, without the added positive-scale guard. -/
 def rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewritingAsPrinted : CalculusRule := { rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting with
   id := "integration.rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewritingAsPrinted"
-  legacyId := none
   conditions := [.eq (.app2 .add (.app2 .mul (.var "f2") (.var "g1")) (.app2 .mul (.var "f1") (.var "g2"))) (.int (0))] }
 
 def rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewritingAsPrinted.heads : List HeadSemantics := []

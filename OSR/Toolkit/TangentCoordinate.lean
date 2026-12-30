@@ -26,7 +26,6 @@ def tangentCoordinate : Expr :=
 def tangentChart (R : CalculusRule) (B : Expr) : CalculusRule :=
   { R with
     id := R.id ++ "TangentCoordinate"
-    legacyId := none
     shape := .antiderivSubst
     conditions := [.ne (.var "f") (.int 0)]
     result := .app2 .mul (.pow (.var "f") (.int (-1))) (.var "I1")

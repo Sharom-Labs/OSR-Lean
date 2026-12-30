@@ -30,7 +30,6 @@ local macro "gaussian_complex" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : tacti
 def rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedFormAsPrinted : CalculusRule :=
   { rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedForm with
     id := "integration.rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedFormAsPrinted"
-    legacyId := none
     conditions := [.gt (.var "b") (.int 0)] }
 
 def rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedFormAsPrinted.heads : List HeadSemantics := rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedForm.heads
@@ -67,7 +66,6 @@ theorem rubi02_03Rule010ExpOfQuadraticBinomialInLinearClosedFormAsPrinted_not_ho
 def rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAsPrinted : CalculusRule :=
   { rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedForm with
     id := "integration.rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAsPrinted"
-    legacyId := none
     conditions := [.gt (.int 0) (.var "b")] }
 
 def rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAsPrinted.heads : List HeadSemantics := rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedForm.heads
@@ -104,7 +102,6 @@ theorem rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAsPrinted_not_ho
 def rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAsPrinted : CalculusRule :=
   { rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedForm with
     id := "integration.rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAsPrinted"
-    legacyId := none
     conditions := [] }
 
 def rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAsPrinted.heads : List HeadSemantics := rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedForm.heads
@@ -141,7 +138,6 @@ theorem rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAsPrin
 def rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormWithWrittenDivisors : CalculusRule :=
   { rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAnyCoefficients with
     id := "integration.rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormWithWrittenDivisors"
-    legacyId := none
     conditions := [rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAnyCoefficients.conditions[0]!, rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAnyCoefficients.conditions[2]!] }
 
 def rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormWithWrittenDivisors.heads : List HeadSemantics := rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAnyCoefficients.heads
@@ -187,7 +183,6 @@ theorem rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormWithWrittenDivis
 def rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithWrittenDivisor : CalculusRule :=
   { rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots with
     id := "integration.rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithWrittenDivisor"
-    legacyId := none
     conditions := rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots.conditions.drop 1 }
 
 def rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithWrittenDivisor.heads : List HeadSemantics := rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithDefinedRoots.heads

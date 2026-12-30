@@ -44,7 +44,6 @@ local macro "iso_intercept" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : tactic =
 def rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewritingAsPrinted : CalculusRule :=
   { rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewriting with
     id := "integration.rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewritingAsPrinted"
-    legacyId := none
     conditions := (rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewriting.conditions.take 3)
     offCutComplex := [] }
 
@@ -87,7 +86,6 @@ theorem rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRe
 def rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewritingAsPrinted : CalculusRule :=
   { rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewriting with
     id := "integration.rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewritingAsPrinted"
-    legacyId := none
     conditions := .nint (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1)))) ::
       .eq (.app2 .mul (.var "b") (.var "d"))
         (.app2 .mul (.app2 .mul (.int (-2)) (.var "a")) (.var "e")) ::

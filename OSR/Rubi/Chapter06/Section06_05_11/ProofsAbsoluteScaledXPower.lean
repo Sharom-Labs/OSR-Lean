@@ -16,7 +16,6 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 def rubi06_05_11Rule013XPowerTimesPowerOfLinearInSechOfBinomialRewritingAsPrinted : CalculusRule :=
   { rubi06_05_11Rule013XPowerTimesPowerOfLinearInSechOfBinomialRewriting with
     id := "integration.rubi06_05_11Rule013XPowerTimesPowerOfLinearInSechOfBinomialRewritingAsPrinted"
-    legacyId := none
     conditions := [] }
 
 def rubi06_05_11Rule013XPowerTimesPowerOfLinearInSechOfBinomialRewritingAsPrinted.heads : List HeadSemantics := []
@@ -28,7 +27,7 @@ theorem rubi06_05_11Rule013XPowerTimesPowerOfLinearInSechOfBinomialRewritingAsPr
 
 /-- Extract the scale into a locally constant quotient without changing the source. -/
 def rubi06_05_11Rule013XPowerTimesPowerOfLinearInSechOfBinomialRewritingAbsoluteBase : CalculusRule :=
-  scaledPowerReduction { rubi06_05_11Rule013XPowerTimesPowerOfLinearInSechOfBinomialRewriting with legacyId := none, offCutComplex := [] } "e" "m" (binomialHyperbolicWeight .sech)
+  scaledPowerReduction { rubi06_05_11Rule013XPowerTimesPowerOfLinearInSechOfBinomialRewriting with offCutComplex := [] } "e" "m" (binomialHyperbolicWeight .sech)
 
 def rubi06_05_11Rule013XPowerTimesPowerOfLinearInSechOfBinomialRewritingAbsoluteBase.heads : List HeadSemantics := []
 
@@ -46,7 +45,6 @@ theorem rubi06_05_11Rule013XPowerTimesPowerOfLinearInSechOfBinomialRewritingAbso
 def rubi06_05_11Rule014XPowerTimesPowerOfLinearInCschOfBinomialRewritingAsPrinted : CalculusRule :=
   { rubi06_05_11Rule014XPowerTimesPowerOfLinearInCschOfBinomialRewriting with
     id := "integration.rubi06_05_11Rule014XPowerTimesPowerOfLinearInCschOfBinomialRewritingAsPrinted"
-    legacyId := none
     conditions := [] }
 
 def rubi06_05_11Rule014XPowerTimesPowerOfLinearInCschOfBinomialRewritingAsPrinted.heads : List HeadSemantics := []
@@ -58,7 +56,7 @@ theorem rubi06_05_11Rule014XPowerTimesPowerOfLinearInCschOfBinomialRewritingAsPr
 
 /-- Extract the scale into a locally constant quotient without changing the source. -/
 def rubi06_05_11Rule014XPowerTimesPowerOfLinearInCschOfBinomialRewritingAbsoluteBase : CalculusRule :=
-  scaledPowerReduction { rubi06_05_11Rule014XPowerTimesPowerOfLinearInCschOfBinomialRewriting with legacyId := none, offCutComplex := [] } "e" "m" (binomialHyperbolicWeight .csch)
+  scaledPowerReduction { rubi06_05_11Rule014XPowerTimesPowerOfLinearInCschOfBinomialRewriting with offCutComplex := [] } "e" "m" (binomialHyperbolicWeight .csch)
 
 def rubi06_05_11Rule014XPowerTimesPowerOfLinearInCschOfBinomialRewritingAbsoluteBase.heads : List HeadSemantics := []
 

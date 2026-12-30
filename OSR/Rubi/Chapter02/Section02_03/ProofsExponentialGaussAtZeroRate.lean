@@ -38,7 +38,6 @@ local macro "zero_rate" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : tactic =>
 def rubi02_03Rule067TwoExpsTimesPowerOfLinearInExpClosedFormAsPrinted : CalculusRule :=
   { rubi02_03Rule067TwoExpsTimesPowerOfLinearInExpClosedForm with
     id := "integration.rubi02_03Rule067TwoExpsTimesPowerOfLinearInExpClosedFormAsPrinted"
-    legacyId := none
     conditions := [.int (.var "p"), .gt (.int 0) (.var "p")]
     offCutComplex := [] }
 
@@ -65,7 +64,6 @@ theorem rubi02_03Rule067TwoExpsTimesPowerOfLinearInExpClosedFormAsPrinted_not_ho
 def rubi02_03Rule068TwoExpsTimesPowerOfLinearInExpClosedFormAsPrinted : CalculusRule :=
   { rubi02_03Rule068TwoExpsTimesPowerOfLinearInExpClosedForm with
     id := "integration.rubi02_03Rule068TwoExpsTimesPowerOfLinearInExpClosedFormAsPrinted"
-    legacyId := none
     conditions := [.nint (.var "p")]
     offCutComplex := [] }
 

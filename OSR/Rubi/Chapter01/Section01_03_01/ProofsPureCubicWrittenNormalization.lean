@@ -14,7 +14,6 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 def rubi01_03_01Rule002CubicPowerRewritingAsPrinted : CalculusRule :=
   { rubi01_03_01Rule002CubicPowerRewriting with
     id := "integration.rubi01_03_01Rule002CubicPowerRewritingAsPrinted"
-    legacyId := none
     conditions := rubi01_03_01Rule002CubicPowerRewriting.conditions.take 2 }
 
 private def pureCubicSample {K : Type} [Zero K] [One K] (s : String) : K :=

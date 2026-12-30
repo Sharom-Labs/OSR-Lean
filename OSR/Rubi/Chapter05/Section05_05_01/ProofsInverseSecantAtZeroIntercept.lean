@@ -22,7 +22,6 @@ local macro "principal_defined" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : tact
 def rubi05_05_01Rule011LinearInArcsecOverLinearReductionAsPrinted : CalculusRule :=
   { rubi05_05_01Rule011LinearInArcsecOverLinearReduction with
     id := "integration.rubi05_05_01Rule011LinearInArcsecOverLinearReductionAsPrinted"
-    legacyId := none
     conditions := []
     offCutComplex := [] }
 
@@ -54,7 +53,6 @@ theorem rubi05_05_01Rule011LinearInArcsecOverLinearReductionAsPrinted_not_holds_
 def rubi05_05_01Rule011LinearInArcsecOverLinearReductionWithoutRedundantRootTest : CalculusRule :=
   { rubi05_05_01Rule011LinearInArcsecOverLinearReduction with
     id := "integration.rubi05_05_01Rule011LinearInArcsecOverLinearReductionWithoutRedundantRootTest"
-    legacyId := none
     conditions := rubi05_05_01Rule011LinearInArcsecOverLinearReduction.conditions.dropLast }
 
 noncomputable def rubi05_05_01Rule011LinearInArcsecOverLinearReductionWithoutRedundantRootTest.heads : List HeadSemantics := rubi05_05_01Rule011LinearInArcsecOverLinearReduction.heads
@@ -72,7 +70,6 @@ theorem rubi05_05_01Rule011LinearInArcsecOverLinearReductionWithoutRedundantRoot
 def rubi05_05_01Rule012LinearInArccscOverLinearReductionAsPrinted : CalculusRule :=
   { rubi05_05_01Rule012LinearInArccscOverLinearReduction with
     id := "integration.rubi05_05_01Rule012LinearInArccscOverLinearReductionAsPrinted"
-    legacyId := none
     conditions := []
     offCutComplex := [] }
 
@@ -104,7 +101,6 @@ theorem rubi05_05_01Rule012LinearInArccscOverLinearReductionAsPrinted_not_holds_
 def rubi05_05_01Rule012LinearInArccscOverLinearReductionWithoutRedundantRootTest : CalculusRule :=
   { rubi05_05_01Rule012LinearInArccscOverLinearReduction with
     id := "integration.rubi05_05_01Rule012LinearInArccscOverLinearReductionWithoutRedundantRootTest"
-    legacyId := none
     conditions := rubi05_05_01Rule012LinearInArccscOverLinearReduction.conditions.dropLast }
 
 noncomputable def rubi05_05_01Rule012LinearInArccscOverLinearReductionWithoutRedundantRootTest.heads : List HeadSemantics := rubi05_05_01Rule012LinearInArccscOverLinearReduction.heads

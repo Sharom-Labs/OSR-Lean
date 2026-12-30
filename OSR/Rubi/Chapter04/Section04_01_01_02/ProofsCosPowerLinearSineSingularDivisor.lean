@@ -24,7 +24,6 @@ local macro "defined_at_sample" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : tact
 def rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionAsPrinted : CalculusRule :=
   { rubi04_01_01_02Rule003CosPowerTimesLinearInSinReduction with
     id := "integration.rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionAsPrinted"
-    legacyId := none
     conditions := [.or (.int (.app2 .mul (.int 2) (.var "p")))
       (.ne (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0))] }
 
@@ -65,7 +64,6 @@ theorem rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionAsPrinted_not_hol
 /-- For `f=0` the source is constant, even though the printed divisor vanishes. -/
 def rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionConstantPhase : CalculusRule := { rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionAsPrinted with
   id := "integration.rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionConstantPhase"
-  legacyId := none
   shape := .antideriv
   conditions := rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionAsPrinted.conditions ++ [.eq (.var "f") (.int 0)]
   result := .app2 .mul (.var "x") rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionAsPrinted.body

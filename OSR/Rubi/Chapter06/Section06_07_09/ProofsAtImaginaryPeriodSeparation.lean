@@ -36,7 +36,6 @@ local macro "period_sample" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : tactic =
 def rubi06_07_09Rule088TwoSechsExpansionAsPrinted : CalculusRule :=
   { rubi06_07_09Rule088TwoSechsExpansion with
     id := "integration.rubi06_07_09Rule088TwoSechsExpansionAsPrinted"
-    legacyId := none
     conditions := [rubi06_07_09Rule088TwoSechsExpansion.conditions[0],
       .ne (.app2 .add (.app2 .mul (.var "b") (.var "c"))
         (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0)] }
@@ -71,7 +70,6 @@ theorem rubi06_07_09Rule088TwoSechsExpansionAsPrinted_not_holds_complex :
 def rubi06_07_09Rule089TwoCschsExpansionAsPrinted : CalculusRule :=
   { rubi06_07_09Rule089TwoCschsExpansion with
     id := "integration.rubi06_07_09Rule089TwoCschsExpansionAsPrinted"
-    legacyId := none
     conditions := [rubi06_07_09Rule089TwoCschsExpansion.conditions[0],
       .ne (.app2 .add (.app2 .mul (.var "b") (.var "c"))
         (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0)] }

@@ -23,7 +23,6 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation �
 
 /-- `rubi07_03_07Rule069LinearPowerTimesLinearInArctanhOfFunctionReduction` where the inverse function is differentiable on the domain of the printed weight. -/
 def rubi07_03_07Rule069LinearPowerTimesLinearInArctanhOfFunctionReductionDifferentiableOnSource : CalculusRule := {rubi07_03_07Rule069LinearPowerTimesLinearInArctanhOfFunctionReduction with
-  legacyId := none
   id := rubi07_03_07Rule069LinearPowerTimesLinearInArctanhOfFunctionReduction.id ++ "DifferentiableOnSource"
   conditions := rubi07_03_07Rule069LinearPowerTimesLinearInArctanhOfFunctionReduction.conditions ++ [.pred ⟨"osr1", "differentiable"⟩ "x" (.args [(.app2 .add (.app1 .arctanh
       (.fn "u" (.args [(.var "x")])))
@@ -94,7 +93,6 @@ theorem rubi07_03_07Rule069LinearPowerTimesLinearInArctanhOfFunctionReductionDif
 
 /-- `rubi07_03_07Rule070LinearPowerTimesLinearInArccothOfFunctionReduction` where the inverse function is differentiable on the domain of the printed weight. -/
 def rubi07_03_07Rule070LinearPowerTimesLinearInArccothOfFunctionReductionDifferentiableOnSource : CalculusRule := {rubi07_03_07Rule070LinearPowerTimesLinearInArccothOfFunctionReduction with
-  legacyId := none
   id := rubi07_03_07Rule070LinearPowerTimesLinearInArccothOfFunctionReduction.id ++ "DifferentiableOnSource"
   conditions := rubi07_03_07Rule070LinearPowerTimesLinearInArccothOfFunctionReduction.conditions ++ [.pred ⟨"osr1", "differentiable"⟩ "x" (.args [(.app2 .add (.app1 .arctanh
       (.pow (.fn "u" (.args [(.var "x")])) (.int (-1))))

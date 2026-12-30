@@ -17,7 +17,6 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 def rubi03_01_04Rule021XPowerTimesTwoLinearPowersTimesLinearInLogOfXPowerRewritingWithCombinedRealPower : CalculusRule :=
   { rubi03_01_04Rule021XPowerTimesTwoLinearPowersTimesLinearInLogOfXPowerRewriting with
     id := "integration.rubi03_01_04Rule021XPowerTimesTwoLinearPowersTimesLinearInLogOfXPowerRewritingWithCombinedRealPower"
-    legacyId := none
     conditions := [.eq (.app2 .add (.app2 .mul (.var "d2") (.var "e1")) (.app2 .mul (.var "d1") (.var "e2"))) (.int 0)]
     result := .var "I1"
     integrals := [("I1", .app2 .mul

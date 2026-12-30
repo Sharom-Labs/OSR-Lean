@@ -22,7 +22,6 @@ local macro "principal_defined" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : tact
 def rubi07_05_01Rule011LinearInArcsechOverLinearReductionAsPrinted : CalculusRule :=
   { rubi07_05_01Rule011LinearInArcsechOverLinearReduction with
     id := "integration.rubi07_05_01Rule011LinearInArcsechOverLinearReductionAsPrinted"
-    legacyId := none
     conditions := []
     offCutComplex := [] }
 
@@ -55,7 +54,6 @@ theorem rubi07_05_01Rule011LinearInArcsechOverLinearReductionAsPrinted_not_holds
 def rubi07_05_01Rule011LinearInArcsechOverLinearReductionWithoutRedundantRootTest : CalculusRule :=
   { rubi07_05_01Rule011LinearInArcsechOverLinearReduction with
     id := "integration.rubi07_05_01Rule011LinearInArcsechOverLinearReductionWithoutRedundantRootTest"
-    legacyId := none
     conditions := rubi07_05_01Rule011LinearInArcsechOverLinearReduction.conditions.dropLast }
 
 noncomputable def rubi07_05_01Rule011LinearInArcsechOverLinearReductionWithoutRedundantRootTest.heads : List HeadSemantics := rubi07_05_01Rule011LinearInArcsechOverLinearReduction.heads

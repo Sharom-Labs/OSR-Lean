@@ -29,7 +29,6 @@ private def resonanceSample {𝕜 : Type} [Ring 𝕜] (θ M N : 𝕜) (s : Strin
 /-- The printed recurrence on its published selector at integer orders. -/
 def rubi04_05_01_02Rule057PowerOfLinearInCscTimesCscPowerReductionAsPrintedAtIntegerOrders : CalculusRule := { rubi04_05_01_02Rule057PowerOfLinearInCscTimesCscPowerReduction with
   id := "integration.rubi04_05_01_02Rule057PowerOfLinearInCscTimesCscPowerReductionAsPrintedAtIntegerOrders"
-  legacyId := none
   conditions := [.ne (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0),
     .int (.var "m"), .int (.var "n"), .gt (.var "m") (.int 2)] }
 
@@ -73,7 +72,6 @@ theorem rubi04_05_01_02Rule057PowerOfLinearInCscTimesCscPowerReductionAsPrintedA
 /-- Multiply the source by x when the source is constant. -/
 def rubi04_05_01_02Rule057PowerOfLinearInCscTimesCscPowerReductionConstantPhase : CalculusRule := { rubi04_05_01_02Rule057PowerOfLinearInCscTimesCscPowerReduction with
   id := "integration.rubi04_05_01_02Rule057PowerOfLinearInCscTimesCscPowerReductionConstantPhase"
-  legacyId := none
   shape := .antideriv
   conditions := [.eq (.var "f") (.int 0)]
   result := .app2 .mul (.var "x") rubi04_05_01_02Rule057PowerOfLinearInCscTimesCscPowerReduction.body
@@ -109,7 +107,7 @@ def rubi04_05_01_02Rule057PowerOfLinearInCscTimesCscPowerReductionHalfAngleForm 
   { rationalSineHalfAngleRule rubi04_05_01_02Rule057PowerOfLinearInCscTimesCscPowerReduction (fun s =>
       let csc := .pow s (.int (-1))
       .app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") csc)) (.var "m"))
-        (.pow (.app2 .mul (.var "d") csc) (.var "n"))) with legacyId := none, excluded := [] }
+        (.pow (.app2 .mul (.var "d") csc) (.var "n"))) with excluded := [] }
 
 theorem rubi04_05_01_02Rule057PowerOfLinearInCscTimesCscPowerReductionHalfAngleForm_holds_of_laws {𝕜 : Type} [RCLike 𝕜] [CharZero 𝕜]
     {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) (hM : NonzeroDerivativeMapsAreOpen 𝕜) :
@@ -149,7 +147,6 @@ theorem rubi04_05_01_02Rule057PowerOfLinearInCscTimesCscPowerReductionHalfAngleF
 /-- The printed recurrence on its published selector at integer orders. -/
 def rubi04_05_01_02Rule080PowerOfLinearInCscTimesCscPowerReductionAsPrintedAtIntegerOrders : CalculusRule := { rubi04_05_01_02Rule080PowerOfLinearInCscTimesCscPowerReduction with
   id := "integration.rubi04_05_01_02Rule080PowerOfLinearInCscTimesCscPowerReductionAsPrintedAtIntegerOrders"
-  legacyId := none
   conditions := [.ne (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0),
     .int (.var "m"), .int (.var "n"), .gt (.var "n") (.int 3), .ge (.int 2) (.var "m")] }
 
@@ -193,7 +190,6 @@ theorem rubi04_05_01_02Rule080PowerOfLinearInCscTimesCscPowerReductionAsPrintedA
 /-- Multiply the source by x when the source is constant. -/
 def rubi04_05_01_02Rule080PowerOfLinearInCscTimesCscPowerReductionConstantPhase : CalculusRule := { rubi04_05_01_02Rule080PowerOfLinearInCscTimesCscPowerReduction with
   id := "integration.rubi04_05_01_02Rule080PowerOfLinearInCscTimesCscPowerReductionConstantPhase"
-  legacyId := none
   shape := .antideriv
   conditions := [.eq (.var "f") (.int 0)]
   result := .app2 .mul (.var "x") rubi04_05_01_02Rule080PowerOfLinearInCscTimesCscPowerReduction.body
@@ -211,7 +207,7 @@ def rubi04_05_01_02Rule080PowerOfLinearInCscTimesCscPowerReductionHalfAngleForm 
   { rationalSineHalfAngleRule rubi04_05_01_02Rule080PowerOfLinearInCscTimesCscPowerReduction (fun s =>
       let csc := .pow s (.int (-1))
       .app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") csc)) (.var "m"))
-        (.pow (.app2 .mul (.var "d") csc) (.var "n"))) with legacyId := none, excluded := [] }
+        (.pow (.app2 .mul (.var "d") csc) (.var "n"))) with excluded := [] }
 
 theorem rubi04_05_01_02Rule080PowerOfLinearInCscTimesCscPowerReductionHalfAngleForm_holds_of_laws {𝕜 : Type} [RCLike 𝕜] [CharZero 𝕜]
     {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) (hM : NonzeroDerivativeMapsAreOpen 𝕜) :

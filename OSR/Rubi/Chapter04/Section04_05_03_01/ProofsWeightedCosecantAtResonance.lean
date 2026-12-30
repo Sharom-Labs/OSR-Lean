@@ -28,7 +28,6 @@ private def resonanceSample {𝕜 : Type} [Ring 𝕜] (θ a M N : 𝕜) (s : Str
 /-- The printed recurrence on its published selector at integer orders. -/
 def rubi04_05_03_01Rule023PowerOfLinearInCscTimesCscPowerTimesLinearInCscReductionAsPrintedAtIntegerOrders : CalculusRule := { rubi04_05_03_01Rule023PowerOfLinearInCscTimesCscPowerTimesLinearInCscReduction with
   id := "integration.rubi04_05_03_01Rule023PowerOfLinearInCscTimesCscPowerTimesLinearInCscReductionAsPrintedAtIntegerOrders"
-  legacyId := none
   conditions := [.ne (.app2 .add (.app2 .mul (.var "A") (.var "b")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "B"))) (.int 0),
     .eq (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0),
     .int (.var "m"), .int (.var "n"), .gt (.var "m") (.pow (.int 2) (.int (-1))), .ge (.var "n") (.int (-1))] }
@@ -73,7 +72,6 @@ theorem rubi04_05_03_01Rule023PowerOfLinearInCscTimesCscPowerTimesLinearInCscRed
 /-- Multiply the source by x when the source is constant. -/
 def rubi04_05_03_01Rule023PowerOfLinearInCscTimesCscPowerTimesLinearInCscReductionConstantPhase : CalculusRule := { rubi04_05_03_01Rule023PowerOfLinearInCscTimesCscPowerTimesLinearInCscReduction with
   id := "integration.rubi04_05_03_01Rule023PowerOfLinearInCscTimesCscPowerTimesLinearInCscReductionConstantPhase"
-  legacyId := none
   shape := .antideriv
   conditions := [.eq (.var "f") (.int 0)]
   result := .app2 .mul (.var "x") rubi04_05_03_01Rule023PowerOfLinearInCscTimesCscPowerTimesLinearInCscReduction.body
@@ -109,7 +107,7 @@ def rubi04_05_03_01Rule023PowerOfLinearInCscTimesCscPowerTimesLinearInCscReducti
   { rationalSineHalfAngleRule rubi04_05_03_01Rule023PowerOfLinearInCscTimesCscPowerTimesLinearInCscReduction (fun s =>
       let csc := .pow s (.int (-1))
       .app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") csc)) (.var "m"))
-        (.pow (.app2 .mul (.var "d") csc) (.var "n"))) (.app2 .add (.var "A") (.app2 .mul (.var "B") csc))) with legacyId := none, excluded := [] }
+        (.pow (.app2 .mul (.var "d") csc) (.var "n"))) (.app2 .add (.var "A") (.app2 .mul (.var "B") csc))) with excluded := [] }
 
 theorem rubi04_05_03_01Rule023PowerOfLinearInCscTimesCscPowerTimesLinearInCscReductionHalfAngleForm_holds_of_laws {𝕜 : Type} [RCLike 𝕜] [CharZero 𝕜]
     {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) (hM : NonzeroDerivativeMapsAreOpen 𝕜) :
@@ -149,7 +147,6 @@ theorem rubi04_05_03_01Rule023PowerOfLinearInCscTimesCscPowerTimesLinearInCscRed
 /-- The printed recurrence on its published selector at integer orders. -/
 def rubi04_05_03_01Rule031PowerOfLinearInCscTimesCscPowerTimesLinearInCscReductionAsPrintedAtIntegerOrders : CalculusRule := { rubi04_05_03_01Rule031PowerOfLinearInCscTimesCscPowerTimesLinearInCscReduction with
   id := "integration.rubi04_05_03_01Rule031PowerOfLinearInCscTimesCscPowerTimesLinearInCscReductionAsPrintedAtIntegerOrders"
-  legacyId := none
   conditions := [.ne (.app2 .add (.app2 .mul (.var "A") (.var "b")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "B"))) (.int 0),
     .ne (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0),
     .int (.var "m"), .int (.var "n"), .gt (.var "m") (.int 1)] }
@@ -194,7 +191,6 @@ theorem rubi04_05_03_01Rule031PowerOfLinearInCscTimesCscPowerTimesLinearInCscRed
 /-- Multiply the source by x when the source is constant. -/
 def rubi04_05_03_01Rule031PowerOfLinearInCscTimesCscPowerTimesLinearInCscReductionConstantPhase : CalculusRule := { rubi04_05_03_01Rule031PowerOfLinearInCscTimesCscPowerTimesLinearInCscReduction with
   id := "integration.rubi04_05_03_01Rule031PowerOfLinearInCscTimesCscPowerTimesLinearInCscReductionConstantPhase"
-  legacyId := none
   shape := .antideriv
   conditions := [.eq (.var "f") (.int 0)]
   result := .app2 .mul (.var "x") rubi04_05_03_01Rule031PowerOfLinearInCscTimesCscPowerTimesLinearInCscReduction.body
@@ -212,7 +208,7 @@ def rubi04_05_03_01Rule031PowerOfLinearInCscTimesCscPowerTimesLinearInCscReducti
   { rationalSineHalfAngleRule rubi04_05_03_01Rule031PowerOfLinearInCscTimesCscPowerTimesLinearInCscReduction (fun s =>
       let csc := .pow s (.int (-1))
       .app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") csc)) (.var "m"))
-        (.pow (.app2 .mul (.var "d") csc) (.var "n"))) (.app2 .add (.var "A") (.app2 .mul (.var "B") csc))) with legacyId := none, excluded := [] }
+        (.pow (.app2 .mul (.var "d") csc) (.var "n"))) (.app2 .add (.var "A") (.app2 .mul (.var "B") csc))) with excluded := [] }
 
 theorem rubi04_05_03_01Rule031PowerOfLinearInCscTimesCscPowerTimesLinearInCscReductionHalfAngleForm_holds_of_laws {𝕜 : Type} [RCLike 𝕜] [CharZero 𝕜]
     {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) (hM : NonzeroDerivativeMapsAreOpen 𝕜) :

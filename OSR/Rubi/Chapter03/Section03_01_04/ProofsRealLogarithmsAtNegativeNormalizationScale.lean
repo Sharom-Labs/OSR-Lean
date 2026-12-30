@@ -20,7 +20,6 @@ private def sample021 (s : String) : ℝ :=
 /-- The printed source tests, without the added positive-scale guard. -/
 def rubi03_01_04Rule021XPowerTimesTwoLinearPowersTimesLinearInLogOfXPowerRewritingAsPrinted : CalculusRule := { rubi03_01_04Rule021XPowerTimesTwoLinearPowersTimesLinearInLogOfXPowerRewriting with
   id := "integration.rubi03_01_04Rule021XPowerTimesTwoLinearPowersTimesLinearInLogOfXPowerRewritingAsPrinted"
-  legacyId := none
   conditions := [.eq (.app2 .add (.app2 .mul (.var "d2") (.var "e1")) (.app2 .mul (.var "d1") (.var "e2"))) (.int (0)),
       .int (.var "m"),
       .int (.app2 .add (.var "q") (.app2 .mul (.int (-1)) (.pow (.int (2)) (.int (-1)))))] }
@@ -58,7 +57,6 @@ private def sample020 (s : String) : ℝ :=
 /-- The printed source tests, without the added positive-scale guard. -/
 def rubi03_01_04Rule020XPowerTimesQuadraticBinomialPowerTimesLinearInLogOfXPowerRewritingAsPrinted : CalculusRule := { rubi03_01_04Rule020XPowerTimesQuadraticBinomialPowerTimesLinearInLogOfXPowerRewriting with
   id := "integration.rubi03_01_04Rule020XPowerTimesQuadraticBinomialPowerTimesLinearInLogOfXPowerRewritingAsPrinted"
-  legacyId := none
   conditions := [.int (.app2 .mul (.var "m") (.pow (.int (2)) (.int (-1)))),
       .int (.app2 .add (.var "q") (.app2 .mul (.int (-1)) (.pow (.int (2)) (.int (-1))))),
       .ge (.app2 .add (.var "m") (.app2 .mul (.int (2)) (.var "q"))) (.int (-2)),
