@@ -253,3 +253,4 @@ integration.rubi07_02_06Rule011OneOverSqrtOfLinearInArccoshOfQuadraticBinomialCl
 # §7.2.6 #13: both signs of the nonzero scale cover the written real source.
 integration.rubi07_02_06Rule013OneOverThreeHalvesPowerOfLinearInArccoshOfQuadraticBinomialClosedForm
 integration.rubi04_01_05Rule007PowerOfLinearInCosAndSinRewritingAsPrinted
+integration.rubi04_01_07Rule010SqrtOfQuadraticBinomialInSinRewritingAsPrinted
