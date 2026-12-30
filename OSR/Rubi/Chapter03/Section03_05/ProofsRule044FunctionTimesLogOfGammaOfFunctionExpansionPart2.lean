@@ -5,6 +5,7 @@ public import OSR.Expr
 public import OSR.Registry
 public import OSR.Rubi.Chapter03.Section03_05.StatedRule044
 public import OSR.Toolkit.MathlibImports
+import OSR.Rubi.Chapter03.Section03_05.RefutationsOfWrittenLogGamma -- shake: keep (export discovers these refutations here)
 
 @[expose] public section
 noncomputable section
