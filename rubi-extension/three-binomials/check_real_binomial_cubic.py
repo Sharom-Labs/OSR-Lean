@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""Check real cubic pullbacks for even and odd monomial order."""
+import mpmath as mp
+import sympy as sp
+
+from check_real_split_cubic import primitive
+
+mp.mp.dps = 65
+t = sp.Symbol('t')
+
+# Work 12516: x² sqrt(x²−1) sqrt(9−x²)/(1+x²).
+# The numerator is t(t−1)(9−t); the degree-two term is an algebraic boundary.
+P = -t*(t-1)*(t-9)
+D = sp.Rational(2, 3)
+R = sp.cancel(t*(t-1)*(9-t)/(1+t))
+residual = sp.apart(R-D*sp.diff(P,t)/2, t)
+assert residual == sp.Rational(13, 3)*t-17+20/(1+t)
+
+for x in map(mp.mpf, ('-2.9', '-1.5', '1.5', '2.9')):
+    def radicals(z):
+        return mp.sqrt(z*z-1)*mp.sqrt(9-z*z)
+
+    Y = x*radicals(x)
+    F = primitive(tuple(map(mp.mpf, (0, 1, 9))), -1, x*x, Y,
+                  -mp.mpf(17), mp.mpf(13)/3, [(-mp.mpf(1), mp.mpf(20))])
+
+    def lifted(z):
+        return ((mp.mpf(2)/3)*mp.sign(x)*mp.sqrt(z*z)*radicals(z)+F(z*z))/2
+
+    got = mp.diff(lifted, x)
+    expected = x*x*radicals(x)/(1+x*x)
+    assert abs(got-expected) < mp.mpf('1e-55'), (x, got, expected)
+
+# x³/√((1+x²)(1+2x²)(1+3x²)): the cubic affine part also works at x=0.
+for x in map(mp.mpf, ('-1.2', '0', '0.7')):
+    def Y(t):
+        return mp.sqrt(1+t)*mp.sqrt(1+2*t)*mp.sqrt(1+3*t)
+
+    F = primitive((-mp.mpf(1), -mp.mpf(1)/2, -mp.mpf(1)/3), 6, x*x, Y(x*x), 0, 1, [])
+    got = mp.diff(lambda z: F(z*z)/2, x)
+    assert abs(got-x**3/Y(x*x)) < mp.mpf('1e-55'), (x, got)
+
+# A negative odd weight leaves a genuine nonbranch pole at t=0.
+for x in map(mp.mpf, ('-2.2', '2.8')):
+    def Y(t):
+        return mp.sqrt(t-1)*mp.sqrt(t-4)*mp.sqrt(9-t)
+
+    F = primitive(tuple(map(mp.mpf, (1, 4, 9))), -1, x*x, Y(x*x), 0, 0, [(mp.mpf(0), 1)])
+    got = mp.diff(lambda z: F(z*z)/2, x)
+    assert abs(got-1/(x*Y(x*x))) < mp.mpf('1e-55'), (x, got)
+print('Real binomial cubics: exact Hermite split and nine derivative checks passed')

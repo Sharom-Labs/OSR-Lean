@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""A colliding pair of half-order binomials leaves a conic."""
+import mpmath as mp
+import sympy as sp
+
+mp.mp.dps = 65
+t, v = sp.symbols('t v')
+P = t*(1+t)*(4+4*t)*(9-t)
+S = 2*(1+t)
+Q = t*(9-t)
+assert sp.expand(P-S**2*Q) == 0
+assert sp.gcd(Q, sp.diff(Q, t)) == 1
+T = 9/(1+v*v)
+assert sp.cancel((v*T)**2-Q.subs(t, T)) == 0
+R = T/(2*(1+T))
+assert sp.cancel(-2*R/(1+v*v)-(-1/(1+v*v)+1/(10+v*v))) == 0
+
+
+def sheet(x):
+    return mp.sqrt(9-x*x)/x
+
+
+def integrand(x):
+    return x*x/(mp.sqrt(1+x*x)*mp.sqrt(4+4*x*x)*mp.sqrt(9-x*x))
+
+
+def real_primitive(x):
+    z = sheet(x)
+    s = mp.sqrt(10)
+    return (-mp.atan(z)+mp.atan(z/s)/s)/2
+
+
+for x in map(mp.mpf, ('-2.2', '-0.6', '0.6', '2.2')):
+    assert abs(mp.diff(real_primitive, x)-integrand(x)) < mp.mpf('1e-55')
+
+# Subtract the opposite constants on the two sides of the pole of the
+# secant coordinate. The complementary arctangents evaluate this joined
+# formula without a division by x, even at zero.
+def joined(x):
+    y = x/mp.sqrt(9-x*x)
+    s = mp.sqrt(10)
+    return (mp.atan(y)-mp.atan(s*y)/s)/2
+
+
+C = mp.pi*(-1+1/mp.sqrt(10))/4
+for x in map(mp.mpf, ('-0.6', '0.6')):
+    assert abs(joined(x)-(real_primitive(x)-mp.sign(x)*C)) < mp.mpf('1e-60')
+assert joined(0) == 0
+assert abs(mp.diff(joined, mp.mpf(0))-integrand(0)) < mp.mpf('1e-55')
+
+
+for x in (mp.mpc('1.1', '0.3'), mp.mpc('-1.2', '0.4')):
+    v0 = sheet(x)
+
+    def quadratic(z, s):
+        p = mp.j*s
+        return (mp.log((z-p)/(v0-p))-mp.log((z+p)/(v0+p)))/(2*p)
+
+    def primitive(z):
+        w = sheet(z)
+        return (-quadratic(w, 1)+quadratic(w, mp.sqrt(10)))/2
+
+    assert abs(mp.diff(primitive, x, direction=mp.mpc(2, 1))-integrand(x)) < mp.mpf('1e-55')
+print('Coincident radicals: exact square removal and secant split; seven derivative checks passed')
