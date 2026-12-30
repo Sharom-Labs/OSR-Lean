@@ -121,13 +121,16 @@ private theorem fold_real_logs_derivative {a b c d e f x : ℝ} (W : ℝ → ℝ
     congr 2 <;> ring
 
 
-local notation "EV" => evalWithPowers FieldInterpretation.real PowerExtension.real
-local notation "DL" => DefinedWithPowers FieldInterpretation.real PowerExtension.real
+local notation "EV(" E ")" => evalWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E)
+local notation "DL(" E ")" => DefinedWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E)
 
-private theorem fold_real_log_rule_holds (weighted : Bool) :
-    (foldRealLogRule (foldSource weighted) weighted).HoldsForAllExponents .real := by
+private theorem fold_real_log_rule_holds (E : HeadInterpretation ℝ) (weighted : Bool) :
+    (foldRealLogRule (foldSource weighted) weighted).HoldsOnDomain
+      (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E)
+      DL(E) (ConditionHoldsWithPowers (FieldInterpretation.real.withHeadInterpretation E)
+        (PowerExtension.realWithHeads E)) (foldSource weighted).body := by
   let r := foldRealLogRule (foldSource weighted) weighted
-  change r.HoldsOnDomain FieldInterpretation.real PowerExtension.real DL
+  change r.HoldsOnDomain (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) DL(E)
     (ConditionHoldsWithPowers _ _) r.body
   simp only [CalculusRule.HoldsOnDomain, r, foldRealLogRule]
   have hx : (foldSource weighted).x = "x" := by cases weighted <;> rfl
@@ -141,33 +144,33 @@ private theorem fold_real_log_rule_holds (weighted : Bool) :
   let f := env "f"
   let z := -b / (2*c)
   let W (y : ℝ) := if weighted then (env "g" * y) ^ env "m" else (1 : ℝ)
-  let WD (y : ℝ) := if weighted then PowerExtension.real.powDefined (env "g" * y) (env "m") else True
+  let WD (y : ℝ) := if weighted then (PowerExtension.realWithHeads E).powDefined (env "g" * y) (env "m") else True
   let U (y : ℝ) := d + e*y + f * Real.sqrt (a + b*y + c*y^2)
   let L (y : ℝ) := d + e*y - f * Real.sqrt c * (y-z)
   let R (y : ℝ) := d + e*y + f * Real.sqrt c * (y-z)
   have hc : 0 < c := by
-    simpa [foldCommonConditions, ConditionHoldsWithPowers, evalWithPowers, FieldInterpretation.real, c] using
+    simpa [foldCommonConditions, ConditionHoldsWithPowers, evalWithPowers, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation, c] using
       (hcs (.gt (foldV "c") (.int 0)) (by simp [foldCommonConditions])).2.2
   have hD : b^2 - 4*a*c = 0 := by
-    simpa [ConditionHoldsWithPowers, evalWithPowers, FieldInterpretation.real, PowerExtension.real,
+    simpa [ConditionHoldsWithPowers, evalWithPowers, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads,
       a, b, c, Real.rpow_natCast] using (hcs (.eq foldDisc (.int 0)) (by simp [foldCommonConditions])).2.2
   have hz : 0 < d + e*z := by
-    simpa [ConditionHoldsWithPowers, evalWithPowers, FieldInterpretation.real, d, e, z, b, c] using
+    simpa [ConditionHoldsWithPowers, evalWithPowers, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation, d, e, z, b, c] using
       (hcs (.gt (foldOffset foldCenter) (.int 0)) (by simp [foldCommonConditions])).2.2
   have hwn : WD z := by
     cases weighted with
     | false => trivial
     | true =>
-      simpa [WD, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.real, z, b, c] using
+      simpa [WD, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation, z, b, c] using
         (hcs (.defined (foldWeight foldCenter)) (by simp [foldCommonConditions])).2
-  have hSource (y : ℝ) (hy : DL (Function.update env "x" y) (foldSource weighted).body) :
+  have hSource (y : ℝ) (hy : DL(E) (Function.update env "x" y) (foldSource weighted).body) :
       WD y ∧ 0 < U y := by
     cases weighted <;>
       simp [foldSource, rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReductionAsPrinted,
         rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReductionAsPrinted,
         rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReduction,
         rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReduction, DefinedWithPowers,
-        evalWithPowers, Function.update, FieldInterpretation.real, PowerExtension.real,
+        evalWithPowers, Function.update, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads,
         intValue?_eq_some_iff, WD, U, a, b, c, d, e, f, Real.rpow_natCast] at hy ⊢
     · exact hy.2
     · exact ⟨hy.1, hy.2.2⟩
@@ -176,7 +179,7 @@ private theorem fold_real_log_rule_holds (weighted : Bool) :
     cases weighted with
     | false => exact .of_forall fun _ => trivial
     | true =>
-      exact eventually_powDefined_of_continuousAt HeadInterpretation.none (by fun_prop :
+      exact eventually_powDefined_of_continuousAt E (by fun_prop :
         ContinuousAt (fun x : ℝ => env "g" * x) y) hy
   have hLeft : WD (min t z) ∧ 0 < L (min t z) := by
     by_cases h : t ≤ z
@@ -206,32 +209,32 @@ private theorem fold_real_log_rule_holds (weighted : Bool) :
     (hopen _ hLeft.1).and ((by fun_prop : ContinuousAt L (min t z)).eventually (Ioi_mem_nhds hLeft.2))
   have hRa : ∀ᶠ y in 𝓝 (max t z), WD y ∧ 0 < R y :=
     (hopen _ hRight.1).and ((by fun_prop : ContinuousAt R (max t z)).eventually (Ioi_mem_nhds hRight.2))
-  have hlc (y : ℝ) : EV (Function.update env "x" y) foldLCoord = min y z := by
+  have hlc (y : ℝ) : EV(E) (Function.update env "x" y) foldLCoord = min y z := by
     change (y + z - |y-z|)/2 = _
     by_cases h : y ≤ z
     · rw [min_eq_left h, abs_of_nonpos (sub_nonpos.mpr h)]; ring
     · rw [min_eq_right (le_of_not_ge h), abs_of_nonneg (sub_nonneg.mpr (le_of_not_ge h))]; ring
-  have hrc (y : ℝ) : EV (Function.update env "x" y) foldRCoord = max y z := by
+  have hrc (y : ℝ) : EV(E) (Function.update env "x" y) foldRCoord = max y z := by
     change (y + z + |y-z|)/2 = _
     by_cases h : z ≤ y
     · rw [max_eq_left h, abs_of_nonneg (sub_nonneg.mpr h)]; ring
     · rw [max_eq_right (le_of_not_ge h), abs_of_nonpos (sub_nonpos.mpr (le_of_not_ge h))]; ring
   have hld (y : ℝ) (hy : WD y ∧ 0 < L y) :
-      DL (Function.update env "x" y) (foldWithWeight weighted (foldL (foldV "x"))) := by
+      DL(E) (Function.update env "x" y) (foldWithWeight weighted (foldL (foldV "x"))) := by
     cases weighted <;>
       simpa [WD, L, z, b, c, d, e, f, foldWithWeight, DefinedWithPowers,
-        evalWithPowers, FieldInterpretation.real, Function.update, intValue?_eq_some_iff, hc.le, ne_of_gt hc] using hy
+        evalWithPowers, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation, Function.update, intValue?_eq_some_iff, hc.le, ne_of_gt hc] using hy
   have hrd (y : ℝ) (hy : WD y ∧ 0 < R y) :
-      DL (Function.update env "x" y) (foldWithWeight weighted (foldR (foldV "x"))) := by
+      DL(E) (Function.update env "x" y) (foldWithWeight weighted (foldR (foldV "x"))) := by
     cases weighted <;>
       simpa [WD, R, z, b, c, d, e, f, foldWithWeight, DefinedWithPowers,
-        evalWithPowers, FieldInterpretation.real, Function.update, intValue?_eq_some_iff, hc.le, ne_of_gt hc] using hy
-  have hls (y : ℝ) : substitutedValueAtWithPowers FieldInterpretation.real PowerExtension.real env
+        evalWithPowers, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation, Function.update, intValue?_eq_some_iff, hc.le, ne_of_gt hc] using hy
+  have hls (y : ℝ) : substitutedValueAtWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) env
       [("I1", foldLCoord), ("I2", foldRCoord)] "x" "I1" y = min y z := hlc y
-  have hrs (y : ℝ) : substitutedValueAtWithPowers FieldInterpretation.real PowerExtension.real env
+  have hrs (y : ℝ) : substitutedValueAtWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) env
       [("I1", foldLCoord), ("I2", foldRCoord)] "x" "I2" y = max y z := hrc y
-  have hcoords (y : ℝ) : DL (Function.update env "x" y) foldLCoord ∧ DL (Function.update env "x" y) foldRCoord := by
-    simp [DefinedWithPowers, evalWithPowers, FieldInterpretation.real, Function.update, intValue?_eq_some_iff,
+  have hcoords (y : ℝ) : DL(E) (Function.update env "x" y) foldLCoord ∧ DL(E) (Function.update env "x" y) foldRCoord := by
+    simp [DefinedWithPowers, evalWithPowers, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation, Function.update, intValue?_eq_some_iff,
       c, ne_of_gt hc]
   refine ⟨?_, ?_⟩
   · intro i hi
@@ -253,10 +256,10 @@ private theorem fold_real_log_rule_holds (weighted : Bool) :
     simp only [Prod.fst, Prod.snd, hrs] at hΦR
     have hLV : HasDerivAt (Φ "I1") (W (min t z) * Real.log (L (min t z))) (min t z) := by
       cases weighted <;> simpa [foldWithWeight, W, L, z, b, c, d, e, f, evalWithPowers,
-        FieldInterpretation.real, PowerExtension.real, Function.update] using hΦL
+        FieldInterpretation.real, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, Function.update] using hΦL
     have hRV : HasDerivAt (Φ "I2") (W (max t z) * Real.log (R (max t z))) (max t z) := by
       cases weighted <;> simpa [foldWithWeight, W, R, z, b, c, d, e, f, evalWithPowers,
-        FieldInterpretation.real, PowerExtension.real, Function.update] using hΦR
+        FieldInterpretation.real, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, Function.update] using hΦR
     have HH : HasDerivAt (fun y => Φ "I1" (min y z) + Φ "I2" (max y z)) (W t * Real.log (U t)) t :=
       fold_real_logs_derivative W hc hD hLV hRV
     refine (HH.congr_of_eventuallyEq (.of_forall fun y => ?_)).congr_deriv ?_
@@ -269,7 +272,7 @@ private theorem fold_real_log_rule_holds (weighted : Bool) :
         rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReductionAsPrinted,
         rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReduction,
         rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReduction, W, U, a, b, c, d, e, f,
-        evalWithPowers, FieldInterpretation.real, PowerExtension.real, Function.update, Real.rpow_natCast]
+        evalWithPowers, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, Function.update, Real.rpow_natCast]
 
 /-- At a real repeated root use the affine logarithm from each side. -/
 def rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReductionByClippedAffineLogs : CalculusRule :=
@@ -280,7 +283,7 @@ def rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReductionByClippedAffineLogs : Ca
     conditions := foldCommonConditions }
 
 theorem rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReductionByClippedAffineLogs_holds_real : rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReductionByClippedAffineLogs.HoldsForAllExponents .real :=
-  fold_real_log_rule_holds false
+  fold_real_log_rule_holds .none false
 
 /-- At a real repeated root use the affine logarithm from each side. -/
 def rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReductionByClippedAffineLogs : CalculusRule :=
@@ -290,7 +293,11 @@ def rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReductionByClippedAffi
     legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:3 Logarithms/3.5 Miscellaneous logarithms.m:18"
     conditions := foldCommonConditions ++ [.defined (foldWeight foldCenter)] }
 
-theorem rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReductionByClippedAffineLogs_holds_real : rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReductionByClippedAffineLogs.HoldsForAllExponents .real :=
-  fold_real_log_rule_holds true
+def rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReductionByClippedAffineLogs.heads : List HeadSemantics := []
+
+theorem rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReductionByClippedAffineLogs_holds_real :
+    rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReductionByClippedAffineLogs.HoldsForAllExponentsWithHeads rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReductionByClippedAffineLogs.heads .real := by
+  exact ⟨by simp [AllHeadsHaveMeaning, rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReductionByClippedAffineLogs.heads],
+    fun E _ => fold_real_log_rule_holds E true⟩
 
 end OSR.Rubi

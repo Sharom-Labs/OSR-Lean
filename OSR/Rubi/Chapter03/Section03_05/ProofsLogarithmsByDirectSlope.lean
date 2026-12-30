@@ -375,7 +375,7 @@ def rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReductionByDirectSlope : Calculus
 def rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReductionByDirectSlope.heads : List HeadSemantics := []
 
 theorem rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReductionByDirectSlope_holds_real :
-    rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReductionByDirectSlope.HoldsForAllExponentsWithHeads [] .real := log_radical_direct_real false
+    rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReductionByDirectSlope.HoldsForAllExponentsWithHeads rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReductionByDirectSlope.heads .real := log_radical_direct_real false
 
 /-- With zero radicand and stationary affine argument, the logarithm is constant. -/
 def rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReductionAtZeroQuadratic : CalculusRule :=
@@ -415,7 +415,7 @@ def rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReductionByDirectSlope
 def rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReductionByDirectSlope.heads : List HeadSemantics := []
 
 theorem rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReductionByDirectSlope_holds_real :
-    rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReductionByDirectSlope.HoldsForAllExponentsWithHeads [] .real := log_radical_direct_real true
+    rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReductionByDirectSlope.HoldsForAllExponentsWithHeads rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReductionByDirectSlope.heads .real := log_radical_direct_real true
 
 /-- With zero radicand and stationary affine argument, the logarithm is constant. -/
 def rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReductionAtZeroQuadratic : CalculusRule :=

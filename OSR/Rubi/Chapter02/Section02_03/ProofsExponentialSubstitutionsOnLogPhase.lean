@@ -72,10 +72,12 @@ def rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionWithWrittenRatioSelect
     legacyId := some "rubi:2 Exponentials/2.3 Miscellaneous exponentials:95"
     conditions := [.or (.ge (.int (-1)) firstPhaseWrittenRatio) (.ge firstPhaseWrittenRatio (.int 1))] }
 
+def rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionWithWrittenRatioSelector.heads : List HeadSemantics := []
+
 /-- The written selector admits this irrational positive ratio but the
 substituted residual has no value on its varying power cut. -/
 theorem rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionWithWrittenRatioSelector_not_holds_complex :
-    ¬ rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionWithWrittenRatioSelector.HoldsForAllExponentsWithHeads [] .complex := by
+    ¬ rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionWithWrittenRatioSelector.HoldsForAllExponentsWithHeads rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionWithWrittenRatioSelector.heads .complex := by
   intro h
   obtain ⟨B, _⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   let E : HeadInterpretation ℂ := { B with fn := fun _ _ => 1, fnDefined := fun _ _ => True }
@@ -116,10 +118,12 @@ def rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionWithWrittenRatioSelect
     legacyId := some "rubi:2 Exponentials/2.3 Miscellaneous exponentials:96"
     conditions := [.or (.gt (.int (-1)) otherPhaseWrittenRatio) (.gt otherPhaseWrittenRatio (.int 1))] }
 
+def rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionWithWrittenRatioSelector.heads : List HeadSemantics := []
+
 /-- The written selector admits this irrational positive ratio but the
 substituted residual has no value on its varying power cut. -/
 theorem rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionWithWrittenRatioSelector_not_holds_complex :
-    ¬ rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionWithWrittenRatioSelector.HoldsForAllExponentsWithHeads [] .complex := by
+    ¬ rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionWithWrittenRatioSelector.HoldsForAllExponentsWithHeads rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionWithWrittenRatioSelector.heads .complex := by
   intro h
   obtain ⟨B, _⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   let E : HeadInterpretation ℂ := { B with fn := fun _ _ => 1, fnDefined := fun _ _ => True }
