@@ -83,7 +83,7 @@ theorem real_merge_on_proportional_base {u v scale m n : ℝ}
   obtain ⟨hdef, hsum⟩ := InterpretationLaws.real.alg.add v m n hm hv
   exact ⟨hscale.elim (fun hj => .inr ⟨hs₀, hj⟩) Or.inl, hdef, by rw [hmul, hsum, mul_assoc]⟩
 
-namespace ProportionalAffinePowers
+namespace WrittenProportionalAffinePowers
 
 abbrev v := Expr.var
 abbrev z := Expr.int
@@ -156,9 +156,9 @@ private theorem stationary :
   simp only [he, hg, zero_mul, add_zero] at ht ⊢
   exact ⟨ht.2, ht.1, trivial⟩
 
-end ProportionalAffinePowers
+end WrittenProportionalAffinePowers
 
-open ProportionalAffinePowers
+open WrittenProportionalAffinePowers
 
 /-- Combine into the first affine power when the second phase can be transferred. -/
 def rubi01_02_01_03Rule003TwoLinearPowersTimesQuadraticPowerRewritingByFirstAffinePower : CalculusRule :=
