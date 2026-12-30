@@ -63,7 +63,7 @@ private theorem lookup_printed (i : String × Expr) (hi : i ∈ weightedQuotient
 /-- With `d=0`, `m=-1`, `n2=2` and all other coefficients and orders one,
 `x=1` is an interior source point but the displayed coefficient divides by `d e=0`. -/
 theorem rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted_not_holds_real :
-    ¬ weightedQuotientPrinted.HoldsForAllExponentsWithHeads
+    ¬ rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted.HoldsForAllExponentsWithHeads
       rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted.heads .real := by
   intro h
   have hOn := h.2 (HeadInterpretation.none : HeadInterpretation ℝ) (by simp [HeadInterpretation.Admits,
@@ -81,7 +81,7 @@ theorem rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPri
 
 /-- The same assignment has a regular complex source neighborhood at `x=1`. -/
 theorem rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted_not_holds_complex :
-    ¬ weightedQuotientPrinted.HoldsForAllExponentsWithHeads
+    ¬ rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted.HoldsForAllExponentsWithHeads
       rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted.heads .complex := by
   intro h
   have hOn := (h.2 (HeadInterpretation.none : HeadInterpretation ℂ) (by simp [HeadInterpretation.Admits,
@@ -122,13 +122,13 @@ def rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionByBinomia
 abbrev weightedQuotientSplit := rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionByBinomialOrderSplitting
 
 theorem rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionByBinomialOrderSplitting_holds_real :
-    weightedQuotientSplit.HoldsForAllExponentsWithHeads
+    rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionByBinomialOrderSplitting.HoldsForAllExponentsWithHeads
       rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionByBinomialOrderSplitting.heads .real :=
   splitOrder_holds_real (r := weightedQuotientPrinted) (C := weightedQuotientSlot) (X := weightedQuotientX) (Q := .var "p")
     (c := "a") (d := "c") ⟨rfl, rfl⟩ rfl rfl rfl rfl (by decide)
 
 theorem rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionByBinomialOrderSplitting_holds_complex :
-    weightedQuotientSplit.HoldsForAllExponentsWithHeads
+    rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionByBinomialOrderSplitting.HoldsForAllExponentsWithHeads
       rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionByBinomialOrderSplitting.heads .complex :=
   splitOrder_holds_complex (r := weightedQuotientPrinted) (C := weightedQuotientSlot) (X := weightedQuotientX) (Q := .var "p")
     (c := "a") (d := "c") ⟨rfl, rfl⟩ rfl rfl rfl rfl (by decide) (by decide)
