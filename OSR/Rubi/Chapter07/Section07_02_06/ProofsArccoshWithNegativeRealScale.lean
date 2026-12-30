@@ -1,18 +1,16 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_02_06.StatedRules005To013
-import OSR.FractionalPower.PrincipalValues.Transfer
+public import OSR.Toolkit.VariantCoverage
+import OSR.FractionalPower.RealCounterexample
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.ExcludedPoints
 import OSR.Toolkit.HalfAngleIntegralFunctions
 import OSR.Toolkit.HalfAnglePairExamples
+import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.SlitCoefficient
 import OSR.Toolkit.VariableExcludedPoints
-public import OSR.Toolkit.VariantCoverage
-import OSR.FractionalPower.RealCounterexample
-import OSR.Toolkit.IntegerLiterals
 
 @[expose] public noncomputable section
 

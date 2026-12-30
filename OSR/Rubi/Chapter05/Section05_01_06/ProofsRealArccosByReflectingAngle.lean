@@ -1,12 +1,10 @@
 module
 
-public import OSR.Rubi.Chapter05.Section05_01_06.ProofsRules009To022InClosedFormPart2
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_01_06.StatedRules009To022
 import OSR.FractionalPower.RealCounterexample
+import OSR.Rubi.Chapter05.Section05_01_06.ProofsRules009To022InClosedFormPart2
 import OSR.Toolkit.IntegerLiterals
-import OSR.FractionalPower.WithExt
-import OSR.Rewrite
 import OSR.Toolkit.VariableExcludedPoints
 
 @[expose] public noncomputable section
