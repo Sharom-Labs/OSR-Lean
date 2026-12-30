@@ -44,6 +44,24 @@ theorem AnglePair.cosecantPrimitive (P : AnglePair K) (hS : ∀ x, HasDerivAt P.
   field_simp
   linear_combination hε
 
+/-- A rational primitive returned in either valid chart can be pulled back
+  without losing points of the original neighborhood. -/
+theorem AnglePair.pullbackHalfAngle (P : AnglePair K)
+    (hS : ∀ z, HasDerivAt P.S (P.C z) z)
+    (hC : ∀ z, HasDerivAt P.C (-P.k * P.S z) z)
+    (a b x ε : K) (hb : b ≠ 0) (hε : ε^2 = 1) (hd : 1+ε*P.C (a+b*x) ≠ 0) (m n : ℤ)
+    (h : LocalPrimitive (fun z => (2*z/(1+P.k*z^2))^m * (ε*(1-P.k*z^2)/(1+P.k*z^2))^n /
+      (ε*b*(1+P.k*z^2)/2)) (P.S (a+b*x)/(1+ε*P.C (a+b*x)))) :
+    LocalPrimitive (fun y => P.S (a+b*y)^m * P.C (a+b*y)^n) x := by
+  obtain ⟨F, hF⟩ := h
+  let t (y : K) := P.S (a+b*y)/(1+ε*P.C (a+b*y))
+  have dex := P.halfAngleResidual hS hC a b x ε hb hε hd m n
+  have ht := (P.hasDerivAt_halfAngle hS hC a b x ε hε hd).continuousAt
+  refine ⟨F ∘ t, ((ht.eventually hF).and dex).mono fun y ⟨hy, hd', _, he⟩ => ?_⟩
+  change HasDerivAt (F ∘ t) (P.S (a+b*y)^m * P.C (a+b*y)^n) y
+  rw [← he]
+  exact hy.comp y hd'
+
 /-- The four positive or zero entries are polynomial primitives. The entries
 with negative orders use a logarithm or one of the two reciprocal terminals. -/
 theorem AnglePair.terminalPrimitive (P : AnglePair K) (hS : ∀ x, HasDerivAt P.S (P.C x) x)

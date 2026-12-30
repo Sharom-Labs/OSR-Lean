@@ -58,6 +58,8 @@ theorem halfAngleValues (S C k ε : K) (hu : C^2 + k*S^2 = 1) (hε : ε^2 = 1)
 
 section Derivatives
 
+open Filter Topology
+
 variable {F : Type} [NontriviallyNormedField F] [CharZero F]
 
 /-- The derivative of the chosen half-angle coordinate for an affine angle. -/
@@ -88,6 +90,31 @@ theorem AnglePair.hasDerivAt_halfAngle (P : AnglePair F)
       _ = _ := by
         congr 1
         linear_combination -ε*b*hu + b*C*hε
+
+/-- The rational fallback changes variables on a neighborhood of the
+requested point. A zero of a positive power requires no extra exclusion;
+the chart denominator and the Jacobian are nonzero at the source point. -/
+theorem AnglePair.halfAngleResidual (P : AnglePair F)
+    (hS : ∀ z, HasDerivAt P.S (P.C z) z)
+    (hC : ∀ z, HasDerivAt P.C (-P.k * P.S z) z)
+    (a b x ε : F) (hb : b ≠ 0) (hε : ε^2 = 1) (hd : 1+ε*P.C (a+b*x) ≠ 0) (m n : ℤ) :
+    let t := fun y => P.S (a+b*y)/(1+ε*P.C (a+b*y))
+    let Q := fun z : F => 1+P.k*z^2
+    let jac := fun z => ε*b*Q z/2
+    let R := fun z => (2*z/Q z)^m * (ε*(1-P.k*z^2)/Q z)^n / jac z
+    ∀ᶠ y in 𝓝 x, HasDerivAt t (jac (t y)) y ∧ jac (t y) ≠ 0 ∧
+      R (t y) * jac (t y) = P.S (a+b*y)^m * P.C (a+b*y)^n := by
+  intro t Q jac R
+  have lin : HasDerivAt (fun y => a+b*y) b x := by
+    simpa using ((hasDerivAt_id x).const_mul b).const_add a
+  have hc := (((hC (a+b*x)).comp x lin).const_mul ε).const_add 1
+  filter_upwards [hc.continuousAt.eventually_ne hd] with y hy
+  obtain ⟨_, hq, hs, hcos⟩ := halfAngleValues _ _ P.k ε (P.unit (a+b*y)) hε hy
+  have he : ε ≠ 0 := fun h => by simp [h] at hε
+  have hj : jac (t y) ≠ 0 := div_ne_zero (mul_ne_zero (mul_ne_zero he hb) hq) two_ne_zero
+  refine ⟨P.hasDerivAt_halfAngle hS hC a b y ε hε hy, hj, ?_⟩
+  change (2*(t y)/Q (t y))^m * (ε*(1-P.k*(t y)^2)/Q (t y))^n / jac (t y) * jac (t y) = _
+  rw [div_mul_cancel₀ _ hj, ← hs, ← hcos]
 
 end Derivatives
 
