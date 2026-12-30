@@ -7357,6 +7357,8 @@
 =e3906e99cd	corrected: At base one, the primitive is the coordinate wherever the original source is defined. The exponent is not evaluated across any original pole.
 =16d30dcb99	corrected: Split the affine power after an integer order shift. The source is unchanged; no order denominator or point exclusion is needed.
 =d82743132b	corrected: Split the first binomial power into two residual integrals after an integer order shift. The source is unchanged; no extra condition or source exclusion is needed.
+=ca7e6835f8	result: At zero affine slope, pull the powered constant out of the residual integral. No additional condition on the intercept is needed on the unchanged source.
+=7bac8aaa66	strengthened: Records the printed formula under only the written tests, without adding nonzero shape-matching coefficients.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -26332,3 +26334,13 @@ integration.rubi01_02_01_02Version4_16Rule032LinearPowerTimesQuadraticBinomialPo
 integration.rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormWithUnitBase	=e3906e99cd
 integration.rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWithUnitBase	=e3906e99cd
 integration.rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormWithStationaryArgument	corrected: At zero slope the original power is constant, and the primitive is that power times the coordinate.
+integration.rubi01_02_01_02Rule027LinearPowerTimesQuadraticPowerClosedFormAtConstantAffinePower	=ca7e6835f8
+integration.rubi01_02_01_02Rule036LinearPowerTimesQuadraticPowerReductionAtConstantAffinePower	=ca7e6835f8
+integration.rubi01_02_01_02Rule039LinearPowerTimesQuadraticPowerReductionAtConstantAffinePower	=ca7e6835f8
+integration.rubi01_02_01_02Rule049LinearPowerOverQuadraticReductionAtConstantAffinePower	=ca7e6835f8
+integration.rubi01_02_01_02Rule051LinearPowerOverQuadraticReductionAtConstantAffinePower	=ca7e6835f8
+integration.rubi01_02_01_02Rule027LinearPowerTimesQuadraticPowerClosedFormAsWritten	=7bac8aaa66
+integration.rubi01_02_01_02Rule036LinearPowerTimesQuadraticPowerReductionAsWritten	=7bac8aaa66
+integration.rubi01_02_01_02Rule039LinearPowerTimesQuadraticPowerReductionAsWritten	=7bac8aaa66
+integration.rubi01_02_01_02Rule049LinearPowerOverQuadraticReductionAsWritten	=7bac8aaa66
+integration.rubi01_02_01_02Rule051LinearPowerOverQuadraticReductionAsWritten	=7bac8aaa66
