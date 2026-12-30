@@ -7441,6 +7441,7 @@
 =91ed0d7912	strengthened: Use the historical parameter tests without requiring a nonzero resultant.
 =40b7766420	corrected: Use the nonconstant affine denominator as coordinate, carrying the numerator and the same square-root branch through the inverse map.
 =7d9ebfcbaf	refutation: The square root of the resultant in the denominator is zero for the witness at x=0, although the affine-weighted source remains defined nearby.
+=26b2bc9ca7	strengthened: Use only the written parameter tests, with the source, residuals and result unchanged.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -26944,3 +26945,5 @@ integration.rubi01_02_01_05Rule049LinearOverProductOfQuadraticBinomialAndSqrtQua
 integration.rubi01_02_01_05Rule050LinearOverProductOfQuadraticAndSqrtQuadraticBinomialExpansionAsPrinted	=91ed0d7912	=7d9ebfcbaf
 integration.rubi01_02_01_05Rule050LinearOverProductOfQuadraticAndSqrtQuadraticBinomialExpansionSplitDenominator	=27a9a69c15
 integration.rubi01_02_01_05Rule050LinearOverProductOfQuadraticAndSqrtQuadraticBinomialExpansionAffineDenominatorCoordinate	=40b7766420
+integration.rubi01_02_02_02Rule029XSquaredOverQuarticTrinomialExpansionAsPrinted	=26b2bc9ca7	complex-domain: The positive written product makes c nonzero; the constant principal square root then has a value without an added test.
+integration.rubi01_02_02_03Rule014QuadraticBinomialOverQuarticBinomialExpansionAsPrinted	=26b2bc9ca7	complex-domain: The positive written product makes e nonzero; if c vanishes, the whole source denominator vanishes by the proportionality test.
