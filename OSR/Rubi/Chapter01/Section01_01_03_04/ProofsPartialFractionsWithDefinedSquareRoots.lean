@@ -98,4 +98,10 @@ theorem rubi01_01_03_04Rule053XSquaredOverProductOfQuarticBinomialAndSqrtQuartic
     PowerExtension.complexWithHeads, DefinedArgumentsWithPowers, evalArgumentsWithPowers, Complex.cpow_natCast,
     Complex.cpow_neg_one, Complex.mul_re, Complex.mul_im, intValue?_eq_some_iff, ComplexFunctions.sqrt]
 
+/-- Over the reals the constant root only needs to be defined, not nonzero. -/
+theorem rubi01_01_03_04Rule053XSquaredOverProductOfQuarticBinomialAndSqrtQuarticBinomialExpansionWithDefinedRoot_holds_real :
+    rubi01_01_03_04Rule053XSquaredOverProductOfQuarticBinomialAndSqrtQuarticBinomialExpansionWithDefinedRoot.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule053XSquaredOverProductOfQuarticBinomialAndSqrtQuarticBinomialExpansionWithDefinedRoot.heads .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_04Rule053XSquaredOverProductOfQuarticBinomialAndSqrtQuarticBinomialExpansionWithDefinedRoot.heads], fun E _ =>
+    rubi01_01_03_04Rule053XSquaredOverProductOfQuarticBinomialAndSqrtQuarticBinomialExpansionWithDefinedRoot_holds_of_laws (InterpretationLawsNearPoint.realWithHeads E)⟩
+
 end OSR.Rubi
