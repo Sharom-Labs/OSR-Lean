@@ -628,3 +628,5 @@ integration.rubi09_03Rule051FunctionOverSumOfXPowerAndSqrtOfXPowerRewritingWithE
 integration.rubi09_03Rule051FunctionOverSumOfXPowerAndSqrtOfXPowerRewritingWithEqualSquaredSummands	complex	instance	Take a=b=c=m=x=1, n=2, and u=1. Both denominator summands equal 1.
 integration.rubi09_03Rule051FunctionOverSumOfXPowerAndSqrtOfXPowerRewritingWithEqualSquaredSummandsFunctionFactor	real	instance	Take a=b=c=m=x=1, n=2, and u identically 1. Both denominator summands equal 1.
 integration.rubi09_03Rule051FunctionOverSumOfXPowerAndSqrtOfXPowerRewritingWithEqualSquaredSummandsFunctionFactor	complex	instance	Take a=b=c=m=x=1, n=2, and u identically 1. Both denominator summands equal 1.
+integration.rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitutionWithReciprocalScale	real	instance	Take b = n = 1, d = -π/2 and x = 1/2. The Fresnel cosine is positive there and the displayed result is defined.
+integration.rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitutionWithReciprocalScale	complex	instance	Take b = n = 1, d = -π/2 and x = 1/2. The Fresnel cosine is positive there and the displayed result is defined.
