@@ -3,13 +3,13 @@ module
 public import OSR.Rubi.Chapter01.Section01_02_01_04.ProofsForQuadraticAndRadicalWithoutResultant
 import OSR.Rubi.Chapter01.Section01_02_01_04.ProofsWithPrincipalValues
 
+
 @[expose] public section
-noncomputable section
 
 /-! # Coverage by the denominator split and the affine coordinate -/
 
 namespace OSR.Rubi.QuadraticAndRadicalWithoutResultant
-open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Toolkit.QuadraticRadicalCharts Filter Topology
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 abbrev coverCases (form : Form) : List CalculusRule := match form with
   | .firstBinomial => [splitDenominator form]
@@ -29,12 +29,11 @@ private theorem binomial_tests (E : HeadInterpretation ℂ) (env : String → �
   change s ∈ [.ne a (z 0), .defined (root₂ negAC)] at hs
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hs
   rcases hs with rfl | rfl
-  · exact ⟨trivial, trivial, by simpa [complexInterpretation, v, z, a, b, c, evalWithPowers, FieldInterpretation.complex,
-      FieldInterpretation.withHeadInterpretation] using a_nonzero_of_binomial_test E env h⟩
+  · exact ⟨trivial, trivial, by simpa [a, z, v, evalWithPowers] using a_nonzero_of_binomial_test E env h⟩
   · norm_num [C, CoverageReading.complex, ConditionHoldsWithPrincipalValues, HasValueOffCuts,
       root₂, negAC, a, c, v, z, mul, Expr.variesWith, Expr.varList, evalWithPowers,
       PrincipalDomain.complex, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex,
-      intValue?_eq_some_iff, Expr.closed, PowerExtension.complexWithHeads, Complex.cpow_natCast]
+      intValue?_eq_some_iff]
 
 private theorem split_tests (E : HeadInterpretation ℂ) (env : String → ℂ) (secondBinomial : Bool)
     (hc : env "c" ≠ 0) (hΔ : env "b"^2-4*env "a"*env "c" ≠ 0) :
@@ -43,20 +42,17 @@ private theorem split_tests (E : HeadInterpretation ℂ) (env : String → ℂ) 
   have ht : s ∈ [.ne c (z 0), .ne (root₂ disc) (z 0)] := by cases secondBinomial <;> exact hs
   simp only [List.mem_cons, List.not_mem_nil, or_false] at ht
   rcases ht with rfl | rfl
-  · exact ⟨trivial, trivial, by simpa [complexInterpretation, v, z, a, b, c, evalWithPowers, FieldInterpretation.complex,
-      FieldInterpretation.withHeadInterpretation] using hc⟩
+  · exact ⟨trivial, trivial, by simpa [c, z, v, evalWithPowers] using hc⟩
   · exact sqrt_disc_test E env hΔ
 
 private theorem affine_tests (E : HeadInterpretation ℂ) (env : String → ℂ) (secondBinomial : Bool)
     (hc : env "c" = 0) (hb : env "b" ≠ 0) :
     ∀ s ∈ (affineDenominator secondBinomial).conditions, C E env s := by
   intro s hs
-  simp only [affineDenominator, List.mem_cons, List.not_mem_nil, or_false] at hs
+  simp only [affineDenominator, affineFor, List.mem_cons, List.not_mem_nil, or_false] at hs
   rcases hs with rfl | rfl
-  · exact ⟨trivial, trivial, by simpa [complexInterpretation, v, z, a, b, c, evalWithPowers, FieldInterpretation.complex,
-      FieldInterpretation.withHeadInterpretation] using hc⟩
-  · exact ⟨trivial, trivial, by simpa [complexInterpretation, v, z, a, b, c, evalWithPowers, FieldInterpretation.complex,
-      FieldInterpretation.withHeadInterpretation] using hb⟩
+  · exact ⟨trivial, trivial, by simpa [c, z, v, evalWithPowers] using hc⟩
+  · exact ⟨trivial, trivial, by simpa [b, z, v, evalWithPowers] using hb⟩
 
 private theorem sourceAt_unchanged (E : HeadInterpretation ℂ) (form : Form) (env : String → ℂ) (t : ℂ)
     (h : (CoverageReading.complex E).SourceAt (asPrinted form) env t) :
@@ -75,10 +71,10 @@ private theorem general_covers_at (E : HeadInterpretation ℂ) (secondBinomial :
   intro env t ht
   let form : Form := if secondBinomial then .secondBinomial else .both
   have hd : .ne disc (z 0) ∈ (asPrinted form).conditions := by
-    cases secondBinomial <;> simp [form, asPrinted, writtenTests]
+    cases secondBinomial <;> simp [form, asPrinted, printedFor, writtenTests]
   have hΔ := (ht.1 _ hd).2.2
-  rw [disc_read] at hΔ
-  simp [z, evalWithPowers] at hΔ
+  have hΔ : env "b" ^ 2 - 4 * env "a" * env "c" ≠ 0 := by
+    simpa only [← disc_read E env, headField, headPowers, z, evalWithPowers, Int.cast_zero] using hΔ
   rcases affine_or_quadratic hΔ with hc | ⟨hc, hb⟩
   · have hm : splitDenominator form ∈ coverCases form := by cases secondBinomial <;> simp [form, coverCases]
     exact ⟨splitDenominator form, hm, split_tests E env secondBinomial hc hΔ, sourceAt_unchanged E form env t ht _ hm⟩
@@ -94,7 +90,7 @@ theorem covers_at (E : HeadInterpretation ℂ) (form : Form) :
   cases form
   · exact general_covers_at E false
   · intro env t ht
-    have hn := ht.1 (.gt (z 0) negAC) (by simp [asPrinted, writtenTests])
+    have hn := ht.1 (.gt (z 0) negAC) (by simp [asPrinted, printedFor, writtenTests])
     have hm : splitDenominator .firstBinomial ∈ coverCases .firstBinomial := by simp [coverCases]
     exact ⟨splitDenominator .firstBinomial, hm, binomial_tests E env hn,
       sourceAt_unchanged E .firstBinomial env t ht _ hm⟩
@@ -116,23 +112,19 @@ theorem written_covered (form : Form) :
 end OSR.Rubi.QuadraticAndRadicalWithoutResultant
 
 namespace OSR.Rubi
-open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit.QuadraticRadicalCharts QuadraticAndRadicalWithoutResultant
+open OSR OSR.Calculus OSR.FractionalPower QuadraticAndRadicalWithoutResultant
 
 /-- The historical range with the printed resultant divisor. -/
 def rubi01_02_01_04Rule030OneOverProductOfQuadraticAndSqrtQuadraticExpansionAsPrinted : CalculusRule :=
-  { asPrinted .both with
-    conditions := (asPrinted .both).conditions
-    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (a+b x+c x^2)^p (d+e x+f x^2)^q:24" }
+  { printedFor rubi01_02_01_04Rule030OneOverProductOfQuadraticAndSqrtQuadraticExpansion .both with
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (a+b x+c x^2)^p (d+e x+f x^2)^q:24"
+    conditions := writtenTests .both }
 
 /-- Split the original denominator without evaluating the pair's resultant. -/
 def rubi01_02_01_04Rule030OneOverProductOfQuadraticAndSqrtQuadraticExpansionSplitDenominator : CalculusRule :=
-  { splitDenominator .both with
-    conditions := (splitDenominator .both).conditions
-    result := (splitDenominator .both).result
-    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (a+b x+c x^2)^p (d+e x+f x^2)^q:24" }
+  splitFor rubi01_02_01_04Rule030OneOverProductOfQuadraticAndSqrtQuadraticExpansion .both
 
-/-- For denominator `1+x²` and radicand `2+i*x+x²`, the resultant is zero
-while the source is regular near `x = 0`. -/
+/-- At the regular source point, the two quadratics share a root and the printed result divides by the zero square root of their resultant. -/
 theorem rubi01_02_01_04Rule030OneOverProductOfQuadraticAndSqrtQuadraticExpansionAsPrinted_not_holds_complex :
     ¬ rubi01_02_01_04Rule030OneOverProductOfQuadraticAndSqrtQuadraticExpansionAsPrinted.HoldsForAllExponents .complex := written_not_holds .both
 
@@ -141,10 +133,7 @@ theorem rubi01_02_01_04Rule030OneOverProductOfQuadraticAndSqrtQuadraticExpansion
 
 /-- Normalize the nonconstant affine denominator to the new coordinate. -/
 def rubi01_02_01_04Rule030OneOverProductOfQuadraticAndSqrtQuadraticExpansionAffineDenominatorCoordinate : CalculusRule :=
-  { affineDenominator false with
-    conditions := (affineDenominator false).conditions
-    result := (affineDenominator false).result
-    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (a+b x+c x^2)^p (d+e x+f x^2)^q:24" }
+  affineFor rubi01_02_01_04Rule030OneOverProductOfQuadraticAndSqrtQuadraticExpansion false
 
 theorem rubi01_02_01_04Rule030OneOverProductOfQuadraticAndSqrtQuadraticExpansionAffineDenominatorCoordinate_holds_complex :
     rubi01_02_01_04Rule030OneOverProductOfQuadraticAndSqrtQuadraticExpansionAffineDenominatorCoordinate.HoldsForAllExponents .complex := affine_holds_complex false
@@ -156,28 +145,23 @@ theorem rubi01_02_01_04Rule030OneOverProductOfQuadraticAndSqrtQuadraticExpansion
 
 /-- The historical range with the printed resultant divisor. -/
 def rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansionAsPrinted : CalculusRule :=
-  { asPrinted .firstBinomial with
-    conditions := (asPrinted .firstBinomial).conditions
-    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (a+b x+c x^2)^p (d+e x+f x^2)^q:25" }
+  { printedFor rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansion .firstBinomial with
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (a+b x+c x^2)^p (d+e x+f x^2)^q:25"
+    conditions := writtenTests .firstBinomial }
 
 /-- Split the original denominator without evaluating the pair's resultant. -/
 def rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansionSplitDenominator : CalculusRule :=
-  { splitDenominator .firstBinomial with
-    conditions := (splitDenominator .firstBinomial).conditions
-    result := (splitDenominator .firstBinomial).result
-    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (a+b x+c x^2)^p (d+e x+f x^2)^q:25" }
+  splitFor rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansion .firstBinomial
 
-/-- For denominator `1+x²` and radicand `2+i*x+x²`, the resultant is zero
-while the source is regular near `x = 0`. -/
+/-- At the regular source point, the two quadratics share a root and the printed result divides by the zero square root of their resultant. -/
 theorem rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansionAsPrinted_not_holds_complex :
     ¬ rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansionAsPrinted.HoldsForAllExponents .complex := written_not_holds .firstBinomial
 
-noncomputable def rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansionSplitDenominator.heads : List HeadSemantics :=
-  rubi01_02_01_04Rule029OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansion.heads
+noncomputable def rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansionSplitDenominator.heads : List HeadSemantics := []
 
 theorem rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansionSplitDenominator_holds_complex :
     rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansionSplitDenominator.HoldsForAllExponentsWithHeads rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansionSplitDenominator.heads .complex :=
-  rubi01_02_01_04Rule029OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansion_holds_complex
+  OSR.Rubi.rubi01_02_01_04Rule029OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansion_holds_complex
 
 theorem rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansionAsPrinted_covered_by_variants_complex :
     rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansionAsPrinted.CoveredByVariants []
@@ -185,19 +169,15 @@ theorem rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticE
 
 /-- The historical range with the printed resultant divisor. -/
 def rubi01_02_01_04Rule032OneOverProductOfQuadraticAndSqrtQuadraticBinomialExpansionAsPrinted : CalculusRule :=
-  { asPrinted .secondBinomial with
-    conditions := (asPrinted .secondBinomial).conditions
-    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (a+b x+c x^2)^p (d+e x+f x^2)^q:26" }
+  { printedFor rubi01_02_01_04Rule032OneOverProductOfQuadraticAndSqrtQuadraticBinomialExpansion .secondBinomial with
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (a+b x+c x^2)^p (d+e x+f x^2)^q:26"
+    conditions := writtenTests .secondBinomial }
 
 /-- Split the original denominator without evaluating the pair's resultant. -/
 def rubi01_02_01_04Rule032OneOverProductOfQuadraticAndSqrtQuadraticBinomialExpansionSplitDenominator : CalculusRule :=
-  { splitDenominator .secondBinomial with
-    conditions := (splitDenominator .secondBinomial).conditions
-    result := (splitDenominator .secondBinomial).result
-    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (a+b x+c x^2)^p (d+e x+f x^2)^q:26" }
+  splitFor rubi01_02_01_04Rule032OneOverProductOfQuadraticAndSqrtQuadraticBinomialExpansion .secondBinomial
 
-/-- For denominator `2+i*x+x²` and radicand `1+x²`, the resultant is zero
-while the source is regular near `x = 0`. -/
+/-- At the regular source point, the two quadratics share a root and the printed result divides by the zero square root of their resultant. -/
 theorem rubi01_02_01_04Rule032OneOverProductOfQuadraticAndSqrtQuadraticBinomialExpansionAsPrinted_not_holds_complex :
     ¬ rubi01_02_01_04Rule032OneOverProductOfQuadraticAndSqrtQuadraticBinomialExpansionAsPrinted.HoldsForAllExponents .complex := written_not_holds .secondBinomial
 
@@ -206,10 +186,7 @@ theorem rubi01_02_01_04Rule032OneOverProductOfQuadraticAndSqrtQuadraticBinomialE
 
 /-- Normalize the nonconstant affine denominator to the new coordinate. -/
 def rubi01_02_01_04Rule032OneOverProductOfQuadraticAndSqrtQuadraticBinomialExpansionAffineDenominatorCoordinate : CalculusRule :=
-  { affineDenominator true with
-    conditions := (affineDenominator true).conditions
-    result := (affineDenominator true).result
-    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (a+b x+c x^2)^p (d+e x+f x^2)^q:26" }
+  affineFor rubi01_02_01_04Rule032OneOverProductOfQuadraticAndSqrtQuadraticBinomialExpansion true
 
 theorem rubi01_02_01_04Rule032OneOverProductOfQuadraticAndSqrtQuadraticBinomialExpansionAffineDenominatorCoordinate_holds_complex :
     rubi01_02_01_04Rule032OneOverProductOfQuadraticAndSqrtQuadraticBinomialExpansionAffineDenominatorCoordinate.HoldsForAllExponents .complex := affine_holds_complex true
