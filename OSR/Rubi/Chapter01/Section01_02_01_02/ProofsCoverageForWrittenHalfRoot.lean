@@ -21,6 +21,8 @@ def rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionAsWritten : Calculu
     id := "integration.rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionAsWritten"
     conditions := [.eq (.pow (.var "m") (.int 2)) (.app2 .div (.int 1) (.int 4))] }
 
+def rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionAsWritten.heads : List HeadSemantics := []
+
 local notation "written" => rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionAsWritten
 
 private theorem square_quarter_ne_integer {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
@@ -90,7 +92,7 @@ theorem rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionAsWritten_cover
 
 /-- The unchanged substitution holds under the literal half-order selector. -/
 theorem rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionAsWritten_holds_real :
-    CalculusRule.HoldsForAllExponentsWithHeads [] written .real := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionAsWritten.heads written .real := by
   have h := rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitution_holds_real
   refine ⟨h.1, fun E hE env hc => h.2 E hE env ?_⟩
   intro c hmem
@@ -105,7 +107,7 @@ theorem rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionAsWritten_holds
 
 /-- The same written substitution holds over ℂ on its source chart. -/
 theorem rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionAsWritten_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads [] written .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionAsWritten.heads written .complex := by
   have h := rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitution_holds_complex
   refine ⟨h.1, fun E hE => ⟨?_, ?_, ?_⟩⟩
   · simp [rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionAsWritten, rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitution]

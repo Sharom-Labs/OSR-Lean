@@ -1,10 +1,9 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_03_06.ProofsLocallyConstantFactor
+public import OSR.Heads.Polynomial
 public import OSR.Rubi.Chapter01.Section01_02_03_06.ProofsPositiveSquareRootScaleFactors
 public import OSR.Toolkit.VariantCoverage
-public import OSR.Heads.Polynomial
-import OSR.Toolkit.BranchCuts
+import OSR.Rubi.Chapter01.Section01_02_03_06.ProofsLocallyConstantFactor
 
 @[expose] public section
 
@@ -49,7 +48,7 @@ private noncomputable def witnessHeads : HeadInterpretation ℝ :=
     fn := fun _ _ => 1
     fnDefined := fun _ _ => True }
 
-private theorem witnessHeads_admits : witnessHeads.Admits HeadSemantics.real [Heads.isPolynomial] := by
+private theorem witness_heads_admits : witnessHeads.Admits HeadSemantics.real [Heads.isPolynomial] := by
   simp [witnessHeads, HeadInterpretation.Admits, HeadInterpretation.GivesMeaning, Heads.isPolynomial,
     HeadInterpretation.ofList, lookupMeaning, Heads.isPolynomialMeaning]
 
@@ -63,7 +62,7 @@ local macro "readScales" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" loc:Lean.Pars
     rubi01_02_03_06Rule019XPowerTimesPolynomialTimesTrinomialPowerRewriting,
     rubi01_02_03_06Rule020XPowerTimesPolynomialTimesTrinomialPowerRewriting] $loc)
 
-private theorem scalePositive {E : HeadInterpretation ℝ} {env : String → ℝ} {t : ℝ}
+private theorem scale_positive {E : HeadInterpretation ℝ} {env : String → ℝ} {t : ℝ}
     (hn : ∀ k : ℤ, env "n" ≠ k) (hm : ∀ k : ℤ, env "m" ≠ k)
     (hd : (CoverageReading.real E).defined plus (Function.update env "x" t) (plus).body) : 0 < env "d" := by
   readScales [hm, hn] at hd
@@ -71,23 +70,57 @@ private theorem scalePositive {E : HeadInterpretation ℝ} {env : String → ℝ
   have hdt : 0 < env "d" * t := by tauto
   exact pos_of_mul_pos_left hdt hp.le
 
-private theorem shiftedOrderPlusNonintegral {m : ℝ} (h : ∃ n : ℤ, m + 1 / 2 = n) : ∀ k : ℤ, m ≠ k := by
+private theorem shifted_order_plus_nonintegral {m : ℝ} (h : ∃ n : ℤ, m + 1 / 2 = n) : ∀ k : ℤ, m ≠ k := by
   rintro k rfl
   obtain ⟨n, hn⟩ := h
   have hh : (1 / 2 : ℝ) = (↑(n - k) : ℝ) := by push_cast; linarith
   exact one_half_ne_int _ hh
 
-private theorem shiftedOrderMinusNonintegral {m : ℝ} (h : ∃ n : ℤ, m - 1 / 2 = n) : ∀ k : ℤ, m ≠ k := by
+private theorem shifted_order_minus_nonintegral {m : ℝ} (h : ∃ n : ℤ, m - 1 / 2 = n) : ∀ k : ℤ, m ≠ k := by
   rintro k rfl
   obtain ⟨n, hn⟩ := h
   have hh : (1 / 2 : ℝ) = (↑(k - n) : ℝ) := by push_cast; linarith
   exact one_half_ne_int _ hh
 
+private theorem plus_scale_applies (E : HeadInterpretation ℝ) (env : String → ℝ) (t : ℝ)
+    (h : (CoverageReading.real E).SourceAt plusWritten env t) :
+    (CoverageReading.real E).AppliesAt plus env t := by
+  have he := h.1 _ List.mem_cons_self
+  have hn : ∀ k : ℤ, env "n" ≠ k := by
+    have z := h.1 _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self)))))
+    readScales [one_div] at z
+    exact z
+  have hm := h.1 _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self))))))
+  have hhalf : ∃ k : ℤ, env "m" + 1 / 2 = k := by
+    readScales [one_div] at hm
+    simpa [one_div] using hm
+  have hp := scale_positive hn (shifted_order_plus_nonintegral hhalf) (h.2.self_of_nhds)
+  readScales [one_div] at he hm
+  refine ⟨?_, h.2⟩
+  readScales [he, hm, hp, hp.ne'] at ⊢
+
+private theorem minus_scale_applies (E : HeadInterpretation ℝ) (env : String → ℝ) (t : ℝ)
+    (h : (CoverageReading.real E).SourceAt minusWritten env t) :
+    (CoverageReading.real E).AppliesAt minus env t := by
+  have he := h.1 _ List.mem_cons_self
+  have hn : ∀ k : ℤ, env "n" ≠ k := by
+    have z := h.1 _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self)))))
+    readScales [one_div] at z
+    exact z
+  have hm := h.1 _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self))))))
+  have hhalf : ∃ k : ℤ, env "m" - 1 / 2 = k := by
+    readScales [one_div] at hm
+    simpa [sub_eq_add_neg, one_div] using hm
+  have hp := scale_positive hn (shifted_order_minus_nonintegral hhalf) (h.2.self_of_nhds)
+  readScales [one_div] at he hm
+  refine ⟨?_, h.2⟩
+  readScales [he, hm, hp, hp.ne'] at ⊢
+
 /-- A fractional monomial order and a half-integral weight make the written real scale positive. -/
 theorem rubi01_02_03_06Rule019XPowerTimesPolynomialTimesTrinomialPowerRewritingAsWritten_covered_by_variants_real :
     CalculusRule.CoveredByVariants plusWritten rubi01_02_03_06Rule019XPowerTimesPolynomialTimesTrinomialPowerRewritingAsWritten.heads [plus, plusScale] .real := by
   let env : String → ℝ := fun s => if s = "n" ∨ s = "m" then 1 / 2 else if s = "c" then 0 else 1
-  refine ⟨by simp, ?_, ⟨witnessHeads, env, 1, witnessHeads_admits, ?_, ?_⟩, ?_⟩
+  refine ⟨by simp, ?_, ⟨witnessHeads, env, 1, witness_heads_admits, ?_, ?_⟩, ?_⟩
   · simp only [List.mem_cons, List.not_mem_nil, or_false]
     rintro r (rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
   · readScales [env, witnessHeads, HeadInterpretation.ofList, lookupMeaning, Heads.isPolynomial,
@@ -99,27 +132,14 @@ theorem rubi01_02_03_06Rule019XPowerTimesPolynomialTimesTrinomialPowerRewritingA
     filter_upwards [hp] with v hv
     readScales [env, hv, witnessHeads] at ⊢
     exact Or.inl (by positivity)
-  · intro E _ env t h
-    have he := h.1 _ List.mem_cons_self
-    have hn : ∀ k : ℤ, env "n" ≠ k := by
-      have z := h.1 _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self)))))
-      readScales [one_div] at z
-      exact z
-    have hm := h.1 _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self))))))
-    have hhalf : ∃ k : ℤ, env "m" + 1 / 2 = k := by
-      readScales [one_div] at hm
-      simpa [one_div] using hm
-    have hp := scalePositive hn (shiftedOrderPlusNonintegral hhalf) (h.2.self_of_nhds)
-    refine ⟨plus, by simp, ?_, h.2⟩
-    readScales [one_div] at he hm
-    readScales [he, hm, hp, hp.ne'] at ⊢
+  · exact fun E _ env t h => ⟨plus, by simp, plus_scale_applies E env t h⟩
 
 /-- The negative half shift gives the same scale conclusion. -/
 theorem rubi01_02_03_06Rule020XPowerTimesPolynomialTimesTrinomialPowerRewritingAsWritten_covered_by_variants_real :
     CalculusRule.CoveredByVariants minusWritten rubi01_02_03_06Rule020XPowerTimesPolynomialTimesTrinomialPowerRewritingAsWritten.heads [minus, minusScale] .real := by
   let env : String → ℝ := fun s => if s = "m" then -1 / 2 else if s = "n" then 1 / 2
     else if s = "c" then 0 else 1
-  refine ⟨by simp, ?_, ⟨witnessHeads, env, 1, witnessHeads_admits, ?_, ?_⟩, ?_⟩
+  refine ⟨by simp, ?_, ⟨witnessHeads, env, 1, witness_heads_admits, ?_, ?_⟩, ?_⟩
   · simp only [List.mem_cons, List.not_mem_nil, or_false]
     rintro r (rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
   · readScales [env, witnessHeads, HeadInterpretation.ofList, lookupMeaning, Heads.isPolynomial,
@@ -131,19 +151,22 @@ theorem rubi01_02_03_06Rule020XPowerTimesPolynomialTimesTrinomialPowerRewritingA
     filter_upwards [hp] with v hv
     readScales [env, hv, witnessHeads] at ⊢
     exact Or.inl (by positivity)
-  · intro E _ env t h
-    have he := h.1 _ List.mem_cons_self
-    have hn : ∀ k : ℤ, env "n" ≠ k := by
-      have z := h.1 _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self)))))
-      readScales [one_div] at z
-      exact z
-    have hm := h.1 _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self))))))
-    have hhalf : ∃ k : ℤ, env "m" - 1 / 2 = k := by
-      readScales [one_div] at hm
-      simpa [sub_eq_add_neg, one_div] using hm
-    have hp := scalePositive hn (shiftedOrderMinusNonintegral hhalf) (h.2.self_of_nhds)
-    refine ⟨minus, by simp, ?_, h.2⟩
-    readScales [one_div] at he hm
-    readScales [he, hm, hp, hp.ne'] at ⊢
+  · exact fun E _ env t h => ⟨minus, by simp, minus_scale_applies E env t h⟩
+
+/-- The literal fractional-order selectors give the unchanged rewrite, without any independent sign condition. -/
+theorem rubi01_02_03_06Rule019XPowerTimesPolynomialTimesTrinomialPowerRewritingAsWritten_holds_real :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_06Rule019XPowerTimesPolynomialTimesTrinomialPowerRewritingAsWritten.heads plusWritten .real := by
+  have h := rubi01_02_03_06Rule019XPowerTimesPolynomialTimesTrinomialPowerRewriting_holds_real
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_06Rule019XPowerTimesPolynomialTimesTrinomialPowerRewritingAsWritten.heads, Heads.isPolynomial], fun E _ env hc t ht => ?_⟩
+  have hE : E.Admits HeadSemantics.real rubi01_02_03_06Rule019XPowerTimesPolynomialTimesTrinomialPowerRewriting.heads := by simp [HeadInterpretation.Admits, rubi01_02_03_06Rule019XPowerTimesPolynomialTimesTrinomialPowerRewriting.heads]
+  exact (h.2 E hE env (plus_scale_applies E env t ⟨hc, ht⟩).1) t ht
+
+/-- The literal fractional-order selectors give the unchanged rewrite, without any independent sign condition. -/
+theorem rubi01_02_03_06Rule020XPowerTimesPolynomialTimesTrinomialPowerRewritingAsWritten_holds_real :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_06Rule020XPowerTimesPolynomialTimesTrinomialPowerRewritingAsWritten.heads minusWritten .real := by
+  have h := rubi01_02_03_06Rule020XPowerTimesPolynomialTimesTrinomialPowerRewriting_holds_real
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_06Rule020XPowerTimesPolynomialTimesTrinomialPowerRewritingAsWritten.heads, Heads.isPolynomial], fun E _ env hc t ht => ?_⟩
+  have hE : E.Admits HeadSemantics.real rubi01_02_03_06Rule020XPowerTimesPolynomialTimesTrinomialPowerRewriting.heads := by simp [HeadInterpretation.Admits, rubi01_02_03_06Rule020XPowerTimesPolynomialTimesTrinomialPowerRewriting.heads]
+  exact (h.2 E hE env (minus_scale_applies E env t ⟨hc, ht⟩).1) t ht
 
 end OSR.Rubi

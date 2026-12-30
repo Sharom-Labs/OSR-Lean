@@ -85,7 +85,7 @@ theorem rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarticBinomialExpansionA
 
 /-- The written signs suffice for the unchanged real expansion. -/
 theorem rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarticBinomialExpansionAsWritten_holds_real :
-    CalculusRule.HoldsForAllExponentsWithHeads [] written .real := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarticBinomialExpansionAsWritten.heads written .real := by
   have h := rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarticBinomialExpansionWithDefinedAdditiveRoot_holds_real
   refine ⟨h.1, fun E hE env hc => h.2 E hE env ?_⟩
   intro c hmem
@@ -101,7 +101,7 @@ theorem rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarticBinomialExpansionA
 
 /-- The written signs suffice also when constant radicals have complex principal values. -/
 theorem rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarticBinomialExpansionAsWritten_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads [] written .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarticBinomialExpansionAsWritten.heads written .complex := by
   have h := rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarticBinomialExpansionWithDefinedAdditiveRoot_holds_complex
   refine ⟨h.1, fun E hE => ⟨?_, ?_, ?_⟩⟩
   · simp [rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarticBinomialExpansionAsWritten, rubi01_02_02_03Rule040QuadraticBinomialOverSqrtQuarticBinomialExpansion]
