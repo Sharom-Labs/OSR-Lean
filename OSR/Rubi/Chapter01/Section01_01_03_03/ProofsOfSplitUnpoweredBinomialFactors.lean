@@ -31,7 +31,7 @@ def splitUnpoweredLastFactor (r : CalculusRule) (F : Expr) : CalculusRule :=
     result := .app2 .add (.app2 .mul (.var "c") (.var "I1")) (.app2 .mul (.var "d") (.var "I2"))
     integrals := [("I1", F), ("I2", .app2 .mul F unpoweredFactorCoordinatePower)] }
 
-private theorem splitLastFactor_holds {𝕜 : Type} [RCLike 𝕜]
+private theorem split_last_factor_holds {𝕜 : Type} [RCLike 𝕜]
     {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
     (r : CalculusRule) (F : Expr)
     (hF : r.body = .app2 .mul F
@@ -54,13 +54,13 @@ def rubi01_01_03_03Rule015BinomialPowerTimesBinomialReductionSplitUnpoweredFacto
 /-- The split preserves each real powered binomial on its source domain. -/
 theorem rubi01_01_03_03Rule015BinomialPowerTimesBinomialReductionSplitUnpoweredFactor_holds_real :
     rubi01_01_03_03Rule015BinomialPowerTimesBinomialReductionSplitUnpoweredFactor.HoldsForAllExponents .real :=
-  splitLastFactor_holds InterpretationLaws.real rubi01_01_03_03Rule015BinomialPowerTimesBinomialReduction _ rfl
+  split_last_factor_holds InterpretationLaws.real rubi01_01_03_03Rule015BinomialPowerTimesBinomialReduction _ rfl
 
 /-- The split preserves each principal powered binomial on its source domain. -/
 theorem rubi01_01_03_03Rule015BinomialPowerTimesBinomialReductionSplitUnpoweredFactor_holds_complex :
     rubi01_01_03_03Rule015BinomialPowerTimesBinomialReductionSplitUnpoweredFactor.HoldsForAllExponents .complex :=
   .of_off_all_cuts (by decide)
-    (splitLastFactor_holds InterpretationLaws.complex rubi01_01_03_03Rule015BinomialPowerTimesBinomialReduction _ rfl)
+    (split_last_factor_holds InterpretationLaws.complex rubi01_01_03_03Rule015BinomialPowerTimesBinomialReduction _ rfl)
 
 /-- Split the unpowered factor into its constant and monomial terms. -/
 def rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReductionSplitUnpoweredFactor : CalculusRule :=
@@ -70,13 +70,13 @@ def rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReductionSplitUnpoweredF
 /-- The split preserves each real powered binomial on its source domain. -/
 theorem rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReductionSplitUnpoweredFactor_holds_real :
     rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReductionSplitUnpoweredFactor.HoldsForAllExponents .real :=
-  splitLastFactor_holds InterpretationLaws.real rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReduction _ rfl
+  split_last_factor_holds InterpretationLaws.real rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReduction _ rfl
 
 /-- The split preserves each principal powered binomial on its source domain. -/
 theorem rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReductionSplitUnpoweredFactor_holds_complex :
     rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReductionSplitUnpoweredFactor.HoldsForAllExponents .complex :=
   .of_off_all_cuts (by decide)
-    (splitLastFactor_holds InterpretationLaws.complex rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReduction _ rfl)
+    (split_last_factor_holds InterpretationLaws.complex rubi01_01_03_03Rule016TwoBinomialPowersTimesBinomialReduction _ rfl)
 
 open Filter Topology OSR.FractionalPower.RealCounterexample
 
