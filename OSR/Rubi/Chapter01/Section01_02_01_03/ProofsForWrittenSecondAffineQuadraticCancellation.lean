@@ -1,7 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules001To024WithPowersOfLinearAndQuadratic
-public import OSR.Toolkit.SecondAffineQuadraticCancellation
+public import OSR.Toolkit.SecondAffineCancellation
 public import OSR.Toolkit.VariantCoverage
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
@@ -21,7 +21,7 @@ cover those parameters without changing the source.
 namespace OSR.Rubi
 
 open OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
-open OSR.FractionalPower.RealCounterexample OSR.Toolkit.SecondAffineQuadraticCancellation
+open OSR.FractionalPower.RealCounterexample OSR.Toolkit.SecondAffineCancellation
 
 private noncomputable def sample {K : Type} [Field K] (s : String) : K :=
   if s = "a" ∨ s = "e" ∨ s = "f" then 0 else if s = "m" then 1/2 else if s = "n" then -3/2 else 1

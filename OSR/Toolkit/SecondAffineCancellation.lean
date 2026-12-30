@@ -12,7 +12,7 @@ quotient has no zeros where the source denominator has a value. If the
 second factor is stationary, pull out its unchanged principal power.
 -/
 
-namespace OSR.Toolkit.SecondAffineQuadraticCancellation
+namespace OSR.Toolkit.SecondAffineCancellation
 
 open OSR.Calculus OSR.FractionalPower
 
@@ -116,4 +116,4 @@ theorem stationary (L : InterpretationLaws I P) (full : Bool) :
       mul, add, affineBase, f, g, n, x, v, Function.update, hg]
     ring
 
-end OSR.Toolkit.SecondAffineQuadraticCancellation
+end OSR.Toolkit.SecondAffineCancellation
