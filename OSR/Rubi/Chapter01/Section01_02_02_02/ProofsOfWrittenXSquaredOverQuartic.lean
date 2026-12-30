@@ -28,13 +28,13 @@ abbrev tests := [Condition.gt (.int 0) disc, Condition.gt ac (.int 0)]
 /-- Only the reciprocal of `c`, not the principal square-root operator,
 needs definedness from the parameter tests. -/
 theorem root_test_of_nonzero (E : HeadInterpretation ℂ) (env : String → ℂ)
-    (hc : env "c" ≠ 0) : principalCondition E env rootTest :=
+    (hc : env "c" ≠ 0) : PrincipalCondition E env rootTest :=
   constant_square_root_hasValue E ⟨trivial, parameter_inverse_hasValue E env hc⟩
 
 /-- The written positive product is stronger than the nonzero scale needed
 by the printed residuals. -/
 theorem scale_nonzero_of_written (E : HeadInterpretation ℂ) (env : String → ℂ)
-    (hc : ∀ s ∈ tests, principalCondition E env s) : env "c" ≠ 0 := by
+    (hc : ∀ s ∈ tests, PrincipalCondition E env s) : env "c" ≠ 0 := by
   have hp := (hc (.gt ac (.int 0)) (by simp [tests])).2.2.2.2
   have hp' : 0 < (env "a"*env "c").re := by
     simpa [ac, a, c, evalWithPowers, principalI, FieldInterpretation.withHeadInterpretation,

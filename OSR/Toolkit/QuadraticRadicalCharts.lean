@@ -117,8 +117,8 @@ theorem substitution_on_domain_of_local {𝕜 : Type} [NontriviallyNormedField �
     rw [← hFt] at this
     exact this.congr_of_eventuallyEq (.of_forall fun v => (hG Φ v).2)
 
-abbrev J (E : HeadInterpretation ℂ) := FieldInterpretation.complex.withHeadInterpretation E
-abbrev P (E : HeadInterpretation ℂ) := PowerExtension.complexWithHeads E
+abbrev complexInterpretation (E : HeadInterpretation ℂ) := FieldInterpretation.complex.withHeadInterpretation E
+abbrev complexPowers (E : HeadInterpretation ℂ) := PowerExtension.complexWithHeads E
 abbrev C (E : HeadInterpretation ℂ) := (CoverageReading.complex E).condition
 abbrev root₂ (r : Expr) := Expr.app2 BinaryOperation.root r (z 2)
 
@@ -126,7 +126,7 @@ theorem sqrt_nonzero_of_base {u : ℂ} (h : u ≠ 0) : ComplexFunctions.sqrt u �
   mt (complex_sqrt_eq_zero _).1 h
 
 theorem disc_read (E : HeadInterpretation ℂ) (env : String → ℂ) :
-    evalWithPowers (J E) (P E) env disc = env "b"^2 - 4*env "a"*env "c" := by
+    evalWithPowers (complexInterpretation E) (complexPowers E) env disc = env "b"^2 - 4*env "a"*env "c" := by
   simp [disc, squareExpr, powE, b, a, c, v, z, mul, add, evalWithPowers, PowerExtension.complexWithHeads,
     Complex.cpow_ofNat, eval_int_two_pow, FieldInterpretation.withHeadInterpretation,
     FieldInterpretation.complex, sub_eq_add_neg, neg_mul]
@@ -140,7 +140,7 @@ theorem sqrt_disc_test (E : HeadInterpretation ℂ) (env : String → ℂ)
       intValue?_eq_some_iff, Expr.closed, PowerExtension.complexWithHeads, Complex.cpow_natCast]
   · have h := sqrt_nonzero_of_base hΔ
     rw [← disc_read E env] at h
-    simpa [J, P, root₂, z, evalWithPowers, FieldInterpretation.withHeadInterpretation,
+    simpa [complexInterpretation, complexPowers, root₂, z, evalWithPowers, FieldInterpretation.withHeadInterpretation,
       FieldInterpretation.complex] using h
 
 end OSR.Toolkit.QuadraticRadicalCharts

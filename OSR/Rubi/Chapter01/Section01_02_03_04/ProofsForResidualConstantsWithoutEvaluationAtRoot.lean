@@ -41,21 +41,21 @@ abbrev b := v "b"
 abbrev c := v "c"
 abbrev d := v "d"
 abbrev e := v "e"
-abbrev X := powE x n
-abbrev X₂ := powE x n2
-abbrev Xm := powE x m
-abbrev U := add d (mul e X)
-abbrev Uq := powE U q
-abbrev Uq1 := powE U (add q (z 1))
-abbrev Q (full : Bool) := add (if full then add a (mul b X) else a) (mul c X₂)
-abbrev Qp (full : Bool) := powE (Q full) p
-abbrev source (full : Bool) := mul (mul Xm Uq) (Qp full)
-abbrev DQ (full : Bool) := add (if full then mul (mul b n) X else z 0) (mul (mul c n2) X₂)
+abbrev nPower := powE x n
+abbrev doubleNPower := powE x n2
+abbrev monomialPower := powE x m
+abbrev binomial := add d (mul e nPower)
+abbrev binomialPower := powE binomial q
+abbrev binomialNextPower := powE binomial (add q (z 1))
+abbrev quadratic (full : Bool) := add (if full then add a (mul b nPower) else a) (mul c doubleNPower)
+abbrev quadraticPower (full : Bool) := powE (quadratic full) p
+abbrev source (full : Bool) := mul (mul monomialPower binomialPower) (quadraticPower full)
+abbrev scaledQuadraticDerivative (full : Bool) := add (if full then mul (mul b n) nPower else z 0) (mul (mul c n2) doubleNPower)
 abbrev den := mul (mul e n) (add q (z 1))
 abbrev coeff := divE (z 1) den
-abbrev boundary (full : Bool) := mul coeff (mul (mul x (divE (mul Xm (Qp full)) X)) Uq1)
-abbrev residual (full : Bool) := mul (mul (divE (mul Xm (Qp full)) X) Uq1)
-  (add (sub (add m (z 1)) n) (divE (mul p (DQ full)) (Q full)))
+abbrev boundary (full : Bool) := mul coeff (mul (mul x (divE (mul monomialPower (quadraticPower full)) nPower)) binomialNextPower)
+abbrev residual (full : Bool) := mul (mul (divE (mul monomialPower (quadraticPower full)) nPower) binomialNextPower)
+  (add (sub (add m (z 1)) n) (divE (mul p (scaledQuadraticDerivative full)) (quadratic full)))
 
 abbrev movingTests : List Condition := [.ne den (z 0)]
 abbrev stationaryTests : List Condition := [.eq e (z 0)]
@@ -77,7 +77,7 @@ def atStationary (r : CalculusRule) (full : Bool) : CalculusRule := { r with
   id := r.id ++ "AtStationaryBinomialAsListed"
   conditions := stationaryTests
   result := mul (powE d q) (v "I1")
-  integrals := [("I1", mul Xm (Qp full))]
+  integrals := [("I1", mul monomialPower (quadraticPower full))]
   offCutReal := []
   offCutComplex := []
   excluded := [] }
@@ -94,40 +94,40 @@ theorem boundary_derivative (laws : InterpretationLaws I P)
     (hn : P.powDefined t n) (hn2 : P.powDefined t n2)
     (hU : P.powDefined (d + e*P.pow t n) q)
     (hQ : P.powDefined (a+b*P.pow t n+c*P.pow t n2) p) :
-    let X := fun u => P.pow u n
-    let U := fun u => d+e*X u
-    let Q := fun u => a+b*X u+c*P.pow u n2
-    let A := fun u => P.pow u m * P.pow (Q u) p / X u
-    let R := A t * P.pow (U t) (q+1) * (m+1-n+p*(b*n*X t+c*n2*P.pow t n2)/Q t)
+    let nPower := fun u => P.pow u n
+    let binomial := fun u => d+e*nPower u
+    let quadratic := fun u => a+b*nPower u+c*P.pow u n2
+    let A := fun u => P.pow u m * P.pow (quadratic u) p / nPower u
+    let R := A t * P.pow (binomial t) (q+1) * (m+1-n+p*(b*n*nPower t+c*n2*P.pow t n2)/quadratic t)
     let C := 1/(e*n*(q+1))
-    HasDerivAt (fun u => C * (u*A u*P.pow (U u) (q+1)))
-      (P.pow t m * P.pow (U t) q * P.pow (Q t) p + C*R) t := by
+    HasDerivAt (fun u => C * (u*A u*P.pow (binomial u) (q+1)))
+      (P.pow t m * P.pow (binomial t) q * P.pow (quadratic t) p + C*R) t := by
   dsimp only
   let D := laws.pow
-  let X := fun u => P.pow u n
-  let U := fun u => d+e*X u
-  let Q := fun u => a+b*X u+c*P.pow u n2
-  let A := fun u => P.pow u m * P.pow (Q u) p / X u
+  let nPower := fun u => P.pow u n
+  let binomial := fun u => d+e*nPower u
+  let quadratic := fun u => a+b*nPower u+c*P.pow u n2
+  let A := fun u => P.pow u m * P.pow (quadratic u) p / nPower u
   have ht := D.ne_zero _ _ hm
   have hx := D.ne_zero _ _ hU
-  have hn0 : X t ≠ 0 := laws.pow_ne hn
+  have hn0 : nPower t ≠ 0 := laws.pow_ne hn
   have hQ0 := D.ne_zero _ _ hQ
   have dX := D.hasDerivAt_pow_div hn
   have dY := D.hasDerivAt_pow_div hn2
   have dU := (dX.const_mul e).const_add d
   have dQ := ((dX.const_mul b).const_add a).fun_add (dY.const_mul c)
   have dM := D.hasDerivAt_pow_div hm
-  have dV := D.hasDerivAt_comp_div (f := Q) hQ dQ
+  have dV := D.hasDerivAt_comp_div (f := quadratic) hQ dQ
   have h1 := D.defined_add_one hU
-  have d1 := D.hasDerivAt_comp_div (f := U) h1 dU
-  have shift : P.pow (U t) (q+1) = P.pow (U t) q * U t := by
+  have d1 := D.hasDerivAt_comp_div (f := binomial) h1 dU
+  have shift : P.pow (binomial t) (q+1) = P.pow (binomial t) q * binomial t := by
     simpa using D.pow_eq_pow_mul_zpow (q := q+1) 1 hx (by simp)
   have dA := (dM.fun_mul dV).fun_div dX hn0
   have d := (((hasDerivAt_id' t).fun_mul dA).fun_mul d1).const_mul (1/(e*n*(q+1)))
   refine d.congr_deriv ?_
   rw [shift]
-  dsimp [X] at hn0
-  dsimp only [X, U, Q, A]
+  dsimp [nPower] at hn0
+  dsimp only [nPower, binomial, quadratic, A]
   have he0 : e ≠ 0 := (mul_ne_zero_iff.mp (mul_ne_zero_iff.mp hden).1).1
   have hn1 : n ≠ 0 := (mul_ne_zero_iff.mp (mul_ne_zero_iff.mp hden).1).2
   have hq1 : q + 1 ≠ 0 := (mul_ne_zero_iff.mp hden).2
@@ -153,7 +153,7 @@ theorem moving_holds (laws : InterpretationLaws I P) (full : Bool) :
   have hx : P.powDefined t (env "m") ∧ P.powDefined t (env "n") ∧
       P.powDefined t (env "n2") ∧ P.powDefined (UT t) (env "q") ∧ P.powDefined (QT t) (env "p") := by
     cases full <;>
-      simp [source, Xm, Uq, Qp, Q, U, X, X₂, XT, YT, UT, QT, B, TermIsDefined, Expr.closed,
+      simp [source, monomialPower, binomialPower, quadraticPower, quadratic, binomial, nPower, doubleNPower, XT, YT, UT, QT, B, TermIsDefined, Expr.closed,
         exprValue, x, m, n, n2, q, p, a, b, c, d, e, v, z, add, mul, powE] at hF ⊢ <;> tauto
   obtain ⟨hm, hn, hn2, hU, hQ⟩ := hx
   have hplus := laws.pow.defined_add_one hU
@@ -162,18 +162,18 @@ theorem moving_holds (laws : InterpretationLaws I P) (full : Bool) :
   have hder := boundary_derivative laws hT hm hn hn2 hU hQ
   refine ⟨P.pow t (env "m")*P.pow (UT t) (env "q")*P.pow (QT t) (env "p") + CT*RT, ?_, ?_, ?_, ?_⟩
   · cases full <;>
-      simpa [boundary, coeff, den, Xm, Uq1, Qp, Q, U, X, X₂, XT, YT, UT, QT, AT, CT, T, RT, B,
+      simpa [boundary, coeff, den, monomialPower, binomialNextPower, quadraticPower, quadratic, binomial, nPower, doubleNPower, XT, YT, UT, QT, AT, CT, T, RT, B,
         x, m, n, n2, q, p, a, b, c, d, e, v, z, mul, add, divE, powE, exprValue, evalWithPowers]
         using hder
   · exact laws.hasDerivAt_zero_of_isConstantCoefficient (by decide) _ _
   · cases full <;>
-      simp [boundary, coeff, den, Xm, Uq1, Qp, Q, U, X, X₂, XT, YT, UT, QT, AT, CT, T, RT, B,
-        residual, DQ, x, m, n, n2, q, p, a, b, c, d, e, v, z, mul, add, sub, divE, neg, powE,
+      simp [boundary, coeff, den, monomialPower, binomialNextPower, quadraticPower, quadratic, binomial, nPower, doubleNPower, XT, YT, UT, QT, AT, CT, T, RT, B,
+        residual, scaledQuadraticDerivative, x, m, n, n2, q, p, a, b, c, d, e, v, z, mul, add, sub, divE, neg, powE,
         TermIsDefined, DefinedWithPowers, Expr.closed, exprValue, evalWithPowers] at hm hn hn2 hQ hplus hn0 hQ0 hT ⊢ <;> tauto
   · have eq : P.pow t (env "m")*P.pow (UT t) (env "q")*P.pow (QT t) (env "p") + CT*RT + (-CT)*RT =
         P.pow t (env "m")*P.pow (UT t) (env "q")*P.pow (QT t) (env "p") := by ring
     cases full <;>
-      simpa [source, residual, DQ, coeff, den, Xm, Uq, Uq1, Qp, Q, U, X, X₂, XT, YT, UT, QT, AT,
+      simpa [source, residual, scaledQuadraticDerivative, coeff, den, monomialPower, binomialPower, binomialNextPower, quadraticPower, quadratic, binomial, nPower, doubleNPower, XT, YT, UT, QT, AT,
         CT, T, RT, B, x, m, n, n2, q, p, a, b, c, d, e, v, z, mul, add, sub, divE, neg, powE,
         exprValue, evalWithPowers] using eq
 
@@ -181,12 +181,12 @@ theorem moving_holds (laws : InterpretationLaws I P) (full : Bool) :
     definedness of the constant power is inherited from the source. -/
 theorem stationary_holds (laws : InterpretationLaws I P) (full : Bool) :
     ReductionHoldsForAllExponents I P "x" stationaryTests (source full)
-      (mul (powE d q) (v "I1")) [("I1", mul Xm (Qp full))] := by
+      (mul (powE d q) (v "I1")) [("I1", mul monomialPower (quadraticPower full))] := by
   refine laws.reductionHolds_of_linear_combination (by cases full <;> decide) fun env hc t hF => ?_
   have hz : env "e" = 0 := by
     simpa [e, z, v, exprValue, evalWithPowers] using hc.1.2.2
   simp [source, AllIntegrandsDefined, assignmentWithIntegrals, TermIsDefined, Expr.closed, exprValue,
-    Xm, Uq, U, X, d, e, x, m, n, q, v, z, add, mul, powE, hz] at hF ⊢
+    monomialPower, binomialPower, binomial, nPower, d, e, x, m, n, q, v, z, add, mul, powE, hz] at hF ⊢
   exact ⟨by tauto, by tauto, by ring⟩
 
 end

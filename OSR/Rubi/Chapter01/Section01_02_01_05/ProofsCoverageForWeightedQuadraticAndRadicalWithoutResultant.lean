@@ -22,7 +22,7 @@ private theorem binomial_tests (E : HeadInterpretation ℂ) (env : String → �
   change s ∈ [.ne (root₂ negAC) (z 0)] at hs
   rw [List.mem_singleton.mp hs]
   have hv := h.2.2.2.2
-  have hn : evalWithPowers (J E) (P E) env negAC ≠ 0 := by
+  have hn : evalWithPowers (complexInterpretation E) (complexPowers E) env negAC ≠ 0 := by
     intro hz
     rw [hz] at hv
     norm_num [z, evalWithPowers, FieldInterpretation.withHeadInterpretation,
@@ -32,7 +32,7 @@ private theorem binomial_tests (E : HeadInterpretation ℂ) (env : String → �
       root₂, negAC, a, c, v, z, mul, Expr.variesWith, Expr.varList, evalWithPowers,
       PrincipalDomain.complex, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex,
       intValue?_eq_some_iff, Expr.closed]
-  · simpa [J, P, root₂, z, evalWithPowers, FieldInterpretation.withHeadInterpretation,
+  · simpa [complexInterpretation, complexPowers, root₂, z, evalWithPowers, FieldInterpretation.withHeadInterpretation,
       FieldInterpretation.complex] using sqrt_nonzero_of_base hn
 
 private theorem split_tests (E : HeadInterpretation ℂ) (env : String → ℂ) (secondBinomial : Bool)
@@ -42,7 +42,7 @@ private theorem split_tests (E : HeadInterpretation ℂ) (env : String → ℂ) 
   have ht : s ∈ [.ne c (z 0), .ne (root₂ disc) (z 0)] := by cases secondBinomial <;> exact hs
   simp only [List.mem_cons, List.not_mem_nil, or_false] at ht
   rcases ht with rfl | rfl
-  · exact ⟨trivial, trivial, by simpa [J, v, z, a, b, c, evalWithPowers, FieldInterpretation.complex,
+  · exact ⟨trivial, trivial, by simpa [complexInterpretation, v, z, a, b, c, evalWithPowers, FieldInterpretation.complex,
       FieldInterpretation.withHeadInterpretation] using hc⟩
   · exact sqrt_disc_test E env hΔ
 
@@ -52,9 +52,9 @@ private theorem affine_tests (E : HeadInterpretation ℂ) (env : String → ℂ)
   intro s hs
   simp only [affineDenominator, List.mem_cons, List.not_mem_nil, or_false] at hs
   rcases hs with rfl | rfl
-  · exact ⟨trivial, trivial, by simpa [J, v, z, a, b, c, evalWithPowers, FieldInterpretation.complex,
+  · exact ⟨trivial, trivial, by simpa [complexInterpretation, v, z, a, b, c, evalWithPowers, FieldInterpretation.complex,
       FieldInterpretation.withHeadInterpretation] using hc⟩
-  · exact ⟨trivial, trivial, by simpa [J, v, z, a, b, c, evalWithPowers, FieldInterpretation.complex,
+  · exact ⟨trivial, trivial, by simpa [complexInterpretation, v, z, a, b, c, evalWithPowers, FieldInterpretation.complex,
       FieldInterpretation.withHeadInterpretation] using hb⟩
 
 private theorem sourceAt_unchanged (E : HeadInterpretation ℂ) (form : Form) (env : String → ℂ) (t : ℂ)

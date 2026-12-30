@@ -32,21 +32,21 @@ abbrev tests := [proportional, Condition.gt de (.int 0)]
 abbrev quartic := Expr.app2 BinaryOperation.add a (.app2 .mul c (.pow x (.int 4)))
 
 private theorem eq_read (E : HeadInterpretation ℂ) (env : String → ℂ)
-    (h : principalCondition E env proportional) : env "c"*(env "d")^2-env "a"*(env "e")^2 = 0 := by
+    (h : PrincipalCondition E env proportional) : env "c"*(env "d")^2-env "a"*(env "e")^2 = 0 := by
   simpa [proportional, a, c, d, e, evalWithPowers, neg_mul, sub_eq_add_neg,
     (PowerDerivativeLaws.complexWithHeads E).pow_two] using h.2.2
 
 private theorem quartic_nonzero (E : HeadInterpretation ℂ) (env : String → ℂ) (t : ℂ)
-    (hF : ∀ᶠ u in 𝓝 t, principalValue E parent.varyingVariables (Function.update env "x" u) parent.body) :
+    (hF : ∀ᶠ u in 𝓝 t, PrincipalValue E parent.varyingVariables (Function.update env "x" u) parent.body) :
     env "a"+env "c"*t^4 ≠ 0 := by
-  have hv : principalValue E parent.varyingVariables (Function.update env "x" t)
+  have hv : PrincipalValue E parent.varyingVariables (Function.update env "x" t)
       (.pow quartic (.int (-1))) := hF.self_of_nhds.2
   have hn := principal_inverse_base_ne E hv
   simpa [quartic, a, c, x, evalWithPowers, principalP, PowerExtension.complexWithHeads,
     Complex.cpow_ofNat] using hn
 
 private theorem slope_of_written (E : HeadInterpretation ℂ) (env : String → ℂ)
-    (hc : ∀ p ∈ tests, principalCondition E env p) : env "e" ≠ 0 := by
+    (hc : ∀ p ∈ tests, PrincipalCondition E env p) : env "e" ≠ 0 := by
   have hp := (hc (.gt de (.int 0)) (by simp [tests])).2.2.2.2
   have hp' : 0 < (env "d"*env "e").re := by
     simpa [de, d, e, evalWithPowers, principalI, FieldInterpretation.withHeadInterpretation,
@@ -56,11 +56,11 @@ private theorem slope_of_written (E : HeadInterpretation ℂ) (env : String → 
 /-- The printed constant root needs a nonzero slope. The separate old
 leading coefficient test is inherited from the source, not assumed. -/
 theorem old_tests_from_source (E : HeadInterpretation ℂ) (env : String → ℂ) (t : ℂ)
-    (heq : principalCondition E env proportional) (he : env "e" ≠ 0)
-    (hF : ∀ᶠ u in 𝓝 t, principalValue E parent.varyingVariables (Function.update env "x" u) parent.body) :
-    ∀ s ∈ parent.conditions, principalCondition E env s := by
+    (heq : PrincipalCondition E env proportional) (he : env "e" ≠ 0)
+    (hF : ∀ᶠ u in 𝓝 t, PrincipalValue E parent.varyingVariables (Function.update env "x" u) parent.body) :
+    ∀ s ∈ parent.conditions, PrincipalCondition E env s := by
   have hc := leading_ne_of_proportional_binomial he (eq_read E env heq) (quartic_nonzero E env t hF)
-  have hroot : principalCondition E env rootTest :=
+  have hroot : PrincipalCondition E env rootTest :=
     constant_square_root_hasValue E ⟨⟨trivial, trivial⟩, parameter_inverse_hasValue E env he⟩
   intro s hs
   change s ∈ [proportional, leadingTest, rootTest] at hs

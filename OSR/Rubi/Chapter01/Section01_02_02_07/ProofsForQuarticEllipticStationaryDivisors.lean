@@ -35,14 +35,14 @@ abbrev b := v "b"
 abbrev c := v "c"
 abbrev d := v "d"
 abbrev e := v "e"
-abbrev A := v "A"
-abbrev B := v "B"
+abbrev numeratorA := v "A"
+abbrev numeratorB := v "B"
 abbrev resultant (full : Bool) :=
   if full then add (add (mul c (squareExpr d)) (mul (mul (mul (z (-1)) b) d) e)) (mul a (squareExpr e))
   else add (mul c (squareExpr d)) (mul a (squareExpr e))
 abbrev disc := add (squareExpr b) (mul (mul (mul (z (-1)) (z 4)) a) c)
 abbrev unequal := add (mul c (squareExpr d)) (mul (mul (z (-1)) a) (squareExpr e))
-abbrev balanced := add (mul c (squareExpr A)) (mul (mul (z (-1)) a) (squareExpr B))
+abbrev balanced := add (mul c (squareExpr numeratorA)) (mul (mul (z (-1)) a) (squareExpr numeratorB))
 abbrev ne0 (e : Expr) : Condition := .ne e (z 0)
 abbrev selectors (full : Bool) : List Condition :=
   (if full then [ne0 disc] else []) ++ [ne0 (resultant full), ne0 unequal,
@@ -74,12 +74,12 @@ open QuarticEllipticStationary
 
 local macro "read_real" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : tactic =>
   `(tactic| real_defined [$ts,*, selectors, resultant, unequal, balanced, disc, ne0,
-    zeroIntercept, a, b, c, d, e, A, B, v, z, add, mul, squareExpr, inv,
+    zeroIntercept, a, b, c, d, e, numeratorA, numeratorB, v, z, add, mul, squareExpr, inv,
     FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, intValue?_eq_some_iff])
 
 local macro "read_complex" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : tactic =>
   `(tactic| norm_num [$ts,*, selectors, resultant, unequal, balanced, disc, ne0,
-    zeroIntercept, a, b, c, d, e, A, B, v, z, add, mul, squareExpr, inv, HasValueOffCuts,
+    zeroIntercept, a, b, c, d, e, numeratorA, numeratorB, v, z, add, mul, squareExpr, inv, HasValueOffCuts,
     ConditionHoldsWithPrincipalValues, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
     PrincipalDomain.complex, PowerExtension.complexWithHeads, PowerExtension.complex, evalWithPowers,
     Expr.variesWith, Expr.varList, Expr.closed, intValue?_eq_some_iff, Function.update, Complex.cpow_natCast,

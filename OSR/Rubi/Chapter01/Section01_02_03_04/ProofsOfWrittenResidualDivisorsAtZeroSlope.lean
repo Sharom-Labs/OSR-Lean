@@ -26,7 +26,7 @@ private def sample {K : Type} [Ring K] (positiveM : Bool) (k : String) : K :=
 private def witnessHeads {K : Type} [Zero K] : HeadInterpretation K :=
   { HeadInterpretation.none with fnDefined := fun name _ => name = "r" }
 
-private theorem witnessSourceReal (positiveM full : Bool) :
+private theorem witness_source_real (positiveM full : Bool) :
     (CoverageReading.real witnessHeads).SourceAt (asPrinted positiveM full) (sample positiveM) 1 := by
   constructor
   · cases positiveM <;> cases full <;>
@@ -51,7 +51,7 @@ local macro "check_complex_witness" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : 
     Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.div_re, Complex.div_im,
     assignmentWithIntegralValues, Function.update, List.lookup, List.head!, $ts,*])
 
-private theorem witnessSourceComplex (positiveM full : Bool) :
+private theorem witness_source_complex (positiveM full : Bool) :
     (CoverageReading.complex witnessHeads).SourceAt (asPrinted positiveM full) (sample positiveM) 1 := by
   constructor
   · cases positiveM <;> cases full <;> check_complex_witness []
@@ -70,7 +70,7 @@ private theorem witnessSourceComplex (positiveM full : Bool) :
     cases positiveM <;> cases full <;>
       check_complex_witness [hx, hb, ht, hx0, hb0, ht0]
 
-private theorem integralLookup (positiveM full : Bool) :
+private theorem integral_lookup (positiveM full : Bool) :
     ∀ i ∈ (asPrinted positiveM full).integrals,
       (asPrinted positiveM full).integrals.lookup i.1 = some i.2 := by
   cases positiveM <;> cases full <;> intro i hi <;>
@@ -82,13 +82,13 @@ theorem written_not_holds_real (positiveM full : Bool) :
     ¬ (asPrinted positiveM full).HoldsForAllExponentsWithHeads [] .real := by
   intro h
   let E : HeadInterpretation ℝ := witnessHeads
-  have hs := witnessSourceReal positiveM full
+  have hs := witness_source_real positiveM full
   have H := h.2 E (by simp [HeadInterpretation.Admits])
   refine not_holdsOnDomain_of_reduction_result_undefined (r := asPrinted positiveM full)
     (I := FieldInterpretation.real.withHeadInterpretation E) (P := PowerExtension.realWithHeads E)
     (D := (CoverageReading.real E).defined (asPrinted positiveM full))
     (C := (CoverageReading.real E).condition) (by cases positiveM <;> cases full <;> rfl)
-    (integralLookup positiveM full) _ 1 hs.1 hs.2 ?_ ?_
+    (integral_lookup positiveM full) _ 1 hs.1 hs.2 ?_ ?_
   · intro Φ
     cases positiveM <;> cases full <;>
       real_defined [CoverageReading.real, asPrinted, atWrittenConditions, parent, rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReduction, rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReduction, rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReduction, rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReduction,
@@ -102,17 +102,17 @@ theorem written_not_holds_complex (positiveM full : Bool) :
     ¬ (asPrinted positiveM full).HoldsForAllExponentsWithHeads [] .complex := by
   intro h
   let E : HeadInterpretation ℂ := witnessHeads
-  have hs := witnessSourceComplex positiveM full
+  have hs := witness_source_complex positiveM full
   have H := (h.2 E (by simp [HeadInterpretation.Admits])).2.2
   refine not_holdsOnDomain_of_reduction_result_undefined (r := asPrinted positiveM full)
     (I := FieldInterpretation.complex.withHeadInterpretation E) (P := PowerExtension.complexWithHeads E)
     (D := (CoverageReading.complex E).defined (asPrinted positiveM full))
     (C := (CoverageReading.complex E).condition) (by cases positiveM <;> cases full <;> rfl)
-    (integralLookup positiveM full) _ 1 hs.1 hs.2 ?_ H
+    (integral_lookup positiveM full) _ 1 hs.1 hs.2 ?_ H
   intro Φ
   cases positiveM <;> cases full <;> check_complex_witness [E, Expr.args]
 
-private theorem sameSource (positiveM full : Bool) :
+private theorem same_source (positiveM full : Bool) :
     ∀ r ∈ [byParts (parent positiveM full) full, atStationary (parent positiveM full) full],
       r.x = (asPrinted positiveM full).x ∧ r.body = (asPrinted positiveM full).body ∧
         r.independent = (asPrinted positiveM full).independent := by
@@ -123,15 +123,15 @@ private theorem sameSource (positiveM full : Bool) :
 theorem family_covered_real (positiveM full : Bool) :
     (asPrinted positiveM full).CoveredByVariants []
       [byParts (parent positiveM full) full, atStationary (parent positiveM full) full] .real := by
-  exact ⟨by simp, sameSource positiveM full,
-    ⟨witnessHeads, sample positiveM, 1, by simp [HeadInterpretation.Admits], witnessSourceReal positiveM full⟩,
+  exact ⟨by simp, same_source positiveM full,
+    ⟨witnessHeads, sample positiveM, 1, by simp [HeadInterpretation.Admits], witness_source_real positiveM full⟩,
     fun E _ => real_covers_at E positiveM full⟩
 
 theorem family_covered_complex (positiveM full : Bool) :
     (asPrinted positiveM full).CoveredByVariants []
       [byParts (parent positiveM full) full, atStationary (parent positiveM full) full] .complex := by
-  exact ⟨by simp, sameSource positiveM full,
-    ⟨witnessHeads, sample positiveM, 1, by simp [HeadInterpretation.Admits], witnessSourceComplex positiveM full⟩,
+  exact ⟨by simp, same_source positiveM full,
+    ⟨witnessHeads, sample positiveM, 1, by simp [HeadInterpretation.Admits], witness_source_complex positiveM full⟩,
     fun E _ => complex_covers_at E positiveM full⟩
 
 end OSR.Rubi.ResidualWithoutRootEvaluation

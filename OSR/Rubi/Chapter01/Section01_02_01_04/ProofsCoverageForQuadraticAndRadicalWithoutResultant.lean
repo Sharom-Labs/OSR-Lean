@@ -28,7 +28,7 @@ private theorem binomial_tests (E : HeadInterpretation ℂ) (env : String → �
   change s ∈ [.ne a (z 0), .defined (root₂ negAC)] at hs
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hs
   rcases hs with rfl | rfl
-  · exact ⟨trivial, trivial, by simpa [J, v, z, a, b, c, evalWithPowers, FieldInterpretation.complex,
+  · exact ⟨trivial, trivial, by simpa [complexInterpretation, v, z, a, b, c, evalWithPowers, FieldInterpretation.complex,
       FieldInterpretation.withHeadInterpretation] using a_nonzero_of_binomial_test E env h⟩
   · norm_num [C, CoverageReading.complex, ConditionHoldsWithPrincipalValues, HasValueOffCuts,
       root₂, negAC, a, c, v, z, mul, Expr.variesWith, Expr.varList, evalWithPowers,
@@ -42,7 +42,7 @@ private theorem split_tests (E : HeadInterpretation ℂ) (env : String → ℂ) 
   have ht : s ∈ [.ne c (z 0), .ne (root₂ disc) (z 0)] := by cases secondBinomial <;> exact hs
   simp only [List.mem_cons, List.not_mem_nil, or_false] at ht
   rcases ht with rfl | rfl
-  · exact ⟨trivial, trivial, by simpa [J, v, z, a, b, c, evalWithPowers, FieldInterpretation.complex,
+  · exact ⟨trivial, trivial, by simpa [complexInterpretation, v, z, a, b, c, evalWithPowers, FieldInterpretation.complex,
       FieldInterpretation.withHeadInterpretation] using hc⟩
   · exact sqrt_disc_test E env hΔ
 
@@ -52,9 +52,9 @@ private theorem affine_tests (E : HeadInterpretation ℂ) (env : String → ℂ)
   intro s hs
   simp only [affineDenominator, List.mem_cons, List.not_mem_nil, or_false] at hs
   rcases hs with rfl | rfl
-  · exact ⟨trivial, trivial, by simpa [J, v, z, a, b, c, evalWithPowers, FieldInterpretation.complex,
+  · exact ⟨trivial, trivial, by simpa [complexInterpretation, v, z, a, b, c, evalWithPowers, FieldInterpretation.complex,
       FieldInterpretation.withHeadInterpretation] using hc⟩
-  · exact ⟨trivial, trivial, by simpa [J, v, z, a, b, c, evalWithPowers, FieldInterpretation.complex,
+  · exact ⟨trivial, trivial, by simpa [complexInterpretation, v, z, a, b, c, evalWithPowers, FieldInterpretation.complex,
       FieldInterpretation.withHeadInterpretation] using hb⟩
 
 private theorem sourceAt_unchanged (E : HeadInterpretation ℂ) (form : Form) (env : String → ℂ) (t : ℂ)
