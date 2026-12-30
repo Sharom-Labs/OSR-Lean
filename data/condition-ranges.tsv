@@ -11530,3 +11530,9 @@ integration.rubi01_01_01_03Rule052OneOverThreeSqrtsOfLinearClosedFormAsPrinted	*
 integration.rubi01_01_01_03Rule052OneOverThreeSqrtsOfLinearClosedFormBySquareRootCoordinate	written	NeQ[b, 0]	-	-	The first slope is already nonzero on the source pattern.
 integration.rubi01_01_01_03Version4_16Rule046OneOverThreeSqrtsOfLinearClosedFormAsPrinted	*	-	-	-	The written mathematical selectors and nonzero slopes.
 integration.rubi01_01_01_03Version4_16Rule046OneOverThreeSqrtsOfLinearClosedFormBySquareRootCoordinate	written	NeQ[b, 0]	-	-	The first slope is already nonzero on the source pattern.
+integration.rubi01_01_01_03Version4_16Rule065ThreeLinearPowersRewritingAsPrinted	*	-	-	-	The written mathematical selectors and nonzero slopes.
+integration.rubi01_01_01_03Version4_16Rule065ThreeLinearPowersRewritingAsPrintedBySlopeMagnitude	written	NeQ[d, 0]	-	-	The normalized affine slope is already nonzero on the source pattern.
+integration.rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewritingAsPrinted	*	-	-	-	The written mathematical selectors and nonzero slopes.
+integration.rubi01_01_01_03Version4_16Rule067ThreeLinearPowersRewritingAsPrintedBySlopeMagnitude	written	NeQ[f, 0]	-	-	The normalized affine slope is already nonzero on the source pattern.
+integration.rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewritingAsPrinted	*	-	-	-	The written mathematical selectors and nonzero slopes.
+integration.rubi01_01_01_03Version4_16Rule068ThreeLinearPowersRewritingAsPrintedBySlopeMagnitude	written	NeQ[d, 0]	-	-	The normalized affine slope is already nonzero on the source pattern.
