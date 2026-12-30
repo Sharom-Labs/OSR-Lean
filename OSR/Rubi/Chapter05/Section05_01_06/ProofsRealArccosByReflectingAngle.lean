@@ -16,7 +16,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.FractionalPower.RealCounterexample
 
 /-- Reflect the input to arccos and the sign of its affine coefficient.
 Only the result is changed: the written integrand is retained verbatim. -/
-def arccosReflectedScale (r opposite : CalculusRule) (id : String) : CalculusRule :=
+def arccosReflectedScale (r : CalculusRule) (opposite : CalculusRule) (id : String) : CalculusRule :=
   { r with
     id := id
     conditions := [.gt (.int 0) (.var "b"), .ne (.var "d") (.int 0)]
