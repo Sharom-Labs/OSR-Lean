@@ -5,6 +5,7 @@ public import OSR.Toolkit.VariantCoverage
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.NonzeroFactors
+import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section
 noncomputable section
@@ -132,5 +133,42 @@ theorem rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionAsPrinted_co
       · simp [rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionNondegenerateCorrected, rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionNondegenerateCorrectedTemplate,
           CoverageReading.complex, ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, he, hd, K.pow_two]
       · exact ht
+
+/-- The printed equality admits `a=d=0, c=1`. At `x=1` the source is `x²`,
+but the written result divides by `d² = 0`. -/
+theorem rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionAsPrinted_not_holds_real : ¬ rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionAsPrinted.HoldsForAllExponents .real := by
+  intro H
+  let r := rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionAsPrinted
+  let env : String → ℝ := fun k => if k = "c" then 1 else 0
+  let K := (InterpretationLaws.real).pow
+  refine not_holdsOnDomain_of_reduction_result_undefined (r := r) rfl ?_ env 1 ?_ ?_ ?_ H
+  · simp [rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionAsPrinted, rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReduction, r]
+  · intro c hc
+    simp only [rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionAsPrinted, rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReduction, r, List.take_succ_cons, List.take_zero, List.mem_singleton] at hc
+    subst c
+    norm_num [r, rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionAsPrinted, rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReduction, DefinedWithPowers, evalWithPowers, ConditionHoldsWithPowers, FieldInterpretation.real, K.pow_two, K.pow_neg_one, env, Function.update]
+  · refine .of_forall fun v => ?_
+    norm_num [r, rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionAsPrinted, rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReduction, DefinedWithPowers, evalWithPowers, ConditionHoldsWithPowers, FieldInterpretation.real, K.pow_two, K.pow_neg_one, env, Function.update]
+  · intro Φ
+    norm_num [r, rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionAsPrinted, rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReduction, DefinedWithPowers, evalWithPowers, ConditionHoldsWithPowers, FieldInterpretation.real, K.pow_two, K.pow_neg_one, env, Function.update, assignmentWithIntegralValues]
+    exact fun h => (K.ne_zero_of_ne_zero_or_powDefined_neg_one (.inr h)) rfl
+
+/-- The printed equality admits `a=d=0, c=1`. At `x=1` the source is `x²`,
+but the written result divides by `d² = 0`. -/
+theorem rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionAsPrinted_not_holds_complex : ¬ rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionAsPrinted.HoldsForAllExponents .complex := by
+  intro H
+  let r := rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionAsPrinted
+  let env : String → ℂ := fun k => if k = "c" then 1 else 0
+  let K := (InterpretationLaws.complex).pow
+  refine not_holdsOnDomain_of_reduction_result_undefined (r := r) rfl ?_ env 1 ?_ ?_ ?_ H
+  · simp [rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionAsPrinted, rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReduction, r]
+  · intro c hc
+    simp only [rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionAsPrinted, rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReduction, r, List.take_succ_cons, List.take_zero, List.mem_singleton] at hc
+    subst c
+    norm_num [r, rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionAsPrinted, rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReduction, HasValueOffCuts, ConditionHoldsWithPrincipalValues, DefinedWithPowers, evalWithPowers, ConditionHoldsWithPowers, FieldInterpretation.complex, K.pow_two, K.pow_neg_one, env, Function.update]
+  · refine .of_forall fun v => ?_
+    norm_num [r, rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionAsPrinted, rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReduction, HasValueOffCuts, ConditionHoldsWithPrincipalValues, DefinedWithPowers, evalWithPowers, ConditionHoldsWithPowers, FieldInterpretation.complex, K.pow_two, K.pow_neg_one, env, Function.update]
+  · intro Φ
+    norm_num [r, rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReductionAsPrinted, rubi04_07_09Rule081XSquaredOverSquareOfSumOfCosAndXReduction, HasValueOffCuts, ConditionHoldsWithPrincipalValues, DefinedWithPowers, evalWithPowers, ConditionHoldsWithPowers, FieldInterpretation.complex, K.pow_two, K.pow_neg_one, env, Function.update, assignmentWithIntegralValues, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.variesWith, Expr.varList, Expr.closed, PrincipalDomain.complex]
 
 end OSR.Rubi

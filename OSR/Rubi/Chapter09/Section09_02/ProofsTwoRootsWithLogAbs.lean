@@ -8,6 +8,7 @@ import OSR.Rubi.Chapter09.Section09_02.ProofsRule006OneOverProductOfFunctionAndS
 import OSR.Toolkit.LogAbs
 import OSR.Toolkit.PiecewiseLinear
 import OSR.Toolkit.PiecewiseLinearRoots
+import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section
 noncomputable section
@@ -122,36 +123,35 @@ def rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten : CalculusRule 
 def rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten.heads : List HeadSemantics :=
   rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithNonzeroIntercept.heads
 
-theorem rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten_covered_by_variants_real :
-    rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten.CoveredByVariants rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten.heads [rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithLogAbs] .real := by
-  refine ⟨by simp, ?_, ?_, fun E _ env t h => ⟨rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithLogAbs, by simp, h⟩⟩
-  · intro r hr
-    obtain rfl := List.mem_singleton.mp hr
-    exact ⟨rfl, rfl, rfl⟩
-  · obtain ⟨D, hD⟩ := exists_admits_of_allHeadsHaveMeaning _ _
-      (by simp [AllHeadsHaveMeaning, rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithNonzeroIntercept.heads, Heads.derivative, Heads.piecewiseLinear,
-        Heads.differByPositiveReal, Heads.nowhereEqual] : AllHeadsHaveMeaning HeadSemantics.real rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithNonzeroIntercept.heads)
-    let E : HeadInterpretation ℝ := { D with
-        fn := fun n args => (if n = "u" then 2 else 1) + args.headD 0
-        fnDefined := fun _ _ => True }
-    have hE : E.Admits HeadSemantics.real rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithNonzeroIntercept.heads := by
-      intro h hh m hm
-      cases m <;> exact hD _ hh _ hm
-    let I := FieldInterpretation.real.withHeadInterpretation E
-    let rd := derivativeHeadHasItsMeaning_real (by simp [rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithNonzeroIntercept.heads]) hE
-    have hP := hE Heads.piecewiseLinear (by simp [rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithNonzeroIntercept.heads]) _ rfl
-    have hA := hE Heads.differByPositiveReal (by simp [rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithNonzeroIntercept.heads]) _ rfl
-    have hN := hE Heads.nowhereEqual (by simp [rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithNonzeroIntercept.heads]) _ rfl
-    simp only [HeadInterpretation.GivesMeaning, Heads.piecewiseLinear, Heads.piecewiseLinearMeaning, Heads.differByPositiveReal,
-      Heads.differByPositiveRealMeaning, Heads.nowhereEqual, Heads.nowhereEqualMeaning] at hP hA hN
-    have d (c t : ℝ) : HasDerivAt (fun v => c + v) 1 t := (hasDerivAt_id' t).const_add c
-    have bd (c t : ℝ) : E.bindDefined ⟨"calculus1", "diff"⟩ [⟨(fun v => c + v), fun _ => True⟩] [t] :=
-      (rd.dom _ _).mpr ⟨.of_forall fun _ => trivial, (d c t).differentiableAt⟩
-    have bv (c t : ℝ) : E.bind ⟨"calculus1", "diff"⟩ [(fun v => c + v)] [t] = 1 :=
-      (rd.val _ _).trans (d c t).deriv
-    have K := PowerDerivativeLaws.realWithHeads E
-    dsimp [E] at bd bv hP hA hN
-    refine ⟨E, fun _ => 0, 0, hE, ?_, ?_⟩
+private theorem two_roots_real_witness : ∃ E : HeadInterpretation ℝ,
+    E.Admits HeadSemantics.real rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten.heads ∧
+    (CoverageReading.real E).SourceAt rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten (fun _ => 0) 0 ∧
+    ¬ (CoverageReading.real E).defined rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten (fun _ => 0) rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten.result := by
+  obtain ⟨D, hD⟩ := exists_admits_of_allHeadsHaveMeaning _ _
+    (by simp [AllHeadsHaveMeaning, rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithNonzeroIntercept.heads, Heads.derivative, Heads.piecewiseLinear,
+      Heads.differByPositiveReal, Heads.nowhereEqual] : AllHeadsHaveMeaning HeadSemantics.real rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithNonzeroIntercept.heads)
+  let E : HeadInterpretation ℝ := { D with
+      fn := fun n args => (if n = "u" then 2 else 1) + args.headD 0
+      fnDefined := fun _ _ => True }
+  have hE : E.Admits HeadSemantics.real rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithNonzeroIntercept.heads := by
+    intro h hh m hm
+    cases m <;> exact hD _ hh _ hm
+  let I := FieldInterpretation.real.withHeadInterpretation E
+  let rd := derivativeHeadHasItsMeaning_real (by simp [rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithNonzeroIntercept.heads]) hE
+  have hP := hE Heads.piecewiseLinear (by simp [rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithNonzeroIntercept.heads]) _ rfl
+  have hA := hE Heads.differByPositiveReal (by simp [rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithNonzeroIntercept.heads]) _ rfl
+  have hN := hE Heads.nowhereEqual (by simp [rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithNonzeroIntercept.heads]) _ rfl
+  simp only [HeadInterpretation.GivesMeaning, Heads.piecewiseLinear, Heads.piecewiseLinearMeaning, Heads.differByPositiveReal,
+    Heads.differByPositiveRealMeaning, Heads.nowhereEqual, Heads.nowhereEqualMeaning] at hP hA hN
+  have d (c t : ℝ) : HasDerivAt (fun v => c + v) 1 t := (hasDerivAt_id' t).const_add c
+  have bd (c t : ℝ) : E.bindDefined ⟨"calculus1", "diff"⟩ [⟨(fun v => c + v), fun _ => True⟩] [t] :=
+    (rd.dom _ _).mpr ⟨.of_forall fun _ => trivial, (d c t).differentiableAt⟩
+  have bv (c t : ℝ) : E.bind ⟨"calculus1", "diff"⟩ [(fun v => c + v)] [t] = 1 :=
+    (rd.val _ _).trans (d c t).deriv
+  have K := PowerDerivativeLaws.realWithHeads E
+  dsimp [E] at bd bv hP hA hN
+  have hs : (CoverageReading.real E).SourceAt rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten (fun _ => 0) 0 := by
+    refine ⟨?_, ?_⟩
     · simp only [rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten, rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithNonzeroIntercept, rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedForm, CoverageReading.real,
         ConditionHoldsWithPowers, DefinedSomewhereWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers,
         evalWithPowers, evalArgumentsWithPowers, evalBodiesAsFunctionsWithPowers, evalBodiesAsFunctions, evalBodies,
@@ -167,5 +167,30 @@ theorem rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten_covered_by_
         DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers,
         FieldInterpretation.withHeadInterpretation, FieldInterpretation.real, E, PowerExtension.realWithHeads,
         intValue?_eq_some_iff, h1.le, h2.le, Real.sqrt_pos.2 h1, Real.sqrt_pos.2 h2]
+  refine ⟨E, hE, hs, ?_⟩
+  have h : 1 < Real.sqrt 2 := by
+    rw [← Real.sqrt_one]
+    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+  norm_num [rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten, rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithNonzeroIntercept, rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedForm, CoverageReading.real,
+    DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, evalBodiesAsFunctionsWithPowers,
+    FieldInterpretation.withHeadInterpretation, FieldInterpretation.real, E, bd, bv,
+    K.pow_neg_one, PowerExtension.realWithHeads, intValue?_eq_some_iff, evalBodies, eval, evalArguments, Defined, DefinedSomewhere, DefinedArguments, h.not_gt]
+
+/-- For `u(x)=2+x` and `v(x)=1+x`, the written tests hold, but at zero
+both roots are positive while the displayed arctanh argument is `√2 > 1`. -/
+theorem rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten_not_holds_real : ¬ rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten.HoldsForAllExponentsWithHeads rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten.heads .real := by
+  intro hr
+  obtain ⟨E, hE, hs, hbad⟩ := two_roots_real_witness
+  refine not_holdsOnDomain_of_closed_form_undefined (r := rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten) rfl (fun _ => 0) 0 hs.1 hs.2 ?_ (hr.2 E hE)
+  simpa only [Function.update_eq_self] using hbad
+
+theorem rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten_covered_by_variants_real :
+    rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten.CoveredByVariants rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormAsWritten.heads [rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithLogAbs] .real := by
+  refine ⟨by simp, ?_, ?_, fun E _ env t h => ⟨rubi09_02Rule009OneOverTwoSqrtsOfFunctionClosedFormWithLogAbs, by simp, h⟩⟩
+  · intro r hr
+    obtain rfl := List.mem_singleton.mp hr
+    exact ⟨rfl, rfl, rfl⟩
+  · obtain ⟨E, hE, hs, -⟩ := two_roots_real_witness
+    exact ⟨E, fun _ => 0, 0, hE, hs⟩
 end
 end OSR.Rubi

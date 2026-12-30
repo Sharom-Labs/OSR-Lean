@@ -6,6 +6,7 @@ import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
+import OSR.Rubi.Chapter04.Section04_01_01_01.ProofsSineScaleByMagnitude
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.PolynomialDerivatives
 import OSR.Toolkit.Sine
@@ -232,30 +233,9 @@ theorem rubi04_01_01_01Rule010SinPowerRewriting_not_holds_real : ¬rubi04_01_01_
   · linarith
   · exact Toolkit.real_half_ne_intCast k hk
 
-/-- The same constants over `ℂ`. -/
-theorem rubi04_01_01_01Rule010SinPowerRewriting_not_holds_complex : ¬rubi04_01_01_01Rule010SinPowerRewriting.HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| by
-  show ¬rubi04_01_01_01Rule010SinPowerRewritingCopy.HoldsOffAllCuts .complex
-  intro h
-  let env : String → ℂ := fun s => if s = "b" ∨ s = "c" then -1 else if s = "n" then 2⁻¹ else 0
-  have hs1 : 0 < Real.sin 1 := Real.sin_pos_of_pos_of_lt_pi one_pos (by linarith [Real.pi_gt_three])
-  have hc1 : 0 < Real.cos 1 := Real.cos_one_pos
-  have hcs : ∀ c ∈ rubi04_01_01_01Rule010SinPowerRewritingCopy.conditions, ConditionHoldsWithPowers FieldInterpretation.complex PowerExtension.complex env c := by
-    simp [rubi04_01_01_01Rule010SinPowerRewritingCopy, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, PowerExtension.complex, FieldInterpretation.complex, env]
-    refine ⟨by norm_num, by norm_num, 1, (intValue?_eq_some_iff _ _).2 (by norm_num)⟩
-  have hF : ∀ᶠ v in 𝓝 (0 : ℂ), DefinedWithPowers FieldInterpretation.complex PowerExtension.complex
-      (Function.update env "x" v) rubi04_01_01_01Rule010SinPowerRewritingCopy.body := by
-    simp [rubi04_01_01_01Rule010SinPowerRewritingCopy, DefinedWithPowers, evalWithPowers, PowerExtension.complex, FieldInterpretation.complex, env,
-      Function.update]
-    exact Or.inl (by rw [← Complex.ofReal_one, ← Complex.ofReal_sin]; exact
-      Complex.ofReal_mem_slitPlane.2 hs1)
-  have hI := ((h env hcs 0 hF).1 _ List.mem_cons_self).self_of_nhds
-  simp [rubi04_01_01_01Rule010SinPowerRewritingCopy, DefinedWithPowers, evalWithPowers, PowerExtension.complex, FieldInterpretation.complex, env,
-    Function.update] at hI
-  rcases hI with h | ⟨-, k, hk⟩
-  · have e : -Complex.sin 1 = ((-Real.sin 1 : ℝ) : ℂ) := by push_cast; rfl
-    rw [e] at h
-    linarith [Complex.ofReal_mem_slitPlane.1 h]
-  · exact Toolkit.complex_half_ne_intCast k hk
+/-- For a moving phase, the residual sine can lie on the cut where the scaled source is regular. -/
+theorem rubi04_01_01_01Rule010SinPowerRewriting_not_holds_complex : ¬rubi04_01_01_01Rule010SinPowerRewriting.HoldsForAllExponents .complex :=
+  rubi04_01_01_01Rule010SinPowerRewriting_not_holds_complex_on_full_source
 
 end
 
