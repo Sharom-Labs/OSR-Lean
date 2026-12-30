@@ -662,3 +662,5 @@ integration.rubi04_05_02_02Rule033CscTimesSqrtOfLinearInCscOverSqrtOfLinearInCsc
 integration.rubi04_05_02_02Rule033CscTimesSqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormHalfAngleForm	complex	instance	Take a=2, b=d=1, c=3, e=π/2, x=0 and f=1. The two source root bases are 3 and 4; the source is nonzero.
 integration.rubi04_05_01_01Rule015SqrtOfLinearInCscClosedFormAtZeroSlope	real	instance	Take a=2, b=1, c=π/2, d=x=0. The source radicand equals 3.
 integration.rubi04_05_01_01Rule019OneOverSqrtOfLinearInCscClosedFormAtZeroSlope	real	instance	Take a=2, b=1, c=π/2, d=x=0. The source radicand equals 3.
+integration.rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingAbsoluteMonomialRatio	real	instance	Take d=x=-1, m=1/2, n=b=0, a=2, p=1, c=1/2. Both the scaled source base and the residual magnitude base equal 1.
+integration.rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingAbsoluteMonomialRatio	real	instance	Take d=x=-1, m=1/2, n=b=0, a=2, p=1, c=2. Both the scaled source base and the residual magnitude base equal 1.
