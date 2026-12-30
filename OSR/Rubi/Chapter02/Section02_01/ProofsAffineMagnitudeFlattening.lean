@@ -115,7 +115,7 @@ theorem rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewritingW
   ⟨by simp [rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewritingWithMagnitudeFlattening.heads, AllHeadsHaveMeaning], fun E _ => magnitude_flattening_holds E⟩
 
 /-- The magnitude flattening covers the whole written real source. -/
-theorem rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewritingAsPrinted_covered_by_variants_real : rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewritingAsPrinted.CoveredByVariants rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewritingAsPrinted.heads [rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewritingWithMagnitudeFlattening] .real := by
+theorem rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewritingAsPrinted_covered_by_variants_real : rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewritingAsPrinted.CoveredByVariants [] [rubi02_01UnreleasedRule014LinearPowerTimesPowerOfBinomialInExpRewritingWithMagnitudeFlattening] .real := by
   refine ⟨by simp, ?_, ⟨HeadInterpretation.none, flattenedWitness, 0, ?_, flattening_source _⟩, ?_⟩
   · intro v hv
     obtain rfl := List.mem_singleton.1 hv

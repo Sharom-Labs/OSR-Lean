@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsSinePiSourceWithComplementaryCharts
 public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules083To088
+public import OSR.Toolkit.RationalHalfAngle
 import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.ConstantPrimitive
 import OSR.Toolkit.Elliptic

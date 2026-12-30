@@ -94,7 +94,7 @@ theorem rubi01_03_03Version4_16Rule047XPowerTimesTwoBinomialPowersRewritingAbsol
 
 /-- The magnitude residual works throughout the written real source. -/
 theorem rubi01_03_03Version4_16Rule047XPowerTimesTwoBinomialPowersRewritingAsPrinted_covered_by_variants_real :
-    rubi01_03_03Version4_16Rule047XPowerTimesTwoBinomialPowersRewritingAsPrinted.CoveredByVariants rubi01_03_03Version4_16Rule047XPowerTimesTwoBinomialPowersRewritingAsPrinted.heads [rubi01_03_03Version4_16Rule047XPowerTimesTwoBinomialPowersRewritingAbsoluteMonomialRatio] .real := by
+    rubi01_03_03Version4_16Rule047XPowerTimesTwoBinomialPowersRewritingAsPrinted.CoveredByVariants [] [rubi01_03_03Version4_16Rule047XPowerTimesTwoBinomialPowersRewritingAbsoluteMonomialRatio] .real := by
   refine ⟨by simp, ?_, ⟨HeadInterpretation.none, negativeScale, -1, ?_, two_binomial_written_source _⟩, ?_⟩
   · intro v hv
     obtain rfl := List.mem_singleton.1 hv
