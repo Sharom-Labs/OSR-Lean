@@ -11467,3 +11467,7 @@ integration.rubi04_03_10Rule009OneOverProductOfLinearSquaredAndLinearInTanReduct
 integration.rubi04_03_10Rule012OneOverProductOfLinearAndLinearInTanReductionWithoutAffineDivisor	written	EqQ[Add[Power[a, 2], Power[b, 2]], 0]	-	-	Same source body as the written rule.
 integration.rubi06_01_12Rule020CoshOfXPowerOverXClosedFormAtZeroParameter	written	Or[EqQ[d, 0], EqQ[n, 0]]	-	-	Same source body as the written rule.
 integration.rubi07_02_03Rule006PowerOfLinearInArccoshOverTwoSqrtsOfLinearClosedFormConstantWeight	written	EqQ[e1, Multiply[c, d1]]; EqQ[e2, Multiply[-1, c, d2]]; EqQ[b, 0]	-	-	Same source body as the written rule.
+integration.rubi08_02Rule024CosOfXSquaredTimesFresnelCPowerSubstitutionWithReciprocalScale	written	EqQ[Power[d, 2], Multiply[Power[Pi, 2], Power[4, -1], Power[b, 4]]]; NeQ[b, 0]	-	-	The case uses the same integrand as the printed rule.
+integration.rubi08_07Rule005LinearPowerTimesZetaReductionAtZeroOrder	written	EqQ[s, 0]; NeQ[d, 0]; NeQ[Add[m, 1], 0]	-	-	The case uses the same integrand as the printed rule.
+integration.rubi08_07Rule005LinearPowerTimesZetaReductionOffZeroOrder	written	NeQ[s, 1]; NeQ[s, 2]; LtQ[m, -1]; NeQ[d, 0]; NeQ[s, 0]	-	-	The case uses the same integrand as the printed rule.
+integration.rubi08_07Rule005LinearPowerTimesZetaReductionAtZeroSlope	written	EqQ[d, 0]	-	-	The case uses the same integrand as the printed rule.
