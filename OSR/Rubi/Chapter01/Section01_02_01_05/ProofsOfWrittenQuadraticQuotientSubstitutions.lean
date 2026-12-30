@@ -231,7 +231,7 @@ theorem rubi01_02_01_05Rule043LinearOverProductOfQuadraticBinomialAndSqrtQuadrat
 local notation "base43" => rubi01_02_01_05Rule043LinearOverProductOfQuadraticBinomialAndSqrtQuadraticSubstitution
 local notation "written43" => rubi01_02_01_05Rule043LinearOverProductOfQuadraticBinomialAndSqrtQuadraticSubstitutionAsPrinted
 
-private theorem quadraticQuotient43_cases {𝕜 : Type} [NontriviallyNormedField 𝕜] {S : CoverageReading 𝕜}
+private theorem quadratic_quotient43_cases {𝕜 : Type} [NontriviallyNormedField 𝕜] {S : CoverageReading 𝕜}
     (u : (String → 𝕜) → 𝕜)
     (hz : ∀ env, u env = 0 → S.condition env (.eq stationary (.int 0)))
     (hn : ∀ env, u env ≠ 0 → S.condition env (.ne stationary (.int 0)))
@@ -278,7 +278,7 @@ theorem rubi01_02_01_05Rule043LinearOverProductOfQuadraticBinomialAndSqrtQuadrat
       rubi01_02_01_05Rule043LinearOverProductOfQuadraticBinomialAndSqrtQuadraticSubstitutionAsPrinted,
       rubi01_02_01_05Rule043LinearOverProductOfQuadraticBinomialAndSqrtQuadraticSubstitution]
   · intro E _
-    refine quadraticQuotient43_cases
+    refine quadratic_quotient43_cases
       (fun env => evalWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) env stationary)
       ?_ ?_ ⟨rfl, rfl⟩ ⟨rfl, rfl⟩ <;> intro env h <;>
         simpa only [CoverageReading.real, ConditionHoldsWithPowers, DefinedWithPowers, stationary,
@@ -296,7 +296,7 @@ theorem rubi01_02_01_05Rule043LinearOverProductOfQuadraticBinomialAndSqrtQuadrat
     read_complex [CoverageReading.complex, FieldInterpretation.withHeadInterpretation,
       PowerExtension.complexWithHeads, hv, hb, hq0, complex_sqrt_eq_zero, intValue?_eq_some_iff]
   · intro E _
-    refine quadraticQuotient43_cases
+    refine quadratic_quotient43_cases
       (fun env => evalWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env stationary)
       ?_ ?_ ⟨rfl, rfl⟩ ⟨rfl, rfl⟩ <;> intro env h <;>
         simpa only [CoverageReading.complex, ConditionHoldsWithPrincipalValues, HasValueOffCuts, stationary,
