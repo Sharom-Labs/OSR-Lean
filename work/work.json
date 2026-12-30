@@ -1,5 +1,5 @@
 {
- "commit": "796ed2d3",
+ "commit": "dabe7e46",
  "units": {
   "Chapter01.Section01_01_01_01.ProofsRules009To013OfFunctionByRewriting": {
    "unit": "Chapter01.Section01_01_01_01.ProofsRules009To013OfFunctionByRewriting",
@@ -34167,41 +34167,6 @@
     },
     {
      "kind": "condition",
-     "rule": "3.2.2 #20",
-     "numbering": "release",
-     "id": "integration.rubi03_02_02Rule020PolynomialPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution",
-     "declaration": "OSR.Rubi.rubi03_02_02Rule020PolynomialPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution",
-     "domain": "complex",
-     "open": [
-      "C"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.644,
-     "similar": {
-      "rule": "1.2.1.4 #31",
-      "id": "integration.rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansion",
-      "theorem": "OSR.Rubi.rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansion_holds_complex",
-      "module": "OSR.Rubi.Chapter01.Section01_02_01_04.ProofsWithPrincipalValues",
-      "condition": [
-       "NeQ[Rt[Add[Power[Add[Multiply[c, d], Multiply[Multiply[-1, a], f]], 2], Multiply[Multiply[a, c], Power[e, 2]]], 2], 0]"
-      ],
-      "range_reason": "",
-      "similarity": 0.71,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "FreeQ[p, x]"
-     ],
-     "range_hint": "",
-     "current_proof": "OSR.Rubi.rubi03_02_02Rule020PolynomialPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution_holds_complex",
-     "pattern": "Int[Multiply[Power[P2x_, m.], Power[Add[A., Multiply[B., Log[Multiply[e., Power[Multiply[Add[a., Multiply[b., x_]], Power[Add[c., Multiply[d., x_]], -1]], n.]]]]], p.]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, A, B, n}, x], PolyQ[P2x, x, 2], NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0], IntegerQ[m], IGtQ[p, 0]}",
-     "result": "With[{Set[f, Coeff[P2x, x, 0]], Set[g, Coeff[P2x, x, 1]], Set[h, Coeff[P2x, x, 2]]}, Star[Add[Multiply[b, c], Multiply[-1, a, d]], Subst[Int[Multiply[Power[Add[Multiply[Power[b, 2], f], Multiply[-1, a, b, g], Multiply[Power[a, 2], h], Multiply[-1, Add[Multiply[2, b, d, f], Multiply[-1, b, c, g], Multiply[-1, a, d, g], Multiply[2, a, c, h]], x], Multiply[Add[Multiply[Power[d, 2], f], Multiply[-1, c, d, g], Multiply[Power[c, 2], h]], Power[x, 2]]], m], Power[Add[A, Multiply[B, Log[Multiply[e, Power[x, n]]]]], p], Power[Power[Add[b, Multiply[-1, d, x]], Multiply[2, Add[m, 1]]], -1]], x], x, Multiply[Add[a, Multiply[b, x]], Power[Add[c, Multiply[d, x]], -1]]]]]"
-    },
-    {
-     "kind": "condition",
      "rule": "3.2.2 #21",
      "numbering": "release",
      "id": "integration.rubi03_02_02Rule021PolynomialPowerTimesPowerOfLinearInLogOfTwoLinearPowersSubstitution",
@@ -34238,6 +34203,42 @@
     },
     {
      "kind": "condition",
+     "rule": "3.2.2 #20",
+     "numbering": "release",
+     "id": "integration.rubi03_02_02Rule020PolynomialPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution",
+     "declaration": "OSR.Rubi.rubi03_02_02Rule020PolynomialPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution",
+     "domain": "complex",
+     "open": [
+      "C"
+     ],
+     "task": "make the condition exact",
+     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
+     "difficulty": "medium",
+     "score": 0.653,
+     "similar": {
+      "rule": "1.1.1.2 #35",
+      "id": "integration.rubi01_01_01_02Rule035OneOverProductOfLinearAndCubeRootOfLinearSubstitution",
+      "theorem": "OSR.Rubi.rubi01_01_01_02Rule035OneOverProductOfLinearAndCubeRootOfLinearSubstitution_holds_complex",
+      "module": "OSR.Rubi.Chapter01.Section01_01_01_02.ProofsRules035To038BySubstitution",
+      "condition": [
+       "NeQ[b, 0]",
+       "NeQ[d, 0]"
+      ],
+      "range_reason": "",
+      "similarity": 0.69,
+      "same_family": false
+     },
+     "conditions_under_review": [
+      "FreeQ[p, x]"
+     ],
+     "range_hint": "",
+     "current_proof": "OSR.Rubi.rubi03_02_02Rule020PolynomialPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution_holds_complex",
+     "pattern": "Int[Multiply[Power[P2x_, m.], Power[Add[A., Multiply[B., Log[Multiply[e., Power[Multiply[Add[a., Multiply[b., x_]], Power[Add[c., Multiply[d., x_]], -1]], n.]]]]], p.]], x_symbol]",
+     "conditions": "{FreeQ[{a, b, c, d, e, A, B, n}, x], PolyQ[P2x, x, 2], NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0], IntegerQ[m], IGtQ[p, 0]}",
+     "result": "With[{Set[f, Coeff[P2x, x, 0]], Set[g, Coeff[P2x, x, 1]], Set[h, Coeff[P2x, x, 2]]}, Star[Add[Multiply[b, c], Multiply[-1, a, d]], Subst[Int[Multiply[Power[Add[Multiply[Power[b, 2], f], Multiply[-1, a, b, g], Multiply[Power[a, 2], h], Multiply[-1, Add[Multiply[2, b, d, f], Multiply[-1, b, c, g], Multiply[-1, a, d, g], Multiply[2, a, c, h]], x], Multiply[Add[Multiply[Power[d, 2], f], Multiply[-1, c, d, g], Multiply[Power[c, 2], h]], Power[x, 2]]], m], Power[Add[A, Multiply[B, Log[Multiply[e, Power[x, n]]]]], p], Power[Power[Add[b, Multiply[-1, d, x]], Multiply[2, Add[m, 1]]], -1]], x], x, Multiply[Add[a, Multiply[b, x]], Power[Add[c, Multiply[d, x]], -1]]]]]"
+    },
+    {
+     "kind": "condition",
      "rule": "3.2.2 #21",
      "numbering": "release",
      "id": "integration.rubi03_02_02Rule021PolynomialPowerTimesPowerOfLinearInLogOfTwoLinearPowersSubstitution",
@@ -34249,17 +34250,18 @@
      "task": "make the condition exact",
      "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
      "difficulty": "medium",
-     "score": 0.651,
+     "score": 0.661,
      "similar": {
-      "rule": "1.2.1.4 #32",
-      "id": "integration.rubi01_02_01_04Rule032OneOverProductOfQuadraticAndSqrtQuadraticBinomialExpansion",
-      "theorem": "OSR.Rubi.rubi01_02_01_04Rule032OneOverProductOfQuadraticAndSqrtQuadraticBinomialExpansion_holds_complex",
-      "module": "OSR.Rubi.Chapter01.Section01_02_01_04.ProofsWithPrincipalValues",
+      "rule": "1.1.1.2 #35",
+      "id": "integration.rubi01_01_01_02Rule035OneOverProductOfLinearAndCubeRootOfLinearSubstitution",
+      "theorem": "OSR.Rubi.rubi01_01_01_02Rule035OneOverProductOfLinearAndCubeRootOfLinearSubstitution_holds_complex",
+      "module": "OSR.Rubi.Chapter01.Section01_01_01_02.ProofsRules035To038BySubstitution",
       "condition": [
-       "NeQ[Rt[Add[Power[Add[Multiply[c, d], Multiply[Multiply[-1, a], f]], 2], Multiply[Multiply[Power[b, 2], d], f]], 2], 0]"
+       "NeQ[b, 0]",
+       "NeQ[d, 0]"
       ],
       "range_reason": "",
-      "similarity": 0.7,
+      "similarity": 0.68,
       "same_family": false
      },
      "conditions_under_review": [
