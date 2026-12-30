@@ -7298,6 +7298,7 @@
 =9c82d533d5	refutation: A zero discriminant makes the written result undefined throughout a regular source neighborhood.
 =9da31a2170	audit: The release pattern already forces the degree to be defined.
 =1188f78b07	refutation: The affine forms 1+x, 2+2x and 1+x force both terms of the new denominator to vanish throughout a regular source neighborhood.
+=91c0db116d	strengthened: Extract the locally constant product of the two powers times the first affine form; the residual is rational and has no new singularities.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -25986,3 +25987,5 @@ integration.rubi01_01_03_08Rule021XPowerTimesPolynomialTimesBinomialPowerSubstit
 integration.rubi01_01_03_08Rule023XPowerTimesPolynomialTimesBinomialPowerSubstitutionAsPrintedOffReciprocalCut	audit: The release pattern already forces the degree to be defined. Retain the separately certified cut on the reciprocal factor.
 integration.rubi01_01_01_03Rule023TwoLinearPowersOverLinearSubstitutionAsPrinted	=1188f78b07
 integration.rubi01_01_01_03UnreleasedRule071TwoLinearPowersOverLinearSubstitutionAsPrinted	=1188f78b07
+integration.rubi01_01_01_03Rule023TwoLinearPowersOverLinearSubstitutionAsPrintedWithRationalResidual	=91c0db116d
+integration.rubi01_01_01_03UnreleasedRule071TwoLinearPowersOverLinearSubstitutionAsPrintedWithRationalResidual	=91c0db116d
