@@ -3,6 +3,7 @@ module
 public import OSR.Calculus
 public import OSR.Expr
 public import OSR.Registry
+public import OSR.Rubi.Chapter05.Section05_01_06.ProofsInverseTrigAtADiscontinuousArgument -- shake: keep
 public import OSR.Rubi.Chapter05.Section05_01_06.StatedRules042To043AndUnreleasedRules042To043
 public import OSR.Toolkit.MathlibImports
 

@@ -1,7 +1,6 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter01.Section01_04_03.StatedRules001To063
+public import OSR.Rubi.Chapter01.Section01_04_03.ProofsAtZeroSqrtBinomialIntercept -- shake: keep
 public import OSR.Toolkit.LinearCombinationNear
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.SymbolicDerivative.IntervalBounds

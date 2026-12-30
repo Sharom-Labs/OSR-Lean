@@ -3,6 +3,7 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_01_06.StatedRules038To041
 public import OSR.Toolkit.ComposedReductionSlopes
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 
 @[expose] public section
@@ -34,6 +35,17 @@ theorem rubi05_01_06Rule038ArcsinOfFunctionReductionOnComposedChart_holds_real :
     List.mem_cons_self (List.mem_cons_of_mem _ List.mem_cons_self)
     (by decide) (by decide) (by decide) (by decide)
 
+theorem rubi05_01_06Rule038ArcsinOfFunctionReductionOnComposedChart_holds_complex :
+    rubi05_01_06Rule038ArcsinOfFunctionReductionOnComposedChart.HoldsForAllExponentsWithHeads
+      rubi05_01_06Rule038ArcsinOfFunctionReductionOnComposedChart.heads .complex := .of_off_all_cuts (by decide) <| by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi05_01_06Rule038ArcsinOfFunctionReductionOnComposedChart.heads,
+    Heads.derivative, Heads.rewrites, Heads.rewritesSymbol], fun E hE => ?_⟩
+  exact holds_on_slopes (PowerDerivativeLaws.complexWithHeads E)
+    (derivativeHeadHasItsMeaning_complex (by simp [rubi05_01_06Rule038ArcsinOfFunctionReductionOnComposedChart.heads]) hE)
+    (reads_rewrites_complex (by simp [rubi05_01_06Rule038ArcsinOfFunctionReductionOnComposedChart.heads]) hE)
+    List.mem_cons_self (List.mem_cons_of_mem _ List.mem_cons_self)
+    (by decide) (by decide) (by decide) (by decide)
+
 /-- Apply integration by parts on the local chart of the displayed composed factor. -/
 def rubi05_01_06Rule039ArccosOfFunctionReductionOnComposedChart : CalculusRule :=
   { rubi05_01_06Rule039ArccosOfFunctionReduction with
@@ -52,6 +64,17 @@ theorem rubi05_01_06Rule039ArccosOfFunctionReductionOnComposedChart_holds_real :
   exact holds_on_slope_add_residual (PowerDerivativeLaws.realWithHeads E)
     (derivativeHeadHasItsMeaning_real (by simp [rubi05_01_06Rule039ArccosOfFunctionReductionOnComposedChart.heads]) hE)
     (reads_rewrites_real (by simp [rubi05_01_06Rule039ArccosOfFunctionReductionOnComposedChart.heads]) hE)
+    List.mem_cons_self
+    (by decide) (by decide)
+
+theorem rubi05_01_06Rule039ArccosOfFunctionReductionOnComposedChart_holds_complex :
+    rubi05_01_06Rule039ArccosOfFunctionReductionOnComposedChart.HoldsForAllExponentsWithHeads
+      rubi05_01_06Rule039ArccosOfFunctionReductionOnComposedChart.heads .complex := .of_off_all_cuts (by decide) <| by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi05_01_06Rule039ArccosOfFunctionReductionOnComposedChart.heads,
+    Heads.derivative, Heads.rewrites, Heads.rewritesSymbol], fun E hE => ?_⟩
+  exact holds_on_slope_add_residual (PowerDerivativeLaws.complexWithHeads E)
+    (derivativeHeadHasItsMeaning_complex (by simp [rubi05_01_06Rule039ArccosOfFunctionReductionOnComposedChart.heads]) hE)
+    (reads_rewrites_complex (by simp [rubi05_01_06Rule039ArccosOfFunctionReductionOnComposedChart.heads]) hE)
     List.mem_cons_self
     (by decide) (by decide)
 
@@ -81,6 +104,18 @@ theorem rubi05_01_06Rule040LinearPowerTimesLinearInArcsinOfFunctionReductionOnCo
     (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self)) (by simp [rubi05_01_06Rule040LinearPowerTimesLinearInArcsinOfFunctionReductionOnComposedChart])
     (by decide) (by decide) (by decide) (by decide)
 
+theorem rubi05_01_06Rule040LinearPowerTimesLinearInArcsinOfFunctionReductionOnComposedChart_holds_complex :
+    rubi05_01_06Rule040LinearPowerTimesLinearInArcsinOfFunctionReductionOnComposedChart.HoldsForAllExponentsWithHeads
+      rubi05_01_06Rule040LinearPowerTimesLinearInArcsinOfFunctionReductionOnComposedChart.heads .complex := .of_off_all_cuts (by decide) <| by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi05_01_06Rule040LinearPowerTimesLinearInArcsinOfFunctionReductionOnComposedChart.heads,
+    Heads.derivative, Heads.rewrites, Heads.rewritesSymbol], fun E hE => ?_⟩
+  exact holds_weighted_on_slopes (PowerDerivativeLaws.complexWithHeads E)
+    (derivativeHeadHasItsMeaning_complex (by simp [rubi05_01_06Rule040LinearPowerTimesLinearInArcsinOfFunctionReductionOnComposedChart.heads]) hE)
+    (reads_rewrites_complex (by simp [rubi05_01_06Rule040LinearPowerTimesLinearInArcsinOfFunctionReductionOnComposedChart.heads]) hE)
+    List.mem_cons_self (List.mem_cons_of_mem _ List.mem_cons_self)
+    (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self)) (by simp [rubi05_01_06Rule040LinearPowerTimesLinearInArcsinOfFunctionReductionOnComposedChart])
+    (by decide) (by decide) (by decide) (by decide)
+
 /-- Apply integration by parts on the local chart of the displayed composed factor. -/
 def rubi05_01_06Rule041LinearPowerTimesLinearInArccosOfFunctionReductionOnComposedChart : CalculusRule :=
   { rubi05_01_06Rule041LinearPowerTimesLinearInArccosOfFunctionReduction with
@@ -103,6 +138,18 @@ theorem rubi05_01_06Rule041LinearPowerTimesLinearInArccosOfFunctionReductionOnCo
   exact holds_weighted_on_slopes (PowerDerivativeLaws.realWithHeads E)
     (derivativeHeadHasItsMeaning_real (by simp [rubi05_01_06Rule041LinearPowerTimesLinearInArccosOfFunctionReductionOnComposedChart.heads]) hE)
     (reads_rewrites_real (by simp [rubi05_01_06Rule041LinearPowerTimesLinearInArccosOfFunctionReductionOnComposedChart.heads]) hE)
+    List.mem_cons_self (List.mem_cons_of_mem _ List.mem_cons_self)
+    (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self)) (by simp [rubi05_01_06Rule041LinearPowerTimesLinearInArccosOfFunctionReductionOnComposedChart])
+    (by decide) (by decide) (by decide) (by decide)
+
+theorem rubi05_01_06Rule041LinearPowerTimesLinearInArccosOfFunctionReductionOnComposedChart_holds_complex :
+    rubi05_01_06Rule041LinearPowerTimesLinearInArccosOfFunctionReductionOnComposedChart.HoldsForAllExponentsWithHeads
+      rubi05_01_06Rule041LinearPowerTimesLinearInArccosOfFunctionReductionOnComposedChart.heads .complex := .of_off_all_cuts (by decide) <| by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi05_01_06Rule041LinearPowerTimesLinearInArccosOfFunctionReductionOnComposedChart.heads,
+    Heads.derivative, Heads.rewrites, Heads.rewritesSymbol], fun E hE => ?_⟩
+  exact holds_weighted_on_slopes (PowerDerivativeLaws.complexWithHeads E)
+    (derivativeHeadHasItsMeaning_complex (by simp [rubi05_01_06Rule041LinearPowerTimesLinearInArccosOfFunctionReductionOnComposedChart.heads]) hE)
+    (reads_rewrites_complex (by simp [rubi05_01_06Rule041LinearPowerTimesLinearInArccosOfFunctionReductionOnComposedChart.heads]) hE)
     List.mem_cons_self (List.mem_cons_of_mem _ List.mem_cons_self)
     (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self)) (by simp [rubi05_01_06Rule041LinearPowerTimesLinearInArccosOfFunctionReductionOnComposedChart])
     (by decide) (by decide) (by decide) (by decide)

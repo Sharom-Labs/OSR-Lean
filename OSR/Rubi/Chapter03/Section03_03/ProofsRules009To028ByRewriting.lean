@@ -137,9 +137,13 @@ theorem rubi03_03Rule017LinearInLogOfLinearPowerOverTwoSqrtsOfLinearByParts_hold
   holdsOffAllCutsWithHeads_shared_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_03Rule017LinearInLogOfLinearPowerOverTwoSqrtsOfLinearByParts.heads]) (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi03_03Rule017LinearInLogOfLinearPowerOverTwoSqrtsOfLinearByParts_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E) (OppositeRoots.complex_away_from_log_cut E)
 
+/-- The balance and the two factors of the written constant divisor. -/
+def rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewritingBalanceConditions : List Condition :=
+  [.eq (.app2 .add (.app2 .mul (.var "f2") (.var "g1")) (.app2 .mul (.var "f1") (.var "g2"))) (.int 0), .ne (.var "f1") (.int 0), .ne (.var "f2") (.int 0)]
+
 /-- RUBI 3.3 #17: the factor `√w/(√u √v)` with `u v = f1 f2 w` is locally constant. -/
-theorem rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' : Expr}
-    {cs : List Condition} (hs : ∀ env, AllConditionsHold I P env cs → AllConditionsHold I P env rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting.conditions)
+theorem rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting_holds_of_balance {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' : Expr}
+    {cs : List Condition} (hs : ∀ env, AllConditionsHold I P env cs → AllConditionsHold I P env rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewritingBalanceConditions)
     (hB : RestrictedIntegrandHasValueAndPowers I P cs rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting.body F' [((.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.var "g1") (.var "g2"))
         (.pow (.app2 .mul (.var "f1") (.var "f2")) (.int (-1)))) (.pow (.var "x") (.int 2)))),
         (.pow (.int 2) (.int (-1))))]) :
@@ -149,10 +153,11 @@ theorem rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting_ho
   have hF := hN.self_of_nhds
   simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true,
     and_true] at hz
-  slope_values [rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting] at hc hF hz ⊢
+  slope_values [rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewritingBalanceConditions] at hc
+  slope_values [rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting] at hF hz ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f1" = f1, env "g1" = g1, env "f2" = f2,
     env "g2" = g2, env "n" = n at *
-  obtain ⟨q0, q1, q3, q2⟩ := hc
+  obtain ⟨q0, q1, q2⟩ := hc
   obtain ⟨hl, ⟨r1, r2⟩, hr⟩ := hF
   have u0 := L.ne_zero_of_root_ne_zero r1 (left_ne_zero_of_mul hr)
   have v0 := L.ne_zero_of_root_ne_zero r2 (right_ne_zero_of_mul hr)
@@ -165,6 +170,20 @@ theorem rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting_ho
     linear_combination 2⁻¹ * this
   · generalize I.root (1 + g1 * g2 * (f1 * f2)⁻¹ * x ^ 2) 2 = r at rw0 ⊢
     field_simp
+
+/-- The original proof interface also permits the written nonzero-slope selector. -/
+theorem rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' : Expr}
+    {cs : List Condition} (hs : ∀ env, AllConditionsHold I P env cs → AllConditionsHold I P env rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting.conditions)
+    (hB : RestrictedIntegrandHasValueAndPowers I P cs rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting.body F' [((.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.var "g1") (.var "g2"))
+        (.pow (.app2 .mul (.var "f1") (.var "f2")) (.int (-1)))) (.pow (.var "x") (.int 2)))),
+        (.pow (.int 2) (.int (-1))))]) :
+    ReductionHoldsForAllExponents I P "x" cs F' rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting.result rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting.integrals := by
+  apply rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting_holds_of_balance L ?_ hB
+  intro env h
+  have h := hs env h
+  slope_values [rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting] at h
+  slope_values [rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewritingBalanceConditions] at ⊢
+  tauto
 
 theorem rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting_branch_cuts_thin_complex (E : HeadInterpretation ℂ) : BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x"
     rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting.conditions rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting.body rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting.offCutComplex := by
@@ -204,5 +223,37 @@ theorem rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewritingNon
       have hv : 0 < env "f2" + env "g2" * x := lt_of_le_of_ne (by simpa using r2.2) (Ne.symm v0)
       rw [one_add_mul_sq_eq_opposite_linear_factors q0 q1 q2]
       exact .inl (mul_pos (inv_pos.2 q4) (mul_pos hu hv)))⟩
+
+/-- The positive constant scale is the only new test for this real radical normalization. -/
+def rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewritingWithPositiveWrittenScale : CalculusRule := { rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting with
+  id := "integration.rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewritingWithPositiveWrittenScale"
+  conditions := [.eq (.app2 .add (.app2 .mul (.var "f2") (.var "g1")) (.app2 .mul (.var "f1") (.var "g2"))) (.int 0), .gt (.app2 .mul (.var "f1") (.var "f2")) (.int 0)] }
+
+def rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewritingWithPositiveWrittenScale.heads : List HeadSemantics := []
+
+/-- The literal real rewrite also covers constant affine radicands. -/
+theorem rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewritingWithPositiveWrittenScale_holds_real : rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewritingWithPositiveWrittenScale.HoldsForAllExponentsWithHeads rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewritingWithPositiveWrittenScale.heads .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewritingWithPositiveWrittenScale.heads], fun E _ => ?_⟩
+  apply rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting_holds_of_balance (InterpretationLaws.realWithHeads E) (cs := rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewritingWithPositiveWrittenScale.conditions)
+  · intro env h
+    slope_values [rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewritingWithPositiveWrittenScale] at h
+    slope_values [rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewritingBalanceConditions] at ⊢
+    have hp : 0 < env "f1" * env "f2" := h.2
+    exact ⟨h.1, left_ne_zero_of_mul hp.ne', right_ne_zero_of_mul hp.ne'⟩
+  · apply restrictedIntegrandHasValueAndPowers_real E _ _ [] _
+    intro env hc x hF _
+    have L := InterpretationLaws.realWithHeads E
+    have hx := hF.self_of_nhds
+    simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true]
+    slope_values [rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewritingWithPositiveWrittenScale] at hc
+    slope_values [rubi03_03Rule019LinearInLogOfLinearPowerOverTwoSqrtsOfLinearRewriting] at hx ⊢
+    obtain ⟨hb, hp⟩ := hc
+    obtain ⟨-, ⟨r1, r2⟩, hr⟩ := hx
+    have u0 := L.ne_zero_of_root_ne_zero r1 (left_ne_zero_of_mul hr)
+    have v0 := L.ne_zero_of_root_ne_zero r2 (right_ne_zero_of_mul hr)
+    have hu : 0 < env "f1" + env "g1" * x := lt_of_le_of_ne (by simpa using r1.2) (Ne.symm u0)
+    have hv : 0 < env "f2" + env "g2" * x := lt_of_le_of_ne (by simpa using r2.2) (Ne.symm v0)
+    rw [one_add_mul_sq_eq_opposite_linear_factors hb (left_ne_zero_of_mul hp.ne') (right_ne_zero_of_mul hp.ne')]
+    exact .inl (mul_pos (inv_pos.2 hp) (mul_pos hu hv))
 
 end OSR.Rubi

@@ -969,4 +969,26 @@ theorem rubi07_02_04Rule048XPowerTimesTwoLinearPowersTimesPowerOfLinearInArccosh
 
 end
 
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+/-- The original tests already imply the nonzero written divisor. -/
+theorem rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReduction_holds_complex :
+    rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReduction.HoldsForAllExponents .complex := by
+  intro env h
+  refine rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReductionNondegenerate_holds_complex env ?_
+  intro c hc
+  simp only [rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hc
+  rcases hc with rfl | rfl | rfl | rfl
+  · exact h _ (by simp [rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReduction])
+  · exact h _ (by simp [rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReduction])
+  · exact h _ (by simp [rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReduction])
+  · have hf := h (.ne (.var "f") (.int 0)) (by simp [rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReduction])
+    have hm := h (.ne (.var "m") (.int (-1))) (by simp [rubi07_02_04Rule049XPowerTimesQuadraticBinomialTimesLinearInArccoshReduction])
+    norm_num [ConditionHoldsWithPrincipalValues, HasValueOffCuts, DefinedWithPowers, evalWithPowers, FieldInterpretation.complex] at hf hm ⊢
+    exact ⟨hf, fun hz => hm (by linear_combination hz)⟩
+
+end
+
 end OSR.Rubi
