@@ -2,8 +2,8 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_03.StatedRule066
-import OSR.Toolkit.AppellF1Calc
 import OSR.FractionalPower.RealCounterexample
+import OSR.Toolkit.AppellF1Calc
 import OSR.Toolkit.UndefinedWrittenResult
 
 /-! # A regular binomial source on the cut of the written primitive
