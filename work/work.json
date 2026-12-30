@@ -1,5 +1,5 @@
 {
- "commit": "78fee850",
+ "commit": "c40e03e2",
  "units": {
   "Chapter01.Section01_01_01_01.ProofsRules009To013OfFunctionByRewriting": {
    "unit": "Chapter01.Section01_01_01_01.ProofsRules009To013OfFunctionByRewriting",
@@ -4347,60 +4347,6 @@
    "counts": {
     "easy": 2,
     "medium": 2
-   }
-  },
-  "Chapter01.Section01_01_03_01.ProofsRules036To056AndVersion4_16Rules002To052OfBinomialPowerBySubstitution": {
-   "unit": "Chapter01.Section01_01_03_01.ProofsRules036To056AndVersion4_16Rules002To052OfBinomialPowerBySubstitution",
-   "path": "OSR/Rubi/Chapter01/Section01_01_03_01/ProofsRules036To056AndVersion4_16Rules002To052OfBinomialPowerBySubstitution.lean",
-   "section": "1.1.3.1",
-   "title": "(a+b x^n)^p",
-   "chapter": 1,
-   "provisional": false,
-   "items": [
-    {
-     "kind": "condition",
-     "rule": "1.1.3.1 #39",
-     "numbering": "release",
-     "id": "integration.rubi01_01_03_01Rule039BinomialPowerSubstitutionNondegenerate",
-     "declaration": "OSR.Rubi.rubi01_01_03_01Rule039BinomialPowerSubstitutionNondegenerate",
-     "domain": "real",
-     "open": [
-      "R"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.709,
-     "similar": {
-      "rule": "1.1.3.1 #13",
-      "id": "integration.rubi01_01_03_01Rule013OneOverQuarticBinomialExpansion",
-      "theorem": "OSR.Rubi.rubi01_01_03_01Rule013OneOverQuarticBinomialExpansion_holds_real",
-      "module": "OSR.Rubi.Chapter01.Section01_01_03_01.ProofsRules012To015OfQuarticBinomialByExpansion",
-      "condition": [],
-      "range_reason": "",
-      "similarity": 0.58,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "EqQ[Add[Multiply[1, Power[n, -1]], p], 0]",
-      "NeQ[a, 0]",
-      "NeQ[n, 0]",
-      "Or[Or[Or[IntegerQ[Multiply[n, Power[2, -1]]], Not[IntegerQ[n]]], IntegerQ[p]], GtQ[0, a]]",
-      "Or[Or[Or[IntegerQ[Multiply[n, Power[2, -1]]], Not[IntegerQ[n]]], IntegerQ[p]], GtQ[b, 0]]"
-     ],
-     "range_hint": "Over ℝ the theorem `rule39_nondegenerate_range` describes the unchanged formula over its whole domain. The AbsoluteValueForm also covers the points where the substituted base is negative and p is nonintegral.",
-     "current_proof": "OSR.Rubi.rubi01_01_03_01Rule039BinomialPowerSubstitutionNondegenerate_holds_real",
-     "pattern": "Int[Power[Add[a_, Multiply[b., Power[x_, n_]]], p_], x_symbol]",
-     "conditions": "{FreeQ[{a, b, n, p}, x], EqQ[Add[Multiply[1, Power[n, -1]], p], 0]}",
-     "result": "Star[Multiply[x, Power[Add[a, Multiply[b, Power[x, n]]], p], Power[Multiply[Power[x, n], Power[Add[a, Multiply[b, Power[x, n]]], -1]], p], Power[n, -1]], Subst[Int[Multiply[1, Power[Multiply[Power[x, Add[p, 1]], Add[1, Multiply[-1, b, x]]], -1]], x], x, Multiply[Power[x, n], Power[Add[a, Multiply[b, Power[x, n]]], -1]]]]"
-    }
-   ],
-   "claimed_by": "",
-   "kinds": {
-    "condition": 1
-   },
-   "counts": {
-    "medium": 1
    }
   },
   "Chapter01.Section01_01_03_01.ProofsWithPrincipalValuesByRotation": {
@@ -11058,94 +11004,6 @@
    },
    "counts": {
     "medium": 1
-   }
-  },
-  "Chapter01.Section01_02_01_02.ProofsLocallyConstantFactorRules004To041OfQuadraticPowerByRewriting": {
-   "unit": "Chapter01.Section01_02_01_02.ProofsLocallyConstantFactorRules004To041OfQuadraticPowerByRewriting",
-   "path": "OSR/Rubi/Chapter01/Section01_02_01_02/ProofsLocallyConstantFactorRules004To041OfQuadraticPowerByRewriting.lean",
-   "section": "1.2.1.2",
-   "title": "(d+e x)^m (a+b x+c x^2)^p",
-   "chapter": 1,
-   "provisional": false,
-   "items": [
-    {
-     "kind": "condition",
-     "rule": "1.2.1.2 #41",
-     "numbering": "release",
-     "id": "integration.rubi01_02_01_02Rule041XPowerTimesQuadraticPowerRewriting",
-     "declaration": "OSR.Rubi.rubi01_02_01_02Rule041XPowerTimesQuadraticPowerRewriting",
-     "domain": "complex",
-     "open": [
-      "C"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.634,
-     "similar": {
-      "rule": "1.2.1.2 #54",
-      "id": "integration.rubi01_02_01_02Rule054SqrtLinearOverQuadraticSubstitution",
-      "theorem": "OSR.Rubi.rubi01_02_01_02Rule054SqrtLinearOverQuadraticSubstitution_holds_complex",
-      "module": "OSR.Rubi.Chapter01.Section01_02_01_02.ProofsSubstitutions",
-      "condition": [
-       "NeQ[e, 0]"
-      ],
-      "range_reason": "For all other parameters the result has no value.",
-      "similarity": 0.73,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "NeQ[c, 0]"
-     ],
-     "range_hint": "",
-     "current_proof": "OSR.Rubi.rubi01_02_01_02Rule041XPowerTimesQuadraticPowerRewriting_holds_complex",
-     "pattern": "Int[Multiply[Power[Multiply[e., x_], m_], Power[Add[Multiply[b., x_], Multiply[c., Power[x_, 2]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{b, c, e, m}, x]}",
-     "result": "Star[Multiply[Power[Multiply[e, x], m], Power[Add[Multiply[b, x], Multiply[c, Power[x, 2]]], p], Power[Multiply[Power[x, Add[m, p]], Power[Add[b, Multiply[c, x]], p]], -1]], Int[Multiply[Power[x, Add[m, p]], Power[Add[b, Multiply[c, x]], p]], x]]"
-    },
-    {
-     "kind": "condition",
-     "rule": "1.2.1.2 #5",
-     "numbering": "release",
-     "id": "integration.rubi01_02_01_02Rule005LinearPowerTimesQuadraticPowerRewriting",
-     "declaration": "OSR.Rubi.rubi01_02_01_02Rule005LinearPowerTimesQuadraticPowerRewriting",
-     "domain": "complex",
-     "open": [
-      "C"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.654,
-     "similar": {
-      "rule": "1.2.1.2 #62",
-      "id": "integration.rubi01_02_01_02Rule062OneOverProductOfLinearAndSqrtQuadraticSubstitution",
-      "theorem": "OSR.Rubi.rubi01_02_01_02Rule062OneOverProductOfLinearAndSqrtQuadraticSubstitution_holds_complex",
-      "module": "OSR.Rubi.Chapter01.Section01_02_01_02.ProofsSubstitutions",
-      "condition": [
-       "NeQ[Add[Power[b, 2], Multiply[-1, Multiply[4, a, c]]], 0]"
-      ],
-      "range_reason": "For all other parameters the result has no value.",
-      "similarity": 0.69,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]",
-      "NeQ[c, 0]"
-     ],
-     "range_hint": "",
-     "current_proof": "OSR.Rubi.rubi01_02_01_02Rule005LinearPowerTimesQuadraticPowerRewriting_holds_complex",
-     "pattern": "Int[Multiply[Power[Add[d., Multiply[e., x_]], m.], Power[Add[a_, Multiply[b., x_], Multiply[c., Power[x_, 2]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, m, p}, x], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]}",
-     "result": "Star[Multiply[Power[Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]], FracPart[p]], Power[Multiply[Power[c, IntPart[p]], Power[Add[Multiply[b, Power[2, -1]], Multiply[c, x]], Multiply[2, FracPart[p]]]], -1]], Int[Multiply[Power[Add[d, Multiply[e, x]], m], Power[Add[Multiply[b, Power[2, -1]], Multiply[c, x]], Multiply[2, p]]], x]]"
-    }
-   ],
-   "claimed_by": "",
-   "kinds": {
-    "condition": 2
-   },
-   "counts": {
-    "medium": 2
    }
   },
   "Chapter01.Section01_02_01_02.ProofsLocallyConstantFactorVersion4_16Rule088LinearPowerOverSqrtQuadraticRewriting": {
@@ -40444,499 +40302,6 @@
     "medium": 1
    }
   },
-  "Chapter04.Section04_01_09.ProofsLocallyConstantFactor": {
-   "unit": "Chapter04.Section04_01_09.ProofsLocallyConstantFactor",
-   "path": "OSR/Rubi/Chapter04/Section04_01_09/ProofsLocallyConstantFactor.lean",
-   "section": "4.1.9",
-   "title": "trig^m (a+b sin^n+c sin^(2 n))^p",
-   "chapter": 4,
-   "provisional": false,
-   "items": [
-    {
-     "kind": "condition",
-     "rule": "4.1.9 #47",
-     "numbering": "release",
-     "id": "integration.rubi04_01_09Rule047LinearInSinTimesPowerOfQuadraticInSinRewriting",
-     "declaration": "OSR.Rubi.rubi04_01_09Rule047LinearInSinTimesPowerOfQuadraticInSinRewriting",
-     "domain": "complex",
-     "open": [
-      "C"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.59,
-     "similar": {
-      "rule": "4.1.9 #49",
-      "id": "integration.rubi04_01_09Rule049LinearInSinOverQuadraticInSinExpansion",
-      "theorem": "OSR.Rubi.rubi04_01_09Rule049LinearInSinOverQuadraticInSinExpansion_holds_complex",
-      "module": "OSR.Rubi.Chapter04.Section04_01_09.ProofsWithPrincipalValues",
-      "condition": [
-       "NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]",
-       "NeQ[c, 0]"
-      ],
-      "range_reason": "For the other parameters the result has no value: it divides by √(b^2 - 4 a c), and for c = 0 one of the denominators b ± √(b^2) of the new integrals is 0.",
-      "similarity": 0.8,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]",
-      "NeQ[c, 0]",
-      "NeQ[e, 0]"
-     ],
-     "range_hint": "",
-     "current_proof": "OSR.Rubi.rubi04_01_09Rule047LinearInSinTimesPowerOfQuadraticInSinRewriting_holds_complex",
-     "pattern": "Int[Multiply[Add[A_, Multiply[B., sin[Add[d., Multiply[e., x_]]]]], Power[Add[a_, Multiply[b., sin[Add[d., Multiply[e., x_]]]], Multiply[c., Power[sin[Add[d., Multiply[e., x_]]], 2]]], n_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, A, B}, x], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[n]]}",
-     "result": "Star[Multiply[Power[Add[a, Multiply[b, Sin[Add[d, Multiply[e, x]]]], Multiply[c, Power[Sin[Add[d, Multiply[e, x]]], 2]]], n], Power[Power[Add[b, Multiply[2, c, Sin[Add[d, Multiply[e, x]]]]], Multiply[2, n]], -1]], Int[Multiply[Add[A, Multiply[B, Sin[Add[d, Multiply[e, x]]]]], Power[Add[b, Multiply[2, c, Sin[Add[d, Multiply[e, x]]]]], Multiply[2, n]]], x]]"
-    },
-    {
-     "kind": "condition",
-     "rule": "4.1.9 #48",
-     "numbering": "release",
-     "id": "integration.rubi04_01_09Rule048LinearInCosTimesPowerOfQuadraticInCosRewriting",
-     "declaration": "OSR.Rubi.rubi04_01_09Rule048LinearInCosTimesPowerOfQuadraticInCosRewriting",
-     "domain": "complex",
-     "open": [
-      "C"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.59,
-     "similar": {
-      "rule": "4.1.9 #50",
-      "id": "integration.rubi04_01_09Rule050LinearInCosOverQuadraticInCosExpansion",
-      "theorem": "OSR.Rubi.rubi04_01_09Rule050LinearInCosOverQuadraticInCosExpansion_holds_complex",
-      "module": "OSR.Rubi.Chapter04.Section04_01_09.ProofsWithPrincipalValues",
-      "condition": [
-       "NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]",
-       "NeQ[c, 0]"
-      ],
-      "range_reason": "For the other parameters the result has no value: it divides by √(b^2 - 4 a c), and for c = 0 one of the denominators b ± √(b^2) of the new integrals is 0.",
-      "similarity": 0.8,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]",
-      "NeQ[c, 0]",
-      "NeQ[e, 0]"
-     ],
-     "range_hint": "",
-     "current_proof": "OSR.Rubi.rubi04_01_09Rule048LinearInCosTimesPowerOfQuadraticInCosRewriting_holds_complex",
-     "pattern": "Int[Multiply[Add[A_, Multiply[B., cos[Add[d., Multiply[e., x_]]]]], Power[Add[a_, Multiply[b., cos[Add[d., Multiply[e., x_]]]], Multiply[c., Power[cos[Add[d., Multiply[e., x_]]], 2]]], n_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, A, B}, x], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[n]]}",
-     "result": "Star[Multiply[Power[Add[a, Multiply[b, Cos[Add[d, Multiply[e, x]]]], Multiply[c, Power[Cos[Add[d, Multiply[e, x]]], 2]]], n], Power[Power[Add[b, Multiply[2, c, Cos[Add[d, Multiply[e, x]]]]], Multiply[2, n]], -1]], Int[Multiply[Add[A, Multiply[B, Cos[Add[d, Multiply[e, x]]]]], Power[Add[b, Multiply[2, c, Cos[Add[d, Multiply[e, x]]]]], Multiply[2, n]]], x]]"
-    },
-    {
-     "kind": "condition",
-     "rule": "4.1.9 #10",
-     "numbering": "release",
-     "id": "integration.rubi04_01_09Rule010CosPowerTimesPowerOfTrinomialInCosRewriting",
-     "declaration": "OSR.Rubi.rubi04_01_09Rule010CosPowerTimesPowerOfTrinomialInCosRewriting",
-     "domain": "complex",
-     "open": [
-      "C"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.65,
-     "similar": {
-      "rule": "4.1.9 #50",
-      "id": "integration.rubi04_01_09Rule050LinearInCosOverQuadraticInCosExpansion",
-      "theorem": "OSR.Rubi.rubi04_01_09Rule050LinearInCosOverQuadraticInCosExpansion_holds_complex",
-      "module": "OSR.Rubi.Chapter04.Section04_01_09.ProofsWithPrincipalValues",
-      "condition": [
-       "NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]",
-       "NeQ[c, 0]"
-      ],
-      "range_reason": "For the other parameters the result has no value: it divides by √(b^2 - 4 a c), and for c = 0 one of the denominators b ± √(b^2) of the new integrals is 0.",
-      "similarity": 0.68,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "EqQ[n2, Multiply[2, n]]",
-      "EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]",
-      "NeQ[c, 0]",
-      "NeQ[n, 0]",
-      "NeQ[e, 0]"
-     ],
-     "range_hint": "",
-     "current_proof": "OSR.Rubi.rubi04_01_09Rule010CosPowerTimesPowerOfTrinomialInCosRewriting_holds_complex",
-     "pattern": "Int[Multiply[Power[cos[Add[d., Multiply[e., x_]]], m.], Power[Add[a., Multiply[b., Power[cos[Add[d., Multiply[e., x_]]], n.]], Multiply[c., Power[cos[Add[d., Multiply[e., x_]]], n2.]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, m, n, p}, x], EqQ[n2, Multiply[2, n]], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[p]]}",
-     "result": "Star[Multiply[Power[Add[a, Multiply[b, Power[Cos[Add[d, Multiply[e, x]]], n]], Multiply[c, Power[Cos[Add[d, Multiply[e, x]]], Multiply[2, n]]]], p], Power[Power[Add[b, Multiply[2, c, Power[Cos[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]], -1]], Int[Multiply[Power[Cos[Add[d, Multiply[e, x]]], m], Power[Add[b, Multiply[2, c, Power[Cos[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]]], x]]"
-    },
-    {
-     "kind": "condition",
-     "rule": "4.1.9 #9",
-     "numbering": "release",
-     "id": "integration.rubi04_01_09Rule009SinPowerTimesPowerOfTrinomialInSinRewriting",
-     "declaration": "OSR.Rubi.rubi04_01_09Rule009SinPowerTimesPowerOfTrinomialInSinRewriting",
-     "domain": "complex",
-     "open": [
-      "C"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.65,
-     "similar": {
-      "rule": "4.1.9 #49",
-      "id": "integration.rubi04_01_09Rule049LinearInSinOverQuadraticInSinExpansion",
-      "theorem": "OSR.Rubi.rubi04_01_09Rule049LinearInSinOverQuadraticInSinExpansion_holds_complex",
-      "module": "OSR.Rubi.Chapter04.Section04_01_09.ProofsWithPrincipalValues",
-      "condition": [
-       "NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]",
-       "NeQ[c, 0]"
-      ],
-      "range_reason": "For the other parameters the result has no value: it divides by √(b^2 - 4 a c), and for c = 0 one of the denominators b ± √(b^2) of the new integrals is 0.",
-      "similarity": 0.68,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "EqQ[n2, Multiply[2, n]]",
-      "EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]",
-      "NeQ[c, 0]",
-      "NeQ[n, 0]",
-      "NeQ[e, 0]"
-     ],
-     "range_hint": "",
-     "current_proof": "OSR.Rubi.rubi04_01_09Rule009SinPowerTimesPowerOfTrinomialInSinRewriting_holds_complex",
-     "pattern": "Int[Multiply[Power[sin[Add[d., Multiply[e., x_]]], m.], Power[Add[a., Multiply[b., Power[sin[Add[d., Multiply[e., x_]]], n.]], Multiply[c., Power[sin[Add[d., Multiply[e., x_]]], n2.]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, m, n, p}, x], EqQ[n2, Multiply[2, n]], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[p]]}",
-     "result": "Star[Multiply[Power[Add[a, Multiply[b, Power[Sin[Add[d, Multiply[e, x]]], n]], Multiply[c, Power[Sin[Add[d, Multiply[e, x]]], Multiply[2, n]]]], p], Power[Power[Add[b, Multiply[2, c, Power[Sin[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]], -1]], Int[Multiply[Power[Sin[Add[d, Multiply[e, x]]], m], Power[Add[b, Multiply[2, c, Power[Sin[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]]], x]]"
-    },
-    {
-     "kind": "condition",
-     "rule": "4.1.9 #3",
-     "numbering": "release",
-     "id": "integration.rubi04_01_09Rule003PowerOfTrinomialInSinRewriting",
-     "declaration": "OSR.Rubi.rubi04_01_09Rule003PowerOfTrinomialInSinRewriting",
-     "domain": "complex",
-     "open": [
-      "C"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.677,
-     "similar": {
-      "rule": "4.1.9 #49",
-      "id": "integration.rubi04_01_09Rule049LinearInSinOverQuadraticInSinExpansion",
-      "theorem": "OSR.Rubi.rubi04_01_09Rule049LinearInSinOverQuadraticInSinExpansion_holds_complex",
-      "module": "OSR.Rubi.Chapter04.Section04_01_09.ProofsWithPrincipalValues",
-      "condition": [
-       "NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]",
-       "NeQ[c, 0]"
-      ],
-      "range_reason": "For the other parameters the result has no value: it divides by √(b^2 - 4 a c), and for c = 0 one of the denominators b ± √(b^2) of the new integrals is 0.",
-      "similarity": 0.63,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "EqQ[n2, Multiply[2, n]]",
-      "EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]",
-      "NeQ[c, 0]",
-      "NeQ[n, 0]",
-      "NeQ[e, 0]"
-     ],
-     "range_hint": "",
-     "current_proof": "OSR.Rubi.rubi04_01_09Rule003PowerOfTrinomialInSinRewriting_holds_complex",
-     "pattern": "Int[Power[Add[a., Multiply[b., Power[sin[Add[d., Multiply[e., x_]]], n.]], Multiply[c., Power[sin[Add[d., Multiply[e., x_]]], n2.]]], p_], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, n, p}, x], EqQ[n2, Multiply[2, n]], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[p]]}",
-     "result": "Star[Multiply[Power[Add[a, Multiply[b, Power[Sin[Add[d, Multiply[e, x]]], n]], Multiply[c, Power[Sin[Add[d, Multiply[e, x]]], Multiply[2, n]]]], p], Power[Power[Add[b, Multiply[2, c, Power[Sin[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]], -1]], Int[Multiply[u, Power[Add[b, Multiply[2, c, Power[Sin[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]]], x]]"
-    },
-    {
-     "kind": "condition",
-     "rule": "4.1.9 #4",
-     "numbering": "release",
-     "id": "integration.rubi04_01_09Rule004PowerOfTrinomialInCosRewriting",
-     "declaration": "OSR.Rubi.rubi04_01_09Rule004PowerOfTrinomialInCosRewriting",
-     "domain": "complex",
-     "open": [
-      "C"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.677,
-     "similar": {
-      "rule": "4.1.9 #50",
-      "id": "integration.rubi04_01_09Rule050LinearInCosOverQuadraticInCosExpansion",
-      "theorem": "OSR.Rubi.rubi04_01_09Rule050LinearInCosOverQuadraticInCosExpansion_holds_complex",
-      "module": "OSR.Rubi.Chapter04.Section04_01_09.ProofsWithPrincipalValues",
-      "condition": [
-       "NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]",
-       "NeQ[c, 0]"
-      ],
-      "range_reason": "For the other parameters the result has no value: it divides by √(b^2 - 4 a c), and for c = 0 one of the denominators b ± √(b^2) of the new integrals is 0.",
-      "similarity": 0.63,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "EqQ[n2, Multiply[2, n]]",
-      "EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]",
-      "NeQ[c, 0]",
-      "NeQ[n, 0]",
-      "NeQ[e, 0]"
-     ],
-     "range_hint": "",
-     "current_proof": "OSR.Rubi.rubi04_01_09Rule004PowerOfTrinomialInCosRewriting_holds_complex",
-     "pattern": "Int[Power[Add[a., Multiply[b., Power[cos[Add[d., Multiply[e., x_]]], n.]], Multiply[c., Power[cos[Add[d., Multiply[e., x_]]], n2.]]], p_], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, n, p}, x], EqQ[n2, Multiply[2, n]], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[p]]}",
-     "result": "Star[Multiply[Power[Add[a, Multiply[b, Power[Cos[Add[d, Multiply[e, x]]], n]], Multiply[c, Power[Cos[Add[d, Multiply[e, x]]], Multiply[2, n]]]], p], Power[Power[Add[b, Multiply[2, c, Power[Cos[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]], -1]], Int[Multiply[u, Power[Add[b, Multiply[2, c, Power[Cos[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]]], x]]"
-    },
-    {
-     "kind": "condition",
-     "rule": "4.1.9 #19",
-     "numbering": "release",
-     "id": "integration.rubi04_01_09Rule019CosPowerTimesPowerOfTrinomialInSinRewriting",
-     "declaration": "OSR.Rubi.rubi04_01_09Rule019CosPowerTimesPowerOfTrinomialInSinRewriting",
-     "domain": "complex",
-     "open": [
-      "C"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.684,
-     "similar": {
-      "rule": "4.1.9 #49",
-      "id": "integration.rubi04_01_09Rule049LinearInSinOverQuadraticInSinExpansion",
-      "theorem": "OSR.Rubi.rubi04_01_09Rule049LinearInSinOverQuadraticInSinExpansion_holds_complex",
-      "module": "OSR.Rubi.Chapter04.Section04_01_09.ProofsWithPrincipalValues",
-      "condition": [
-       "NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]",
-       "NeQ[c, 0]"
-      ],
-      "range_reason": "For the other parameters the result has no value: it divides by √(b^2 - 4 a c), and for c = 0 one of the denominators b ± √(b^2) of the new integrals is 0.",
-      "similarity": 0.61,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "EqQ[n2, Multiply[2, n]]",
-      "EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]",
-      "NeQ[c, 0]",
-      "NeQ[n, 0]",
-      "NeQ[e, 0]"
-     ],
-     "range_hint": "",
-     "current_proof": "OSR.Rubi.rubi04_01_09Rule019CosPowerTimesPowerOfTrinomialInSinRewriting_holds_complex",
-     "pattern": "Int[Multiply[Power[cos[Add[d., Multiply[e., x_]]], m_], Power[Add[a., Multiply[b., Power[sin[Add[d., Multiply[e., x_]]], n.]], Multiply[c., Power[sin[Add[d., Multiply[e., x_]]], n2.]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, m, n, p}, x], EqQ[n2, Multiply[2, n]], Not[IntegerQ[Multiply[Add[m, Multiply[-1, 1]], Power[2, -1]]]], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[p]]}",
-     "result": "Star[Multiply[Power[Add[a, Multiply[b, Power[Sin[Add[d, Multiply[e, x]]], n]], Multiply[c, Power[Sin[Add[d, Multiply[e, x]]], Multiply[2, n]]]], p], Power[Power[Add[b, Multiply[2, c, Power[Sin[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]], -1]], Int[Multiply[Power[Cos[Add[d, Multiply[e, x]]], m], Power[Add[b, Multiply[2, c, Power[Sin[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]]], x]]"
-    },
-    {
-     "kind": "condition",
-     "rule": "4.1.9 #20",
-     "numbering": "release",
-     "id": "integration.rubi04_01_09Rule020SinPowerTimesPowerOfTrinomialInCosRewriting",
-     "declaration": "OSR.Rubi.rubi04_01_09Rule020SinPowerTimesPowerOfTrinomialInCosRewriting",
-     "domain": "complex",
-     "open": [
-      "C"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.684,
-     "similar": {
-      "rule": "4.1.9 #50",
-      "id": "integration.rubi04_01_09Rule050LinearInCosOverQuadraticInCosExpansion",
-      "theorem": "OSR.Rubi.rubi04_01_09Rule050LinearInCosOverQuadraticInCosExpansion_holds_complex",
-      "module": "OSR.Rubi.Chapter04.Section04_01_09.ProofsWithPrincipalValues",
-      "condition": [
-       "NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]",
-       "NeQ[c, 0]"
-      ],
-      "range_reason": "For the other parameters the result has no value: it divides by √(b^2 - 4 a c), and for c = 0 one of the denominators b ± √(b^2) of the new integrals is 0.",
-      "similarity": 0.61,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "EqQ[n2, Multiply[2, n]]",
-      "EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]",
-      "NeQ[c, 0]",
-      "NeQ[n, 0]",
-      "NeQ[e, 0]"
-     ],
-     "range_hint": "",
-     "current_proof": "OSR.Rubi.rubi04_01_09Rule020SinPowerTimesPowerOfTrinomialInCosRewriting_holds_complex",
-     "pattern": "Int[Multiply[Power[sin[Add[d., Multiply[e., x_]]], m_], Power[Add[a., Multiply[b., Power[cos[Add[d., Multiply[e., x_]]], n.]], Multiply[c., Power[cos[Add[d., Multiply[e., x_]]], n2.]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, m, n, p}, x], EqQ[n2, Multiply[2, n]], Not[IntegerQ[Multiply[Add[m, Multiply[-1, 1]], Power[2, -1]]]], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[p]]}",
-     "result": "Star[Multiply[Power[Add[a, Multiply[b, Power[Cos[Add[d, Multiply[e, x]]], n]], Multiply[c, Power[Cos[Add[d, Multiply[e, x]]], Multiply[2, n]]]], p], Power[Power[Add[b, Multiply[2, c, Power[Cos[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]], -1]], Int[Multiply[Power[Sin[Add[d, Multiply[e, x]]], m], Power[Add[b, Multiply[2, c, Power[Cos[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]]], x]]"
-    },
-    {
-     "kind": "condition",
-     "rule": "4.1.9 #29",
-     "numbering": "release",
-     "id": "integration.rubi04_01_09Rule029TanPowerTimesPowerOfTrinomialInSinRewriting",
-     "declaration": "OSR.Rubi.rubi04_01_09Rule029TanPowerTimesPowerOfTrinomialInSinRewriting",
-     "domain": "complex",
-     "open": [
-      "C"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.684,
-     "similar": {
-      "rule": "4.1.9 #49",
-      "id": "integration.rubi04_01_09Rule049LinearInSinOverQuadraticInSinExpansion",
-      "theorem": "OSR.Rubi.rubi04_01_09Rule049LinearInSinOverQuadraticInSinExpansion_holds_complex",
-      "module": "OSR.Rubi.Chapter04.Section04_01_09.ProofsWithPrincipalValues",
-      "condition": [
-       "NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]",
-       "NeQ[c, 0]"
-      ],
-      "range_reason": "For the other parameters the result has no value: it divides by √(b^2 - 4 a c), and for c = 0 one of the denominators b ± √(b^2) of the new integrals is 0.",
-      "similarity": 0.61,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "EqQ[n2, Multiply[2, n]]",
-      "EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]",
-      "NeQ[c, 0]",
-      "NeQ[n, 0]",
-      "NeQ[e, 0]"
-     ],
-     "range_hint": "",
-     "current_proof": "OSR.Rubi.rubi04_01_09Rule029TanPowerTimesPowerOfTrinomialInSinRewriting_holds_complex",
-     "pattern": "Int[Multiply[Power[tan[Add[d., Multiply[e., x_]]], m_], Power[Add[a., Multiply[b., Power[sin[Add[d., Multiply[e., x_]]], n.]], Multiply[c., Power[sin[Add[d., Multiply[e., x_]]], n2.]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, m, n, p}, x], EqQ[n2, Multiply[2, n]], Not[IntegerQ[Multiply[Add[m, Multiply[-1, 1]], Power[2, -1]]]], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[p]]}",
-     "result": "Star[Multiply[Power[Add[a, Multiply[b, Power[Sin[Add[d, Multiply[e, x]]], n]], Multiply[c, Power[Sin[Add[d, Multiply[e, x]]], Multiply[2, n]]]], p], Power[Power[Add[b, Multiply[2, c, Power[Sin[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]], -1]], Int[Multiply[Power[Tan[Add[d, Multiply[e, x]]], m], Power[Add[b, Multiply[2, c, Power[Sin[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]]], x]]"
-    },
-    {
-     "kind": "condition",
-     "rule": "4.1.9 #30",
-     "numbering": "release",
-     "id": "integration.rubi04_01_09Rule030CotPowerTimesPowerOfTrinomialInCosRewriting",
-     "declaration": "OSR.Rubi.rubi04_01_09Rule030CotPowerTimesPowerOfTrinomialInCosRewriting",
-     "domain": "complex",
-     "open": [
-      "C"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.684,
-     "similar": {
-      "rule": "4.1.9 #50",
-      "id": "integration.rubi04_01_09Rule050LinearInCosOverQuadraticInCosExpansion",
-      "theorem": "OSR.Rubi.rubi04_01_09Rule050LinearInCosOverQuadraticInCosExpansion_holds_complex",
-      "module": "OSR.Rubi.Chapter04.Section04_01_09.ProofsWithPrincipalValues",
-      "condition": [
-       "NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]",
-       "NeQ[c, 0]"
-      ],
-      "range_reason": "For the other parameters the result has no value: it divides by √(b^2 - 4 a c), and for c = 0 one of the denominators b ± √(b^2) of the new integrals is 0.",
-      "similarity": 0.61,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "EqQ[n2, Multiply[2, n]]",
-      "EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]",
-      "NeQ[c, 0]",
-      "NeQ[n, 0]",
-      "NeQ[e, 0]"
-     ],
-     "range_hint": "",
-     "current_proof": "OSR.Rubi.rubi04_01_09Rule030CotPowerTimesPowerOfTrinomialInCosRewriting_holds_complex",
-     "pattern": "Int[Multiply[Power[cot[Add[d., Multiply[e., x_]]], m_], Power[Add[a., Multiply[b., Power[cos[Add[d., Multiply[e., x_]]], n.]], Multiply[c., Power[cos[Add[d., Multiply[e., x_]]], n2.]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, m, n, p}, x], EqQ[n2, Multiply[2, n]], Not[IntegerQ[Multiply[Add[m, Multiply[-1, 1]], Power[2, -1]]]], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[p]]}",
-     "result": "Star[Multiply[Power[Add[a, Multiply[b, Power[Cos[Add[d, Multiply[e, x]]], n]], Multiply[c, Power[Cos[Add[d, Multiply[e, x]]], Multiply[2, n]]]], p], Power[Power[Add[b, Multiply[2, c, Power[Cos[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]], -1]], Int[Multiply[Power[Cot[Add[d, Multiply[e, x]]], m], Power[Add[b, Multiply[2, c, Power[Cos[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]]], x]]"
-    },
-    {
-     "kind": "condition",
-     "rule": "4.1.9 #39",
-     "numbering": "release",
-     "id": "integration.rubi04_01_09Rule039CotPowerTimesPowerOfTrinomialInSinRewriting",
-     "declaration": "OSR.Rubi.rubi04_01_09Rule039CotPowerTimesPowerOfTrinomialInSinRewriting",
-     "domain": "complex",
-     "open": [
-      "C"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.684,
-     "similar": {
-      "rule": "4.1.9 #49",
-      "id": "integration.rubi04_01_09Rule049LinearInSinOverQuadraticInSinExpansion",
-      "theorem": "OSR.Rubi.rubi04_01_09Rule049LinearInSinOverQuadraticInSinExpansion_holds_complex",
-      "module": "OSR.Rubi.Chapter04.Section04_01_09.ProofsWithPrincipalValues",
-      "condition": [
-       "NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]",
-       "NeQ[c, 0]"
-      ],
-      "range_reason": "For the other parameters the result has no value: it divides by √(b^2 - 4 a c), and for c = 0 one of the denominators b ± √(b^2) of the new integrals is 0.",
-      "similarity": 0.61,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "EqQ[n2, Multiply[2, n]]",
-      "EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]",
-      "NeQ[c, 0]",
-      "NeQ[n, 0]",
-      "NeQ[e, 0]"
-     ],
-     "range_hint": "",
-     "current_proof": "OSR.Rubi.rubi04_01_09Rule039CotPowerTimesPowerOfTrinomialInSinRewriting_holds_complex",
-     "pattern": "Int[Multiply[Power[cot[Add[d., Multiply[e., x_]]], m_], Power[Add[a., Multiply[b., Power[sin[Add[d., Multiply[e., x_]]], n.]], Multiply[c., Power[sin[Add[d., Multiply[e., x_]]], n2.]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, m, n, p}, x], EqQ[n2, Multiply[2, n]], Not[IntegerQ[Multiply[Add[m, Multiply[-1, 1]], Power[2, -1]]]], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[p]]}",
-     "result": "Star[Multiply[Power[Add[a, Multiply[b, Power[Sin[Add[d, Multiply[e, x]]], n]], Multiply[c, Power[Sin[Add[d, Multiply[e, x]]], Multiply[2, n]]]], p], Power[Power[Add[b, Multiply[2, c, Power[Sin[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]], -1]], Int[Multiply[Power[Cot[Add[d, Multiply[e, x]]], m], Power[Add[b, Multiply[2, c, Power[Sin[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]]], x]]"
-    },
-    {
-     "kind": "condition",
-     "rule": "4.1.9 #40",
-     "numbering": "release",
-     "id": "integration.rubi04_01_09Rule040TanPowerTimesPowerOfTrinomialInCosRewriting",
-     "declaration": "OSR.Rubi.rubi04_01_09Rule040TanPowerTimesPowerOfTrinomialInCosRewriting",
-     "domain": "complex",
-     "open": [
-      "C"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.684,
-     "similar": {
-      "rule": "4.1.9 #50",
-      "id": "integration.rubi04_01_09Rule050LinearInCosOverQuadraticInCosExpansion",
-      "theorem": "OSR.Rubi.rubi04_01_09Rule050LinearInCosOverQuadraticInCosExpansion_holds_complex",
-      "module": "OSR.Rubi.Chapter04.Section04_01_09.ProofsWithPrincipalValues",
-      "condition": [
-       "NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]",
-       "NeQ[c, 0]"
-      ],
-      "range_reason": "For the other parameters the result has no value: it divides by √(b^2 - 4 a c), and for c = 0 one of the denominators b ± √(b^2) of the new integrals is 0.",
-      "similarity": 0.61,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "EqQ[n2, Multiply[2, n]]",
-      "EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]",
-      "NeQ[c, 0]",
-      "NeQ[n, 0]",
-      "NeQ[e, 0]"
-     ],
-     "range_hint": "",
-     "current_proof": "OSR.Rubi.rubi04_01_09Rule040TanPowerTimesPowerOfTrinomialInCosRewriting_holds_complex",
-     "pattern": "Int[Multiply[Power[tan[Add[d., Multiply[e., x_]]], m_], Power[Add[a., Multiply[b., Power[cos[Add[d., Multiply[e., x_]]], n.]], Multiply[c., Power[cos[Add[d., Multiply[e., x_]]], n2.]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, m, n, p}, x], EqQ[n2, Multiply[2, n]], Not[IntegerQ[Multiply[Add[m, Multiply[-1, 1]], Power[2, -1]]]], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[p]]}",
-     "result": "Star[Multiply[Power[Add[a, Multiply[b, Power[Cos[Add[d, Multiply[e, x]]], n]], Multiply[c, Power[Cos[Add[d, Multiply[e, x]]], Multiply[2, n]]]], p], Power[Power[Add[b, Multiply[2, c, Power[Cos[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]], -1]], Int[Multiply[Power[Tan[Add[d, Multiply[e, x]]], m], Power[Add[b, Multiply[2, c, Power[Cos[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]]], x]]"
-    }
-   ],
-   "claimed_by": "",
-   "kinds": {
-    "condition": 12
-   },
-   "counts": {
-    "medium": 12
-   }
-  },
   "Chapter04.Section04_01_10.ProofsLocallyConstantFactor": {
    "unit": "Chapter04.Section04_01_10.ProofsLocallyConstantFactor",
    "path": "OSR/Rubi/Chapter04/Section04_01_10/ProofsLocallyConstantFactor.lean",
@@ -41348,6 +40713,97 @@
     "medium": 2
    }
   },
+  "Chapter04.Section04_03_04_02.ProofsRules016To023WithPowersOfQuadraticInTan": {
+   "unit": "Chapter04.Section04_03_04_02.ProofsRules016To023WithPowersOfQuadraticInTan",
+   "path": "OSR/Rubi/Chapter04/Section04_03_04_02/ProofsRules016To023WithPowersOfQuadraticInTan.lean",
+   "section": "4.3.4.2",
+   "title": "(a+b tan)^m (c+d tan)^n (A+B tan+C tan^2)",
+   "chapter": 4,
+   "provisional": false,
+   "items": [
+    {
+     "kind": "condition",
+     "rule": "4.3.4.2 #22",
+     "numbering": "release",
+     "id": "integration.rubi04_03_04_02Rule022PowerOfLinearInTanTimesQuadraticInTanOverLinearInTanExpansion",
+     "declaration": "OSR.Rubi.rubi04_03_04_02Rule022PowerOfLinearInTanTimesQuadraticInTanOverLinearInTanExpansion",
+     "domain": "real",
+     "open": [
+      "R"
+     ],
+     "task": "make the condition exact",
+     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
+     "difficulty": "medium",
+     "score": 0.601,
+     "similar": {
+      "rule": "4.3.4.2 #6",
+      "id": "integration.rubi04_03_04_02Rule006LinearInTanTimesPowerOfLinearInTanTimesQuadraticInTanReductionListCopy",
+      "theorem": "OSR.Rubi.rubi04_03_04_02Rule006LinearInTanTimesPowerOfLinearInTanTimesQuadraticInTanReductionListCopy_holds_real",
+      "module": "OSR.Rubi.Chapter04.Section04_03_04_02.ProofsRule006LinearInTanTimesPowerOfLinearInTanTimesQuadraticInTanReduction",
+      "condition": [
+       "NeQ[d, 0]",
+       "NeQ[f, 0]",
+       "NeQ[Add[n, 2], 0]"
+      ],
+      "range_reason": "",
+      "similarity": 0.8,
+      "same_family": false
+     },
+     "conditions_under_review": [
+      "NeQ[Add[Power[a, 2], Power[b, 2]], 0]"
+     ],
+     "range_hint": "For all other parameters the result has no value.",
+     "current_proof": "OSR.Rubi.rubi04_03_04_02Rule022PowerOfLinearInTanTimesQuadraticInTanOverLinearInTanExpansion_holds_real",
+     "pattern": "Int[Multiply[Power[Add[c., Multiply[d., tan[Add[e., Multiply[f., x_]]]]], n_], Add[A., Multiply[B., tan[Add[e., Multiply[f., x_]]]], Multiply[C., Power[tan[Add[e., Multiply[f., x_]]], 2]]], Power[Add[a., Multiply[b., tan[Add[e., Multiply[f., x_]]]]], -1]], x_symbol]",
+     "conditions": "{FreeQ[{a, b, c, d, e, f, A, B, C, n}, x], NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0], NeQ[Add[Power[a, 2], Power[b, 2]], 0], NeQ[Add[Power[c, 2], Power[d, 2]], 0], Not[GtQ[n, 0]], Not[LeQ[n, -1]]}",
+     "result": "Add[Star[Multiply[1, Power[Add[Power[a, 2], Power[b, 2]], -1]], Int[Multiply[Power[Add[c, Multiply[d, Tan[Add[e, Multiply[f, x]]]]], n], Simp[Add[Multiply[b, B], Multiply[a, Add[A, Multiply[-1, C]]], Multiply[Add[Multiply[a, B], Multiply[-1, b, Add[A, Multiply[-1, C]]]], Tan[Add[e, Multiply[f, x]]]]], x]], x]], Star[Multiply[Add[Multiply[A, Power[b, 2]], Multiply[-1, a, b, B], Multiply[Power[a, 2], C]], Power[Add[Power[a, 2], Power[b, 2]], -1]], Int[Multiply[Power[Add[c, Multiply[d, Tan[Add[e, Multiply[f, x]]]]], n], Add[1, Power[Tan[Add[e, Multiply[f, x]]], 2]], Power[Add[a, Multiply[b, Tan[Add[e, Multiply[f, x]]]]], -1]], x]]]"
+    },
+    {
+     "kind": "condition",
+     "rule": "4.3.4.2 #23",
+     "numbering": "release",
+     "id": "integration.rubi04_03_04_02Rule023PowerOfLinearInTanTimesQuadraticBinomialInTanOverLinearInTanExpansion",
+     "declaration": "OSR.Rubi.rubi04_03_04_02Rule023PowerOfLinearInTanTimesQuadraticBinomialInTanOverLinearInTanExpansion",
+     "domain": "real",
+     "open": [
+      "R"
+     ],
+     "task": "make the condition exact",
+     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
+     "difficulty": "medium",
+     "score": 0.605,
+     "similar": {
+      "rule": "4.3.4.2 #7",
+      "id": "integration.rubi04_03_04_02Rule007LinearInTanTimesPowerOfLinearInTanTimesQuadraticBinomialInTanReductionListCopy",
+      "theorem": "OSR.Rubi.rubi04_03_04_02Rule007LinearInTanTimesPowerOfLinearInTanTimesQuadraticBinomialInTanReductionListCopy_holds_real",
+      "module": "OSR.Rubi.Chapter04.Section04_03_04_02.ProofsRule007LinearInTanTimesPowerOfLinearInTanTimesQuadraticBinomialInTanReduction",
+      "condition": [
+       "NeQ[d, 0]",
+       "NeQ[f, 0]",
+       "NeQ[Add[n, 2], 0]"
+      ],
+      "range_reason": "",
+      "similarity": 0.79,
+      "same_family": false
+     },
+     "conditions_under_review": [
+      "NeQ[Add[Power[a, 2], Power[b, 2]], 0]"
+     ],
+     "range_hint": "",
+     "current_proof": "OSR.Rubi.rubi04_03_04_02Rule023PowerOfLinearInTanTimesQuadraticBinomialInTanOverLinearInTanExpansion_holds_real",
+     "pattern": "Int[Multiply[Power[Add[c., Multiply[d., tan[Add[e., Multiply[f., x_]]]]], n_], Add[A., Multiply[C., Power[tan[Add[e., Multiply[f., x_]]], 2]]], Power[Add[a., Multiply[b., tan[Add[e., Multiply[f., x_]]]]], -1]], x_symbol]",
+     "conditions": "{FreeQ[{a, b, c, d, e, f, A, C, n}, x], NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0], NeQ[Add[Power[a, 2], Power[b, 2]], 0], NeQ[Add[Power[c, 2], Power[d, 2]], 0], Not[GtQ[n, 0]], Not[LeQ[n, -1]]}",
+     "result": "Add[Star[Multiply[1, Power[Add[Power[a, 2], Power[b, 2]], -1]], Int[Multiply[Power[Add[c, Multiply[d, Tan[Add[e, Multiply[f, x]]]]], n], Simp[Add[Multiply[a, Add[A, Multiply[-1, C]]], Multiply[-1, Add[Multiply[A, b], Multiply[-1, b, C]], Tan[Add[e, Multiply[f, x]]]]], x]], x]], Star[Multiply[Add[Multiply[A, Power[b, 2]], Multiply[Power[a, 2], C]], Power[Add[Power[a, 2], Power[b, 2]], -1]], Int[Multiply[Power[Add[c, Multiply[d, Tan[Add[e, Multiply[f, x]]]]], n], Add[1, Power[Tan[Add[e, Multiply[f, x]]], 2]], Power[Add[a, Multiply[b, Tan[Add[e, Multiply[f, x]]]]], -1]], x]]]"
+    }
+   ],
+   "claimed_by": "",
+   "kinds": {
+    "condition": 2
+   },
+   "counts": {
+    "medium": 2
+   }
+  },
   "Chapter04.Section04_03_07.ProofsRules001To025OfPowerOfBinomialInTanByRewriting": {
    "unit": "Chapter04.Section04_03_07.ProofsRules001To025OfPowerOfBinomialInTanByRewriting",
    "path": "OSR/Rubi/Chapter04/Section04_03_07/ProofsRules001To025OfPowerOfBinomialInTanByRewriting.lean",
@@ -41401,339 +40857,6 @@
    },
    "counts": {
     "medium": 1
-   }
-  },
-  "Chapter04.Section04_03_09.ProofsLocallyConstantFactor": {
-   "unit": "Chapter04.Section04_03_09.ProofsLocallyConstantFactor",
-   "path": "OSR/Rubi/Chapter04/Section04_03_09/ProofsLocallyConstantFactor.lean",
-   "section": "4.3.9",
-   "title": "trig^m (a+b tan^n+c tan^(2 n))^p",
-   "chapter": 4,
-   "provisional": false,
-   "items": [
-    {
-     "kind": "condition",
-     "rule": "4.3.9 #29",
-     "numbering": "release",
-     "id": "integration.rubi04_03_09Rule029LinearInTanTimesPowerOfQuadraticInTanRewriting",
-     "declaration": "OSR.Rubi.rubi04_03_09Rule029LinearInTanTimesPowerOfQuadraticInTanRewriting",
-     "domain": "complex",
-     "open": [
-      "C"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.601,
-     "similar": {
-      "rule": "4.3.9 #31",
-      "id": "integration.rubi04_03_09Rule031LinearInTanOverQuadraticInTanExpansion",
-      "theorem": "OSR.Rubi.rubi04_03_09Rule031LinearInTanOverQuadraticInTanExpansion_holds_complex",
-      "module": "OSR.Rubi.Chapter04.Section04_03_09.ProofsWithPrincipalValues",
-      "condition": [
-       "NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]",
-       "NeQ[c, 0]"
-      ],
-      "range_reason": "For the other parameters the result has no value: it divides by √(b^2 - 4 a c), and for c = 0 one of the denominators b ± √(b^2) of the new integrals is 0.",
-      "similarity": 0.78,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]",
-      "NeQ[c, 0]",
-      "NeQ[e, 0]"
-     ],
-     "range_hint": "",
-     "current_proof": "OSR.Rubi.rubi04_03_09Rule029LinearInTanTimesPowerOfQuadraticInTanRewriting_holds_complex",
-     "pattern": "Int[Multiply[Add[A_, Multiply[B., tan[Add[d., Multiply[e., x_]]]]], Power[Add[a_, Multiply[b., tan[Add[d., Multiply[e., x_]]]], Multiply[c., Power[tan[Add[d., Multiply[e., x_]]], 2]]], n_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, A, B}, x], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[n]]}",
-     "result": "Star[Multiply[Power[Add[a, Multiply[b, Tan[Add[d, Multiply[e, x]]]], Multiply[c, Power[Tan[Add[d, Multiply[e, x]]], 2]]], n], Power[Power[Add[b, Multiply[2, c, Tan[Add[d, Multiply[e, x]]]]], Multiply[2, n]], -1]], Int[Multiply[Add[A, Multiply[B, Tan[Add[d, Multiply[e, x]]]]], Power[Add[b, Multiply[2, c, Tan[Add[d, Multiply[e, x]]]]], Multiply[2, n]]], x]]"
-    },
-    {
-     "kind": "condition",
-     "rule": "4.3.9 #30",
-     "numbering": "release",
-     "id": "integration.rubi04_03_09Rule030LinearInCotTimesPowerOfQuadraticInCotRewriting",
-     "declaration": "OSR.Rubi.rubi04_03_09Rule030LinearInCotTimesPowerOfQuadraticInCotRewriting",
-     "domain": "complex",
-     "open": [
-      "C"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.601,
-     "similar": {
-      "rule": "4.3.9 #32",
-      "id": "integration.rubi04_03_09Rule032LinearInCotOverQuadraticInCotExpansion",
-      "theorem": "OSR.Rubi.rubi04_03_09Rule032LinearInCotOverQuadraticInCotExpansion_holds_complex",
-      "module": "OSR.Rubi.Chapter04.Section04_03_09.ProofsWithPrincipalValues",
-      "condition": [
-       "NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]",
-       "NeQ[c, 0]"
-      ],
-      "range_reason": "For the other parameters the result has no value: it divides by √(b^2 - 4 a c), and for c = 0 one of the denominators b ± √(b^2) of the new integrals is 0.",
-      "similarity": 0.78,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]",
-      "NeQ[c, 0]",
-      "NeQ[e, 0]"
-     ],
-     "range_hint": "",
-     "current_proof": "OSR.Rubi.rubi04_03_09Rule030LinearInCotTimesPowerOfQuadraticInCotRewriting_holds_complex",
-     "pattern": "Int[Multiply[Add[A_, Multiply[B., cot[Add[d., Multiply[e., x_]]]]], Power[Add[a_, Multiply[b., cot[Add[d., Multiply[e., x_]]]], Multiply[c., Power[cot[Add[d., Multiply[e., x_]]], 2]]], n_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, A, B}, x], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[n]]}",
-     "result": "Star[Multiply[Power[Add[a, Multiply[b, Cot[Add[d, Multiply[e, x]]]], Multiply[c, Power[Cot[Add[d, Multiply[e, x]]], 2]]], n], Power[Power[Add[b, Multiply[2, c, Cot[Add[d, Multiply[e, x]]]]], Multiply[2, n]], -1]], Int[Multiply[Add[A, Multiply[B, Cot[Add[d, Multiply[e, x]]]]], Power[Add[b, Multiply[2, c, Cot[Add[d, Multiply[e, x]]]]], Multiply[2, n]]], x]]"
-    },
-    {
-     "kind": "condition",
-     "rule": "4.3.9 #17",
-     "numbering": "release",
-     "id": "integration.rubi04_03_09Rule017TanPowerTimesPowerOfTrinomialInTanRewriting",
-     "declaration": "OSR.Rubi.rubi04_03_09Rule017TanPowerTimesPowerOfTrinomialInTanRewriting",
-     "domain": "complex",
-     "open": [
-      "C"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.659,
-     "similar": {
-      "rule": "4.3.9 #31",
-      "id": "integration.rubi04_03_09Rule031LinearInTanOverQuadraticInTanExpansion",
-      "theorem": "OSR.Rubi.rubi04_03_09Rule031LinearInTanOverQuadraticInTanExpansion_holds_complex",
-      "module": "OSR.Rubi.Chapter04.Section04_03_09.ProofsWithPrincipalValues",
-      "condition": [
-       "NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]",
-       "NeQ[c, 0]"
-      ],
-      "range_reason": "For the other parameters the result has no value: it divides by √(b^2 - 4 a c), and for c = 0 one of the denominators b ± √(b^2) of the new integrals is 0.",
-      "similarity": 0.66,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "EqQ[n2, Multiply[2, n]]",
-      "EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]",
-      "NeQ[c, 0]",
-      "NeQ[n, 0]",
-      "NeQ[e, 0]"
-     ],
-     "range_hint": "",
-     "current_proof": "OSR.Rubi.rubi04_03_09Rule017TanPowerTimesPowerOfTrinomialInTanRewriting_holds_complex",
-     "pattern": "Int[Multiply[Power[tan[Add[d., Multiply[e., x_]]], m.], Power[Add[a., Multiply[b., Power[tan[Add[d., Multiply[e., x_]]], n.]], Multiply[c., Power[tan[Add[d., Multiply[e., x_]]], n2.]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, m, n, p}, x], EqQ[n2, Multiply[2, n]], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[p]]}",
-     "result": "Star[Multiply[Power[Add[a, Multiply[b, Power[Tan[Add[d, Multiply[e, x]]], n]], Multiply[c, Power[Tan[Add[d, Multiply[e, x]]], Multiply[2, n]]]], p], Power[Power[Add[b, Multiply[2, c, Power[Tan[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]], -1]], Int[Multiply[Power[Tan[Add[d, Multiply[e, x]]], m], Power[Add[b, Multiply[2, c, Power[Tan[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]]], x]]"
-    },
-    {
-     "kind": "condition",
-     "rule": "4.3.9 #18",
-     "numbering": "release",
-     "id": "integration.rubi04_03_09Rule018CotPowerTimesPowerOfTrinomialInCotRewriting",
-     "declaration": "OSR.Rubi.rubi04_03_09Rule018CotPowerTimesPowerOfTrinomialInCotRewriting",
-     "domain": "complex",
-     "open": [
-      "C"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.659,
-     "similar": {
-      "rule": "4.3.9 #32",
-      "id": "integration.rubi04_03_09Rule032LinearInCotOverQuadraticInCotExpansion",
-      "theorem": "OSR.Rubi.rubi04_03_09Rule032LinearInCotOverQuadraticInCotExpansion_holds_complex",
-      "module": "OSR.Rubi.Chapter04.Section04_03_09.ProofsWithPrincipalValues",
-      "condition": [
-       "NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]",
-       "NeQ[c, 0]"
-      ],
-      "range_reason": "For the other parameters the result has no value: it divides by √(b^2 - 4 a c), and for c = 0 one of the denominators b ± √(b^2) of the new integrals is 0.",
-      "similarity": 0.66,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "EqQ[n2, Multiply[2, n]]",
-      "EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]",
-      "NeQ[c, 0]",
-      "NeQ[n, 0]",
-      "NeQ[e, 0]"
-     ],
-     "range_hint": "",
-     "current_proof": "OSR.Rubi.rubi04_03_09Rule018CotPowerTimesPowerOfTrinomialInCotRewriting_holds_complex",
-     "pattern": "Int[Multiply[Power[cot[Add[d., Multiply[e., x_]]], m.], Power[Add[a., Multiply[b., Power[cot[Add[d., Multiply[e., x_]]], n.]], Multiply[c., Power[cot[Add[d., Multiply[e., x_]]], n2.]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, m, n, p}, x], EqQ[n2, Multiply[2, n]], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[p]]}",
-     "result": "Star[Multiply[Power[Add[a, Multiply[b, Power[Cot[Add[d, Multiply[e, x]]], n]], Multiply[c, Power[Cot[Add[d, Multiply[e, x]]], Multiply[2, n]]]], p], Power[Power[Add[b, Multiply[2, c, Power[Cot[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]], -1]], Int[Multiply[Power[Cot[Add[d, Multiply[e, x]]], m], Power[Add[b, Multiply[2, c, Power[Cot[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]]], x]]"
-    },
-    {
-     "kind": "condition",
-     "rule": "4.3.9 #23",
-     "numbering": "release",
-     "id": "integration.rubi04_03_09Rule023CotPowerTimesPowerOfTrinomialInTanRewriting",
-     "declaration": "OSR.Rubi.rubi04_03_09Rule023CotPowerTimesPowerOfTrinomialInTanRewriting",
-     "domain": "complex",
-     "open": [
-      "C"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.669,
-     "similar": {
-      "rule": "4.3.9 #31",
-      "id": "integration.rubi04_03_09Rule031LinearInTanOverQuadraticInTanExpansion",
-      "theorem": "OSR.Rubi.rubi04_03_09Rule031LinearInTanOverQuadraticInTanExpansion_holds_complex",
-      "module": "OSR.Rubi.Chapter04.Section04_03_09.ProofsWithPrincipalValues",
-      "condition": [
-       "NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]",
-       "NeQ[c, 0]"
-      ],
-      "range_reason": "For the other parameters the result has no value: it divides by √(b^2 - 4 a c), and for c = 0 one of the denominators b ± √(b^2) of the new integrals is 0.",
-      "similarity": 0.64,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "EqQ[n2, Multiply[2, n]]",
-      "EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]",
-      "NeQ[c, 0]",
-      "NeQ[n, 0]",
-      "NeQ[e, 0]"
-     ],
-     "range_hint": "",
-     "current_proof": "OSR.Rubi.rubi04_03_09Rule023CotPowerTimesPowerOfTrinomialInTanRewriting_holds_complex",
-     "pattern": "Int[Multiply[Power[cot[Add[d., Multiply[e., x_]]], m.], Power[Add[a., Multiply[b., Power[tan[Add[d., Multiply[e., x_]]], n.]], Multiply[c., Power[tan[Add[d., Multiply[e., x_]]], n2.]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, m, n, p}, x], EqQ[n2, Multiply[2, n]], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[p]]}",
-     "result": "Star[Multiply[Power[Add[a, Multiply[b, Power[Tan[Add[d, Multiply[e, x]]], n]], Multiply[c, Power[Tan[Add[d, Multiply[e, x]]], Multiply[2, n]]]], p], Power[Power[Add[b, Multiply[2, c, Power[Tan[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]], -1]], Int[Multiply[Power[Cot[Add[d, Multiply[e, x]]], m], Power[Add[b, Multiply[2, c, Power[Tan[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]]], x]]"
-    },
-    {
-     "kind": "condition",
-     "rule": "4.3.9 #24",
-     "numbering": "release",
-     "id": "integration.rubi04_03_09Rule024TanPowerTimesPowerOfTrinomialInCotRewriting",
-     "declaration": "OSR.Rubi.rubi04_03_09Rule024TanPowerTimesPowerOfTrinomialInCotRewriting",
-     "domain": "complex",
-     "open": [
-      "C"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.669,
-     "similar": {
-      "rule": "4.3.9 #32",
-      "id": "integration.rubi04_03_09Rule032LinearInCotOverQuadraticInCotExpansion",
-      "theorem": "OSR.Rubi.rubi04_03_09Rule032LinearInCotOverQuadraticInCotExpansion_holds_complex",
-      "module": "OSR.Rubi.Chapter04.Section04_03_09.ProofsWithPrincipalValues",
-      "condition": [
-       "NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]",
-       "NeQ[c, 0]"
-      ],
-      "range_reason": "For the other parameters the result has no value: it divides by √(b^2 - 4 a c), and for c = 0 one of the denominators b ± √(b^2) of the new integrals is 0.",
-      "similarity": 0.64,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "EqQ[n2, Multiply[2, n]]",
-      "EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]",
-      "NeQ[c, 0]",
-      "NeQ[n, 0]",
-      "NeQ[e, 0]"
-     ],
-     "range_hint": "",
-     "current_proof": "OSR.Rubi.rubi04_03_09Rule024TanPowerTimesPowerOfTrinomialInCotRewriting_holds_complex",
-     "pattern": "Int[Multiply[Power[tan[Add[d., Multiply[e., x_]]], m.], Power[Add[a., Multiply[b., Power[cot[Add[d., Multiply[e., x_]]], n.]], Multiply[c., Power[cot[Add[d., Multiply[e., x_]]], n2.]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, m, n, p}, x], EqQ[n2, Multiply[2, n]], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[p]]}",
-     "result": "Star[Multiply[Power[Add[a, Multiply[b, Power[Cot[Add[d, Multiply[e, x]]], n]], Multiply[c, Power[Cot[Add[d, Multiply[e, x]]], Multiply[2, n]]]], p], Power[Power[Add[b, Multiply[2, c, Power[Cot[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]], -1]], Int[Multiply[Power[Tan[Add[d, Multiply[e, x]]], m], Power[Add[b, Multiply[2, c, Power[Cot[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]]], x]]"
-    },
-    {
-     "kind": "condition",
-     "rule": "4.3.9 #3",
-     "numbering": "release",
-     "id": "integration.rubi04_03_09Rule003PowerOfTrinomialInTanRewriting",
-     "declaration": "OSR.Rubi.rubi04_03_09Rule003PowerOfTrinomialInTanRewriting",
-     "domain": "complex",
-     "open": [
-      "C"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.691,
-     "similar": {
-      "rule": "4.3.9 #31",
-      "id": "integration.rubi04_03_09Rule031LinearInTanOverQuadraticInTanExpansion",
-      "theorem": "OSR.Rubi.rubi04_03_09Rule031LinearInTanOverQuadraticInTanExpansion_holds_complex",
-      "module": "OSR.Rubi.Chapter04.Section04_03_09.ProofsWithPrincipalValues",
-      "condition": [
-       "NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]",
-       "NeQ[c, 0]"
-      ],
-      "range_reason": "For the other parameters the result has no value: it divides by √(b^2 - 4 a c), and for c = 0 one of the denominators b ± √(b^2) of the new integrals is 0.",
-      "similarity": 0.6,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "EqQ[n2, Multiply[2, n]]",
-      "EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]",
-      "NeQ[c, 0]",
-      "NeQ[n, 0]",
-      "NeQ[e, 0]"
-     ],
-     "range_hint": "",
-     "current_proof": "OSR.Rubi.rubi04_03_09Rule003PowerOfTrinomialInTanRewriting_holds_complex",
-     "pattern": "Int[Power[Add[a_, Multiply[b., Power[tan[Add[d., Multiply[e., x_]]], n.]], Multiply[c., Power[tan[Add[d., Multiply[e., x_]]], n2.]]], p_], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, n}, x], EqQ[n2, Multiply[2, n]], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[p]]}",
-     "result": "Star[Multiply[Power[Add[a, Multiply[b, Power[Tan[Add[d, Multiply[e, x]]], n]], Multiply[c, Power[Tan[Add[d, Multiply[e, x]]], Multiply[2, n]]]], p], Power[Power[Add[b, Multiply[2, c, Power[Tan[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]], -1]], Int[Power[Add[b, Multiply[2, c, Power[Tan[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]], x]]"
-    },
-    {
-     "kind": "condition",
-     "rule": "4.3.9 #4",
-     "numbering": "release",
-     "id": "integration.rubi04_03_09Rule004PowerOfTrinomialInCotRewriting",
-     "declaration": "OSR.Rubi.rubi04_03_09Rule004PowerOfTrinomialInCotRewriting",
-     "domain": "complex",
-     "open": [
-      "C"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.691,
-     "similar": {
-      "rule": "4.3.9 #32",
-      "id": "integration.rubi04_03_09Rule032LinearInCotOverQuadraticInCotExpansion",
-      "theorem": "OSR.Rubi.rubi04_03_09Rule032LinearInCotOverQuadraticInCotExpansion_holds_complex",
-      "module": "OSR.Rubi.Chapter04.Section04_03_09.ProofsWithPrincipalValues",
-      "condition": [
-       "NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]",
-       "NeQ[c, 0]"
-      ],
-      "range_reason": "For the other parameters the result has no value: it divides by √(b^2 - 4 a c), and for c = 0 one of the denominators b ± √(b^2) of the new integrals is 0.",
-      "similarity": 0.6,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "EqQ[n2, Multiply[2, n]]",
-      "EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]",
-      "NeQ[c, 0]",
-      "NeQ[n, 0]",
-      "NeQ[e, 0]"
-     ],
-     "range_hint": "",
-     "current_proof": "OSR.Rubi.rubi04_03_09Rule004PowerOfTrinomialInCotRewriting_holds_complex",
-     "pattern": "Int[Power[Add[a_, Multiply[b., Power[cot[Add[d., Multiply[e., x_]]], n.]], Multiply[c., Power[cot[Add[d., Multiply[e., x_]]], n2.]]], p_], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, n}, x], EqQ[n2, Multiply[2, n]], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[p]]}",
-     "result": "Star[Multiply[Power[Add[a, Multiply[b, Power[Cot[Add[d, Multiply[e, x]]], n]], Multiply[c, Power[Cot[Add[d, Multiply[e, x]]], Multiply[2, n]]]], p], Power[Power[Add[b, Multiply[2, c, Power[Cot[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]], -1]], Int[Power[Add[b, Multiply[2, c, Power[Cot[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]], x]]"
-    }
-   ],
-   "claimed_by": "",
-   "kinds": {
-    "condition": 8
-   },
-   "counts": {
-    "medium": 8
    }
   },
   "Chapter04.Section04_03_10.ProofsRules015To026WithPowersOfLinearAndLinearInTan": {
@@ -43796,259 +42919,6 @@
     "medium": 2
    }
   },
-  "Chapter04.Section04_05_09.ProofsLocallyConstantFactor": {
-   "unit": "Chapter04.Section04_05_09.ProofsLocallyConstantFactor",
-   "path": "OSR/Rubi/Chapter04/Section04_05_09/ProofsLocallyConstantFactor.lean",
-   "section": "4.5.9",
-   "title": "trig^m (a+b sec^n+c sec^(2 n))^p",
-   "chapter": 4,
-   "provisional": false,
-   "items": [
-    {
-     "kind": "condition",
-     "rule": "4.5.9 #23",
-     "numbering": "release",
-     "id": "integration.rubi04_05_09Rule023LinearInSecTimesPowerOfQuadraticInSecRewriting",
-     "declaration": "OSR.Rubi.rubi04_05_09Rule023LinearInSecTimesPowerOfQuadraticInSecRewriting",
-     "domain": "complex",
-     "open": [
-      "C"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.59,
-     "similar": {
-      "rule": "4.5.9 #25",
-      "id": "integration.rubi04_05_09Rule025LinearInSecOverQuadraticInSecExpansion",
-      "theorem": "OSR.Rubi.rubi04_05_09Rule025LinearInSecOverQuadraticInSecExpansion_holds_complex",
-      "module": "OSR.Rubi.Chapter04.Section04_05_09.ProofsWithPrincipalValues",
-      "condition": [
-       "NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]",
-       "NeQ[c, 0]"
-      ],
-      "range_reason": "For the other parameters the result has no value: it divides by √(b^2 - 4 a c), and for c = 0 one of the denominators b ± √(b^2) of the new integrals is 0.",
-      "similarity": 0.8,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]",
-      "NeQ[c, 0]",
-      "NeQ[e, 0]"
-     ],
-     "range_hint": "",
-     "current_proof": "OSR.Rubi.rubi04_05_09Rule023LinearInSecTimesPowerOfQuadraticInSecRewriting_holds_complex",
-     "pattern": "Int[Multiply[Add[A_, Multiply[B., sec[Add[d., Multiply[e., x_]]]]], Power[Add[a_, Multiply[b., sec[Add[d., Multiply[e., x_]]]], Multiply[c., Power[sec[Add[d., Multiply[e., x_]]], 2]]], n_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, A, B}, x], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[n]]}",
-     "result": "Star[Multiply[Power[Add[a, Multiply[b, Sec[Add[d, Multiply[e, x]]]], Multiply[c, Power[Sec[Add[d, Multiply[e, x]]], 2]]], n], Power[Power[Add[b, Multiply[2, c, Sec[Add[d, Multiply[e, x]]]]], Multiply[2, n]], -1]], Int[Multiply[Add[A, Multiply[B, Sec[Add[d, Multiply[e, x]]]]], Power[Add[b, Multiply[2, c, Sec[Add[d, Multiply[e, x]]]]], Multiply[2, n]]], x]]"
-    },
-    {
-     "kind": "condition",
-     "rule": "4.5.9 #24",
-     "numbering": "release",
-     "id": "integration.rubi04_05_09Rule024LinearInCscTimesPowerOfQuadraticInCscRewriting",
-     "declaration": "OSR.Rubi.rubi04_05_09Rule024LinearInCscTimesPowerOfQuadraticInCscRewriting",
-     "domain": "complex",
-     "open": [
-      "C"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.59,
-     "similar": {
-      "rule": "4.5.9 #26",
-      "id": "integration.rubi04_05_09Rule026LinearInCscOverQuadraticInCscExpansion",
-      "theorem": "OSR.Rubi.rubi04_05_09Rule026LinearInCscOverQuadraticInCscExpansion_holds_complex",
-      "module": "OSR.Rubi.Chapter04.Section04_05_09.ProofsWithPrincipalValues",
-      "condition": [
-       "NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]",
-       "NeQ[c, 0]"
-      ],
-      "range_reason": "For the other parameters the result has no value: it divides by √(b^2 - 4 a c), and for c = 0 one of the denominators b ± √(b^2) of the new integrals is 0.",
-      "similarity": 0.8,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]",
-      "NeQ[c, 0]",
-      "NeQ[e, 0]"
-     ],
-     "range_hint": "",
-     "current_proof": "OSR.Rubi.rubi04_05_09Rule024LinearInCscTimesPowerOfQuadraticInCscRewriting_holds_complex",
-     "pattern": "Int[Multiply[Add[A_, Multiply[B., csc[Add[d., Multiply[e., x_]]]]], Power[Add[a_, Multiply[b., csc[Add[d., Multiply[e., x_]]]], Multiply[c., Power[csc[Add[d., Multiply[e., x_]]], 2]]], n_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, A, B}, x], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[n]]}",
-     "result": "Star[Multiply[Power[Add[a, Multiply[b, Csc[Add[d, Multiply[e, x]]]], Multiply[c, Power[Csc[Add[d, Multiply[e, x]]], 2]]], n], Power[Power[Add[b, Multiply[2, c, Csc[Add[d, Multiply[e, x]]]]], Multiply[2, n]], -1]], Int[Multiply[Add[A, Multiply[B, Csc[Add[d, Multiply[e, x]]]]], Power[Add[b, Multiply[2, c, Csc[Add[d, Multiply[e, x]]]]], Multiply[2, n]]], x]]"
-    },
-    {
-     "kind": "condition",
-     "rule": "4.5.9 #13",
-     "numbering": "release",
-     "id": "integration.rubi04_05_09Rule013SecPowerTimesPowerOfTrinomialInSecRewriting",
-     "declaration": "OSR.Rubi.rubi04_05_09Rule013SecPowerTimesPowerOfTrinomialInSecRewriting",
-     "domain": "complex",
-     "open": [
-      "C"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.65,
-     "similar": {
-      "rule": "4.5.9 #25",
-      "id": "integration.rubi04_05_09Rule025LinearInSecOverQuadraticInSecExpansion",
-      "theorem": "OSR.Rubi.rubi04_05_09Rule025LinearInSecOverQuadraticInSecExpansion_holds_complex",
-      "module": "OSR.Rubi.Chapter04.Section04_05_09.ProofsWithPrincipalValues",
-      "condition": [
-       "NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]",
-       "NeQ[c, 0]"
-      ],
-      "range_reason": "For the other parameters the result has no value: it divides by √(b^2 - 4 a c), and for c = 0 one of the denominators b ± √(b^2) of the new integrals is 0.",
-      "similarity": 0.68,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "EqQ[n2, Multiply[2, n]]",
-      "EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]",
-      "NeQ[c, 0]",
-      "NeQ[n, 0]",
-      "NeQ[e, 0]"
-     ],
-     "range_hint": "",
-     "current_proof": "OSR.Rubi.rubi04_05_09Rule013SecPowerTimesPowerOfTrinomialInSecRewriting_holds_complex",
-     "pattern": "Int[Multiply[Power[sec[Add[d., Multiply[e., x_]]], m.], Power[Add[a., Multiply[b., Power[sec[Add[d., Multiply[e., x_]]], n.]], Multiply[c., Power[sec[Add[d., Multiply[e., x_]]], n2.]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, m, n, p}, x], EqQ[n2, Multiply[2, n]], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[p]]}",
-     "result": "Star[Multiply[Power[Add[a, Multiply[b, Power[Sec[Add[d, Multiply[e, x]]], n]], Multiply[c, Power[Sec[Add[d, Multiply[e, x]]], Multiply[2, n]]]], p], Power[Power[Add[b, Multiply[2, c, Power[Sec[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]], -1]], Int[Multiply[Power[Sec[Add[d, Multiply[e, x]]], m], Power[Add[b, Multiply[2, c, Power[Sec[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]]], x]]"
-    },
-    {
-     "kind": "condition",
-     "rule": "4.5.9 #14",
-     "numbering": "release",
-     "id": "integration.rubi04_05_09Rule014CscPowerTimesPowerOfTrinomialInCscRewriting",
-     "declaration": "OSR.Rubi.rubi04_05_09Rule014CscPowerTimesPowerOfTrinomialInCscRewriting",
-     "domain": "complex",
-     "open": [
-      "C"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.65,
-     "similar": {
-      "rule": "4.5.9 #26",
-      "id": "integration.rubi04_05_09Rule026LinearInCscOverQuadraticInCscExpansion",
-      "theorem": "OSR.Rubi.rubi04_05_09Rule026LinearInCscOverQuadraticInCscExpansion_holds_complex",
-      "module": "OSR.Rubi.Chapter04.Section04_05_09.ProofsWithPrincipalValues",
-      "condition": [
-       "NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]",
-       "NeQ[c, 0]"
-      ],
-      "range_reason": "For the other parameters the result has no value: it divides by √(b^2 - 4 a c), and for c = 0 one of the denominators b ± √(b^2) of the new integrals is 0.",
-      "similarity": 0.68,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "EqQ[n2, Multiply[2, n]]",
-      "EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]",
-      "NeQ[c, 0]",
-      "NeQ[n, 0]",
-      "NeQ[e, 0]"
-     ],
-     "range_hint": "",
-     "current_proof": "OSR.Rubi.rubi04_05_09Rule014CscPowerTimesPowerOfTrinomialInCscRewriting_holds_complex",
-     "pattern": "Int[Multiply[Power[csc[Add[d., Multiply[e., x_]]], m.], Power[Add[a., Multiply[b., Power[csc[Add[d., Multiply[e., x_]]], n.]], Multiply[c., Power[csc[Add[d., Multiply[e., x_]]], n2.]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, m, n, p}, x], EqQ[n2, Multiply[2, n]], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[p]]}",
-     "result": "Star[Multiply[Power[Add[a, Multiply[b, Power[Csc[Add[d, Multiply[e, x]]], n]], Multiply[c, Power[Csc[Add[d, Multiply[e, x]]], Multiply[2, n]]]], p], Power[Power[Add[b, Multiply[2, c, Power[Csc[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]], -1]], Int[Multiply[Power[Csc[Add[d, Multiply[e, x]]], m], Power[Add[b, Multiply[2, c, Power[Csc[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]]], x]]"
-    },
-    {
-     "kind": "condition",
-     "rule": "4.5.9 #3",
-     "numbering": "release",
-     "id": "integration.rubi04_05_09Rule003PowerOfTrinomialInSecRewriting",
-     "declaration": "OSR.Rubi.rubi04_05_09Rule003PowerOfTrinomialInSecRewriting",
-     "domain": "complex",
-     "open": [
-      "C"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.677,
-     "similar": {
-      "rule": "4.5.9 #25",
-      "id": "integration.rubi04_05_09Rule025LinearInSecOverQuadraticInSecExpansion",
-      "theorem": "OSR.Rubi.rubi04_05_09Rule025LinearInSecOverQuadraticInSecExpansion_holds_complex",
-      "module": "OSR.Rubi.Chapter04.Section04_05_09.ProofsWithPrincipalValues",
-      "condition": [
-       "NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]",
-       "NeQ[c, 0]"
-      ],
-      "range_reason": "For the other parameters the result has no value: it divides by √(b^2 - 4 a c), and for c = 0 one of the denominators b ± √(b^2) of the new integrals is 0.",
-      "similarity": 0.63,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "EqQ[n2, Multiply[2, n]]",
-      "EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]",
-      "NeQ[c, 0]",
-      "NeQ[n, 0]",
-      "NeQ[e, 0]"
-     ],
-     "range_hint": "",
-     "current_proof": "OSR.Rubi.rubi04_05_09Rule003PowerOfTrinomialInSecRewriting_holds_complex",
-     "pattern": "Int[Power[Add[a., Multiply[b., Power[sec[Add[d., Multiply[e., x_]]], n.]], Multiply[c., Power[sec[Add[d., Multiply[e., x_]]], n2.]]], p_], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, n, p}, x], EqQ[n2, Multiply[2, n]], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[p]]}",
-     "result": "Star[Multiply[Power[Add[a, Multiply[b, Power[Sec[Add[d, Multiply[e, x]]], n]], Multiply[c, Power[Sec[Add[d, Multiply[e, x]]], Multiply[2, n]]]], p], Power[Power[Add[b, Multiply[2, c, Power[Sec[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]], -1]], Int[Multiply[u, Power[Add[b, Multiply[2, c, Power[Sec[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]]], x]]"
-    },
-    {
-     "kind": "condition",
-     "rule": "4.5.9 #4",
-     "numbering": "release",
-     "id": "integration.rubi04_05_09Rule004PowerOfTrinomialInCscRewriting",
-     "declaration": "OSR.Rubi.rubi04_05_09Rule004PowerOfTrinomialInCscRewriting",
-     "domain": "complex",
-     "open": [
-      "C"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.677,
-     "similar": {
-      "rule": "4.5.9 #26",
-      "id": "integration.rubi04_05_09Rule026LinearInCscOverQuadraticInCscExpansion",
-      "theorem": "OSR.Rubi.rubi04_05_09Rule026LinearInCscOverQuadraticInCscExpansion_holds_complex",
-      "module": "OSR.Rubi.Chapter04.Section04_05_09.ProofsWithPrincipalValues",
-      "condition": [
-       "NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]",
-       "NeQ[c, 0]"
-      ],
-      "range_reason": "For the other parameters the result has no value: it divides by √(b^2 - 4 a c), and for c = 0 one of the denominators b ± √(b^2) of the new integrals is 0.",
-      "similarity": 0.63,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "EqQ[n2, Multiply[2, n]]",
-      "EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]",
-      "NeQ[c, 0]",
-      "NeQ[n, 0]",
-      "NeQ[e, 0]"
-     ],
-     "range_hint": "",
-     "current_proof": "OSR.Rubi.rubi04_05_09Rule004PowerOfTrinomialInCscRewriting_holds_complex",
-     "pattern": "Int[Power[Add[a., Multiply[b., Power[csc[Add[d., Multiply[e., x_]]], n.]], Multiply[c., Power[csc[Add[d., Multiply[e., x_]]], n2.]]], p_], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, n, p}, x], EqQ[n2, Multiply[2, n]], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[p]]}",
-     "result": "Star[Multiply[Power[Add[a, Multiply[b, Power[Csc[Add[d, Multiply[e, x]]], n]], Multiply[c, Power[Csc[Add[d, Multiply[e, x]]], Multiply[2, n]]]], p], Power[Power[Add[b, Multiply[2, c, Power[Csc[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]], -1]], Int[Multiply[u, Power[Add[b, Multiply[2, c, Power[Csc[Add[d, Multiply[e, x]]], n]]], Multiply[2, p]]], x]]"
-    }
-   ],
-   "claimed_by": "",
-   "kinds": {
-    "condition": 6
-   },
-   "counts": {
-    "medium": 6
-   }
-  },
   "Chapter04.Section04_05_11.ProofsRules013To014OfXPowerByRewriting": {
    "unit": "Chapter04.Section04_05_11.ProofsRules013To014OfXPowerByRewriting",
    "path": "OSR/Rubi/Chapter04/Section04_05_11/ProofsRules013To014OfXPowerByRewriting.lean",
@@ -44301,94 +43171,6 @@
      "pattern": "Int[Multiply[u_, Power[Multiply[c., cot[Add[a., Multiply[b., x_]]]], m.], Power[Multiply[d., cos[Add[a., Multiply[b., x_]]]], n.]], x_symbol]",
      "conditions": "{FreeQ[{a, b, c, d, m, n}, x], KnownSineIntegrandQ[u, x], Not[IntegerQ[m]]}",
      "result": "Star[Multiply[Power[Multiply[c, Cot[Add[a, Multiply[b, x]]]], m], Power[Multiply[d, Sin[Add[a, Multiply[b, x]]]], m], Power[Power[Multiply[d, Cos[Add[a, Multiply[b, x]]]], m], -1]], Int[Multiply[ActivateTrig[u], Power[Multiply[d, Cos[Add[a, Multiply[b, x]]]], Add[m, n]], Power[Power[Multiply[d, Sin[Add[a, Multiply[b, x]]]], m], -1]], x]]"
-    }
-   ],
-   "claimed_by": "",
-   "kinds": {
-    "condition": 2
-   },
-   "counts": {
-    "medium": 2
-   }
-  },
-  "Chapter04.Section04_07_02.ProofsRules001To002OfFunctionAndTanPowerByRewriting": {
-   "unit": "Chapter04.Section04_07_02.ProofsRules001To002OfFunctionAndTanPowerByRewriting",
-   "path": "OSR/Rubi/Chapter04/Section04_07_02/ProofsRules001To002OfFunctionAndTanPowerByRewriting.lean",
-   "section": "4.7.2",
-   "title": "Tangent normalization rules",
-   "chapter": 4,
-   "provisional": false,
-   "items": [
-    {
-     "kind": "condition",
-     "rule": "4.7.2 #2",
-     "numbering": "release",
-     "id": "integration.rubi04_07_02Rule002FunctionTimesTanPowerTimesCosPowerRewritingNondegenerate",
-     "declaration": "OSR.Rubi.rubi04_07_02Rule002FunctionTimesTanPowerTimesCosPowerRewritingNondegenerate",
-     "domain": "real",
-     "open": [
-      "R"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.642,
-     "similar": {
-      "rule": "1.2.1.2 #62",
-      "id": "integration.rubi01_02_01_02Rule062OneOverProductOfLinearAndSqrtQuadraticSubstitution",
-      "theorem": "OSR.Rubi.rubi01_02_01_02Rule062OneOverProductOfLinearAndSqrtQuadraticSubstitution_holds_real",
-      "module": "OSR.Rubi.Chapter01.Section01_02_01_02.ProofsSubstitutions",
-      "condition": [
-       "NeQ[Add[Power[b, 2], Multiply[-1, Multiply[4, a, c]]], 0]"
-      ],
-      "range_reason": "For all other parameters the result has no value.",
-      "similarity": 0.72,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "Or[IntegerQ[m], Not[IntegerQ[n]]]",
-      "Or[IntegerQ[m], GtQ[c, 0]]"
-     ],
-     "range_hint": "",
-     "current_proof": "OSR.Rubi.rubi04_07_02Rule002FunctionTimesTanPowerTimesCosPowerRewritingNondegenerate_holds_real",
-     "pattern": "Int[Multiply[u_, Power[Multiply[c., tan[Add[a., Multiply[b., x_]]]], m.], Power[Multiply[d., cos[Add[a., Multiply[b., x_]]]], n.]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, m, n}, x], KnownCotangentIntegrandQ[u, x]}",
-     "result": "Star[Multiply[Power[Multiply[c, Tan[Add[a, Multiply[b, x]]]], m], Power[Multiply[d, Cos[Add[a, Multiply[b, x]]]], m], Power[Power[Multiply[d, Sin[Add[a, Multiply[b, x]]]], m], -1]], Int[Multiply[ActivateTrig[u], Power[Multiply[d, Sin[Add[a, Multiply[b, x]]]], m], Power[Power[Multiply[d, Cos[Add[a, Multiply[b, x]]]], Add[m, Multiply[-1, n]]], -1]], x]]"
-    },
-    {
-     "kind": "condition",
-     "rule": "4.7.2 #1",
-     "numbering": "release",
-     "id": "integration.rubi04_07_02Rule001FunctionTimesCotPowerTimesTanPowerRewritingNondegenerate",
-     "declaration": "OSR.Rubi.rubi04_07_02Rule001FunctionTimesCotPowerTimesTanPowerRewritingNondegenerate",
-     "domain": "real",
-     "open": [
-      "R"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.659,
-     "similar": {
-      "rule": "1.2.1.2 #57",
-      "id": "integration.rubi01_02_01_02Rule057OneOverProductOfSqrtLinearAndQuadraticSubstitution",
-      "theorem": "OSR.Rubi.rubi01_02_01_02Rule057OneOverProductOfSqrtLinearAndQuadraticSubstitution_holds_real",
-      "module": "OSR.Rubi.Chapter01.Section01_02_01_02.ProofsSubstitutions",
-      "condition": [
-       "NeQ[e, 0]"
-      ],
-      "range_reason": "For all other parameters the result has no value.",
-      "similarity": 0.68,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "Or[IntegerQ[m], GtQ[Multiply[c, d], 0]]"
-     ],
-     "range_hint": "",
-     "current_proof": "OSR.Rubi.rubi04_07_02Rule001FunctionTimesCotPowerTimesTanPowerRewritingNondegenerate_holds_real",
-     "pattern": "Int[Multiply[u_, Power[Multiply[c., cot[Add[a., Multiply[b., x_]]]], m.], Power[Multiply[d., tan[Add[a., Multiply[b., x_]]]], n.]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, m, n}, x], KnownTangentIntegrandQ[u, x]}",
-     "result": "Star[Multiply[Power[Multiply[c, Cot[Add[a, Multiply[b, x]]]], m], Power[Multiply[d, Tan[Add[a, Multiply[b, x]]]], m]], Int[Multiply[ActivateTrig[u], Power[Multiply[d, Tan[Add[a, Multiply[b, x]]]], Add[n, Multiply[-1, m]]]], x]]"
     }
    ],
    "claimed_by": "",
@@ -45175,97 +43957,6 @@
     "medium": 6
    }
   },
-  "Chapter04.Section04_07_08.ProofsRules005To013OfSinOrCosOfLinearInLogOfXPower": {
-   "unit": "Chapter04.Section04_07_08.ProofsRules005To013OfSinOrCosOfLinearInLogOfXPower",
-   "path": "OSR/Rubi/Chapter04/Section04_07_08/ProofsRules005To013OfSinOrCosOfLinearInLogOfXPower.lean",
-   "section": "4.7.8",
-   "title": "u trig(a+b log(c x^n))^p",
-   "chapter": 4,
-   "provisional": false,
-   "items": [
-    {
-     "kind": "condition",
-     "rule": "4.7.8 #11",
-     "numbering": "release",
-     "id": "integration.rubi04_07_08Rule011PowerOfSinOfLinearInLogOfXPowerSubstitution",
-     "declaration": "OSR.Rubi.rubi04_07_08Rule011PowerOfSinOfLinearInLogOfXPowerSubstitution",
-     "domain": "real",
-     "open": [
-      "R"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.635,
-     "similar": {
-      "rule": "2.3 #84",
-      "id": "integration.rubi02_03Rule084ExpOfQuadraticBinomialInLogOfLinearPowerSubstitution",
-      "theorem": "OSR.Rubi.rubi02_03Rule084ExpOfQuadraticBinomialInLogOfLinearPowerSubstitution_holds_real",
-      "module": "OSR.Rubi.Chapter02.Section02_03.ProofsRules017To109BySubstitution",
-      "condition": [
-       "NeQ[e, 0]",
-       "NeQ[n, 0]",
-       "Defined[Log[F]]"
-      ],
-      "range_reason": "",
-      "similarity": 0.73,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "Lean statement's conditions: [.or (.ne (.var \"c\") (.int 1)) (.ne (.var \"n\") (.int 1)), .ne (.var \"d\") (.int 0), .ne (.var \"b\") (.int 0), .ne (.var \"c\") (.int 0), .ne (.var \"n\") (.int 0), .ne (.var \"p\") (.int 0)]"
-     ],
-     "range_hint": "The selection excludes p = 0 at a = 1/2, c = 2, b = d = n = 1 and x = 1/2. The Jacobian change of variables works for any defined trigonometric weight.",
-     "current_proof": "OSR.Rubi.rubi04_07_08Rule011PowerOfSinOfLinearInLogOfXPowerSubstitution_holds_real",
-     "pattern": "Int[Power[Sin[Multiply[d., Add[a., Multiply[b., Log[Multiply[c., Power[x_, n.]]]]]]], p.], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, n, p}, x], Or[NeQ[c, 1], NeQ[n, 1]]}",
-     "result": "Star[Multiply[x, Power[Multiply[n, Power[Multiply[c, Power[x, n]], Multiply[1, Power[n, -1]]]], -1]], Subst[Int[Multiply[Power[x, Add[Multiply[1, Power[n, -1]], Multiply[-1, 1]]], Power[Sin[Multiply[d, Add[a, Multiply[b, Log[x]]]]], p]], x], x, Multiply[c, Power[x, n]]]]"
-    },
-    {
-     "kind": "condition",
-     "rule": "4.7.8 #12",
-     "numbering": "release",
-     "id": "integration.rubi04_07_08Rule012PowerOfCosOfLinearInLogOfXPowerSubstitution",
-     "declaration": "OSR.Rubi.rubi04_07_08Rule012PowerOfCosOfLinearInLogOfXPowerSubstitution",
-     "domain": "real",
-     "open": [
-      "R"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.635,
-     "similar": {
-      "rule": "2.3 #84",
-      "id": "integration.rubi02_03Rule084ExpOfQuadraticBinomialInLogOfLinearPowerSubstitution",
-      "theorem": "OSR.Rubi.rubi02_03Rule084ExpOfQuadraticBinomialInLogOfLinearPowerSubstitution_holds_real",
-      "module": "OSR.Rubi.Chapter02.Section02_03.ProofsRules017To109BySubstitution",
-      "condition": [
-       "NeQ[e, 0]",
-       "NeQ[n, 0]",
-       "Defined[Log[F]]"
-      ],
-      "range_reason": "",
-      "similarity": 0.73,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "Lean statement's conditions: [.or (.ne (.var \"c\") (.int 1)) (.ne (.var \"n\") (.int 1)), .ne (.var \"d\") (.int 0), .ne (.var \"b\") (.int 0), .ne (.var \"c\") (.int 0), .ne (.var \"n\") (.int 0), .ne (.var \"p\") (.int 0)]"
-     ],
-     "range_hint": "The selection excludes p = 0 at a = 1/2, c = 2, b = d = n = 1 and x = 1/2. The Jacobian change of variables works for any defined trigonometric weight.",
-     "current_proof": "OSR.Rubi.rubi04_07_08Rule012PowerOfCosOfLinearInLogOfXPowerSubstitution_holds_real",
-     "pattern": "Int[Power[Cos[Multiply[d., Add[a., Multiply[b., Log[Multiply[c., Power[x_, n.]]]]]]], p.], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, n, p}, x], Or[NeQ[c, 1], NeQ[n, 1]]}",
-     "result": "Star[Multiply[x, Power[Multiply[n, Power[Multiply[c, Power[x, n]], Multiply[1, Power[n, -1]]]], -1]], Subst[Int[Multiply[Power[x, Add[Multiply[1, Power[n, -1]], Multiply[-1, 1]]], Power[Cos[Multiply[d, Add[a, Multiply[b, Log[x]]]]], p]], x], x, Multiply[c, Power[x, n]]]]"
-    }
-   ],
-   "claimed_by": "",
-   "kinds": {
-    "condition": 2
-   },
-   "counts": {
-    "medium": 2
-   }
-  },
   "Chapter04.Section04_07_08.ProofsRules031To052BySubstitution": {
    "unit": "Chapter04.Section04_07_08.ProofsRules031To052BySubstitution",
    "path": "OSR/Rubi/Chapter04/Section04_07_08/ProofsRules031To052BySubstitution.lean",
@@ -45772,7 +44463,7 @@
      "similar": {
       "rule": "5.1.2 #4",
       "id": "integration.rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution",
-      "theorem": "OSR.Rubi.rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution_holds_real",
+      "theorem": "OSR.Rubi.rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution_condition_range_exact_real",
       "module": "OSR.Rubi.Chapter05.Section05_01_02.ProofsRule004PowerOfLinearInArccosOverXSubstitution",
       "condition": [
        "NeQ[c, 0]"

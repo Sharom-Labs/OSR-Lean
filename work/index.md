@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `78fee850`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `c40e03e2`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 [Good first proofs and condition reviews](good-first-proofs.md)
 
@@ -36,7 +36,6 @@ Generated from the status at `78fee850`. One row per unit of work (a `Proofs<k>`
 | [Chapter01.Section01_01_02_13.ProofsPolynomialReductions](units/Chapter01.Section01_01_02_13.ProofsPolynomialReductions.md) | 1.1.2.13 P(x) (e x)^m (c+d x)^n (a+b x^2)^p | 0 | 6 | 0 / 6 / 0 | open |
 | [Chapter01.Section01_01_02_14.ProofsPolynomialReductions](units/Chapter01.Section01_01_02_14.ProofsPolynomialReductions.md) | 1.1.2.14 P(x) (c+d x)^m (e+f x)^n (a+b x^2)^p | 0 | 2 | 0 / 2 / 0 | open |
 | [Chapter01.Section01_01_03_01.ProofsQuotientByRoot](units/Chapter01.Section01_01_03_01.ProofsQuotientByRoot.md) | 1.1.3.1 (a+b x^n)^p | 0 | 4 | 2 / 2 / 0 | open |
-| [Chapter01.Section01_01_03_01.ProofsRules036To056AndVersion4_16Rules002To052OfBinomialPowerBySubstitution](units/Chapter01.Section01_01_03_01.ProofsRules036To056AndVersion4_16Rules002To052OfBinomialPowerBySubstitution.md) | 1.1.3.1 (a+b x^n)^p | 0 | 1 | 0 / 1 / 0 | open |
 | [Chapter01.Section01_01_03_01.ProofsWithPrincipalValuesByRotation](units/Chapter01.Section01_01_03_01.ProofsWithPrincipalValuesByRotation.md) | 1.1.3.1 (a+b x^n)^p | 0 | 17 | 16 / 0 / 1 | open |
 | [Chapter01.Section01_01_03_01.ProofsWithPrincipalValuesOfQuarterPowers](units/Chapter01.Section01_01_03_01.ProofsWithPrincipalValuesOfQuarterPowers.md) | 1.1.3.1 (a+b x^n)^p | 0 | 2 | 2 / 0 / 0 | open |
 | [Chapter01.Section01_01_03_02.ProofsMonomialRoot](units/Chapter01.Section01_01_03_02.ProofsMonomialRoot.md) | 1.1.3.2 (c x)^m (a+b x^n)^p | 0 | 3 | 3 / 0 / 0 | open |
@@ -86,7 +85,6 @@ Generated from the status at `78fee850`. One row per unit of work (a `Proofs<k>`
 | [Chapter01.Section01_02_01_02.ProofsClosedForms](units/Chapter01.Section01_02_01_02.ProofsClosedForms.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 0 | 14 | 0 / 14 / 0 | open |
 | [Chapter01.Section01_02_01_02.ProofsFactoredQuadratic](units/Chapter01.Section01_02_01_02.ProofsFactoredQuadratic.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 0 | 3 | 0 / 3 / 0 | open |
 | [Chapter01.Section01_02_01_02.ProofsLinearShift](units/Chapter01.Section01_02_01_02.ProofsLinearShift.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 0 | 1 | 0 / 1 / 0 | open |
-| [Chapter01.Section01_02_01_02.ProofsLocallyConstantFactorRules004To041OfQuadraticPowerByRewriting](units/Chapter01.Section01_02_01_02.ProofsLocallyConstantFactorRules004To041OfQuadraticPowerByRewriting.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 0 | 2 | 0 / 2 / 0 | open |
 | [Chapter01.Section01_02_01_02.ProofsLocallyConstantFactorVersion4_16Rule088LinearPowerOverSqrtQuadraticRewriting](units/Chapter01.Section01_02_01_02.ProofsLocallyConstantFactorVersion4_16Rule088LinearPowerOverSqrtQuadraticRewriting.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 0 | 1 | 0 / 1 / 0 | open |
 | [Chapter01.Section01_02_01_02.ProofsLocallyConstantFactorVersion4_16Rules018To047OfQuadraticPowerByRewriting](units/Chapter01.Section01_02_01_02.ProofsLocallyConstantFactorVersion4_16Rules018To047OfQuadraticPowerByRewriting.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 0 | 4 | 0 / 4 / 0 | open |
 | [Chapter01.Section01_02_01_02.ProofsReciprocalQuadratic](units/Chapter01.Section01_02_01_02.ProofsReciprocalQuadratic.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 0 | 2 | 0 / 2 / 0 | open |
@@ -290,14 +288,13 @@ Generated from the status at `78fee850`. One row per unit of work (a `Proofs<k>`
 | [Chapter04.Section04_01_06.ProofsRules053To059ByRewriting](units/Chapter04.Section04_01_06.ProofsRules053To059ByRewriting.md) | 4.1.6 (a+b cos+c sin)^n | 0 | 2 | 0 / 0 / 2 | open |
 | [Chapter04.Section04_01_07.ProofsIntegerPowers](units/Chapter04.Section04_01_07.ProofsIntegerPowers.md) | 4.1.7 (d trig)^m (a+b (c sin)^n)^p | 0 | 2 | 0 / 2 / 0 | open |
 | [Chapter04.Section04_01_07.ProofsRules007To074OfPowerOfBinomialInSin](units/Chapter04.Section04_01_07.ProofsRules007To074OfPowerOfBinomialInSin.md) | 4.1.7 (d trig)^m (a+b (c sin)^n)^p | 0 | 1 | 0 / 1 / 0 | open |
-| [Chapter04.Section04_01_09.ProofsLocallyConstantFactor](units/Chapter04.Section04_01_09.ProofsLocallyConstantFactor.md) | 4.1.9 trig^m (a+b sin^n+c sin^(2 n))^p | 0 | 12 | 0 / 12 / 0 | open |
 | [Chapter04.Section04_01_10.ProofsLocallyConstantFactor](units/Chapter04.Section04_01_10.ProofsLocallyConstantFactor.md) | 4.1.10 (c+d x)^m (a+b sin)^n | 0 | 1 | 0 / 0 / 1 | open |
 | [Chapter04.Section04_01_12.ProofsRules068To076OfXPower](units/Chapter04.Section04_01_12.ProofsRules068To076OfXPower.md) | 4.1.12 (e x)^m (a+b sin(c+d x^n))^p | 0 | 3 | 0 / 2 / 1 | open |
 | [Chapter04.Section04_03_02_01.ProofsRules020To060OfPowerOfLinearInTanByRewriting](units/Chapter04.Section04_03_02_01.ProofsRules020To060OfPowerOfLinearInTanByRewriting.md) | 4.3.2.1 (a+b tan)^m (c+d tan)^n | 0 | 2 | 0 / 1 / 1 | open |
 | [Chapter04.Section04_03_02_03.ProofsLocallyConstantFactor](units/Chapter04.Section04_03_02_03.ProofsLocallyConstantFactor.md) | 4.3.2.3 (g tan)^p (a+b tan)^m (c+d tan)^n | 0 | 1 | 0 / 1 / 0 | open |
 | [Chapter04.Section04_03_02_03.ProofsRules001To008OfTanPowerByRewriting](units/Chapter04.Section04_03_02_03.ProofsRules001To008OfTanPowerByRewriting.md) | 4.3.2.3 (g tan)^p (a+b tan)^m (c+d tan)^n | 0 | 2 | 0 / 2 / 0 | open |
+| [Chapter04.Section04_03_04_02.ProofsRules016To023WithPowersOfQuadraticInTan](units/Chapter04.Section04_03_04_02.ProofsRules016To023WithPowersOfQuadraticInTan.md) | 4.3.4.2 (a+b tan)^m (c+d tan)^n (A+B tan+C tan^2) | 0 | 2 | 0 / 2 / 0 | open |
 | [Chapter04.Section04_03_07.ProofsRules001To025OfPowerOfBinomialInTanByRewriting](units/Chapter04.Section04_03_07.ProofsRules001To025OfPowerOfBinomialInTanByRewriting.md) | 4.3.7 (d trig)^m (a+b (c tan)^n)^p | 0 | 1 | 0 / 1 / 0 | open |
-| [Chapter04.Section04_03_09.ProofsLocallyConstantFactor](units/Chapter04.Section04_03_09.ProofsLocallyConstantFactor.md) | 4.3.9 trig^m (a+b tan^n+c tan^(2 n))^p | 0 | 8 | 0 / 8 / 0 | open |
 | [Chapter04.Section04_03_10.ProofsRules015To026WithPowersOfLinearAndLinearInTan](units/Chapter04.Section04_03_10.ProofsRules015To026WithPowersOfLinearAndLinearInTan.md) | 4.3.10 (c+d x)^m (a+b tan)^n | 0 | 1 | 0 / 1 / 0 | open |
 | [Chapter04.Section04_03_11.ProofsRules019To020OfXPowerByRewriting](units/Chapter04.Section04_03_11.ProofsRules019To020OfXPowerByRewriting.md) | 4.3.11 (e x)^m (a+b tan(c+d x^n))^p | 0 | 2 | 0 / 2 / 0 | open |
 | [Chapter04.Section04_05_01_01.ProofsRule014PowerOfLinearInCscRewriting](units/Chapter04.Section04_05_01_01.ProofsRule014PowerOfLinearInCscRewriting.md) | 4.5.1.1 (a+b sec)^n | 0 | 1 | 0 / 1 / 0 | open |
@@ -320,11 +317,9 @@ Generated from the status at `78fee850`. One row per unit of work (a `Proofs<k>`
 | [Chapter04.Section04_05_04_01.ProofsRules028To031ByRewriting](units/Chapter04.Section04_05_04_01.ProofsRules028To031ByRewriting.md) | 4.5.4.1 (a+b sec)^m (A+B sec+C sec^2) | 0 | 4 | 0 / 2 / 2 | open |
 | [Chapter04.Section04_05_04_02.ProofsRules045To048ByRewriting](units/Chapter04.Section04_05_04_02.ProofsRules045To048ByRewriting.md) | 4.5.4.2 (a+b sec)^m (d sec)^n (A+B sec+C sec^2) | 0 | 4 | 0 / 4 / 0 | open |
 | [Chapter04.Section04_05_07.ProofsRules001To032ByRewriting](units/Chapter04.Section04_05_07.ProofsRules001To032ByRewriting.md) | 4.5.7 (d trig)^m (a+b (c sec)^n)^p | 0 | 2 | 0 / 2 / 0 | open |
-| [Chapter04.Section04_05_09.ProofsLocallyConstantFactor](units/Chapter04.Section04_05_09.ProofsLocallyConstantFactor.md) | 4.5.9 trig^m (a+b sec^n+c sec^(2 n))^p | 0 | 6 | 0 / 6 / 0 | open |
 | [Chapter04.Section04_05_11.ProofsRules013To014OfXPowerByRewriting](units/Chapter04.Section04_05_11.ProofsRules013To014OfXPowerByRewriting.md) | 4.5.11 (e x)^m (a+b sec(c+d x^n))^p | 0 | 2 | 0 / 2 / 0 | open |
 | [Chapter04.Section04_07_01.ProofsRules001To002OfFunctionAndTanPowerByRewriting](units/Chapter04.Section04_07_01.ProofsRules001To002OfFunctionAndTanPowerByRewriting.md) | 4.7.1 Sine normalization rules | 0 | 2 | 0 / 2 / 0 | open |
 | [Chapter04.Section04_07_01.ProofsRules003To004OfFunctionAndCotPowerByRewriting](units/Chapter04.Section04_07_01.ProofsRules003To004OfFunctionAndCotPowerByRewriting.md) | 4.7.1 Sine normalization rules | 0 | 2 | 0 / 2 / 0 | open |
-| [Chapter04.Section04_07_02.ProofsRules001To002OfFunctionAndTanPowerByRewriting](units/Chapter04.Section04_07_02.ProofsRules001To002OfFunctionAndTanPowerByRewriting.md) | 4.7.2 Tangent normalization rules | 0 | 2 | 0 / 2 / 0 | open |
 | [Chapter04.Section04_07_03.ProofsRules003To004OfFunctionAndTanPowerByRewriting](units/Chapter04.Section04_07_03.ProofsRules003To004OfFunctionAndTanPowerByRewriting.md) | 4.7.3 Secant normalization rules | 0 | 2 | 0 / 2 / 0 | open |
 | [Chapter04.Section04_07_03.ProofsRules005To006OfFunctionAndCotPowerByRewriting](units/Chapter04.Section04_07_03.ProofsRules005To006OfFunctionAndCotPowerByRewriting.md) | 4.7.3 Secant normalization rules | 0 | 2 | 0 / 2 / 0 | open |
 | [Chapter04.Section04_07_04.ProofsReductionFormulas](units/Chapter04.Section04_07_04.ProofsReductionFormulas.md) | 4.7.4 (c trig)^m (d trig)^n | 0 | 4 | 0 / 4 / 0 | open |
@@ -332,7 +327,6 @@ Generated from the status at `78fee850`. One row per unit of work (a `Proofs<k>`
 | [Chapter04.Section04_07_05.ProofsRules061To085ByRewriting](units/Chapter04.Section04_07_05.ProofsRules061To085ByRewriting.md) | 4.7.5 Inert trig functions | 0 | 2 | 0 / 0 / 2 | open |
 | [Chapter04.Section04_07_05.ProofsRules069To083AndUnreleasedRule072OfFunctionOfTanBySubstitution](units/Chapter04.Section04_07_05.ProofsRules069To083AndUnreleasedRule072OfFunctionOfTanBySubstitution.md) | 4.7.5 Inert trig functions | 0 | 1 | 0 / 1 / 0 | open |
 | [Chapter04.Section04_07_05.ProofsRules074To076OfPowerOfPowerSumInFunctionOfLinearByRewriting](units/Chapter04.Section04_07_05.ProofsRules074To076OfPowerOfPowerSumInFunctionOfLinearByRewriting.md) | 4.7.5 Inert trig functions | 0 | 6 | 0 / 6 / 0 | open |
-| [Chapter04.Section04_07_08.ProofsRules005To013OfSinOrCosOfLinearInLogOfXPower](units/Chapter04.Section04_07_08.ProofsRules005To013OfSinOrCosOfLinearInLogOfXPower.md) | 4.7.8 u trig(a+b log(c x^n))^p | 0 | 2 | 0 / 2 / 0 | open |
 | [Chapter04.Section04_07_08.ProofsRules031To052BySubstitution](units/Chapter04.Section04_07_08.ProofsRules031To052BySubstitution.md) | 4.7.8 u trig(a+b log(c x^n))^p | 0 | 4 | 0 / 4 / 0 | open |
 | [Chapter04.Section04_07_09.ProofsLocallyConstantFactor](units/Chapter04.Section04_07_09.ProofsLocallyConstantFactor.md) | 4.7.9 Active trig functions | 0 | 2 | 0 / 2 / 0 | open |
 | [Chapter04.Section04_07_09.ProofsRules009To010OfLinearPowerByExpansion](units/Chapter04.Section04_07_09.ProofsRules009To010OfLinearPowerByExpansion.md) | 4.7.9 Active trig functions | 0 | 4 | 0 / 4 / 0 | open |

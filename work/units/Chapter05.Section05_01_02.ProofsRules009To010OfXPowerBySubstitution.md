@@ -9,7 +9,7 @@ Worked examples: [prove a rule](https://github.com/Sharom-Labs/OSR-Lean/blob/mai
 - Rule: `integration.rubi05_01_02Rule010XPowerTimesPowerOfLinearInArccosSubstitution`. Current proof: `OSR.Rubi.rubi05_01_02Rule010XPowerTimesPowerOfLinearInArccosSubstitution_holds_real`.
 - Review: `IntegerQ[m]`; `NeQ[n, -1]`; `NeQ[b, 0]`; `NeQ[c, 0]`.
 - Done: Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.
-- Closest exact range: 5.1.2 #4, `OSR.Rubi.rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution_holds_real` in `OSR.Rubi.Chapter05.Section05_01_02.ProofsRule004PowerOfLinearInArccosOverXSubstitution` (similarity 0.3).
+- Closest exact range: 5.1.2 #4, `OSR.Rubi.rubi05_01_02Rule004PowerOfLinearInArccosOverXSubstitution_condition_range_exact_real` in `OSR.Rubi.Chapter05.Section05_01_02.ProofsRule004PowerOfLinearInArccosOverXSubstitution` (similarity 0.3).
   Reason: Over ℝ, at c = 0 the written substitution is arccos(0) = π/2, where its residual tangent is undefined. The proof covers every c ≠ 0 wherever the source has a value.
 
 ```
