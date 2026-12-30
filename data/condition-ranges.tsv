@@ -11730,3 +11730,4 @@ integration.rubi04_03_03_01Rule013PowerOfLinearInTanTimesLinearInTanOverLinearIn
 integration.rubi04_03_01_02Rule015SecPowerTimesPowerOfLinearInTanReductionHalfAngleForm	written	NeQ[f, 0]	sufficient	sufficient	Use a rational coordinate and retain both powered source bases intact with the full Jacobian.
 integration.rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingAtZeroSlope	written	EqQ[f, 0]	sufficient	sufficient	Multiply the unchanged constant-phase source by x.
 integration.rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingHalfAngleForm	written	NeQ[f, 0]	sufficient	sufficient	Use a rational sine coordinate with both powered source bases kept intact.
+integration.rubi07_02_04Rule050XTimesQuadraticBinomialPowerTimesLinearInArccoshReductionAtZeroQuadraticCoefficient	written	EqQ[e, 0]	sufficient	sufficient	Integrate x by parts rather than dividing by the derivative of the constant binomial.

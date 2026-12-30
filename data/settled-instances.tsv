@@ -706,3 +706,4 @@ integration.rubi04_03_03_01Rule013PowerOfLinearInTanTimesLinearInTanOverLinearIn
 integration.rubi04_03_01_02Rule015SecPowerTimesPowerOfLinearInTanReductionHalfAngleForm	complex	instance	At a=d=f=1, b=i, e=x=0, m=4, n=−2 the source and replacement are defined and the derivative is nonzero.
 integration.rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingAtZeroSlope	complex	instance	At a=d=n=1, b=m=x=0, e=π/2, f=0, the source and replacement are defined and the derivative is nonzero.
 integration.rubi04_05_01_02Rule084CscPowerTimesPowerOfLinearInCscRewritingHalfAngleForm	complex	instance	At a=d=n=1, b=m=x=0, e=π/2, f=1, the source and replacement are defined and the derivative is nonzero.
+integration.rubi07_02_04Rule050XTimesQuadraticBinomialPowerTimesLinearInArccoshReductionAtZeroQuadraticCoefficient	complex	instance	At a=b=c=d=p=1, e=0 and x=2, the source and result have values, and the derivative is nonzero.
