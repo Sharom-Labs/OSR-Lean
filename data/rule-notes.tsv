@@ -7338,6 +7338,7 @@
 =8770ae9e27	refutation: The release has only independence tests. At d=0 and the other coefficients equal to one there are regular complex source points, but the written logarithm uses the reciprocal of c d.
 =02ada794d0	strengthened: The discriminant is constant in the integration variable. Its principal square root exists over the complexes even when it is zero or on the cut. The two written divisors still require nonzero d and e.
 =0f79a7a5a9	refutation: The regular source at F=1 has a zero logarithm and hence a zero written divisor.
+=6312e4a404	refutation: With G=H=1 and F=2 the exterior exponential rate is zero, but the integrand is regular near x=0. Inverting the written exterior rate gives no value.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -26084,3 +26085,5 @@ integration.rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormWi
 integration.rubi01_03_01Rule002CubicPowerRewritingAsPrinted	refutation: The printed discriminant allows a=b=0 with d=p=1. The integrand is x³ and is defined near x=1, but the written result inverts a zero normalization.
 integration.rubi01_03_01Rule008PolynomialPowerSubstitutionAsPrinted	refutation: Take Px(x)=x³, p=1, x=1. The written residual attempts to invert three times the zero quadratic coefficient.
 integration.rubi01_04_03Rule010QuarticBinomialOverProductOfPolynomialInXSquaredAndSqrtOfPolynomialInXSquaredSubstitutionAsPrinted	refutation: Take u(t)=v(t)=t², A=0, B=1, x=1. The written residual denominator is identically zero while the source is nonzero and regular.
+integration.rubi02_03Rule067TwoExpsTimesPowerOfLinearInExpClosedFormAsPrinted	=6312e4a404
+integration.rubi02_03Rule068TwoExpsTimesPowerOfLinearInExpClosedFormAsPrinted	=6312e4a404
