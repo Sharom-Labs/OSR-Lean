@@ -751,3 +751,9 @@ integration.rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReductionAtStationaryArgu
 integration.rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReductionByComplexDirectSlope	complex	instance	Take a=c=e=f=x=1, b=0, d=3. Take g=m=1.
 integration.rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReductionByComplexRepeatedRoot	complex	instance	Take a=c=e=f=x=1, b=2, d=3. Take g=m=1.
 integration.rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReductionAtStationaryArgument	complex	instance	Take a=x=1, b=c=e=f=0, d=-3. Take g=m=1.
+integration.rubi05_01_06Rule010SqrtOfLinearInArccosOfQuadraticBinomialClosedFormByReflectingAngle	real	instance	Take a=4, b=-1, d=-1, x=1.
+integration.rubi05_01_06Rule011SqrtOfLinearInArccosOfQuadraticBinomialClosedFormByReflectingAngle	real	instance	Take a=4, b=-1, d=1, x=1.
+integration.rubi05_01_06Rule018OneOverSqrtOfLinearInArccosOfQuadraticBinomialClosedFormByReflectingAngle	real	instance	Take a=4, b=-1, d=-1, x=1.
+integration.rubi05_01_06Rule019OneOverSqrtOfLinearInArccosOfQuadraticBinomialClosedFormByReflectingAngle	real	instance	Take a=4, b=-1, d=1, x=1.
+integration.rubi05_01_06Rule021OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedFormByReflectingAngle	real	instance	Take a=4, b=-1, d=-1, x=1.
+integration.rubi05_01_06Rule022OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedFormByReflectingAngle	real	instance	Take a=4, b=-1, d=1, x=1.
