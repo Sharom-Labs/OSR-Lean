@@ -179,7 +179,10 @@ theorem rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReduction_hol
   .of_off_all_cuts (by decide) <| holdsOffAllCutsWithHeads_complex_of_holds_f (by decide) <|
     holdsOffAllCuts_of_holdsForAllExponents (by decide) (original_holds_complex false)
 
-def rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionUnderWrittenSelectorWithNonzeroIntercept : CalculusRule := printedWithNonzeroIntercept true
+def rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionUnderWrittenSelectorWithNonzeroIntercept : CalculusRule :=
+  {printedWithNonzeroIntercept true with
+    conditions := (printedWithNonzeroIntercept true).conditions
+    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m:91" }
 
 def rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionUnderWrittenSelectorWithNonzeroIntercept.heads : List OSR.HeadSemantics := []
 
@@ -194,7 +197,10 @@ theorem rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionUnd
   .of_off_all_cuts (by decide) <| holdsOffAllCutsWithHeads_complex_of_holds_f (by decide) <|
     holdsOffAllCuts_of_holdsForAllExponents (by decide) (printed_with_nonzero_intercept_holds_complex true)
 
-def rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionUnderWrittenSelectorWithNonzeroIntercept : CalculusRule := printedWithNonzeroIntercept false
+def rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionUnderWrittenSelectorWithNonzeroIntercept : CalculusRule :=
+  {printedWithNonzeroIntercept false with
+    conditions := (printedWithNonzeroIntercept false).conditions
+    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m:92" }
 
 def rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionUnderWrittenSelectorWithNonzeroIntercept.heads : List OSR.HeadSemantics := []
 
