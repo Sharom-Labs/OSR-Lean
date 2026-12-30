@@ -1,11 +1,8 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter04.Section04_07_04.StatedRules034To053OfThreePowersOfSinOrCos
 public import OSR.Rubi.Chapter04.Section04_07_04.ProofsCosinePowerAtResonance
 import Mathlib.Tactic.TypeStar
 import OSR.Toolkit.IntegerLiterals
-import OSR.Toolkit.RealPowers
 import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section

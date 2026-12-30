@@ -1,15 +1,11 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter08.Section08_02.StatedRules019To034OfExpSinOrCosTimesPowersOfFresnelSAndFresnelC
-public import OSR.Toolkit.ErrorIntegrals
 public import OSR.Rubi.Chapter08.Section08_02.ProofsFresnelCWithReciprocalScale
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.ElementaryDerivatives
-import OSR.Toolkit.HypergeometricIntegrals
 
 @[expose] public section
 noncomputable section
