@@ -7384,6 +7384,7 @@
 =ec794f771b	result: The written result divides by zero at zero slope on a regular source neighborhood.
 =1710bb4f62	strengthened: the only additional condition is f ≠ 0. The two nonzero isotropic coefficients follow from the printed tests and the source domain.
 =898e8f6a53	result: At d=0 the printed isotropic selector can hold and the source can be regular, but the displayed result divides by d.
+=f30d2f4222	result: The printed selector admits a constant phase with nonzero radicand, but the result divides by the vanishing slope.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -26385,3 +26386,9 @@ integration.rubi04_03_10Rule009OneOverProductOfLinearSquaredAndLinearInTanReduct
 integration.rubi04_03_10Rule009OneOverProductOfLinearSquaredAndLinearInTanReductionWithoutWrittenDivisors	corrected: corrects integration.rubi04_03_10Rule009OneOverProductOfLinearSquaredAndLinearInTanReduction: Use a double-angle identity to split the isotropic tangent reciprocal into two weighted trigonometric residuals, with no division by d or logarithm.
 integration.rubi04_03_10Rule012OneOverProductOfLinearAndLinearInTanReductionAsPrinted	=898e8f6a53
 integration.rubi04_03_10Rule012OneOverProductOfLinearAndLinearInTanReductionWithoutWrittenDivisors	corrected: corrects integration.rubi04_03_10Rule012OneOverProductOfLinearAndLinearInTanReduction: Use a double-angle identity to split the isotropic tangent reciprocal into two weighted trigonometric residuals, with no division by d or logarithm.
+integration.rubi04_05_01_01Rule015SqrtOfLinearInCscClosedFormAsPrinted	=f30d2f4222
+integration.rubi04_05_01_01Rule015SqrtOfLinearInCscClosedFormAtZeroSlope	corrected: corrects integration.rubi04_05_01_01Rule015SqrtOfLinearInCscClosedForm: At zero slope the source is constant; multiply it by the bound variable.
+integration.rubi04_05_01_01Rule015SqrtOfLinearInCscClosedFormHalfAngleForm	corrected: corrects integration.rubi04_05_01_01Rule015SqrtOfLinearInCscClosedForm: At nonzero slope substitute the tangent of the half angle, keeping the radicand as one value and imposing no elliptic path restriction.
+integration.rubi04_05_01_01Rule019OneOverSqrtOfLinearInCscClosedFormAsPrinted	=f30d2f4222
+integration.rubi04_05_01_01Rule019OneOverSqrtOfLinearInCscClosedFormAtZeroSlope	corrected: corrects integration.rubi04_05_01_01Rule019OneOverSqrtOfLinearInCscClosedForm: At zero slope the source is constant; multiply it by the bound variable.
+integration.rubi04_05_01_01Rule019OneOverSqrtOfLinearInCscClosedFormHalfAngleForm	corrected: corrects integration.rubi04_05_01_01Rule019OneOverSqrtOfLinearInCscClosedForm: At nonzero slope substitute the tangent of the half angle, keeping the radicand as one value and imposing no elliptic path restriction.

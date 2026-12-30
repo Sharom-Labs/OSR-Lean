@@ -608,3 +608,9 @@ integration.rubi04_03_02_01UnreleasedRule057LinearInTanOverSqrtOfLinearInTanExpa
 integration.rubi04_03_02_01UnreleasedRule057LinearInTanOverSqrtOfLinearInTanExpansionWithPrintedDiscriminant	complex	instance	Take a=b=c=1, d=e=x=0 and f=1. The source value at x=0 is 1 and the squared radius is 2.
 integration.rubi04_03_10Rule009OneOverProductOfLinearSquaredAndLinearInTanReductionWithoutWrittenDivisors	complex	instance	Take a=c=1, b=i, and d=e=f=x=0. The printed selector holds and the source value is 1.
 integration.rubi04_03_10Rule012OneOverProductOfLinearAndLinearInTanReductionWithoutWrittenDivisors	complex	instance	Take a=c=1, b=i, and d=e=f=x=0. The printed selector holds and the source value is 1.
+integration.rubi04_05_01_01Rule015SqrtOfLinearInCscClosedFormAtZeroSlope	complex	instance	Take a=2, b=1, c=π/2, d=0, x=0. The source radicand equals 3.
+integration.rubi04_05_01_01Rule015SqrtOfLinearInCscClosedFormHalfAngleForm	real	instance	Take a=2, b=1, c=π/2, d=1, x=0. The source radicand equals 3.
+integration.rubi04_05_01_01Rule015SqrtOfLinearInCscClosedFormHalfAngleForm	complex	instance	Take a=2, b=1, c=π/2, d=1, x=0. The source radicand equals 3.
+integration.rubi04_05_01_01Rule019OneOverSqrtOfLinearInCscClosedFormAtZeroSlope	complex	instance	Take a=2, b=1, c=π/2, d=0, x=0. The source radicand equals 3.
+integration.rubi04_05_01_01Rule019OneOverSqrtOfLinearInCscClosedFormHalfAngleForm	real	instance	Take a=2, b=1, c=π/2, d=1, x=0. The source radicand equals 3.
+integration.rubi04_05_01_01Rule019OneOverSqrtOfLinearInCscClosedFormHalfAngleForm	complex	instance	Take a=2, b=1, c=π/2, d=1, x=0. The source radicand equals 3.
