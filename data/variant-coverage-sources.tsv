@@ -203,3 +203,7 @@ integration.rubi01_02_03_05Rule019PolynomialOverTrinomialExpansionAsPrinted
 integration.rubi01_02_03_06Rule024XPowerTimesPolynomialOverTrinomialExpansionAsPrinted
 # §2.3 #58 (4.16.1 #51): keeps independence and Or[ILtQ[p, 0], GtQ[a, 0]] in both releases.
 integration.rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormAsPrinted
+# §3.5 #16: keeps independence and e²=c f², the written selection tests.
+integration.rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReductionAsPrinted
+# §3.5 #18: keeps independence and e²=c f², m ≠ −1, and IntegerQ[2m], the written selection tests.
+integration.rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReductionAsPrinted
