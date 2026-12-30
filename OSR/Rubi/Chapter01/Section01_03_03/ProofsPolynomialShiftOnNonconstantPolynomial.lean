@@ -63,7 +63,6 @@ private theorem centering_shift_defined {ùïú : Type} [NontriviallyNormedField 
 /-- The printed degree selector already implies that the centering shift has a value. -/
 def rubi01_03_03Rule008PolynomialPowerSubstitutionOnNonconstantPolynomial : CalculusRule := { rubi01_03_03Rule008PolynomialPowerSubstitution with
   id := "integration.rubi01_03_03Rule008PolynomialPowerSubstitutionOnNonconstantPolynomial"
-  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.3 Polynomial products/1.3.3 P(x)^p.m:8"
   conditions := [polynomialTest "Pn", .ne (writtenDegree "Pn") (.int 0)] }
 
 noncomputable def rubi01_03_03Rule008PolynomialPowerSubstitutionOnNonconstantPolynomial.heads : List HeadSemantics := rubi01_03_03Rule008PolynomialPowerSubstitution.heads
@@ -106,7 +105,6 @@ theorem rubi01_03_03Rule008PolynomialPowerSubstitutionOnNonconstantPolynomial_ho
 /-- The printed degree selector already implies that the centering shift has a value. -/
 def rubi01_03_03Rule011PolynomialPowerTimesPolynomialSubstitutionOnNonconstantPolynomial : CalculusRule := { rubi01_03_03Rule011PolynomialPowerTimesPolynomialSubstitution with
   id := "integration.rubi01_03_03Rule011PolynomialPowerTimesPolynomialSubstitutionOnNonconstantPolynomial"
-  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.3 Polynomial products/1.3.3 P(x)^p.m:11"
   conditions := [polynomialTest "Pn", polynomialTest "Qx", .ne (writtenDegree "Pn") (.int 0)] }
 
 noncomputable def rubi01_03_03Rule011PolynomialPowerTimesPolynomialSubstitutionOnNonconstantPolynomial.heads : List HeadSemantics := rubi01_03_03Rule011PolynomialPowerTimesPolynomialSubstitution.heads

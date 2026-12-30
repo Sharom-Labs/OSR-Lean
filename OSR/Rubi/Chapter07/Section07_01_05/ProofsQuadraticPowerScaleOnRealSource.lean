@@ -18,7 +18,6 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 /-- Drop the independent test on the scale; its needed alternative follows on the source. -/
 def rubi07_01_05Rule020LinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinhRewritingOnRealSource : CalculusRule := { rubi07_01_05Rule020LinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinhRewriting with
   id := "integration.rubi07_01_05Rule020LinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinhRewritingOnRealSource"
-  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.5 u (a+b arcsinh(c x))^n.m:20"
   conditions := rubi07_01_05Rule020LinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinhRewriting.conditions.eraseIdx 1 }
 
 noncomputable def rubi07_01_05Rule020LinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinhRewritingOnRealSource.heads : List HeadSemantics := rubi07_01_05Rule020LinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinhRewriting.heads
@@ -53,7 +52,6 @@ theorem rubi07_01_05Rule020LinearPowerTimesQuadraticBinomialPowerTimesPowerOfLin
 /-- Drop the independent test on the scale; its needed alternative follows on the source. -/
 def rubi07_01_05Rule022LogOfLinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinhRewritingOnRealSource : CalculusRule := { rubi07_01_05Rule022LogOfLinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinhRewriting with
   id := "integration.rubi07_01_05Rule022LogOfLinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinhRewritingOnRealSource"
-  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.5 u (a+b arcsinh(c x))^n.m:22"
   conditions := rubi07_01_05Rule022LogOfLinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinhRewriting.conditions.eraseIdx 1 }
 
 noncomputable def rubi07_01_05Rule022LogOfLinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinhRewritingOnRealSource.heads : List HeadSemantics := rubi07_01_05Rule022LogOfLinearPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinhRewriting.heads

@@ -27,7 +27,6 @@ private theorem positive_scale_of_nonzero_real_root {c d x : ℝ}
 /-- Drop the extra constant-domain test without changing the source or result. -/
 def rubi05_03_04Rule028PowerOfLinearInArccotOverSqrtQuadraticBinomialRewritingOnRealSource : CalculusRule := { rubi05_03_04Rule028PowerOfLinearInArccotOverSqrtQuadraticBinomialRewriting with
   id := "integration.rubi05_03_04Rule028PowerOfLinearInArccotOverSqrtQuadraticBinomialRewritingOnRealSource"
-  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m:28"
   conditions := rubi05_03_04Rule028PowerOfLinearInArccotOverSqrtQuadraticBinomialRewriting.conditions.eraseIdx 1 }
 
 noncomputable def rubi05_03_04Rule028PowerOfLinearInArccotOverSqrtQuadraticBinomialRewritingOnRealSource.heads : List HeadSemantics := rubi05_03_04Rule028PowerOfLinearInArccotOverSqrtQuadraticBinomialRewriting.heads
@@ -65,7 +64,6 @@ theorem rubi05_03_04Rule028PowerOfLinearInArccotOverSqrtQuadraticBinomialRewriti
 /-- Drop the extra constant-domain test without changing the source or result. -/
 def rubi05_03_04Rule096PowerOfLinearInArccotOverProductOfXAndSqrtQuadraticBinomialRewritingOnRealSource : CalculusRule := { rubi05_03_04Rule096PowerOfLinearInArccotOverProductOfXAndSqrtQuadraticBinomialRewriting with
   id := "integration.rubi05_03_04Rule096PowerOfLinearInArccotOverProductOfXAndSqrtQuadraticBinomialRewritingOnRealSource"
-  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m:96"
   conditions := rubi05_03_04Rule096PowerOfLinearInArccotOverProductOfXAndSqrtQuadraticBinomialRewriting.conditions.eraseIdx 1 }
 
 noncomputable def rubi05_03_04Rule096PowerOfLinearInArccotOverProductOfXAndSqrtQuadraticBinomialRewritingOnRealSource.heads : List HeadSemantics := rubi05_03_04Rule096PowerOfLinearInArccotOverProductOfXAndSqrtQuadraticBinomialRewriting.heads
