@@ -161,4 +161,17 @@ theorem holds_real_log :
     simp_rw [(L.evalWithPowers_eq_exprValue_and_defined_iff _ _).1]
     simpa [exprValue, Function.update, FieldInterpretation.real, Real.log_abs] using hd
 
+/-- A zero affine exponent removes the affine factor from the residual integral.
+Even here the theorem starts on the domain of the unchanged source. -/
+theorem drop_zero_order (L : InterpretationLaws I P) {A H : Expr} :
+    ReductionHoldsForAllExponents I P "x" [.eq m (z 0)] (mul (.pow A m) H)
+      (v "I1") [("I1", H)] := by
+  intro env hc t ht
+  have hm : env "m" = 0 := by simpa [evalWithPowers] using (hc (.eq m (z 0)) (by simp)).2.2
+  have hp0 (u : 𝕜) : P.pow u 0 = 1 := by simpa using L.pow.pow_int u 0
+  simp only [List.mem_singleton, forall_eq]
+  refine ⟨ht.mono fun _ hv => hv.2, fun Φ hΦ => ⟨?_, ?_⟩⟩
+  · simp [DefinedWithPowers]
+  · simpa [evalWithPowers, assignmentWithIntegralValues, Function.update, hm, hp0] using hΦ
+
 end OSR.Toolkit.CenteredPowerPrimitive

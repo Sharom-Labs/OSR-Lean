@@ -22,23 +22,6 @@ namespace OSR.Rubi
 open OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Toolkit.CenteredPowerPrimitive Filter Topology
 
 /-- Integrate the centered product without replacing either principal power. -/
-def rubi01_02_01_02Rule027LinearPowerTimesQuadraticPowerClosedFormAtCenteredNonresonantOrder : CalculusRule :=
-  { rubi01_02_01_02Rule027LinearPowerTimesQuadraticPowerClosedForm with
-    id := "integration.rubi01_02_01_02Rule027LinearPowerTimesQuadraticPowerClosedFormAtCenteredNonresonantOrder"
-    shape := .antideriv
-    integrals := []
-    result := primitive
-    conditions := cs }
-
-theorem rubi01_02_01_02Rule027LinearPowerTimesQuadraticPowerClosedFormAtCenteredNonresonantOrder_holds_real :
-    rubi01_02_01_02Rule027LinearPowerTimesQuadraticPowerClosedFormAtCenteredNonresonantOrder.HoldsForAllExponents .real :=
-  .of_off_all_cuts_real (holds InterpretationLaws.real)
-
-theorem rubi01_02_01_02Rule027LinearPowerTimesQuadraticPowerClosedFormAtCenteredNonresonantOrder_holds_complex :
-    rubi01_02_01_02Rule027LinearPowerTimesQuadraticPowerClosedFormAtCenteredNonresonantOrder.HoldsForAllExponents .complex :=
-  .of_off_all_cuts (by decide) (holds InterpretationLaws.complex)
-
-/-- Integrate the centered product without replacing either principal power. -/
 def rubi01_02_01_02Rule036LinearPowerTimesQuadraticPowerReductionAtCenteredNonresonantOrder : CalculusRule :=
   { rubi01_02_01_02Rule036LinearPowerTimesQuadraticPowerReduction with
     id := "integration.rubi01_02_01_02Rule036LinearPowerTimesQuadraticPowerReductionAtCenteredNonresonantOrder"
@@ -257,8 +240,13 @@ private theorem complex_chart_holds (negative : Bool) (id : String) :
 
 /-- A local logarithm uses the affine factor. -/
 def rubi01_02_01_02Rule039LinearPowerTimesQuadraticPowerReductionAtCenteredResonanceOnPositiveLogChart : CalculusRule :=
-  { centeredResonantLogChart false "integration.rubi01_02_01_02Rule039LinearPowerTimesQuadraticPowerReductionAtCenteredResonanceOnPositiveLogChart" with
-    legacyId := rubi01_02_01_02Rule039LinearPowerTimesQuadraticPowerReduction.legacyId }
+  { rubi01_02_01_02Rule039LinearPowerTimesQuadraticPowerReduction with
+    id := "integration.rubi01_02_01_02Rule039LinearPowerTimesQuadraticPowerReductionAtCenteredResonanceOnPositiveLogChart"
+    shape := .antideriv
+    integrals := []
+    offCutComplex := [affine]
+    result := mul logCoefficient (.app1 .ln (affine))
+    conditions := logConditions }
 
 def rubi01_02_01_02Rule039LinearPowerTimesQuadraticPowerReductionAtCenteredResonanceOnPositiveLogChart.heads : List HeadSemantics := []
 
@@ -268,8 +256,13 @@ theorem rubi01_02_01_02Rule039LinearPowerTimesQuadraticPowerReductionAtCenteredR
 
 /-- A local logarithm uses minus the affine factor. -/
 def rubi01_02_01_02Rule039LinearPowerTimesQuadraticPowerReductionAtCenteredResonanceOnNegativeLogChart : CalculusRule :=
-  { centeredResonantLogChart true "integration.rubi01_02_01_02Rule039LinearPowerTimesQuadraticPowerReductionAtCenteredResonanceOnNegativeLogChart" with
-    legacyId := rubi01_02_01_02Rule039LinearPowerTimesQuadraticPowerReduction.legacyId }
+  { rubi01_02_01_02Rule039LinearPowerTimesQuadraticPowerReduction with
+    id := "integration.rubi01_02_01_02Rule039LinearPowerTimesQuadraticPowerReductionAtCenteredResonanceOnNegativeLogChart"
+    shape := .antideriv
+    integrals := []
+    offCutComplex := [mul (z (-1)) affine]
+    result := mul logCoefficient (.app1 .ln (mul (z (-1)) affine))
+    conditions := logConditions }
 
 def rubi01_02_01_02Rule039LinearPowerTimesQuadraticPowerReductionAtCenteredResonanceOnNegativeLogChart.heads : List HeadSemantics := []
 

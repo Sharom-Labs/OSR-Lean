@@ -26389,3 +26389,4 @@ integration.rubi01_02_01_02Rule039LinearPowerTimesQuadraticPowerReductionAtCente
 integration.rubi01_02_01_02Rule039LinearPowerTimesQuadraticPowerReductionAtCenteredResonantOrder	corrected: Integrate the degree-minus-one centered product using the logarithm of the absolute affine value.
 integration.rubi01_02_01_02Rule039LinearPowerTimesQuadraticPowerReductionAtCenteredResonanceOnPositiveLogChart	corrected: Integrate the resonant centered product on the principal-log chart of the affine factor.
 integration.rubi01_02_01_02Rule039LinearPowerTimesQuadraticPowerReductionAtCenteredResonanceOnNegativeLogChart	corrected: Integrate the resonant centered product on the principal-log chart of the negative affine factor.
+integration.rubi01_02_01_02Rule027LinearPowerTimesQuadraticPowerClosedFormAtZeroAffineOrder	corrected: Remove the affine power of order zero, leaving only the quadratic power in the residual integral.
