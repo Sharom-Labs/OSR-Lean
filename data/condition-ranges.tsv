@@ -11701,3 +11701,5 @@ integration.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReductionAsWritt
 integration.rubi01_01_02_08Rule077XTimesLinearPowerTimesQuadraticBinomialPowerReductionAsPrinted	*	-	-	-	Written release selectors and pattern conditions.
 integration.rubi01_01_02_08Rule017XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionAsPrinted	*	-	-	-	Written release selectors and pattern conditions, with no added restrictions.
 integration.rubi01_01_02_08Rule089XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionAsPrinted	*	-	-	-	Written release selectors and pattern conditions, with no added restrictions.
+integration.rubi01_01_02_11Rule006XPowerTimesPolynomialTimesQuadraticBinomialPowerReductionAsPrinted	*	-	-	-	Written release selectors and pattern conditions, with no added restrictions.
+integration.rubi01_01_02_12Rule011LinearPowerTimesPolynomialTimesQuadraticBinomialPowerReductionAsPrinted	*	-	-	-	Written release selectors and pattern conditions, with no added restrictions.
