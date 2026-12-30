@@ -24,8 +24,7 @@ local macro "read_scale" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" loc:Lean.Pars
 
 /-- The written selectors, without requiring nonzero constant terms. -/
 def rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewritingAsPrinted : CalculusRule :=
-  { atWrittenConditions rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewriting [] with
-    legacyId := rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewriting.legacyId }
+  atWrittenConditions rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewriting []
 
 noncomputable def rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewritingAsPrinted.heads : List HeadSemantics := []
 
@@ -91,8 +90,7 @@ theorem rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewriti
 
 /-- The written selectors, without requiring nonzero constant terms. -/
 def rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewritingAsPrinted : CalculusRule :=
-  { atWrittenConditions rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewriting [] with
-    legacyId := rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewriting.legacyId }
+  atWrittenConditions rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewriting []
 
 noncomputable def rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewritingAsPrinted.heads : List HeadSemantics := []
 

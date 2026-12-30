@@ -34,8 +34,7 @@ local macro "read_scale" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" loc:Lean.Pars
 
 /-- The written selectors, without requiring nonzero constant terms. -/
 def rubi01_02_01_04Rule003TwoQuadraticPowersRewritingAsPrinted : CalculusRule :=
-  { atWrittenConditions rubi01_02_01_04Rule003TwoQuadraticPowersRewriting [] with
-    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (a+b x+c x^2)^p (d+e x+f x^2)^q:3" }
+  atWrittenConditions rubi01_02_01_04Rule003TwoQuadraticPowersRewriting [] (legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (a+b x+c x^2)^p (d+e x+f x^2)^q:3")
 
 noncomputable def rubi01_02_01_04Rule003TwoQuadraticPowersRewritingAsPrinted.heads : List HeadSemantics := []
 

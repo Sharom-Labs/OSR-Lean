@@ -34,8 +34,7 @@ def releaseLinearWeight : CalculusRule :=
 
 /-- The written selectors, without requiring nonzero constant terms. -/
 def rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewritingAsPrinted : CalculusRule :=
-  { atWrittenConditions releaseLinearWeight [] with
-    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.5 (g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q:2" }
+  atWrittenConditions releaseLinearWeight [] (legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.5 (g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q:2")
 
 noncomputable def rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewritingAsPrinted.heads : List HeadSemantics := []
 

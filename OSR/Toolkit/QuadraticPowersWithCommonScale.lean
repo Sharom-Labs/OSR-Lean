@@ -134,8 +134,13 @@ abbrev writtenConditions := proportional ++ nonintegral ++
    .int (.fn "k" (.args [v "p"]))]
 
 /-- The source can have other written selectors (such as `PolyQ`). -/
-def atWrittenConditions (r : CalculusRule) (extra : List Condition := []) : CalculusRule :=
-  { r with id := r.id ++ "AsPrinted", conditions := writtenConditions ++ extra, offCutReal := [] }
+def atWrittenConditions (r : CalculusRule) (extra : List Condition := [])
+    (legacyId : Option String := r.legacyId) : CalculusRule :=
+  { r with
+    id := r.id ++ "AsPrinted"
+    conditions := writtenConditions ++ extra
+    offCutReal := []
+    legacyId := legacyId }
 
 def byFactoringVariable (r : CalculusRule) (W : Expr) : CalculusRule :=
   { r with

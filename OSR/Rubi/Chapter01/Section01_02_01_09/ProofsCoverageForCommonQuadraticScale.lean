@@ -28,8 +28,7 @@ abbrev polyTest : Condition := .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [.fn "Px"
 
 /-- The written selectors, without requiring nonzero constant terms. -/
 def rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewritingAsPrinted : CalculusRule :=
-  { atWrittenConditions rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewriting [polyTest] with
-    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.9 P(x) (a+b x+c x^2)^p (d+e x+f x^2)^q:2" }
+  atWrittenConditions rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewriting [polyTest] (legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.9 P(x) (a+b x+c x^2)^p (d+e x+f x^2)^q:2")
 
 noncomputable def rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewritingAsPrinted.heads : List HeadSemantics := [Heads.isPolynomial]
 
