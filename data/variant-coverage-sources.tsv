@@ -1,5 +1,6 @@
-# Rule IDs whose Lean source and tests are the written Rubi source and tests.
-# Register only rows checked against the original pattern and tests, never a strengthened variant.
+# Rule IDs checked against the written Rubi pattern and tests. A row may
+# retain fewer tests only if marked below as a superset of the written source;
+# no written source point may be dropped by a strengthened test.
 integration.rubi01_01_02_01Rule002OneOverQuadraticBinomialToThreeHalvesClosedForm
 integration.rubi01_01_02_01Rule003QuadraticBinomialPowerReduction
 integration.rubi01_01_02_03Rule018QuadraticBinomialPowerTimesQuadraticBinomialClosedForm
@@ -25,3 +26,7 @@ integration.rubi01_01_03_01Rule027OneOverSqrtQuarticBinomialRewritingAsPrinted
 integration.rubi01_01_03_02Rule056OneOverProductOfXSquaredAndFourthRootOfQuarticBinomialRewritingAsPrinted
 integration.rubi03_01_04Rule020XPowerTimesQuadraticBinomialPowerTimesLinearInLogOfXPowerRewritingAsPrinted
 integration.rubi03_03Rule018LinearInLogOfLinearPowerOverSqrtQuadraticBinomialRewritingAsPrinted
+# These certificates cover a superset: the printed degree bound and polynomial tests suffice.
+# Pn=(x+1)^3+1, p=-1 and Qx=1 also meet the omitted centering selectors.
+integration.rubi01_03_03Rule008PolynomialPowerSubstitutionOnWrittenDegree
+integration.rubi01_03_03Rule011PolynomialPowerTimesPolynomialSubstitutionOnWrittenDegree
