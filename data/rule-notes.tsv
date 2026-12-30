@@ -7335,6 +7335,8 @@
 =1b0a19cd31	strengthened: When both affine roots divide the quadratic, shift the second affine power by one to obtain the primitive. The powers keep their original branches.
 =1ce719b221	range: The written residual contains x^m, which has no real value at e=x=-1 and m=1/2 although the source is defined near x=-1.
 =eda0761e26	strengthened: The two printed nonzero differences of squares force both endpoint sums to be nonzero. Over ℂ the principal square root of the resulting nonzero ratio exists and is nonzero.
+=8770ae9e27	refutation: The release has only independence tests. At d=0 and the other coefficients equal to one there are regular complex source points, but the written logarithm uses the reciprocal of c d.
+=02ada794d0	strengthened: The discriminant is constant in the integration variable. Its principal square root exists over the complexes even when it is zero or on the cut. The two written divisors still require nonzero d and e.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -26067,3 +26069,9 @@ integration.rubi04_03_03_01Rule021TwoPowersOfLinearInTanTimesLinearInTanReductio
 integration.rubi04_03_03_01Rule010TwoPowersOfLinearInTanTimesLinearInTanReductionConstantPhase	corrected: corrects integration.rubi04_03_03_01Rule010TwoPowersOfLinearInTanTimesLinearInTanReduction: At zero slope multiply the constant source by x on its existing domain.
 integration.rubi04_03_03_01Rule021TwoPowersOfLinearInTanTimesLinearInTanReductionTangentCoordinate	corrected: corrects integration.rubi04_03_03_01Rule021TwoPowersOfLinearInTanTimesLinearInTanReduction: The tangent substitution preserves both powered bases and does not divide by the exponent sum.
 integration.rubi04_03_03_01Rule010TwoPowersOfLinearInTanTimesLinearInTanReductionTangentCoordinate	corrected: corrects integration.rubi04_03_03_01Rule010TwoPowersOfLinearInTanTimesLinearInTanReduction: The tangent substitution preserves both powered bases and does not divide by the exponent sum.
+integration.rubi05_05_01Rule011LinearInArcsecOverLinearReductionAsPrinted	=8770ae9e27
+integration.rubi05_05_01Rule011LinearInArcsecOverLinearReductionWithoutRedundantRootTest	=02ada794d0
+integration.rubi05_05_01Rule012LinearInArccscOverLinearReductionAsPrinted	=8770ae9e27
+integration.rubi05_05_01Rule012LinearInArccscOverLinearReductionWithoutRedundantRootTest	=02ada794d0
+integration.rubi07_05_01Rule011LinearInArcsechOverLinearReductionAsPrinted	=8770ae9e27
+integration.rubi07_05_01Rule011LinearInArcsechOverLinearReductionWithoutRedundantRootTest	=02ada794d0
