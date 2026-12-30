@@ -576,3 +576,9 @@ integration.rubi04_01_03_01Rule005TwoPowersOfLinearInSinTimesLinearInSinClosedFo
 integration.rubi04_01_03_01Rule005TwoPowersOfLinearInSinTimesLinearInSinClosedFormAtZeroSlope	complex	instance	Set f=e=0, a=b=c=A=B=m=n=1 and d=−1. The source is 1 at x=0 and is locally defined.
 integration.rubi04_01_03_01Rule005TwoPowersOfLinearInSinTimesLinearInSinClosedFormHalfAngleForm	real	instance	Take a=b=c=f=A=1, d=−1, B=e=x=0, m=1, n=−2; both sine bases are 1 and the chart is defined.
 integration.rubi04_01_03_01Rule005TwoPowersOfLinearInSinTimesLinearInSinClosedFormHalfAngleForm	complex	instance	Take a=b=c=f=A=1, d=−1, B=e=x=0, m=1, n=−2; both sine bases are 1 and the chart is defined.
+integration.rubi04_01_03_01Rule009TwoPowersOfLinearInSinTimesLinearInSinClosedFormAtZeroSlope	real	instance	Take a=b=d=B=1, c=A=2, f=e=x=0 and m=n=−1. Both source bases are nonzero.
+integration.rubi04_01_03_01Rule009TwoPowersOfLinearInSinTimesLinearInSinClosedFormAtZeroSlope	complex	instance	Take a=b=d=B=1, c=A=2, f=e=x=0 and m=n=−1. Both source bases are nonzero.
+integration.rubi04_01_03_01Rule009TwoPowersOfLinearInSinTimesLinearInSinClosedFormOnPositiveSineChart	real	instance	Take a=d=f=1, b=-1, c=A=2, e=x=0, B=1 and m=n=−1. Both source bases and the signed chart are defined.
+integration.rubi04_01_03_01Rule009TwoPowersOfLinearInSinTimesLinearInSinClosedFormOnPositiveSineChart	complex	instance	Take a=d=f=1, b=-1, c=A=2, e=x=0, B=1 and m=n=−1. Both source bases and the signed chart are defined.
+integration.rubi04_01_03_01Rule009TwoPowersOfLinearInSinTimesLinearInSinClosedFormOnNegativeSineChart	real	instance	Take a=d=f=1, b=1, c=A=2, e=x=0, B=1 and m=n=−1. Both source bases and the signed chart are defined.
+integration.rubi04_01_03_01Rule009TwoPowersOfLinearInSinTimesLinearInSinClosedFormOnNegativeSineChart	complex	instance	Take a=d=f=1, b=1, c=A=2, e=x=0, B=1 and m=n=−1. Both source bases and the signed chart are defined.
