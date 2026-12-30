@@ -19,6 +19,14 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 variable {K : Type} [NontriviallyNormedField K] [CharZero K]
 variable {I : FieldInterpretation K} {P : PowerExtension I}
 
+/-- Even polynomial differentiation scales the same three coefficients
+already read by the literal `Coeff` heads in both rules. -/
+private theorem derivative_even_polynomial (a b c t : K) :
+    HasDerivAt (fun x : K => a + b*x^2 + c*x^4) (2*b*t + 4*c*t^3) t := by
+  have h := (((hasDerivAt_id' t).pow 2).const_mul b).const_add a
+  convert h.fun_add (((hasDerivAt_id' t).pow 4).const_mul c) using 1
+  ring
+
 private abbrev num (I : FieldInterpretation K) (t : K) := I.ext.fn "P4x" [t^2]
 private abbrev innerPoly (I : FieldInterpretation K) : PartialFunction K :=
   ⟨fun t => I.ext.fn "P4x" [t], fun t => I.ext.fnDefined "P4x" [t]⟩
@@ -128,8 +136,8 @@ theorem chart_holds_of_laws (LP : PolynomialLawsNearPoint I P)
   let T := fun u : K => num I u / I.root (W u) 2
   let T' := ((2*k2*t + 4*k4*t^3) - num I t * ((2*b₀*t + 4*env "c"*t^3)/(2*W t))) / I.root (W t) 2
   have dN : HasDerivAt (num I) (2*k2*t + 4*k4*t^3) t :=
-    (hasDerivAt_even_quartic k0 k2 k4 t).congr_of_eventuallyEq (.of_forall hN)
-  have dW := hasDerivAt_even_quartic (env "a") b₀ (env "c") t
+    (derivative_even_polynomial k0 k2 k4 t).congr_of_eventuallyEq (.of_forall hN)
+  have dW := derivative_even_polynomial (env "a") b₀ (env "c") t
   have dT : HasDerivAt T T' t := deriv_polynomial_over_root L.root_sq hroot dN dW hW hS
   have hW0 := L.ne_zero_of_root_ne_zero hW hS
   have hV1 := L.pow.defined_add_one hV

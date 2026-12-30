@@ -78,14 +78,6 @@ theorem deriv_polynomial_over_root
   rw [← hsq]
   field_simp [hS0]
 
-/-- Even polynomial differentiation scales the same three coefficients
-already read by the literal `Coeff` heads in both rules. -/
-theorem hasDerivAt_even_quartic (a b c t : K) :
-    HasDerivAt (fun x : K => a + b*x^2 + c*x^4) (2*b*t + 4*c*t^3) t := by
-  have h := (((hasDerivAt_id' t).pow 2).const_mul b).const_add a
-  convert h.fun_add (((hasDerivAt_id' t).pow 4).const_mul c) using 1
-  ring
-
 /-- The two divisors suffice whenever the source order is not `-1`.
 For `d=0` the source necessarily has nonzero slope. -/
 theorem PowerDerivativeLaws.quadratic_order_raising_charts [CharZero K] (L : PowerDerivativeLaws I P)
