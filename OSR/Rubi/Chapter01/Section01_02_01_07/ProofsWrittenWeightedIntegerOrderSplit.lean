@@ -19,7 +19,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology WrittenWei
 
 namespace WrittenWeightedOrderSplit
 
-abbrev Q := add (add (v "a") (mul (v "b") x)) (mul (v "c") (pw x (z 2)))
+abbrev quadraticExpr := add (add (v "a") (mul (v "b") x)) (mul (v "c") (pw x (z 2)))
 abbrev k := Expr.fn "k" (.args [v "p"])
 
 end WrittenWeightedOrderSplit
@@ -44,7 +44,7 @@ def rubi01_02_01_07Rule019LinearPowerTimesPolynomialTimesQuadraticPowerRewriting
   { rubi01_02_01_07Rule019LinearPowerTimesPolynomialTimesQuadraticPowerRewritingAsWritten with
     id := rubi01_02_01_07Rule019LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.id ++ "ByIntegerOrderSplit"
     result := v "I1"
-    integrals := [("I1", mul (mul (mul (pw L (add (v "m") k)) (pw C k)) (pw Q (add (v "p") (mul (z (-1)) k)))) W)] }
+    integrals := [("I1", mul (mul (mul (pw affineExpr (add (v "m") k)) (pw cofactorExpr k)) (pw quadraticExpr (add (v "p") (mul (z (-1)) k)))) weightExpr)] }
 
 noncomputable def rubi01_02_01_07Rule019LinearPowerTimesPolynomialTimesQuadraticPowerRewritingByIntegerOrderSplit.heads : List HeadSemantics := [Heads.isPolynomial]
 

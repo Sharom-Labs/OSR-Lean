@@ -31,11 +31,11 @@ abbrev pw := Expr.pow
 
 abbrev x := v "x"
 
-abbrev L := add (v "d") (mul (v "e") x)
+abbrev affineExpr := add (v "d") (mul (v "e") x)
 
-abbrev W := Expr.fn "Pq" (.args [x])
+abbrev weightExpr := Expr.fn "Pq" (.args [x])
 
-abbrev C := mul (AffineQuadraticResonance.secondFactor) (pw (pw (v "e") (z 2)) (z (-1)))
+abbrev cofactorExpr := mul (AffineQuadraticResonance.secondFactor) (pw (pw (v "e") (z 2)) (z (-1)))
 
 end WrittenWeightedCofactors
 
@@ -45,7 +45,7 @@ open WrittenWeightedCofactors
 def rubi01_02_01_07Rule017LinearPowerTimesPolynomialTimesQuadraticPowerRewritingBySlopeCofactor : CalculusRule :=
   { rubi01_02_01_07Rule017LinearPowerTimesPolynomialTimesQuadraticPowerRewriting with
     id := rubi01_02_01_07Rule017LinearPowerTimesPolynomialTimesQuadraticPowerRewriting.id ++ "BySlopeCofactor",
-    integrals := [("I1", mul (mul (pw L (add (v "m") (v "p"))) (pw C (v "p"))) W)] }
+    integrals := [("I1", mul (mul (pw affineExpr (add (v "m") (v "p"))) (pw cofactorExpr (v "p"))) weightExpr)] }
 
 noncomputable def rubi01_02_01_07Rule017LinearPowerTimesPolynomialTimesQuadraticPowerRewritingBySlopeCofactor.heads : List HeadSemantics := [Heads.isPolynomial]
 
