@@ -1,8 +1,8 @@
 module
 
 public import OSR.Rubi.Chapter03.Section03_05.ProofsComplexRadicalLogsByDirectSlope
-import OSR.FractionalPower.WithExt
 import OSR.FractionalPower.PrincipalValues.ThinCuts
+import OSR.FractionalPower.WithExt
 
 @[expose] public noncomputable section
 

@@ -1,15 +1,14 @@
 module
 
 public import OSR.Rubi.Chapter03.Section03_05.ProofsComplexRadicalLogGerms
-import OSR.Toolkit.EllipticRoot
+public import OSR.Rubi.Chapter03.Section03_05.ProofsLogarithmsByDirectSlope
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import Mathlib.Data.String.Basic
+import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter03.Section03_05.ProofsRules016To019ByReduction
+import OSR.Toolkit.EllipticRoot
 import OSR.Toolkit.ExcludedPoints
 import OSR.Toolkit.LinearCombinationNear
-import OSR.FractionalPower.PrincipalValues.AnalyticRadicands
-import OSR.FractionalPower.WithExt
-import OSR.FractionalPower.PrincipalValues.ThinCuts
-import Mathlib.Analysis.Complex.OpenMapping
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 
 @[expose] public noncomputable section
 

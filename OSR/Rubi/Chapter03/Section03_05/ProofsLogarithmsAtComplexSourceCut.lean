@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter03.Section03_05.ProofsLogarithmsByDirectSlope
+public import OSR.Rubi.Chapter03.Section03_05.ProofsLogarithmsByClippedAffineBranches
+public import OSR.Toolkit.VariantCoverage
 import OSR.Toolkit.BranchCutOpenMap
 import OSR.Toolkit.EllipticRoot
 import OSR.Toolkit.JumpNoAntiderivative

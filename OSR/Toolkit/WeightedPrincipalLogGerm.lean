@@ -1,15 +1,15 @@
 module
 
-public import OSR.Toolkit.BranchCutOpenMap
 public import Mathlib.Analysis.Analytic.Basic
-import OSR.Toolkit.JumpNoAntiderivative
-import OSR.Toolkit.LogarithmCutValues
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
-import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import Mathlib.Topology.Algebra.Module.ModuleTopology
 import Mathlib.Analysis.Complex.HasPrimitives
 import Mathlib.Analysis.Complex.OpenMapping
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.Toolkit.JumpNoAntiderivative
+import OSR.Toolkit.LogarithmCutValues
+import OSR.Toolkit.MathlibImports
 
 @[expose] public section
 

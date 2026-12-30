@@ -1,10 +1,11 @@
 module
 
-public import OSR.Rubi.Chapter03.Section03_05.ProofsLogarithmsByDirectSlope
+public import OSR.Rubi.Chapter03.Section03_05.ProofsLogarithmsByClippedAffineBranches
+public import OSR.Toolkit.VariantCoverage
+import Mathlib.Analysis.Complex.OpenMapping
 import OSR.FractionalPower.PrincipalValues.AnalyticRadicands
 import OSR.Toolkit.AcrossThinCuts
 import OSR.Toolkit.WeightedPrincipalLogGerm
-import Mathlib.Analysis.Complex.OpenMapping
 
 @[expose] public noncomputable section
 
