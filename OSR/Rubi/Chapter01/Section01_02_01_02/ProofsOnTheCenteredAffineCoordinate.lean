@@ -1,10 +1,10 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsOfWrittenAlignedAffineDiscriminants
-public import OSR.Toolkit.VariantCoverage
 public import OSR.Toolkit.AffineQuadraticOrderLowering
-import OSR.Toolkit.AffineSubstitution
+public import OSR.Toolkit.VariantCoverage
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Toolkit.AffineSubstitution
 
 @[expose] public section
 

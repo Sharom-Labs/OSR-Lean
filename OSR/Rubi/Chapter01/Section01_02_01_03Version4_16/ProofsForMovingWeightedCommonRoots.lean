@@ -1,7 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_01_03Version4_16.ProofsForStationaryWeightedCommonRoots
-public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.LinearCombination -- shake: keep
 import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section

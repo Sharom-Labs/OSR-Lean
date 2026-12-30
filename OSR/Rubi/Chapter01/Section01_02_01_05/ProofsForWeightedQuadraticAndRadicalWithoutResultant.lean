@@ -1,13 +1,13 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_01_05.ProofsWithPrincipalValues
-public import OSR.Rubi.Chapter01.Section01_02_01_04.ProofsForQuadraticAndRadicalWithoutResultant
-public import OSR.Toolkit.VariantCoverage
-import OSR.Toolkit.SubstitutionRule
+public import OSR.Rubi.Chapter01.Section01_02_01_05.StatedRules042To058WithPowersOfLinear
 public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.QuadraticRadicalDenominator
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.UndefinedWrittenResult
+import OSR.Rubi.Chapter01.Section01_02_01_05.ProofsWithPrincipalValues
 import OSR.Toolkit.EllipticPiComplex
+import OSR.Toolkit.SubstitutionRule
+import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section
 

@@ -1,8 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_03Version4_16.StatedVersion4_16Rules027To054OfLinear
 public import OSR.Toolkit.LinearCombination
-public import OSR.FractionalPower.PrincipalValues.Statement
 import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
@@ -23,7 +23,7 @@ abbrev v := Expr.var
 abbrev z := Expr.int
 abbrev add := Expr.app2 .add
 abbrev mul := Expr.app2 .mul
-abbrev squareExpr (A : Expr) : Expr := .pow A (z 2)
+abbrev squareExpr (u : Expr) : Expr := .pow u (z 2)
 abbrev x := v "x"
 abbrev a := v "a"
 abbrev b := v "b"
@@ -32,20 +32,20 @@ abbrev f := v "f"
 abbrev g := v "g"
 abbrev p := v "p"
 abbrev bCoeff (full : Bool) := if full then b else z 0
-abbrev Q (full : Bool) : Expr := add (if full then add a (mul b x) else a) (mul c (squareExpr x))
-abbrev A : Expr := .pow (add (v "d") (mul (v "e") x)) (v "m")
-abbrev B : Expr := add f (mul g x)
+abbrev quadratic (full : Bool) : Expr := add (if full then add a (mul b x) else a) (mul c (squareExpr x))
+abbrev affinePower : Expr := .pow (add (v "d") (mul (v "e") x)) (v "m")
+abbrev linearWeight : Expr := add f (mul g x)
 abbrev root (full : Bool) : Condition := .eq
   (add (if full then add (mul c (squareExpr f)) (mul (mul (mul (z (-1)) b) f) g) else mul c (squareExpr f)) (mul a (squareExpr g))) (z 0)
 abbrev disc : Condition := .ne (add (squareExpr b) (mul (mul (mul (z (-1)) (z 4)) a) c)) (z 0)
 abbrev second (full : Bool) : Expr := mul
   (add (add (mul (bCoeff full) g) (mul (mul (z (-1)) c) f)) (mul (mul c g) x)) (.pow (squareExpr g) (z (-1)))
-abbrev integrand (full : Bool) : Expr := mul (mul A B) (.pow (Q full) p)
-abbrev shifted (full : Bool) : Expr := mul (mul A (.pow B (add p (z 1)))) (.pow (second full) p)
+abbrev integrand (full : Bool) : Expr := mul (mul affinePower linearWeight) (.pow (quadratic full) p)
+abbrev shifted (full : Bool) : Expr := mul (mul affinePower (.pow linearWeight (add p (z 1)))) (.pow (second full) p)
 abbrev movingTests (full : Bool) : List Condition := [root full, .ne g (z 0), .int p]
 abbrev stationaryTests : List Condition := [.eq g (z 0)]
 abbrev stationaryResult : Expr := mul f (v "I1")
-abbrev stationaryIntegrand (full : Bool) : Expr := mul A (.pow (Q full) p)
+abbrev stationaryIntegrand (full : Bool) : Expr := mul affinePower (.pow (quadratic full) p)
 
 variable {K : Type} [RCLike K] {I : FieldInterpretation K} {P : PowerExtension I}
 
@@ -70,8 +70,8 @@ theorem moving_holds (L : InterpretationLaws I P) (full : Bool) :
     cases full <;> simpa [movingTests, root, b₀, sub_eq_add_neg, g, p, a, b, c, f, z, v, add, mul, squareExpr,
       AllConditionsHold, ConditionHolds, TermIsDefined, exprValue] using hc
   obtain ⟨hroot, hg, k, hk⟩ := hcs
-  have hF' : TermIsDefined I P ρ A ∧ P.powDefined q₀ (env "p") := by
-    cases full <;> simpa [integrand, Q, B, q₀, b₀, p, a, b, c, f, g, x, v, z, add, mul, squareExpr,
+  have hF' : TermIsDefined I P ρ affinePower ∧ P.powDefined q₀ (env "p") := by
+    cases full <;> simpa [integrand, quadratic, linearWeight, q₀, b₀, p, a, b, c, f, g, x, v, z, add, mul, squareExpr,
       TermIsDefined, Expr.closed, exprValue, ρ, Function.update] using hF
   have hqr : q₀ = l*r := by
     dsimp [q₀, l, r]
@@ -87,12 +87,12 @@ theorem moving_holds (L : InterpretationLaws I P) (full : Bool) :
     rw [hk]
     exact L.pow.int_defined _ k hr
   refine ⟨?_, by simp [v, TermIsDefined], ?_⟩
-  · cases full <;> simpa [shifted, AllIntegrandsDefined, second, bCoeff, mul, add, B, squareExpr, a, b, c, f, g, p, z, v, x,
+  · cases full <;> simpa [shifted, AllIntegrandsDefined, second, bCoeff, mul, add, linearWeight, squareExpr, a, b, c, f, g, p, z, v, x,
       TermIsDefined, exprValue, Expr.closed, Expr.varList, ρ, l, r, b₀, Function.update, hg, sub_eq_add_neg] using
       And.intro (And.intro hF'.1 hbpow) hrpow
-  · have h := evaluate_split L (u := exprValue I P ρ A) k hb hqr
+  · have h := evaluate_split L (u := exprValue I P ρ affinePower) k hb hqr
     rw [← hk] at h
-    cases full <;> simpa [shifted, integrand, Q, second, bCoeff, mul, B, add, a, b, c, f, g, p, z, v, x,
+    cases full <;> simpa [shifted, integrand, quadratic, second, bCoeff, mul, linearWeight, add, a, b, c, f, g, p, z, v, x,
       squareExpr, exprValue, assignmentWithIntegrals, ρ, l, r, q₀, b₀, Function.update, sub_eq_add_neg] using h
 
 /-- When the linear weight is stationary, pull it out as a constant. -/
@@ -103,10 +103,10 @@ theorem stationary_holds (L : InterpretationLaws I P) (full : Bool) :
   have hg : env "g" = 0 := by simpa [stationaryTests, g, v, z, AllConditionsHold, ConditionHolds,
     TermIsDefined, exprValue] using hc
   refine ⟨?_, ?_, ?_⟩
-  · simpa [integrand, stationaryIntegrand, AllIntegrandsDefined, B, add, mul, f, g, x, v, TermIsDefined] using hF
+  · simpa [integrand, stationaryIntegrand, AllIntegrandsDefined, linearWeight, add, mul, f, g, x, v, TermIsDefined] using hF
   · simp [stationaryResult, f, v, mul, TermIsDefined]
   · simp [stationaryResult, stationaryIntegrand, integrand, exprValue, assignmentWithIntegrals,
-      f, g, x, v, B, add, mul, Function.update, hg, mul_assoc, mul_left_comm, mul_comm]
+      f, g, x, v, linearWeight, add, mul, Function.update, hg, mul_assoc, mul_left_comm, mul_comm]
 
 end OSR.Toolkit.AffineWeightedQuadraticSplit
 
@@ -116,7 +116,9 @@ open OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Toolkit.AffineWeightedQuad
 
 /-- Keep the written logical selectors without assuming a nonzero intercept. -/
 def rubi01_02_01_03Version4_16Rule036LinearPowerTimesLinearTimesQuadraticPowerRewritingAsPrinted : CalculusRule :=
-  { rubi01_02_01_03Version4_16Rule036LinearPowerTimesLinearTimesQuadraticPowerRewriting with id := rubi01_02_01_03Version4_16Rule036LinearPowerTimesLinearTimesQuadraticPowerRewriting.id ++ "AsPrinted", conditions := [disc, root true, .int p] }
+  { rubi01_02_01_03Version4_16Rule036LinearPowerTimesLinearTimesQuadraticPowerRewriting with
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x) (a+b x+c x^2)^p:36"
+    id := rubi01_02_01_03Version4_16Rule036LinearPowerTimesLinearTimesQuadraticPowerRewriting.id ++ "AsPrinted", conditions := [disc, root true, .int p] }
 
 /-- Keep the integrand and use the indicated factorization chart. -/
 def rubi01_02_01_03Version4_16Rule036LinearPowerTimesLinearTimesQuadraticPowerRewritingWithSlopeNormalizedFactor : CalculusRule :=
@@ -152,7 +154,9 @@ theorem rubi01_02_01_03Version4_16Rule036LinearPowerTimesLinearTimesQuadraticPow
 
 /-- Keep the written logical selectors without assuming a nonzero intercept. -/
 def rubi01_02_01_03Version4_16Rule037LinearPowerTimesLinearTimesQuadraticBinomialPowerRewritingAsPrinted : CalculusRule :=
-  { rubi01_02_01_03Version4_16Rule037LinearPowerTimesLinearTimesQuadraticBinomialPowerRewriting with id := rubi01_02_01_03Version4_16Rule037LinearPowerTimesLinearTimesQuadraticBinomialPowerRewriting.id ++ "AsPrinted", conditions := [root false, .or (.int p) (.gt a (z 0)), .or (.int p) (.gt f (z 0)), .or (.int p) (.eq p (z (-1)))] }
+  { rubi01_02_01_03Version4_16Rule037LinearPowerTimesLinearTimesQuadraticBinomialPowerRewriting with
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x) (a+b x+c x^2)^p:37"
+    id := rubi01_02_01_03Version4_16Rule037LinearPowerTimesLinearTimesQuadraticBinomialPowerRewriting.id ++ "AsPrinted", conditions := [root false, .or (.int p) (.gt a (z 0)), .or (.int p) (.gt f (z 0)), .or (.int p) (.eq p (z (-1)))] }
 
 /-- Keep the integrand and use the indicated factorization chart. -/
 def rubi01_02_01_03Version4_16Rule037LinearPowerTimesLinearTimesQuadraticBinomialPowerRewritingWithSlopeNormalizedFactor : CalculusRule :=

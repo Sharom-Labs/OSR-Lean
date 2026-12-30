@@ -5,7 +5,7 @@ public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules043To060WithPower
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules093To118WithPowersOfLinear
 import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.ComplexSquareRoots
-import OSR.Toolkit.ReductionFormula
+import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section
@@ -59,6 +59,7 @@ def rubi01_02_01_03Rule049LinearPowerTimesLinearTimesQuadraticPowerReductionAsWr
       .gt (.int 0) (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))),
       .or (.nint (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 3))) (.ge (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 3)) (.int 0))] }
 
+/-- At the regular source point, a shared root makes the resultant in the written result vanish. -/
 theorem rubi01_02_01_03Rule049LinearPowerTimesLinearTimesQuadraticPowerReductionAsWritten_not_holds_real :
     ¬ rubi01_02_01_03Rule049LinearPowerTimesLinearTimesQuadraticPowerReductionAsWritten.HoldsForAllExponents .real := by
   let r := rubi01_02_01_03Rule049LinearPowerTimesLinearTimesQuadraticPowerReductionAsWritten
@@ -74,6 +75,7 @@ theorem rubi01_02_01_03Rule049LinearPowerTimesLinearTimesQuadraticPowerReduction
   · intro Φ
     real_defined [r, rubi01_02_01_03Rule049LinearPowerTimesLinearTimesQuadraticPowerReductionAsWritten, rubi01_02_01_03Rule049LinearPowerTimesLinearTimesQuadraticPowerReduction, env, FieldInterpretation.real, PowerExtension.real]
 
+/-- At the regular source point, a shared root makes the resultant in the written result vanish. -/
 theorem rubi01_02_01_03Rule049LinearPowerTimesLinearTimesQuadraticPowerReductionAsWritten_not_holds_complex :
     ¬ rubi01_02_01_03Rule049LinearPowerTimesLinearTimesQuadraticPowerReductionAsWritten.HoldsForAllExponents .complex := by
   let r := rubi01_02_01_03Rule049LinearPowerTimesLinearTimesQuadraticPowerReductionAsWritten
@@ -98,6 +100,7 @@ def rubi01_02_01_03Rule058LinearPowerTimesLinearTimesQuadraticPowerReductionAsWr
       .gt (.int 0) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 3)),
       .ne (.var "m") (.int (-1))] }
 
+/-- At the regular source point, a shared root makes the resultant in the written result vanish. -/
 theorem rubi01_02_01_03Rule058LinearPowerTimesLinearTimesQuadraticPowerReductionAsWritten_not_holds_real :
     ¬ rubi01_02_01_03Rule058LinearPowerTimesLinearTimesQuadraticPowerReductionAsWritten.HoldsForAllExponents .real := by
   let r := rubi01_02_01_03Rule058LinearPowerTimesLinearTimesQuadraticPowerReductionAsWritten
@@ -113,6 +116,7 @@ theorem rubi01_02_01_03Rule058LinearPowerTimesLinearTimesQuadraticPowerReduction
   · intro Φ
     real_defined [r, rubi01_02_01_03Rule058LinearPowerTimesLinearTimesQuadraticPowerReductionAsWritten, rubi01_02_01_03Rule058LinearPowerTimesLinearTimesQuadraticPowerReduction, env, FieldInterpretation.real, PowerExtension.real]
 
+/-- At the regular source point, a shared root makes the resultant in the written result vanish. -/
 theorem rubi01_02_01_03Rule058LinearPowerTimesLinearTimesQuadraticPowerReductionAsWritten_not_holds_complex :
     ¬ rubi01_02_01_03Rule058LinearPowerTimesLinearTimesQuadraticPowerReductionAsWritten.HoldsForAllExponents .complex := by
   let r := rubi01_02_01_03Rule058LinearPowerTimesLinearTimesQuadraticPowerReductionAsWritten
@@ -138,6 +142,7 @@ def rubi01_02_01_03Rule111LinearPowerTimesQuadraticPowerOverLinearExpansionAsWri
       .gt (.int (-1)) (.var "p"),
       .gt (.var "n") (.int 0)] }
 
+/-- At the regular source point, a shared root makes the resultant in the written result vanish. -/
 theorem rubi01_02_01_03Rule111LinearPowerTimesQuadraticPowerOverLinearExpansionAsWritten_not_holds_real :
     ¬ rubi01_02_01_03Rule111LinearPowerTimesQuadraticPowerOverLinearExpansionAsWritten.HoldsForAllExponents .real := by
   let r := rubi01_02_01_03Rule111LinearPowerTimesQuadraticPowerOverLinearExpansionAsWritten
@@ -154,6 +159,7 @@ theorem rubi01_02_01_03Rule111LinearPowerTimesQuadraticPowerOverLinearExpansionA
   · intro Φ
     real_defined [r, rubi01_02_01_03Rule111LinearPowerTimesQuadraticPowerOverLinearExpansionAsWritten, rubi01_02_01_03Rule111LinearPowerTimesQuadraticPowerOverLinearExpansion, env, FieldInterpretation.real, PowerExtension.real]
 
+/-- At the regular source point, a shared root makes the resultant in the written result vanish. -/
 theorem rubi01_02_01_03Rule111LinearPowerTimesQuadraticPowerOverLinearExpansionAsWritten_not_holds_complex :
     ¬ rubi01_02_01_03Rule111LinearPowerTimesQuadraticPowerOverLinearExpansionAsWritten.HoldsForAllExponents .complex := by
   let r := rubi01_02_01_03Rule111LinearPowerTimesQuadraticPowerOverLinearExpansionAsWritten

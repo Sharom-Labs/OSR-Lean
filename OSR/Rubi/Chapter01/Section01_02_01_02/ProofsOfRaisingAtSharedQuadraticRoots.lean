@@ -1,14 +1,13 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules044To076WithPowersOfLinearAndQuadratic
-import OSR.Toolkit.UndefinedWrittenResult
-import OSR.Toolkit.ComplexSquareRoots
-public import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsReductionsReleaseRules046To060WithPowersOfLinearAndQuadratic
-public import OSR.Toolkit.VariantCoverage
 public import OSR.Toolkit.AffineQuadraticOrderLowering
 public import OSR.Toolkit.RaisingAtSharedQuadraticRoot
+public import OSR.Toolkit.VariantCoverage
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
+import OSR.Toolkit.ComplexSquareRoots
+import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section
 
@@ -85,6 +84,7 @@ def rubi01_02_01_02Rule060LinearPowerTimesQuadraticPowerReductionAsWritten : Cal
     conditions := [.eq (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 2)) (.int 0),
       .gt (.var "p") (.int 0)] }
 
+/-- At the regular source point, a shared root makes the resultant in the written result vanish. -/
 theorem rubi01_02_01_02Rule060LinearPowerTimesQuadraticPowerReductionAsWritten_not_holds_real :
     ¬ rubi01_02_01_02Rule060LinearPowerTimesQuadraticPowerReductionAsWritten.HoldsForAllExponents .real := by
   let r := rubi01_02_01_02Rule060LinearPowerTimesQuadraticPowerReductionAsWritten
@@ -100,6 +100,7 @@ theorem rubi01_02_01_02Rule060LinearPowerTimesQuadraticPowerReductionAsWritten_n
   · intro Φ
     real_defined [r, rubi01_02_01_02Rule060LinearPowerTimesQuadraticPowerReductionAsWritten, rubi01_02_01_02Rule060LinearPowerTimesQuadraticPowerReduction, env, FieldInterpretation.real, PowerExtension.real]
 
+/-- At the regular source point, a shared root makes the resultant in the written result vanish. -/
 theorem rubi01_02_01_02Rule060LinearPowerTimesQuadraticPowerReductionAsWritten_not_holds_complex :
     ¬ rubi01_02_01_02Rule060LinearPowerTimesQuadraticPowerReductionAsWritten.HoldsForAllExponents .complex := by
   let r := rubi01_02_01_02Rule060LinearPowerTimesQuadraticPowerReductionAsWritten

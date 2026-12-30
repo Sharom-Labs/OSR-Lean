@@ -1,6 +1,8 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_01_04.ProofsForQuadraticAndRadicalWithoutResultant
+import OSR.Rubi.Chapter01.Section01_02_01_04.ProofsWithPrincipalValues
+
 
 @[expose] public section
 
@@ -13,33 +15,6 @@ abbrev coverCases (form : Form) : List CalculusRule := match form with
   | .firstBinomial => [splitDenominator form]
   | .both => [splitDenominator form, affineDenominator false]
   | .secondBinomial => [splitDenominator form, affineDenominator true]
-
-noncomputable abbrev J (E : HeadInterpretation ℂ) := FieldInterpretation.complex.withHeadInterpretation E
-noncomputable abbrev P (E : HeadInterpretation ℂ) := PowerExtension.complexWithHeads E
-abbrev C (E : HeadInterpretation ℂ) := (CoverageReading.complex E).condition
-abbrev root₂ (r : Expr) := Expr.app2 .root r (z 2)
-
-theorem sqrt_nonzero_of_base {u : ℂ} (h : u ≠ 0) : ComplexFunctions.sqrt u ≠ 0 := by
-  have hs : ComplexFunctions.sqrt u ^ 2 = u := Complex.cpow_ofNat_inv_pow u 2
-  intro hz
-  exact h (by simpa [hz] using hs.symm)
-
-theorem disc_read (E : HeadInterpretation ℂ) (env : String → ℂ) :
-    evalWithPowers (J E) (P E) env disc = env "b"^2 - 4*env "a"*env "c" := by
-  simp [disc, squareExpr, powE, b, a, c, v, z, mul, add, evalWithPowers, PowerExtension.complexWithHeads,
-    Complex.cpow_ofNat, sub_eq_add_neg, neg_mul]
-
-theorem sqrt_disc_test (E : HeadInterpretation ℂ) (env : String → ℂ)
-    (hΔ : env "b"^2-4*env "a"*env "c" ≠ 0) : C E env (.ne (root₂ disc) (z 0)) := by
-  refine ⟨?_, trivial, ?_⟩
-  · norm_num [C, CoverageReading.complex, ConditionHoldsWithPrincipalValues, HasValueOffCuts,
-      root₂, disc, squareExpr, powE, b, a, c, v, z, mul, add, Expr.variesWith, Expr.varList,
-      evalWithPowers, PrincipalDomain.complex, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex,
-      intValue?_eq_some_iff, Expr.closed]
-  · have h := sqrt_nonzero_of_base hΔ
-    rw [← disc_read E env] at h
-    simpa [root₂, J, P, z, evalWithPowers, FieldInterpretation.withHeadInterpretation,
-      FieldInterpretation.complex] using h
 
 private theorem a_nonzero_of_binomial_test (E : HeadInterpretation ℂ) (env : String → ℂ)
     (h : C E env (.gt (z 0) negAC)) : env "a" ≠ 0 := by
@@ -99,7 +74,7 @@ private theorem general_covers_at (E : HeadInterpretation ℂ) (secondBinomial :
     cases secondBinomial <;> simp [form, asPrinted, printedFor, writtenTests]
   have hΔ := (ht.1 _ hd).2.2
   have hΔ : env "b" ^ 2 - 4 * env "a" * env "c" ≠ 0 := by
-    simpa only [← disc_read E env, J, P, z, evalWithPowers, Int.cast_zero] using hΔ
+    simpa only [← disc_read E env, headField, headPowers, z, evalWithPowers, Int.cast_zero] using hΔ
   rcases affine_or_quadratic hΔ with hc | ⟨hc, hb⟩
   · have hm : splitDenominator form ∈ coverCases form := by cases secondBinomial <;> simp [form, coverCases]
     exact ⟨splitDenominator form, hm, split_tests E env secondBinomial hc hΔ, sourceAt_unchanged E form env t ht _ hm⟩
@@ -141,12 +116,15 @@ open OSR OSR.Calculus OSR.FractionalPower QuadraticAndRadicalWithoutResultant
 
 /-- The historical range with the printed resultant divisor. -/
 def rubi01_02_01_04Rule030OneOverProductOfQuadraticAndSqrtQuadraticExpansionAsPrinted : CalculusRule :=
-  printedFor rubi01_02_01_04Rule030OneOverProductOfQuadraticAndSqrtQuadraticExpansion .both
+  { printedFor rubi01_02_01_04Rule030OneOverProductOfQuadraticAndSqrtQuadraticExpansion .both with
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (a+b x+c x^2)^p (d+e x+f x^2)^q:24"
+    conditions := writtenTests .both }
 
 /-- Split the original denominator without evaluating the pair's resultant. -/
 def rubi01_02_01_04Rule030OneOverProductOfQuadraticAndSqrtQuadraticExpansionSplitDenominator : CalculusRule :=
   splitFor rubi01_02_01_04Rule030OneOverProductOfQuadraticAndSqrtQuadraticExpansion .both
 
+/-- At the regular source point, the two quadratics share a root and the printed result divides by the zero square root of their resultant. -/
 theorem rubi01_02_01_04Rule030OneOverProductOfQuadraticAndSqrtQuadraticExpansionAsPrinted_not_holds_complex :
     ¬ rubi01_02_01_04Rule030OneOverProductOfQuadraticAndSqrtQuadraticExpansionAsPrinted.HoldsForAllExponents .complex := written_not_holds .both
 
@@ -167,17 +145,23 @@ theorem rubi01_02_01_04Rule030OneOverProductOfQuadraticAndSqrtQuadraticExpansion
 
 /-- The historical range with the printed resultant divisor. -/
 def rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansionAsPrinted : CalculusRule :=
-  printedFor rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansion .firstBinomial
+  { printedFor rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansion .firstBinomial with
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (a+b x+c x^2)^p (d+e x+f x^2)^q:25"
+    conditions := writtenTests .firstBinomial }
 
 /-- Split the original denominator without evaluating the pair's resultant. -/
 def rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansionSplitDenominator : CalculusRule :=
   splitFor rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansion .firstBinomial
 
+/-- At the regular source point, the two quadratics share a root and the printed result divides by the zero square root of their resultant. -/
 theorem rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansionAsPrinted_not_holds_complex :
     ¬ rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansionAsPrinted.HoldsForAllExponents .complex := written_not_holds .firstBinomial
 
+noncomputable def rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansionSplitDenominator.heads : List HeadSemantics := []
+
 theorem rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansionSplitDenominator_holds_complex :
-    rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansionSplitDenominator.HoldsForAllExponents .complex := split_holds_complex .firstBinomial
+    rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansionSplitDenominator.HoldsForAllExponentsWithHeads rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansionSplitDenominator.heads .complex :=
+  OSR.Rubi.rubi01_02_01_04Rule029OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansion_holds_complex
 
 theorem rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansionAsPrinted_covered_by_variants_complex :
     rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansionAsPrinted.CoveredByVariants []
@@ -185,12 +169,15 @@ theorem rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticE
 
 /-- The historical range with the printed resultant divisor. -/
 def rubi01_02_01_04Rule032OneOverProductOfQuadraticAndSqrtQuadraticBinomialExpansionAsPrinted : CalculusRule :=
-  printedFor rubi01_02_01_04Rule032OneOverProductOfQuadraticAndSqrtQuadraticBinomialExpansion .secondBinomial
+  { printedFor rubi01_02_01_04Rule032OneOverProductOfQuadraticAndSqrtQuadraticBinomialExpansion .secondBinomial with
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (a+b x+c x^2)^p (d+e x+f x^2)^q:26"
+    conditions := writtenTests .secondBinomial }
 
 /-- Split the original denominator without evaluating the pair's resultant. -/
 def rubi01_02_01_04Rule032OneOverProductOfQuadraticAndSqrtQuadraticBinomialExpansionSplitDenominator : CalculusRule :=
   splitFor rubi01_02_01_04Rule032OneOverProductOfQuadraticAndSqrtQuadraticBinomialExpansion .secondBinomial
 
+/-- At the regular source point, the two quadratics share a root and the printed result divides by the zero square root of their resultant. -/
 theorem rubi01_02_01_04Rule032OneOverProductOfQuadraticAndSqrtQuadraticBinomialExpansionAsPrinted_not_holds_complex :
     ¬ rubi01_02_01_04Rule032OneOverProductOfQuadraticAndSqrtQuadraticBinomialExpansionAsPrinted.HoldsForAllExponents .complex := written_not_holds .secondBinomial
 

@@ -1,14 +1,11 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_01_03.ProofsOfWrittenSharedQuadraticResultants
-public import OSR.Rubi.Chapter01.Section01_02_01_03.ProofsReductionsWeakestRules024To052WithPowersOfLinearAndQuadratic
-public import OSR.Toolkit.VariantCoverage
 public import OSR.Toolkit.AffineQuadraticOrderLowering
-public import OSR.Rubi.Chapter01.Section01_02_01_03.ProofsReductionsWeakestRules110To112WithPowersOfLinearAndQuadratic
 public import OSR.Toolkit.RaisingAtSharedQuadraticRoot
-public import OSR.Toolkit.CenteredAffineQuadraticWithResultant
+public import OSR.Toolkit.VariantCoverage
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.FractionalPower.RealCounterexample
+import OSR.Toolkit.ConstantAffinePower
 import OSR.Toolkit.LogarithmicDerivative
 
 @[expose] public section

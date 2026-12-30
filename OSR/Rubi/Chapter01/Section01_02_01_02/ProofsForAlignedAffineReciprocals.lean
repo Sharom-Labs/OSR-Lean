@@ -2,10 +2,9 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsOfWrittenAlignedAffineDiscriminants
 public import OSR.Toolkit.VariantCoverage
-import OSR.FractionalPower.WithExt
-public import OSR.Toolkit.CenteredAffineQuadraticWithResultant
-import OSR.Toolkit.ConstantAffinePower
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.ConstantAffinePower
 
 @[expose] public section
 

@@ -2,8 +2,8 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules001To022WithPowersOfLinearAndQuadratic
-import OSR.FractionalPower.RealCounterexample
 public import OSR.Toolkit.CenteredAffineQuadraticWithResultant
+import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.UndefinedWrittenResult
 

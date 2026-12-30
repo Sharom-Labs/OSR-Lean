@@ -1,12 +1,13 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_01_04.ProofsWithPrincipalValues
-public import OSR.Toolkit.VariantCoverage
-import OSR.Toolkit.SubstitutionRule
+public import OSR.Rubi.Chapter01.Section01_02_01_04.StatedRules001To041
 public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.QuadraticRadicalDenominator
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.UndefinedWrittenResult
+import OSR.Rubi.Chapter01.Section01_02_01_04.ProofsWithPrincipalValues
 import OSR.Toolkit.EllipticPiComplex
+import OSR.Toolkit.SubstitutionRule
+import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section
 
@@ -22,9 +23,6 @@ quadratic coefficient vanishes.
 namespace OSR.Rubi.QuadraticAndRadicalWithoutResultant
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
-inductive Form where
-  | both | firstBinomial | secondBinomial
-
 abbrev parent : Form → CalculusRule
   | .both => rubi01_02_01_04Rule030OneOverProductOfQuadraticAndSqrtQuadraticExpansion
   | .firstBinomial => rubi01_02_01_04Rule031OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansion
@@ -35,25 +33,6 @@ abbrev splitRule : Form → CalculusRule
   | .firstBinomial => rubi01_02_01_04Rule029OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansion
   | .secondBinomial => rubi01_02_01_04Rule028OneOverProductOfQuadraticAndSqrtQuadraticBinomialExpansion
 
-abbrev v := Expr.var
-abbrev z := Expr.int
-abbrev add := Expr.app2 .add
-abbrev sub := Expr.app2 .sub
-abbrev mul := Expr.app2 .mul
-abbrev divE := Expr.app2 .div
-abbrev powE := Expr.pow
-abbrev squareExpr (a : Expr) := powE a (z 2)
-abbrev x := v "x"
-abbrev a := v "a"
-abbrev b := v "b"
-abbrev c := v "c"
-abbrev d := v "d"
-abbrev e := v "e"
-abbrev f := v "f"
-abbrev diff (x y : Expr) := add x (mul (z (-1)) y)
-abbrev disc := add (squareExpr b) (mul (mul (mul (z (-1)) (z 4)) a) c)
-abbrev otherDisc := add (squareExpr e) (mul (mul (mul (z (-1)) (z 4)) d) f)
-abbrev negAC := mul (mul (z (-1)) a) c
 abbrev cross := diff (mul c e) (mul b f)
 
 abbrev writtenTests : Form → List Condition
@@ -78,11 +57,7 @@ def splitFor (r : CalculusRule) (form : Form) : CalculusRule := { r with
 
 abbrev splitDenominator (form : Form) : CalculusRule := splitFor (parent form) form
 
-abbrev back := divE (sub x a) b
-abbrev coordinate := add a (mul b x)
 abbrev affineParent (secondBinomial : Bool) := parent (if secondBinomial then .secondBinomial else .both)
-abbrev atInverse (secondBinomial : Bool) := if secondBinomial then add d (mul f (squareExpr back))
-  else add (add d (mul e back)) (mul f (squareExpr back))
 abbrev affineResidual (secondBinomial : Bool) :=
   powE (mul x (.app2 .root (atInverse secondBinomial) (z 2))) (z (-1))
 
@@ -108,35 +83,9 @@ theorem split_holds_complex (form : Form) : (splitDenominator form).HoldsForAllE
         rubi01_02_01_04Rule029OneOverProductOfQuadraticBinomialAndSqrtQuadraticExpansion.heads])).2.2
   · exact rubi01_02_01_04Rule028OneOverProductOfQuadraticAndSqrtQuadraticBinomialExpansion_holds_complex
 
-/-- When the first discriminant is nonzero, the denominator is either a
-true quadratic or an invertible affine coordinate. -/
-theorem affine_or_quadratic {K : Type} [Field K] {a b c : K}
-    (hΔ : b^2-4*a*c ≠ 0) : c ≠ 0 ∨ (c = 0 ∧ b ≠ 0) := by
-  rcases eq_or_ne c 0 with rfl | hc
-  · exact .inr ⟨rfl, fun hb => hΔ (by simp [hb])⟩
-  · exact .inl hc
-
-/-- The inverse affine map sends a substituted source point back to that
-point exactly, so it preserves the radicand and its principal branch. -/
-theorem back_at_coordinate {K : Type} [Field K] {a b t : K} (hb : b ≠ 0) :
-    (a+b*t-a)/b = t := by
-  field_simp [hb]
-  ring
-
-
 section
 variable {K : Type} [NontriviallyNormedField K] [CompleteSpace K]
 variable {I : FieldInterpretation K} {P : PowerExtension I}
-
-omit [CompleteSpace K] in
-theorem evaluated_coordinate (env : String → K) (u : K) :
-    evalWithPowers I P (Function.update env "x" u) coordinate = env "a" + env "b"*u := by
-  simp [coordinate, add, mul, a, b, x, v, evalWithPowers]
-
-omit [CompleteSpace K] in
-theorem evaluated_back (env : String → K) (hb : env "b" ≠ 0) (u : K) :
-    evalWithPowers I P (Function.update env "x" (env "a"+env "b"*u)) back = u := by
-  simpa [back, divE, sub, x, a, b, v, evalWithPowers] using back_at_coordinate (a := env "a") (t := u) hb
 
 /-- Local inverse transfer for the affine chart. At every nearby source
 point the two radical arguments are literally equal as field values. -/
