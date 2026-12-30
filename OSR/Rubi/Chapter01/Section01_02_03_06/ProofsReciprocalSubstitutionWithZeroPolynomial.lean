@@ -53,7 +53,7 @@ private theorem sample_poly (E : HeadInterpretation ℂ) (hE : E.Admits HeadSema
   refine ⟨trivial, ⟨⟨0, ⟨⟨trivial, trivial⟩, trivial⟩⟩, trivial⟩, ?_⟩
   have hP : E.pred Heads.isPolynomial.sym [zeroPartial] [] := (hQ _ _).2 ⟨0, fun _ => ⟨trivial, by simp [zeroPartial]⟩⟩
   simpa [evalBodiesOffCuts, weight, evalWithPowers, HasValueOffCuts, ArgumentsHaveValuesOffCuts,
-    evalArgumentsWithPowers, zeroFns, FieldInterpretation.withHeadInterpretation, zeroPartial] using hP
+    evalArgumentsWithPowers, zeroFns, FieldInterpretation.withHeadInterpretation, zeroPartial, Heads.isPolynomial] using hP
 
 private theorem sample_no_degree (E : HeadInterpretation ℂ) (hE : E.Admits HeadSemantics.complex originalHeads)
     (r : CalculusRule) (env : String → ℂ) : ¬ D E r env (degree "Pq" "x") := by
@@ -61,7 +61,7 @@ private theorem sample_no_degree (E : HeadInterpretation ℂ) (hE : E.Admits Hea
   intro hd
   have hb : E.bindDefined Heads.polynomialDegree.sym [zeroPartial] [] := by
     simpa [degree, weight, evalBodiesAsFunctions, eval, Defined, DefinedArguments, evalArgumentsWithPowers,
-      zeroFns, FieldInterpretation.withHeadInterpretation, zeroPartial] using hd.2.2
+      zeroFns, FieldInterpretation.withHeadInterpretation, zeroPartial, Heads.polynomialDegree] using hd.2.2
   have hn := ((hX.2 _ _).1 hb).2
   exact hn (Heads.polynomialOfFunction_eq (p := 0) fun _ => by simp [zeroPartial])
 
@@ -149,7 +149,7 @@ private theorem sample_real_source (E : HeadInterpretation ℝ) (hE : E.Admits H
     let f : PartialFunction ℝ := ⟨fun _ => 0, fun _ => True⟩
     have hP : E.pred Heads.isPolynomial.sym [f] [] := (hQ _ _).2 ⟨0, fun _ => ⟨trivial, by simp [f]⟩⟩
     simpa [evalBodiesAsFunctionsWithPowers, weight, evalWithPowers, DefinedWithPowers,
-      DefinedArgumentsWithPowers, evalArgumentsWithPowers, zeroFns, FieldInterpretation.withHeadInterpretation, f] using hP
+      DefinedArgumentsWithPowers, evalArgumentsWithPowers, zeroFns, FieldInterpretation.withHeadInterpretation, f, Heads.isPolynomial] using hP
   have hc : ∀ s ∈ (asPrinted false).conditions, Cr E realSample s := by real_sample [hp]
   have hF : ∀ᶠ u : ℝ in 𝓝 1, Dr E (Function.update realSample "x" u) (asPrinted false).body := by
     have hpos : ∀ᶠ u : ℝ in 𝓝 1, 0 < u := Ioi_mem_nhds zero_lt_one
