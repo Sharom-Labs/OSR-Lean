@@ -66,19 +66,28 @@ def kindOf (info : ConstantInfo) : MetaM Kind := do
   if ← withReducible <| forallTelescopeReducing info.type fun _ b => return b.isSort then return .type
   return .value
 
-/-- The definitions that the name of a theorem can mention, as it writes them.  A value that Mathlib itself writes with
-a capital (`Complex.I`, `Set.Ioo`) keeps it. -/
-def constants (ours : Std.HashSet Name) : MetaM (Std.HashSet String) := do
+/-- The parts of a theorem's name that `problem` looks up, with and without their primes. -/
+def partsWithCapitals (name : String) : List String :=
+  ((joinDigits name).splitOn "_").flatMap fun part => if hasCapital part then [part, withoutPrimes part] else []
+
+/-- Those of `asked` that the name of a theorem can mention: the definitions, as it writes them.  A value that Mathlib
+itself writes with a capital (`Complex.I`, `Set.Ioo`) keeps it. -/
+def constants (ours : Std.HashSet Name) (asked : Std.HashSet String) : MetaM (Std.HashSet String) := do
   let env ← getEnv
   -- Mathlib writes `∉` as `notMem` in theorem names; it is notation, not a declaration.
   let mut out : Std.HashSet String := ({} : Std.HashSet String).insert "notMem"
+  if asked.isEmpty then return out
+  -- Neither `joinDigits` nor `camel` changes this.  Lean interprets this file, so most of the time would go to them.
+  let key (s : String) : String := s.toLower.replace "_" ""
+  let keys := asked.fold (fun (out : Std.HashSet String) s => out.insert (key s)) {}
   for (n, info) in env.constants.toList do
     if info matches .thmInfo _ then continue
     if n.isInternalDetail && !isPrivateName n then continue
     let .str _ last := privateToUserName n | continue
+    unless keys.contains (key last) do continue
     let last := joinDigits last
     out := out.insert (camel last)
-    if startsWithCapital last && !(info matches .inductInfo _) then
+    if asked.contains last && startsWithCapital last && !(info matches .inductInfo _) then
       if let some i := env.getModuleIdxFor? n then
         unless ours.contains env.header.moduleNames[i.toNat]! do
           if (← kindOf info) matches .value then out := out.insert last
@@ -87,8 +96,9 @@ def constants (ours : Std.HashSet Name) : MetaM (Std.HashSet String) := do
 def check (modules : List Name) : MetaM Unit := do
   let env ← getEnv
   let ours := Std.HashSet.ofList modules
-  let known ← constants ours
-  let mut checked := 0
+  let mut found := #[]
+  let mut asked : Std.HashSet String := {}
+  let mut wrong := false
   let mut spaces : Std.HashSet Name := {}
   for (n, info) in env.constants.toList do
     -- without modules, the declarations of this file: `test_names.py` uses that
@@ -102,8 +112,9 @@ def check (modules : List Name) : MetaM Unit := do
     if info.type.isConstOf ``ParserDescr || info.type.isConstOf ``TrailingParserDescr then continue  -- of `syntax`
     let some _ ← findDeclarationRangesCore? n | continue
     let .str space last := user | continue
-    checked := checked + 1
-    if let some p := problem (← kindOf info) known last then logError m!"{user}: {p}"
+    let kind ← kindOf info
+    found := found.push (user, last, kind)
+    if kind matches .theorem then asked := asked.insertMany (partsWithCapitals last)
     let mut s := space
     while !s.isAnonymous && !spaces.contains s do
       spaces := spaces.insert s
@@ -111,8 +122,16 @@ def check (modules : List Name) : MetaM Unit := do
       unless startsWithCapital part && !(joinDigits part).contains '_' do
         unless env.contains s || env.contains (mkPrivateName env s) do
           logError m!"{user}: the namespace {s} is not in PascalCase, and there is no declaration with that name"
+          wrong := true
       s := up
-  logInfo m!"{checked} names checked"
+  let known ← constants ours asked
+  for (user, last, kind) in found do
+    if let some p := problem kind known last then
+      logError m!"{user}: {p}"
+      wrong := true
+  -- `check.py` reads from this that Lean got as far as here
+  if wrong then logError m!"{found.size} names checked, and some are wrong"
+  else logInfo m!"{found.size} names checked"
 
 /-- Read the module names from a string rather than elaborating a list with thousands of quoted names. -/
 def moduleNames (text : String) : List Name :=

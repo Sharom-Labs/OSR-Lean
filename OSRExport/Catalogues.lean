@@ -4,6 +4,7 @@ import OSRExport.CalculusRuleSets
 import OSRExport.LogicRuleSet
 import OSRExport.RuleSets
 import OSRExport.SettledHeads
+import OSRText.Table
 
 /-!
 # The catalogue rule sets, the registry, and what surrounds the Integration rules
