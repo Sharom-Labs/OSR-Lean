@@ -81,7 +81,7 @@ theorem rubi01_02_01_02Rule067LinearTimesQuadraticPowerReductionAsPrinted_covere
       intro cond h
       simp only [rubi01_02_01_02Rule067LinearTimesQuadraticPowerReduction, List.mem_cons, List.not_mem_nil, or_false] at h
       rcases h with rfl | rfl
-      
+
       · read_case [hD] at ⊢
       · read_case [hj] at ⊢
 
@@ -132,7 +132,7 @@ theorem rubi01_02_01_02Rule067LinearTimesQuadraticPowerReductionAsPrinted_covere
       intro cond h
       simp only [rubi01_02_01_02Rule067LinearTimesQuadraticPowerReduction, List.mem_cons, List.not_mem_nil, or_false] at h
       rcases h with rfl | rfl
-      
+
       · read_case [hD] at ⊢
       · read_case [hj] at ⊢
 
