@@ -2,6 +2,8 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.Toolkit
+public import OSR.Rubi.Chapter04.Section04_01_05.ProofsLinearHarmonicAtPhaseCut
+
 public import OSR.Rubi.Chapter04.Section04_01_05.StatedRules007To008
 public import OSR.Toolkit.Phase
 import OSR.FractionalPower.PrincipalValues.Transfer
