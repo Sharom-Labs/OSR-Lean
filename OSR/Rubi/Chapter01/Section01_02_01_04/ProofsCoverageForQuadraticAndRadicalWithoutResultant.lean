@@ -2,47 +2,18 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_02_01_04.ProofsForQuadraticAndRadicalWithoutResultant
 
-import OSR.FractionalPower.PrincipalValues.VaryingCuts
-import OSR.Toolkit.ComplexSquareRoots
-
 @[expose] public section
 noncomputable section
 
 /-! # Coverage by the denominator split and the affine coordinate -/
 
 namespace OSR.Rubi.QuadraticAndRadicalWithoutResultant
-open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Toolkit.QuadraticRadicalCharts Filter Topology
 
 abbrev coverCases (form : Form) : List CalculusRule := match form with
   | .firstBinomial => [splitDenominator form]
   | .both => [splitDenominator form, affineDenominator false]
   | .secondBinomial => [splitDenominator form, affineDenominator true]
-
-abbrev J (E : HeadInterpretation ℂ) := FieldInterpretation.complex.withHeadInterpretation E
-abbrev P (E : HeadInterpretation ℂ) := PowerExtension.complexWithHeads E
-abbrev C (E : HeadInterpretation ℂ) := (CoverageReading.complex E).condition
-abbrev root₂ (r : Expr) := Expr.app2 BinaryOperation.root r (z 2)
-
-theorem sqrt_nonzero_of_base {u : ℂ} (h : u ≠ 0) : ComplexFunctions.sqrt u ≠ 0 :=
-  mt (complex_sqrt_eq_zero _).1 h
-
-theorem disc_read (E : HeadInterpretation ℂ) (env : String → ℂ) :
-    evalWithPowers (J E) (P E) env disc = env "b"^2 - 4*env "a"*env "c" := by
-  simp [disc, squareExpr, powE, b, a, c, v, z, mul, add, evalWithPowers, PowerExtension.complexWithHeads,
-    Complex.cpow_ofNat, eval_int_two_pow, FieldInterpretation.withHeadInterpretation,
-    FieldInterpretation.complex, sub_eq_add_neg, neg_mul]
-
-theorem sqrt_disc_test (E : HeadInterpretation ℂ) (env : String → ℂ)
-    (hΔ : env "b"^2-4*env "a"*env "c" ≠ 0) : C E env (.ne (root₂ disc) (z 0)) := by
-  refine ⟨?_, trivial, ?_⟩
-  · norm_num [C, CoverageReading.complex, ConditionHoldsWithPrincipalValues, HasValueOffCuts,
-      root₂, disc, squareExpr, powE, b, a, c, v, z, mul, add, Expr.variesWith, Expr.varList,
-      evalWithPowers, PrincipalDomain.complex, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex,
-      intValue?_eq_some_iff, Expr.closed, PowerExtension.complexWithHeads, Complex.cpow_natCast]
-  · have h := sqrt_nonzero_of_base hΔ
-    rw [← disc_read E env] at h
-    simpa [J, P, root₂, z, evalWithPowers, FieldInterpretation.withHeadInterpretation,
-      FieldInterpretation.complex] using h
 
 private theorem a_nonzero_of_binomial_test (E : HeadInterpretation ℂ) (env : String → ℂ)
     (h : C E env (.gt (z 0) negAC)) : env "a" ≠ 0 := by
@@ -144,7 +115,7 @@ theorem written_covered (form : Form) :
 end OSR.Rubi.QuadraticAndRadicalWithoutResultant
 
 namespace OSR.Rubi
-open OSR OSR.Calculus OSR.FractionalPower QuadraticAndRadicalWithoutResultant
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit.QuadraticRadicalCharts QuadraticAndRadicalWithoutResultant
 
 /-- The historical range with the printed resultant divisor. -/
 def rubi01_02_01_04Rule030OneOverProductOfQuadraticAndSqrtQuadraticExpansionAsPrinted : CalculusRule := asPrinted .both
