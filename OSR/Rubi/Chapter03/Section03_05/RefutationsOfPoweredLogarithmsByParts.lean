@@ -3,7 +3,6 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_05.StatedRules001To043AndUnreleasedRule042
 import OSR.FractionalPower.PrincipalValues.Transfer
-import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import OSR.Toolkit.LogarithmCutValues
 
 @[expose] public noncomputable section

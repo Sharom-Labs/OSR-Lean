@@ -1,8 +1,6 @@
 module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_03.StatedRules001To027
-import OSR.FractionalPower.WithExt
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 @[expose] public noncomputable section
 namespace OSR.Rubi

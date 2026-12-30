@@ -1,8 +1,6 @@
 module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules022To106AndUnreleasedRule107AndVersion4_16Rules004To030
-import OSR.FractionalPower.WithExt
-import Mathlib.Algebra.Polynomial.Eval.Defs
 
 @[expose] public noncomputable section
 namespace OSR.Rubi

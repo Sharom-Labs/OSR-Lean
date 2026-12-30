@@ -2,17 +2,9 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_01_03.StatedRules003To021
-public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
-import Mathlib.Tactic.Linter.Style
-import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.BranchCutLogarithm
-import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.IntegerLiterals
-import OSR.Toolkit.IntegerValues
-import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.LogarithmCutValues
-import OSR.Toolkit.MonomialDerivatives
 
 @[expose] public section
 noncomputable section

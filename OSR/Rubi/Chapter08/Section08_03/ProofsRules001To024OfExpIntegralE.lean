@@ -8,6 +8,7 @@ public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Toolkit.LogIntegral
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
+import OSR.Rubi.Chapter08.Section08_03.RefutationsOfShiftedEiPowers -- shake: keep (export discovers the theorem here)
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.BranchCutBody
 import OSR.Toolkit.BranchCutShapes
@@ -17,7 +18,6 @@ import OSR.Toolkit.IntegralFunctionsAffine
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.OffLogLaws
 import OSR.Toolkit.SubstitutionRule
-import OSR.Rubi.Chapter08.Section08_03.RefutationsOfShiftedEiPowers -- shake: keep (export discovers the theorem here)
 
 @[expose] public section
 noncomputable section

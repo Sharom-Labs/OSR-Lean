@@ -1,8 +1,6 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter07.Section07_03_06.ProofsArccothAtUnitIntercept
-
 public import OSR.Rubi.Chapter07.Section07_03_06.StatedLocallyConstantFactor
 public import OSR.Toolkit.LinearCombinationFunctions
 public import OSR.Toolkit.LocallyConstantBases

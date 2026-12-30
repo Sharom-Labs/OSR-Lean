@@ -3,14 +3,12 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_01.StatedRules002To018
 public import OSR.Toolkit.LinearCombinationNear
-public import OSR.Toolkit.Provenance
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
-import OSR.Toolkit.IntegerLiterals
+import OSR.Rubi.Chapter01.Section01_03_01.ProofsSplitCardanoOnPrincipalChart -- shake: keep (export discovers the theorem here)
 import OSR.Toolkit.LinearCombinationRoots
 import OSR.Toolkit.MiscellaneousAlgebraic
 import OSR.Toolkit.WeakerConditions
-import OSR.Rubi.Chapter01.Section01_03_01.ProofsSplitCardanoOnPrincipalChart -- shake: keep (export discovers the theorem here)
 
 @[expose] public section
 noncomputable section

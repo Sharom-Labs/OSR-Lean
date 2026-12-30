@@ -8,13 +8,13 @@ public import OSR.Toolkit.ReductionDerivative
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
+import OSR.Rubi.Chapter03.Section03_05.RefutationsOfMovingLogarithmsByParts -- shake: keep (export discovers these refutations here)
+import OSR.Rubi.Chapter03.Section03_05.RefutationsOfWrittenDilogarithms -- shake: keep (export discovers these refutations here)
 import OSR.Toolkit.ElementaryDerivatives
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.PolyLogArcs
 import OSR.Toolkit.PowerSubstitution
 import OSR.Toolkit.ReductionFormula
-import OSR.Rubi.Chapter03.Section03_05.RefutationsOfWrittenDilogarithms -- shake: keep (export discovers these refutations here)
-import OSR.Rubi.Chapter03.Section03_05.RefutationsOfMovingLogarithmsByParts -- shake: keep (export discovers these refutations here)
 
 @[expose] public section
 noncomputable section

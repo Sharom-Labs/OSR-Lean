@@ -5,7 +5,6 @@ public import OSR.Toolkit.VariantCoverage
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter09.Section09_02.ProofsRule006OneOverProductOfFunctionAndSqrtFunctionClosedForm
-import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.LogAbs
 import OSR.Toolkit.PiecewiseLinear
 import OSR.Toolkit.PiecewiseLinearRoots

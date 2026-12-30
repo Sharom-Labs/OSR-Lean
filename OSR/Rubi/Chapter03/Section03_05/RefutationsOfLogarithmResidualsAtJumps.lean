@@ -1,12 +1,10 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter03.Section03_05.StatedRules001To043AndUnreleasedRule042
 public import OSR.Rubi.Chapter03.Section03_05.StatedRules020To040AndUnreleasedRules041To043
 import OSR.Toolkit.DiscontinuousFunctionWitness
-import OSR.Toolkit.UndefinedWrittenResult
-import OSR.Toolkit.LogarithmCutValues
 import OSR.Toolkit.UndefinedSharedResidual
+import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public noncomputable section
 

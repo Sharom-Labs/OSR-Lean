@@ -2,9 +2,8 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_01_05.StatedRules007To008
 public import OSR.Toolkit.VariantCoverage
-import OSR.Toolkit.WeightedDegreeReductions
-import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.Phase
+import OSR.Toolkit.WeightedDegreeReductions
 
 @[expose] public noncomputable section
 namespace OSR.Rubi

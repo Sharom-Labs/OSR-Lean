@@ -2,7 +2,6 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_04.StatedRules001To038AndUnreleasedRule039
-import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 
