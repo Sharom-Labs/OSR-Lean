@@ -2,11 +2,10 @@ module
 
 public import OSR.Rubi.Chapter03.Section03_05.ProofsLogarithmsByClippedAffineBranches
 public import OSR.Toolkit.VariantCoverage
-import OSR.Rubi.Chapter03.Section03_05.ProofsRules016To019ByReduction
-import OSR.Toolkit.LinearCombinationNear
-import OSR.Toolkit.LawsWithHeads
 import OSR.FractionalPower.WithExt
+import OSR.Rubi.Chapter03.Section03_05.ProofsRules016To019ByReduction
 import OSR.Toolkit.ExcludedPoints
+import OSR.Toolkit.LinearCombinationNear
 import OSR.Toolkit.RepeatedEulerWitness
 
 @[expose] public noncomputable section

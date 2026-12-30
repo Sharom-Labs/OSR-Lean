@@ -1,7 +1,5 @@
 module
 
-public import Mathlib.Analysis.Calculus.Deriv.Add
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import OSR.Rubi.Chapter03.Section03_05.ProofsAtRepeatedEulerRoots
 import OSR.Toolkit.EulerShiftCovers
 
