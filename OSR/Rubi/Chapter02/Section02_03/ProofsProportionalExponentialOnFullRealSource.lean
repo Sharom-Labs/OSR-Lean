@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter02.Section02_03.ProofsConstantFactor
+public import OSR.Rubi.Chapter02.Section02_03.StatedConstantFactor
 public import OSR.Toolkit.VariantCoverage
 import OSR.Toolkit.LocallyConstantSlope
 import OSR.Toolkit.UndefinedWrittenResult

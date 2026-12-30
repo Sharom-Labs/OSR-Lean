@@ -2,10 +2,10 @@ module
 
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules058To068
 public import OSR.Toolkit.VariantCoverage
-import OSR.Toolkit.ConstantPrimitive
-import OSR.Toolkit.UndefinedWrittenResult
-import OSR.Toolkit.Hypergeometric2F1Calc
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+import OSR.Toolkit.ConstantPrimitive
+import OSR.Toolkit.Hypergeometric2F1Calc
+import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public noncomputable section
 

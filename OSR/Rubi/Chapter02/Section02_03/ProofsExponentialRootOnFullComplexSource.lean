@@ -1,9 +1,11 @@
 module
 
-public import OSR.Rubi.Chapter02.Section02_03.ProofsRules022To056OfPowerOfLinearInExpAndExpBySubstitution
+public import OSR.Rubi.Chapter02.Section02_03.StatedRules022To056
+public import OSR.Rubi.Chapter02.Section02_03.StatedRules022To106AndUnreleasedRule107AndVersion4_16Rules004To030
 public import OSR.Toolkit.VariantCoverage
-import OSR.Toolkit.UndefinedSubstitutionResult
+import OSR.Rubi.Chapter02.Section02_03.ProofsRules022To056OfPowerOfLinearInExpAndExpBySubstitution
 import OSR.Toolkit.ConstantPrimitive
+import OSR.Toolkit.UndefinedSubstitutionResult
 
 @[expose] public noncomputable section
 
