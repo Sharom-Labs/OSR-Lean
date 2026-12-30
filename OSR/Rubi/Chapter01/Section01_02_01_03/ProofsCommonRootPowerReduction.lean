@@ -1,10 +1,9 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Toolkit.LinearCombination
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules025To042WithPowersOfLinearAndQuadratic
+public import OSR.Toolkit.LinearCombination
 import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.SubstitutionDomain
 

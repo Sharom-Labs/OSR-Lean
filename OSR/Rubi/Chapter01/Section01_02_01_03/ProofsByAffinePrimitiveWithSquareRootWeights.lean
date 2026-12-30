@@ -2,9 +2,11 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_02_01_03.ProofsAtSharedAffineRoots
 public import OSR.Rubi.Chapter01.Section01_02_01_03.ProofsOfTrinomialReductionsAtProportionalLinears
-public import OSR.Toolkit.VariantCoverage
-import OSR.FractionalPower.PrincipalValues.Transfer
 public import OSR.Toolkit.ReductionFormula
+public import OSR.Toolkit.VariantCoverage
+import Lean.Meta.Tactic.Simp.BuiltinSimprocs.Int
+import Lean.Meta.Tactic.Simp.BuiltinSimprocs.String
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ComplexSquareRoots
 
 @[expose] public section

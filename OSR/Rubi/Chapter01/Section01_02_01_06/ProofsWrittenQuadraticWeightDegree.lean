@@ -2,13 +2,9 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_02_01_06.StatedRules001To005
 public import OSR.Toolkit.VariantCoverage
-public import OSR.Toolkit.LinearCombination
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.PrincipalValues.Refutations
-import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.IntegerPowerShift
 import OSR.Toolkit.PolynomialReduction
-import OSR.Toolkit.UndefinedWrittenResult
 import OSR.Toolkit.WeightedDegreeReductions
 
 @[expose] public section

@@ -2,8 +2,8 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_02_01_03.ProofsOfTrinomialReductionsAtProportionalLinears
 public import OSR.Toolkit.VariantCoverage
-import OSR.FractionalPower.PrincipalValues.Transfer
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.RealRootSigns
 import OSR.Toolkit.SubstitutionDomain

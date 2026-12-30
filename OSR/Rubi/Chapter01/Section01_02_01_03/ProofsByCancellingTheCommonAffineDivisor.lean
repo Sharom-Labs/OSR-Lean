@@ -1,12 +1,11 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_01_03.ProofsOfTrinomialReductionsAtProportionalLinears
+public import OSR.Toolkit.AffineQuadraticResonance
+public import OSR.Toolkit.RaisingAtSharedQuadraticRoot
 public import OSR.Toolkit.VariantCoverage
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
-public import OSR.Toolkit.RaisingAtSharedQuadraticRoot
-public import OSR.Toolkit.AffineQuadraticResonance
-import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section

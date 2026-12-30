@@ -2,13 +2,9 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_02_01_03.ProofsCommonRootPowerReduction
 public import OSR.Toolkit.VariantCoverage
-import OSR.FractionalPower.RealCounterexample
-import OSR.Toolkit.UndefinedWrittenResult
-import OSR.Toolkit.WeightedDegreeReductions
 import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.SubstitutionDomain
-import OSR.FractionalPower.PrincipalValues.Transfer
-public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.WeightedDegreeReductions
 
 @[expose] public section
 noncomputable section
