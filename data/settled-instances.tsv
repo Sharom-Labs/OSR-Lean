@@ -712,3 +712,7 @@ integration.rubi04_01_03_01Rule029LinearInSinOverProductOfSinToThreeHalvesAndSqr
 integration.rubi04_01_03_01Rule031ThreePowersOfLinearInSinClosedFormAtConstantPhase	real	instance	At A=B=a=c=1, b=2, d=0, e=π/6, f=0 and x=0 the source and replacement have values and the derivative is nonzero.
 integration.rubi04_01_03_01Rule031ThreePowersOfLinearInSinClosedFormSineHalfAngle	real	instance	At A=B=a=c=1, b=2, d=0, e=π/6, f=1 and x=0 the source and replacement have values and the derivative is nonzero.
 integration.rubi04_01_03_01Rule031ThreePowersOfLinearInSinClosedFormCosineHalfAngle	real	instance	At A=B=a=c=1, b=2, d=0, e=π/6, f=1 and x=0 the source and replacement have values and the derivative is nonzero.
+integration.rubi02_03Rule099ExpOfLinearPowerClosedFormAtStationaryValue	real	instance	Take a=b=c=d=m=n=F=1 and x=0. The source is positive on a neighborhood and the replacement has a value.
+integration.rubi02_03Rule099ExpOfLinearPowerClosedFormOnConfluentChart	real	instance	Take a=b=c=d=m=n=1, F=2 and x=0. The source is positive on a neighborhood and the replacement has a value.
+integration.rubi02_03Rule099ExpOfLinearPowerClosedFormAtIntegralResonance	real	instance	Take a=b=c=d=n=1, m=-1, F=2 and x=0. The source is positive on a neighborhood and the replacement has a value.
+integration.rubi02_03Rule099ExpOfLinearPowerClosedFormAtStationaryValue	complex	instance	At a=b=c=d=m=n=F=1 and x=0, the written source is locally 1 and the replacement is x.

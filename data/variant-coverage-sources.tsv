@@ -102,3 +102,5 @@ integration.rubi04_01_03_01Rule031ThreePowersOfLinearInSinClosedFormAsPrinted
 integration.rubi07_03_02Rule021XPowerTimesPowerOfLinearInArctanhOfXPowerRewritingAsWritten
 # §7.3.2 #22 (4.16.1 #18): keeps IGtQ[p, 0] and Or[EqQ[p, 1], RationalQ[m, n]].
 integration.rubi07_03_02Rule022XPowerTimesPowerOfLinearInArccothOfXPowerRewritingAsWritten
+# §2.3 #99: the written tests are precisely independence.
+integration.rubi02_03Rule099ExpOfLinearPowerClosedFormAsPrinted
