@@ -53,7 +53,8 @@ def Context.factor : Context → Expr → Expr
   | .left C _, K | .right _ C, K => C.factor K
   | .reciprocal C, K => .pow (C.factor K) (.int (-1))
 
-private theorem factor_vars (C : Context) (K : Expr) : (C.factor K).varList = K.varList := by
+/-- The extracted weight depends on exactly the variables of the scale. -/
+theorem factor_vars (C : Context) (K : Expr) : (C.factor K).varList = K.varList := by
   induction C <;> simp_all [Context.factor, Expr.varList]
 
 local notation "I" => FieldInterpretation.real
@@ -61,7 +62,8 @@ local notation "P" => PowerExtension.real
 local notation "val" => evalWithPowers I P
 local notation "ok" => DefinedWithPowers I P
 
-private theorem inv_ok (env : String → ℝ) (F : Expr) :
+/-- A reciprocal is defined precisely when its operand is defined and nonzero. -/
+theorem inv_ok (env : String → ℝ) (F : Expr) :
     ok env (.pow F (.int (-1))) ↔ ok env F ∧ val env F ≠ 0 := by
   constructor
   · rintro ⟨h, -, ⟨-, j, hj, h0⟩ | h0 | h0⟩
@@ -74,11 +76,13 @@ private theorem inv_ok (env : String → ℝ) (F : Expr) :
   · intro h
     exact ⟨h.1, trivial, .inr (.inr ⟨h.2, -1, by norm_num [evalWithPowers]⟩)⟩
 
-private theorem inv_val (env : String → ℝ) (F : Expr) :
+/-- The written reciprocal evaluates to the inverse of its operand. -/
+theorem inv_val (env : String → ℝ) (F : Expr) :
     val env (.pow F (.int (-1))) = (val env F)⁻¹ := by
   simp [evalWithPowers, PowerExtension.real, Real.rpow_neg_one]
 
-private theorem Context.defined_filler (C : Context) {env : String → ℝ} {F : Expr}
+/-- Definedness of the context implies definedness of the chosen factor. -/
+theorem Context.defined_filler (C : Context) {env : String → ℝ} {F : Expr}
     (h : ok env (C.fill F)) : ok env F := by
   induction C with
   | hole => exact h
@@ -86,7 +90,8 @@ private theorem Context.defined_filler (C : Context) {env : String → ℝ} {F :
   | right _ _ ih => exact ih h.2
   | reciprocal _ ih => exact ih h.1
 
-private theorem Context.scaled (C : Context) {env : String → ℝ} {F H K : Expr}
+/-- Move a positive weight out through the surrounding products and inverses. -/
+theorem Context.scaled (C : Context) {env : String → ℝ} {F H K : Expr}
     (hH : ok env H) (hK : ok env K) (hpos : 0 < val env K)
     (he : val env F = val env K * val env H) (hF : ok env (C.fill F)) :
     ok env (C.factor K) ∧ 0 < val env (C.factor K) ∧ ok env (C.fill H) ∧

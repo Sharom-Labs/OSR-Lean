@@ -280,4 +280,31 @@ theorem rubi01_01_01_02Version4_16Rule032TwoLinearPowersRewritingWithPossiblyCon
     DefinedArgumentsWithPowers, evalArgumentsWithPowers, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation,
     PowerExtension.realWithHeads, PowerExtension.real, Function.update, intValue?_eq_some_iff]
 
+/-- The written real chart of §1.1.1.2 #46 is empty: both orders are
+nonintegral, so both powered bases would have to be positive. The written
+sign tests on `c` and `-d/(b*c)` prevent this at every real `x`. -/
+theorem rubi01_01_01_02Rule046XPowerTimesLinearPowerRewriting_real_source_impossible (E : HeadInterpretation ℝ)
+    (env : String → ℝ) (t : ℝ) (hm : ¬ ∃ k : ℤ, env "m" = k)
+    (hn : ¬ ∃ k : ℤ, env "n" = k) (hc : env "c" < 0)
+    (hs : -(env "d") * (env "b" * env "c")⁻¹ ≤ 0) :
+    ¬ DefinedWithPowers (FieldInterpretation.real.withHeadInterpretation E)
+      (PowerExtension.realWithHeads E) (Function.update env "x" t)
+      rubi01_01_01_02Rule046XPowerTimesLinearPowerRewriting.body := by
+  intro h
+  have positive_bx : 0 < env "b" * t := by
+    have hd := h.1.2.2.resolve_left (by simp [Expr.closed])
+    change 0 < env "b" * t ∨ _ ∧ ∃ k : ℤ, env "m" = k at hd
+    exact hd.resolve_right fun hh => hm hh.2
+  have positive_lin : 0 < env "c" + env "d" * t := by
+    have hd := h.2.2.2.resolve_left (by simp [Expr.closed])
+    change 0 < env "c" + env "d" * t ∨ _ ∧ ∃ k : ℤ, env "n" = k at hd
+    exact hd.resolve_right fun hh => hn hh.2
+  have hb := left_ne_zero_of_mul positive_bx.ne'
+  have he : -(env "d") * (env "b" * env "c")⁻¹ * (env "b" * t) =
+      (env "d" * t) * (-(env "c")⁻¹) := by
+    field_simp
+  have hpos : 0 < (env "d" * t) * (-(env "c")⁻¹) :=
+    mul_pos (by linarith) (neg_pos.mpr (inv_lt_zero.mpr hc))
+  exact (not_lt_of_ge (mul_nonpos_of_nonpos_of_nonneg hs positive_bx.le)) (he.symm ▸ hpos)
+
 end OSR.Rubi
