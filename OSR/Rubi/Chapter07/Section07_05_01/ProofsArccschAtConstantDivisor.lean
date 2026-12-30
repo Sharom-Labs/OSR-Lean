@@ -2,9 +2,15 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_05_01.StatedRules001To036
+public import OSR.Toolkit.VariantCoverage
 import OSR.Toolkit.UndefinedWrittenResult
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ExponentialInverseHyperbolic
+import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.InverseHyperbolicSecant
+import OSR.Toolkit.ReductionScale
+import OSR.Toolkit.SubstitutionPowers
+import OSR.Toolkit.BranchCutConstants
 
 @[expose] public section
 namespace OSR.Rubi
@@ -20,6 +26,25 @@ def rubi07_05_01Rule013LinearInArccschOverLinearReductionAsPrinted : CalculusRul
 private def constantDivisorSample (s : String) : ℂ := if s = "e" then 0 else 1
 
 set_option linter.unusedSimpArgs false in
+private theorem arccsch_sample_source : ∀ᶠ z in 𝓝 (1 : ℂ),
+    HasValueOffCuts FieldInterpretation.complex PowerExtension.complex PrincipalDomain.complex
+      rubi07_05_01Rule013LinearInArccschOverLinearReductionAsPrinted.varyingVariables (Function.update constantDivisorSample "x" z)
+      rubi07_05_01Rule013LinearInArccschOverLinearReductionAsPrinted.body := by
+  have h0 : ∀ᶠ z in 𝓝 (1 : ℂ), z ≠ 0 := eventually_ne_nhds (by norm_num)
+  have hC : ContinuousAt (fun z : ℂ => (z ^ 2)⁻¹ + 1) 1 := by fun_prop (disch := norm_num)
+  have hp : ∀ᶠ z in 𝓝 (1 : ℂ), 0 < ((z ^ 2)⁻¹ + 1).re :=
+    (Complex.continuous_re.continuousAt.comp hC).eventually (lt_mem_nhds (by norm_num))
+  filter_upwards [h0, hp] with z hz hp
+  norm_num [rubi07_05_01Rule013LinearInArccschOverLinearReductionAsPrinted,
+    rubi07_05_01Rule013LinearInArccschOverLinearReduction, HasValueOffCuts, evalWithPowers,
+    FieldInterpretation.complex, PowerExtension.complex, PrincipalDomain.complex,
+    constantDivisorSample, Function.update, intValue?_eq_some_iff, Complex.cpow_neg_one,
+    Expr.variesWith, Expr.varList, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles,
+
+    Complex.mem_slitPlane_iff, hz, hp]
+  exact Or.inl (by simpa [Complex.inv_re] using hp)
+
+set_option linter.unusedSimpArgs false in
 /-- The source has a value near `x=1` when `e=0`, but the printed result divides by `e`. -/
 theorem rubi07_05_01Rule013LinearInArccschOverLinearReductionAsPrinted_not_holds_complex :
     ¬ rubi07_05_01Rule013LinearInArccschOverLinearReductionAsPrinted.HoldsForAllExponents .complex := by
@@ -27,19 +52,7 @@ theorem rubi07_05_01Rule013LinearInArccschOverLinearReductionAsPrinted_not_holds
   refine not_holdsOnDomain_of_reduction_result_undefined
     (r := rubi07_05_01Rule013LinearInArccschOverLinearReductionAsPrinted) rfl (by decide)
     constantDivisorSample 1 (by simp [rubi07_05_01Rule013LinearInArccschOverLinearReductionAsPrinted]) ?_ ?_ h
-  · have h0 : ∀ᶠ z in 𝓝 (1 : ℂ), z ≠ 0 := eventually_ne_nhds (by norm_num)
-    have hC : ContinuousAt (fun z : ℂ => (z ^ 2)⁻¹ + 1) 1 := by fun_prop (disch := norm_num)
-    have hp : ∀ᶠ z in 𝓝 (1 : ℂ), 0 < ((z ^ 2)⁻¹ + 1).re :=
-      (Complex.continuous_re.continuousAt.comp hC).eventually (lt_mem_nhds (by norm_num))
-    filter_upwards [h0, hp] with z hz hp
-    norm_num [rubi07_05_01Rule013LinearInArccschOverLinearReductionAsPrinted,
-      rubi07_05_01Rule013LinearInArccschOverLinearReduction, HasValueOffCuts, evalWithPowers,
-      FieldInterpretation.complex, PowerExtension.complex, PrincipalDomain.complex,
-      constantDivisorSample, Function.update, intValue?_eq_some_iff, Complex.cpow_neg_one,
-      Expr.variesWith, Expr.varList, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles,
-
-      Complex.mem_slitPlane_iff, hz, hp]
-    exact Or.inl (by simpa [Complex.inv_re] using hp)
+  · exact arccsch_sample_source
   · intro Φ
     norm_num [rubi07_05_01Rule013LinearInArccschOverLinearReductionAsPrinted,
       rubi07_05_01Rule013LinearInArccschOverLinearReduction, HasValueOffCuts, evalWithPowers,
@@ -99,5 +112,63 @@ theorem rubi07_05_01Rule013LinearInArccschOverLinearReductionAtZeroSlope_holds_c
     rubi07_05_01Rule013LinearInArccschOverLinearReductionAtZeroSlope.HoldsForAllExponents .complex := by
   apply CalculusRule.HoldsForAllExponents.of_off_all_cuts (by decide)
   exact arccsch_zero_slope_holds _ _ PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex
+
+/-- In the arccsch coordinate the residual has no inverse hyperbolic function or logarithm. -/
+def rubi07_05_01Rule013LinearInArccschOverLinearReductionByArccschSubstitution : CalculusRule :=
+  { rubi07_05_01Rule013LinearInArccschOverLinearReductionAsPrinted with
+    id := "integration.rubi07_05_01Rule013LinearInArccschOverLinearReductionByArccschSubstitution"
+    shape := .antiderivSubst
+    result := .app2 .mul (.int (-1)) (.var "I1")
+    integrals := [("I1", .app2 .div
+      (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app1 .cosh (.var "x")))
+      (.app2 .mul (.app1 .sinh (.var "x")) (.app2 .add (.var "e")
+        (.app2 .mul (.app2 .mul (.var "c") (.var "d")) (.app1 .sinh (.var "x"))))))]
+    substs := [("I1", .app1 .arcsinh (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1))))] }
+
+private theorem arccsch_substitution_holds {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
+    {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
+    (ic : InverseFunctionDerivativeLaws I) (V : InverseFunctionValueLaws I) (hM : NonzeroDerivativeMapsAreOpen 𝕜) :
+    SubstitutionHoldsForAllExponents I P "x" rubi07_05_01Rule013LinearInArccschOverLinearReductionByArccschSubstitution.conditions rubi07_05_01Rule013LinearInArccschOverLinearReductionByArccschSubstitution.body
+      rubi07_05_01Rule013LinearInArccschOverLinearReductionByArccschSubstitution.result rubi07_05_01Rule013LinearInArccschOverLinearReductionByArccschSubstitution.integrals rubi07_05_01Rule013LinearInArccschOverLinearReductionByArccschSubstitution.substs := by
+  refine L.substitution_open_map_near hM fun env _ => ?_
+  simp only [rubi07_05_01Rule013LinearInArccschOverLinearReductionByArccschSubstitution, rubi07_05_01Rule013LinearInArccschOverLinearReductionAsPrinted, rubi07_05_01Rule013LinearInArccschOverLinearReduction]
+  read_rule
+  refine ⟨fun v => I.fn .arcsinh (env "c" * v)⁻¹, fun v => -1 * (env "c" *
+      (I.root (1 + (env "c" * v)⁻¹ ^ 2) 2 * (env "c" * v) ^ 2)⁻¹), fun _ => -1,
+    fun _ => rfl, fun _ _ => rfl, fun t _ hN => ?_⟩
+  have hf : I.fnDefined .arcsinh (env "c" * t)⁻¹ := by tauto
+  have u0 : env "c" * t ≠ 0 := by tauto
+  have y0 : env "d" + env "e" * t ≠ 0 := by tauto
+  have c0 := left_ne_zero_of_mul u0
+  have t0 := right_ne_zero_of_mul u0
+  have hu : HasDerivAt (fun v => env "c" * v) (env "c") t := by simpa using (hasDerivAt_id' t).const_mul (env "c")
+  obtain ⟨s0, hd⟩ := ic.hasDerivAt_arcsinh_reciprocal hu u0 hf
+  have hs := V.sinh_arcsinh _ hf
+  have hc := V.cosh_arcsinh _ hf
+  simp only [hs, hc]
+  refine ⟨hd, mul_ne_zero (neg_ne_zero.2 one_ne_zero) (mul_ne_zero c0 (inv_ne_zero (mul_ne_zero s0 (pow_ne_zero 2 u0)))),
+    hasDerivAt_const _ _, ?_⟩
+  have hyEq : env "e" + env "c" * env "d" * (env "c" * t)⁻¹ = (env "d" + env "e" * t) / t := by
+    field_simp
+    ring
+  refine ⟨⟨u0, hf⟩, ⟨L.fn.cosh_def _, ⟨L.fn.sinh_def _, L.fn.sinh_def _⟩, ?_⟩, ?_⟩
+  · rw [hyEq]
+    exact mul_ne_zero (inv_ne_zero u0) (div_ne_zero y0 t0)
+  · rw [hyEq]
+    generalize I.root _ 2 = S at *
+    field_simp
+
+/-- The arccsch coordinate applies on the entire complex written source. -/
+theorem rubi07_05_01Rule013LinearInArccschOverLinearReductionByArccschSubstitution_holds_complex :
+    rubi07_05_01Rule013LinearInArccschOverLinearReductionByArccschSubstitution.HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <|
+  arccsch_substitution_holds InterpretationLaws.complex InverseFunctionDerivativeLaws.complex
+    InverseFunctionValueLaws.complex nonzeroDerivativeMapsAreOpen_complex
+
+theorem rubi07_05_01Rule013LinearInArccschOverLinearReductionAsPrinted_covered_by_variants_complex :
+    rubi07_05_01Rule013LinearInArccschOverLinearReductionAsPrinted.CoveredByVariants [] [rubi07_05_01Rule013LinearInArccschOverLinearReductionByArccschSubstitution] .complex := by
+  refine ⟨by simp, by decide, ?_, ?_⟩
+  · exact ⟨.none, constantDivisorSample, 1, by simp [HeadInterpretation.Admits], by simp [rubi07_05_01Rule013LinearInArccschOverLinearReductionAsPrinted], arccsch_sample_source⟩
+  · intro E _ env t h
+    exact ⟨rubi07_05_01Rule013LinearInArccschOverLinearReductionByArccschSubstitution, List.mem_singleton_self _, h⟩
 
 end OSR.Rubi
