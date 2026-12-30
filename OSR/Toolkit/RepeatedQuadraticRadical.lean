@@ -51,11 +51,11 @@ theorem slope_over_root_derivative (L : InterpretationLaws I P) {a b c t : 𝕜}
 
 abbrev inv (e : Expr) := Expr.pow e (z (-1))
 abbrev root := Expr.app2 .root quad (z 2)
-abbrev add_weight (e : Expr) (affineWeight : Bool) := if affineWeight then mul affine e else e
-abbrev source (affineWeight : Bool) := mul (z 1) (inv (add_weight root affineWeight))
+abbrev addWeight (e : Expr) (affineWeight : Bool) := if affineWeight then mul affine e else e
+abbrev source (affineWeight : Bool) := mul (z 1) (inv (addWeight root affineWeight))
 abbrev coefficient := mul slope (inv root)
 abbrev result := mul coefficient (v "I1")
-abbrev residual (affineWeight : Bool) := inv (add_weight slope affineWeight)
+abbrev residual (affineWeight : Bool) := inv (addWeight slope affineWeight)
 abbrev conditions : List Condition := [.eq discriminant (z 0), .ne (v "c") (z 0)]
 
 /-- Replace the inverse square root by the inverse slope with a locally constant coefficient. -/
@@ -71,10 +71,10 @@ theorem rational_reduction (L : InterpretationLaws I P) (affineWeight : Bool) :
   let S := quadraticSlope (env "b") (env "c")
   let R := fun x => I.root (Q x) 2
   have hR : I.rootDefined (Q t) 2 := by
-    cases affineWeight <;> simp [source, add_weight, inv, root, TermIsDefined, exprValue, Expr.closed,
+    cases affineWeight <;> simp [source, addWeight, inv, root, TermIsDefined, exprValue, Expr.closed,
       Function.update, Q, quadraticValue] at hG ⊢ <;> exact hG.1
   have hProd : (if affineWeight then (env "d" + env "e" * t) * R t else R t) ≠ 0 := by
-    cases affineWeight <;> simp [source, add_weight, inv, root, TermIsDefined, exprValue, Expr.closed,
+    cases affineWeight <;> simp [source, addWeight, inv, root, TermIsDefined, exprValue, Expr.closed,
       Function.update, Q, R, quadraticValue] at hG ⊢ <;> exact hG.2
   have hR0 : R t ≠ 0 := by
     intro hz
@@ -85,7 +85,7 @@ theorem rational_reduction (L : InterpretationLaws I P) (affineWeight : Bool) :
     rintro rfl h0
     exact hProd (by simp [h0])
   refine ⟨?_, ?_, ?_, ?_⟩
-  · cases affineWeight <;> simp [residual, inv, add_weight, AllIntegrandsDefined, TermIsDefined, exprValue,
+  · cases affineWeight <;> simp [residual, inv, addWeight, AllIntegrandsDefined, TermIsDefined, exprValue,
       Expr.closed, Function.update, ← show S t = env "b" + 2*env "c"*t from rfl, hS0, hA]
   · simpa [coefficient, root, TermIsDefined, exprValue, Expr.closed, Function.update, Q, R, quadraticValue] using And.intro hR hR0
   · simpa [coefficient, div_eq_mul_inv, root, exprValue, Function.update, quadraticValue, quadraticSlope, Q] using
@@ -94,11 +94,11 @@ theorem rational_reduction (L : InterpretationLaws I P) (affineWeight : Bool) :
     have hn : env "b" + env "c" * 2 * t ≠ 0 := by
       simpa [S, quadraticSlope, mul_assoc, mul_left_comm] using hS0
     cases affineWeight
-    · simp [source, residual, coefficient, inv, root, add_weight, exprValue, Function.update,
+    · simp [source, residual, coefficient, inv, root, addWeight, exprValue, Function.update,
         ← show Q t = env "a" + env "b"*t + env "c"*t^2 from rfl, mul_inv_rev, mul_assoc, mul_left_comm]
       field_simp [hR0', hn, mul_assoc]
     · have ha : env "d" + t * env "e" ≠ 0 := by simpa [mul_comm] using hA rfl
-      simp [source, residual, coefficient, inv, root, add_weight, exprValue, Function.update,
+      simp [source, residual, coefficient, inv, root, addWeight, exprValue, Function.update,
         ← show Q t = env "a" + env "b"*t + env "c"*t^2 from rfl, mul_inv_rev, mul_assoc, mul_left_comm]
       field_simp [hR0', hn, ha, mul_assoc]
 
