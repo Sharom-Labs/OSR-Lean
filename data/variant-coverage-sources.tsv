@@ -226,3 +226,9 @@ integration.rubi02_03Rule058ExpTimesPowerOfLinearInExpClosedFormAsPrinted
 integration.rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReductionAsPrinted
 # §3.5 #18: keeps independence and e²=c f², m ≠ −1, and IntegerQ[2m], the written selection tests.
 integration.rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReductionAsPrinted
+# §7.2.6 #6: both signs of the nonzero scale cover the written real source.
+integration.rubi07_02_06Rule006SqrtOfLinearInArccoshOfQuadraticBinomialClosedForm
+# §7.2.6 #11: both signs of the nonzero scale cover the written real source.
+integration.rubi07_02_06Rule011OneOverSqrtOfLinearInArccoshOfQuadraticBinomialClosedForm
+# §7.2.6 #13: both signs of the nonzero scale cover the written real source.
+integration.rubi07_02_06Rule013OneOverThreeHalvesPowerOfLinearInArccoshOfQuadraticBinomialClosedForm

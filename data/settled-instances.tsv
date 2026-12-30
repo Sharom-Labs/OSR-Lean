@@ -757,3 +757,9 @@ integration.rubi05_01_06Rule018OneOverSqrtOfLinearInArccosOfQuadraticBinomialClo
 integration.rubi05_01_06Rule019OneOverSqrtOfLinearInArccosOfQuadraticBinomialClosedFormByReflectingAngle	real	instance	Take a=4, b=-1, d=1, x=1.
 integration.rubi05_01_06Rule021OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedFormByReflectingAngle	real	instance	Take a=4, b=-1, d=-1, x=1.
 integration.rubi05_01_06Rule022OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedFormByReflectingAngle	real	instance	Take a=4, b=-1, d=1, x=1.
+integration.rubi07_02_06Rule005SqrtOfLinearInArccoshOfQuadraticBinomialClosedFormWithNegativeRealScale	real	instance	Take a=4, b=-1, d=3, x=1.
+integration.rubi07_02_06Rule006SqrtOfLinearInArccoshOfQuadraticBinomialClosedFormWithNegativeRealScale	real	instance	Take a=4, b=-1, d=3, x=1.
+integration.rubi07_02_06Rule010OneOverSqrtOfLinearInArccoshOfQuadraticBinomialClosedFormWithNegativeRealScale	real	instance	Take a=4, b=-1, d=3, x=1.
+integration.rubi07_02_06Rule011OneOverSqrtOfLinearInArccoshOfQuadraticBinomialClosedFormWithNegativeRealScale	real	instance	Take a=4, b=-1, d=3, x=1.
+integration.rubi07_02_06Rule012OneOverThreeHalvesPowerOfLinearInArccoshOfQuadraticBinomialClosedFormWithNegativeRealScale	real	instance	Take a=4, b=-1, d=3, x=1.
+integration.rubi07_02_06Rule013OneOverThreeHalvesPowerOfLinearInArccoshOfQuadraticBinomialClosedFormWithNegativeRealScale	real	instance	Take a=4, b=-1, d=3, x=1.
