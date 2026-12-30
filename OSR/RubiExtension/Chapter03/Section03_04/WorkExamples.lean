@@ -1,0 +1,117 @@
+module
+
+public import OSR.RubiExtension.Chapter03.Section03_04.ExteriorQuadraticComplex
+import OSR.Toolkit.ComplexSquareRoots
+import Mathlib.Tactic.FieldSimp
+
+@[expose] public noncomputable section
+
+/-! # Specializations in the source variable -/
+
+namespace OSR.RubiExtension.Logarithms
+
+open OSR.FractionalPower
+
+private theorem complex_log_unit_power (d f g x : ℂ) :
+    logFactor PowerExtension.complex Complex.log 0 1 1 d f g 1 x =
+      Complex.log (d*quadratic f g x) := by
+  simp [logFactor, logArgument, PowerExtension.complex]
+
+/-- The two signs of the log argument for rows 52465 and 52466 are `d=±1`.
+The negative sign is certified off the cut, not on the real boundary. -/
+theorem positive_even_log_sign_example (d x : ℂ)
+    (hQ : 1+x^2 ∈ Complex.slitPlane) (hW : d*(1+x^2) ∈ Complex.slitPlane) :
+    let L := fun t : ℂ => Complex.log (d*(1+t^2))
+    let A := fun t : ℂ => ComplexFunctions.arcsinh t
+    let Z := fun t => -Complex.exp (-2*A t)
+    HasDerivAt (fun t => A t*(L t-2*Complex.log (1-Z t))-(A t)^2+Heads.complexPolyLog 2 (Z t))
+      (L x/ComplexFunctions.sqrt (1+x^2)) x := by
+  have hD : PowerExtension.complex.powDefined (d*quadratic 1 1 x) 1 := .inl (by simpa [quadratic] using hW)
+  have hW' : logArgument PowerExtension.complex 1 d 1 1 1 x ∈ Complex.slitPlane := by
+    simpa [logArgument, quadratic, PowerExtension.complex] using hW
+  have h := rubiExtension03_04ArcsinhBasePositiveQuadratic_holds_complex 0 1 1 d 1 x 1 1 zero_lt_one zero_lt_one
+    (by simpa [quadratic] using hQ) hD hW'
+  dsimp only at h ⊢
+  simpa [quadratic, complex_log_unit_power, OSR.Toolkit.complex_sqrt_one] using h
+
+/-- The two exterior signs for rows 52471 and 52472 are `d=−1,1`.
+Again the two cuts are tested separately. -/
+theorem negative_even_log_sign_example (d x : ℂ)
+    (hQ : -1-x^2 ∈ Complex.slitPlane) (hW : d*(-1-x^2) ∈ Complex.slitPlane) :
+    let L := fun t : ℂ => Complex.log (d*(-1-t^2))
+    let A := fun t => ComplexFunctions.arcsinh (ComplexFunctions.sqrt (-1-t^2))
+    let Z := fun t => Complex.exp (-2*A t)
+    HasDerivAt (fun t => t/ComplexFunctions.sqrt (-(t^2)) *
+      (A t*(L t-2*Complex.log (1-Z t))-(A t)^2+Heads.complexPolyLog 2 (Z t)))
+      (L x/ComplexFunctions.sqrt (-1-x^2)) x := by
+  have hD : PowerExtension.complex.powDefined (d*quadratic (-1) (-1) x) 1 :=
+    .inl (by simpa [quadratic, sub_eq_add_neg] using hW)
+  have hW' : logArgument PowerExtension.complex 1 d (-1) (-1) 1 x ∈ Complex.slitPlane := by
+    simpa [logArgument, quadratic, PowerExtension.complex, sub_eq_add_neg] using hW
+  have h := rubiExtension03_04ExteriorArcsinhQuadratic_holds_complex 0 1 1 d (-1) 1 x (-1)
+    (by norm_num) (by simpa [quadratic, sub_eq_add_neg] using hQ) (by simpa using hD) (by simpa using hW')
+  dsimp only at h ⊢
+  simp only [Complex.ofReal_neg, Complex.ofReal_one, neg_neg] at h
+  simpa [quadratic, complex_log_unit_power, OSR.Toolkit.complex_sqrt_one, sub_eq_add_neg] using h
+
+/-- Row 52503, differentiated directly over the complex source domain. -/
+theorem worked52503_complex (a b c d g p x : ℂ) (hg : g ≠ 0)
+    (hQ : quadratic 4 g x ∈ Complex.slitPlane)
+    (hD : PowerExtension.complex.powDefined (d * quadratic 4 g x) p)
+    (hW : logArgument PowerExtension.complex c d 4 g p x ∈ Complex.slitPlane) :
+    let L := logFactor PowerExtension.complex Complex.log a b c d 4 g p
+    HasDerivAt (fun t => ComplexFunctions.sqrt (quadratic 4 g t) / g * (L t - 2*b*p))
+      (x * L x / ComplexFunctions.sqrt (quadratic 4 g x)) x := by
+  let L := logFactor PowerExtension.complex Complex.log a b c d 4 g p
+  have h := rubiExtension03_04FirstXOrder_holds_complex a b c d 4 g p (-(1/2)) x
+    (mul_ne_zero hg (by norm_num)) (.inl hQ) hD hW
+  change HasDerivAt (fun t => ComplexFunctions.sqrt (quadratic 4 g t) / g * (L t - 2*b*p)) _ x
+  convert h using 1
+  · funext t
+    change (quadratic 4 g t)^(2⁻¹ : ℂ) / g * (L t - 2*b*p) =
+      (quadratic 4 g t)^(-(1/2 : ℂ)+1) * (L t-b*p/(-(1/2)+1))/(2*g*(-(1/2)+1))
+    rw [show -(1/2 : ℂ)+1 = 2⁻¹ by norm_num]
+    ring
+  · simp only [weight, zpow_one, PowerExtension.complex, ComplexFunctions.sqrt, Complex.cpow_neg, one_div]
+    ring
+
+/-- Rows 52467 and 52481 have the same circular integrand. This is the
+complex version, on the slit plane of the written square root and log. -/
+theorem workedCircularEven_complex (x : ℂ) (hQ : 1-x^2 ∈ Complex.slitPlane) :
+    let L := fun t : ℂ => Complex.log (1-t^2)
+    let A := fun t => ComplexFunctions.arcsinh (ComplexFunctions.sqrt (-1)*t)
+    let Z := fun t => -Complex.exp (-2*A t)
+    HasDerivAt (fun t => (A t*(L t-2*Complex.log (1-Z t))-(A t)^2+
+      Heads.complexPolyLog 2 (Z t))/ComplexFunctions.sqrt (-1))
+      (L x/ComplexFunctions.sqrt (1-x^2)) x := by
+  have hQ' : quadratic (1 : ℂ) (-1) x ∈ Complex.slitPlane := by
+    simpa [quadratic, sub_eq_add_neg] using hQ
+  have hD : PowerExtension.complex.powDefined (1*quadratic (1 : ℂ) (-1) x) 1 :=
+    .inl (by simpa using hQ')
+  have hW : logArgument PowerExtension.complex 1 1 1 (-1) 1 x ∈ Complex.slitPlane := by
+    simpa [logArgument, PowerExtension.complex] using hQ'
+  have h := rubiExtension03_04ArcsinhBaseComplexQuadratic_holds_complex 0 1 1 1 (-1) 1 x 1
+    zero_lt_one (by norm_num) (by simpa using hQ') (by simpa using hD) (by simpa using hW)
+  dsimp only at h ⊢
+  simpa [complex_log_unit_power, quadratic, OSR.Toolkit.complex_sqrt_one, sub_eq_add_neg] using h
+
+/-- Row 52504, also covering row 52517 by replacing `g` by `-g`. -/
+theorem workedReciprocalFour_real (a b c d g p x : ℝ) (hg : g ≠ 0) (hx : x ≠ 0)
+    (hQ : 0 < 4+g*x^2) (hD : PowerExtension.real.powDefined (4*d+d*g*x^2) p)
+    (hW : 0 < c*PowerExtension.real.pow (4*d+d*g*x^2) p) :
+    let Y := fun t => Real.sqrt (4+g*t^2)/2
+    let A := fun t => Real.artanh (if 0 < g then (Y t)⁻¹ else Y t)
+    let L := fun t => a+b*Real.log (c*PowerExtension.real.pow (4*d+d*g*t^2) p)
+    HasDerivAt (fun t => (-(L t-2*b*p*Real.log (Y t))*A t - b*p*(
+      Heads.realPolyLog 2 (1-Y t) + Real.log (Y t)*Real.log (1+Y t) + Heads.realPolyLog 2 (-Y t)))/2)
+      (L x/(x*Real.sqrt (4+g*x^2))) x := by
+  have ea (t : ℝ) : d*quadratic 4 g t = 4*d+d*g*t^2 := by unfold quadratic; ring
+  have h := rubiExtension03_04ArctanhBase_holds_real a b c d 4 g p x (by norm_num) hg hx hQ
+    (by rwa [ea]) (by simpa [logArgument, ea] using hW)
+  have hs : Real.sqrt 4 = 2 := by
+    rw [show (4 : ℝ) = 2^2 by norm_num, Real.sqrt_sq (by norm_num)]
+  dsimp only at h ⊢
+  have ea' (t : ℝ) : d*(4+g*t^2) = 4*d+d*g*t^2 := ea t
+  simpa [logFactor, logArgument, ea', quadratic, hs] using h
+
+end OSR.RubiExtension.Logarithms
