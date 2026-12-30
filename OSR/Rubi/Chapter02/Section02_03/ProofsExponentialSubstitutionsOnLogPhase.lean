@@ -164,7 +164,7 @@ theorem rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionOnLogPhase_holds_c
 
 /-- Tests of the written ratio force a nonzero denominator rate. The replacement
 therefore applies independently of how the written denominator is selected. -/
-theorem rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionWithWrittenRatioSelector_logPhase_applies_complex
+theorem rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionWithWrittenRatioSelector_log_phase_applies_complex
     (E : HeadInterpretation ℂ) (env : String → ℂ) (x : ℂ)
     (h : (CoverageReading.complex E).SourceAt rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionWithWrittenRatioSelector env x) :
     (CoverageReading.complex E).AppliesAt rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionOnLogPhase env x := by
@@ -196,7 +196,7 @@ theorem rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionOnLogPhase_holds_c
 
 /-- Tests of the written ratio force a nonzero denominator rate. The replacement
 therefore applies independently of how the written denominator is selected. -/
-theorem rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionWithWrittenRatioSelector_logPhase_applies_complex
+theorem rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionWithWrittenRatioSelector_log_phase_applies_complex
     (E : HeadInterpretation ℂ) (env : String → ℂ) (x : ℂ)
     (h : (CoverageReading.complex E).SourceAt rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionWithWrittenRatioSelector env x) :
     (CoverageReading.complex E).AppliesAt rubi02_03Rule056ExpTimesPowerOfLinearInExpSubstitutionOnLogPhase env x := by
