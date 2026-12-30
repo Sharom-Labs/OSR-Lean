@@ -11699,3 +11699,5 @@ integration.rubi01_02_01_02Rule064LinearPowerTimesQuadraticPowerReductionAsWritt
 integration.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReductionAtConstantAffinePower	written	EqQ[e, 0]	sufficient	sufficient	The constructed result is defined on the unchanged source in this chart.
 integration.rubi01_02_01_02Rule015LinearPowerTimesQuadraticPowerReductionAsWritten	written	Release selectors without added discriminant or degree guards	-	-	Literal selectors for the refutation and coverage theorem.
 integration.rubi01_01_02_08Rule077XTimesLinearPowerTimesQuadraticBinomialPowerReductionAsPrinted	*	-	-	-	Written release selectors and pattern conditions.
+integration.rubi01_01_02_08Rule017XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionAsPrinted	*	-	-	-	Written release selectors and pattern conditions, with no added restrictions.
+integration.rubi01_01_02_08Rule089XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionAsPrinted	*	-	-	-	Written release selectors and pattern conditions, with no added restrictions.

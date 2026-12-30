@@ -7413,6 +7413,8 @@
 =8aadab0cf0	refutation: The written result divides by zero on a regular source chart.
 =82da21b079	corrected: Split one binomial order without an added condition on the source domain.
 =a752f450f7	refutation: A divisor vanishes on a regular source neighborhood.
+=4ef365dc40	corrected: Split the quadratic order without evaluating auxiliary coefficient heads or adding a source-domain restriction.
+=877994481c	refutation: The translated auxiliary coefficient heads need not be defined on a regular source chart. This does not evaluate Mathematica’s polynomial functions.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -26653,3 +26655,7 @@ integration.rubi01_01_02_08Rule060XPowerTimesLinearPowerTimesQuadraticBinomialPo
 integration.rubi01_01_02_08Rule077XTimesLinearPowerTimesQuadraticBinomialPowerReductionAsPrinted	=a752f450f7
 integration.rubi01_01_02_08Rule077XTimesLinearPowerTimesQuadraticBinomialPowerReductionAsPrintedByBinomialOrderSplitting	=82da21b079
 integration.rubi01_01_02_08Rule100XPowerTimesLinearPowerOverQuadraticBinomialExpansionByBinomialOrderSplitting	=82da21b079
+integration.rubi01_01_02_08Rule017XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionAsPrinted	=877994481c
+integration.rubi01_01_02_08Rule017XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionAsPrintedByBinomialOrderSplitting	=4ef365dc40
+integration.rubi01_01_02_08Rule089XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionAsPrinted	=877994481c
+integration.rubi01_01_02_08Rule089XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionAsPrintedByBinomialOrderSplitting	=4ef365dc40
