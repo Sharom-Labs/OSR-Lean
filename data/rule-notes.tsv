@@ -7334,6 +7334,7 @@
 =e98c9ae80e	strengthened: When both affine roots divide the quadratic, raise the first affine power and lower the second in a one-residual recurrence. The powers keep their original branches.
 =1b0a19cd31	strengthened: When both affine roots divide the quadratic, shift the second affine power by one to obtain the primitive. The powers keep their original branches.
 =1ce719b221	range: The written residual contains x^m, which has no real value at e=x=-1 and m=1/2 although the source is defined near x=-1.
+=eda0761e26	strengthened: The two printed nonzero differences of squares force both endpoint sums to be nonzero. Over ℂ the principal square root of the resulting nonzero ratio exists and is nonzero.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -26059,3 +26060,6 @@ integration.rubi06_05_11Rule013XPowerTimesPowerOfLinearInSechOfBinomialRewriting
 integration.rubi06_05_11Rule013XPowerTimesPowerOfLinearInSechOfBinomialRewritingAbsoluteBase	corrected: corrects integration.rubi06_05_11Rule013XPowerTimesPowerOfLinearInSechOfBinomialRewriting: Taking the unscaled power on |x| gives a locally constant quotient on each real source neighborhood, without any added conditions or changes to the integrand.
 integration.rubi06_05_11Rule014XPowerTimesPowerOfLinearInCschOfBinomialRewritingAsPrinted	=1ce719b221
 integration.rubi06_05_11Rule014XPowerTimesPowerOfLinearInCschOfBinomialRewritingAbsoluteBase	corrected: corrects integration.rubi06_05_11Rule014XPowerTimesPowerOfLinearInCschOfBinomialRewriting: Taking the unscaled power on |x| gives a locally constant quotient on each real source neighborhood, without any added conditions or changes to the integrand.
+integration.rubi04_01_02_03Rule018SqrtOfLinearInSinOverProductOfSinAndSqrtOfLinearInSinClosedFormWithoutRedundantScaleTest	=eda0761e26
+integration.rubi04_05_02_01Rule035SqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormWithoutRedundantScaleTest	=eda0761e26
+integration.rubi04_05_02_02Rule033CscTimesSqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormWithoutRedundantScaleTest	=eda0761e26
