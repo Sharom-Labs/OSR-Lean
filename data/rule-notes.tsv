@@ -7342,6 +7342,7 @@
 =11ca37c357	refutation: At x=0 both source weights have positive bases but the written Möbius coordinate is −1. Its residual power of order 1/2 has no real value.
 =f5db75c323	complex: The constant square root may take its principal value anywhere. The varying quadratic radicand must still have values on the source neighborhood.
 =33e882579e	strengthened: for each constant under a root, or under a power whose exponent need not be an integer, in the integrand or in a condition, there is a condition that it is off the cut (-∞, 0]; for a root it may also be 0, and for a power the exponent may also be an integer. Over ℂ the root and the power have their principal value on the cut too, and the parent formula now also handles principal square roots there.
+=545b84ba06	refutation: With a=i, b=e=1−i, c=0, n=p=1, and the signed slope d from the release test, the source has values near x=1. The written prefactor explicitly inverts 1+a²=0.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -26094,3 +26095,5 @@ integration.rubi03_02_03Rule016PowerOfLinearInLogOfQuotientOfSqrtLinearBySqrtLin
 integration.rubi03_02_02Rule005TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitutionAsPrinted	=11ca37c357
 integration.rubi03_02_02Rule006TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersSubstitutionAsPrinted	=11ca37c357
 integration.rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitutionAsPrinted	real refutation: A constant inner value v=1 makes the real source defined at F=-1. Its residual F^x has no real value on any interval around x=1.	complex: The base has a principal power wherever the source has a value. Neither a separate square-root test on F nor q ≠ 0 is needed.
+integration.rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewritingAsPrinted	=545b84ba06
+integration.rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewritingAsPrinted	=545b84ba06
