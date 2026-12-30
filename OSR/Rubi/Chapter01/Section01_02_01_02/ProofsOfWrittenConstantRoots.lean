@@ -1,13 +1,12 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules007To074AndVersion4_16Rules065To116
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules078To088AndUnreleasedRules129To137AndVersion4_16Rules001To002WithRootsOfQuadratic
 public import OSR.Toolkit.CompletedSquarePower
 public import OSR.Toolkit.VariantCoverage
-import OSR.FractionalPower.PrincipalValues.Transfer
 import Aesop.Frontend.Tactic
 import Aesop.Main
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsWithPrincipalValues
 import OSR.Toolkit.ComplexSquareRoots

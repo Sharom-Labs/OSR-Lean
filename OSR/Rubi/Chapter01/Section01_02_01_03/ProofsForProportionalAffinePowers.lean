@@ -1,14 +1,14 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
-
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedLocallyConstantFactor
-import OSR.FractionalPower.RealCounterexample
-import OSR.Toolkit.UndefinedWrittenResult
-public import OSR.Toolkit.LocallyConstantRatios
-import OSR.Toolkit.RealPowerValues
 public import OSR.Toolkit.VariantCoverage
+import Lean.Meta.Tactic.Simp.BuiltinSimprocs.Int
+import Lean.Meta.Tactic.Simp.BuiltinSimprocs.String
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.FractionalPower.RealCounterexample
+import OSR.Toolkit.LocallyConstantRatios
+import OSR.Toolkit.RealPowerValues
+import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section
 

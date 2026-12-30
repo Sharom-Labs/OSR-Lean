@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_04.StatedRules009To011
 public import OSR.Toolkit.CompletedSquarePower
 public import OSR.Toolkit.VariantCoverage

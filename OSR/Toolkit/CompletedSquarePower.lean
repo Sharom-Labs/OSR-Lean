@@ -1,7 +1,6 @@
 module
 
 public import OSR.Toolkit.CompletedSquareReciprocal
-import OSR.Toolkit.MathlibImports
 
 @[expose] public section
 

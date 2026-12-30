@@ -1,8 +1,6 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Toolkit.LinearCombination
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.RaisingAtSharedQuadraticRoot
 
 @[expose] public section

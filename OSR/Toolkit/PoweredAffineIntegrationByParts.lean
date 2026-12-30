@@ -1,9 +1,9 @@
 module
 
-public import OSR.Toolkit.ReductionGivenDerivative
+public import OSR.Toolkit.AffineQuadraticReciprocals
 import OSR.FractionalPower.QuadraticToolkit
 import OSR.Toolkit.ConstantAffinePower
-public import OSR.Toolkit.AffineQuadraticReciprocals
+import OSR.Toolkit.ReductionGivenDerivative
 
 @[expose] public section
 

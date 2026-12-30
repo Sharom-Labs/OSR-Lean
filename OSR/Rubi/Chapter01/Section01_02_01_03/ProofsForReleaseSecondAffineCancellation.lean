@@ -1,10 +1,9 @@
 module
 
+public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules001To024WithPowersOfLinearAndQuadratic
 public import OSR.Toolkit.SecondAffineQuadraticCancellation
-public import OSR.Rubi.Chapter01.Section01_02_01_03.ProofsReductionsWeakestRules022To023OfTwoLinearPowersAndQuadraticByExpansion
 public import OSR.Toolkit.VariantCoverage
 import OSR.FractionalPower.PrincipalValues.Transfer
-
 import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.UndefinedWrittenResult
 

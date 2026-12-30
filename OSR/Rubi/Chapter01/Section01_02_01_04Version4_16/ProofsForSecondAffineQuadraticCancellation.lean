@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_04Version4_16.StatedVersion4_16Rules041To066OfTwoPowersOfLinearAndQuadraticPower
 public import OSR.Toolkit.SecondAffineQuadraticCancellation
 import OSR.FractionalPower.PrincipalValues.Transfer

@@ -1,13 +1,11 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_05.StatedRules028To041WithPowersOfQuadratic
 public import OSR.Rubi.Chapter01.Section01_02_01_05.StatedRules042To058WithPowersOfLinear
 public import OSR.Toolkit.VariantCoverage
-public import OSR.Rubi.Chapter01.Section01_02_01_05.ProofsSubstitutions
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.ComplexSquareRoots
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LogarithmicDerivative
 import OSR.Toolkit.RootQuotient
 import OSR.Toolkit.SubstitutionDomain
