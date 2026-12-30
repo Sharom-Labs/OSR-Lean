@@ -148,11 +148,17 @@ noncomputable def rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPo
 
 /-- Raise the binomial order without evaluating the trinomial at its root. -/
 def rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionByPartsWithoutRootEvaluation : CalculusRule :=
-  byParts rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReduction true
+  { byParts rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReduction true with
+    conditions := movingTests
+    result := (byParts rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReduction true).result
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:21" }
 
 /-- Factor out the constant binomial power for `e=0`. -/
 def rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomialAsListed : CalculusRule :=
-  atStationary rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReduction true
+  { atStationary rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReduction true with
+    conditions := stationaryTests
+    result := (atStationary rubi01_02_03_04Rule015XPowerTimesBinomialPowerTimesTrinomialPowerReduction true).result
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:21" }
 
 /-- At `x = 1` the stationary witness `e = 0` gives a regular source,
     but a reciprocal in the written result has a zero divisor. -/
@@ -203,11 +209,17 @@ noncomputable def rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAsP
 
 /-- Raise the binomial order without evaluating the trinomial at its root. -/
 def rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionByPartsWithoutRootEvaluation : CalculusRule :=
-  byParts rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReduction false
+  { byParts rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReduction false with
+    conditions := movingTests
+    result := (byParts rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReduction false).result
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:22" }
 
 /-- Factor out the constant binomial power for `e=0`. -/
 def rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReductionAtStationaryBinomialAsListed : CalculusRule :=
-  atStationary rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReduction false
+  { atStationary rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReduction false with
+    conditions := stationaryTests
+    result := (atStationary rubi01_02_03_04Rule016XPowerTimesTwoBinomialPowersReduction false).result
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:22" }
 
 /-- At `x = 1` the stationary witness `e = 0` gives a regular source,
     but a reciprocal in the written result has a zero divisor. -/
@@ -258,11 +270,17 @@ noncomputable def rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPo
 
 /-- Raise the binomial order without evaluating the trinomial at its root. -/
 def rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionByPartsWithoutRootEvaluation : CalculusRule :=
-  byParts rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReduction true
+  { byParts rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReduction true with
+    conditions := movingTests
+    result := (byParts rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReduction true).result
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:23" }
 
 /-- Factor out the constant binomial power for `e=0`. -/
 def rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReductionAtStationaryBinomialAsListed : CalculusRule :=
-  atStationary rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReduction true
+  { atStationary rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReduction true with
+    conditions := stationaryTests
+    result := (atStationary rubi01_02_03_04Rule017XPowerTimesBinomialPowerTimesTrinomialPowerReduction true).result
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:23" }
 
 /-- At `x = 1` the stationary witness `e = 0` gives a regular source,
     but a reciprocal in the written result has a zero divisor. -/
@@ -313,11 +331,17 @@ noncomputable def rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAsP
 
 /-- Raise the binomial order without evaluating the trinomial at its root. -/
 def rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionByPartsWithoutRootEvaluation : CalculusRule :=
-  byParts rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReduction false
+  { byParts rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReduction false with
+    conditions := movingTests
+    result := (byParts rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReduction false).result
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:24" }
 
 /-- Factor out the constant binomial power for `e=0`. -/
 def rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReductionAtStationaryBinomialAsListed : CalculusRule :=
-  atStationary rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReduction false
+  { atStationary rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReduction false with
+    conditions := stationaryTests
+    result := (atStationary rubi01_02_03_04Rule018XPowerTimesTwoBinomialPowersReduction false).result
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:24" }
 
 /-- At `x = 1` the stationary witness `e = 0` gives a regular source,
     but a reciprocal in the written result has a zero divisor. -/
