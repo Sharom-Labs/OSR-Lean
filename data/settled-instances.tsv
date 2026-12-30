@@ -588,3 +588,7 @@ integration.rubi04_01_03_01Rule045ThreePowersOfLinearInSinSubstitutionAtZeroSlop
 integration.rubi04_01_03_01Rule045ThreePowersOfLinearInSinSubstitutionWithAbsoluteJacobian	real	instance	Take a=b=c=−1, d=A=1, m=n=p=B=0, e=0, x=0 and f=1. The source bases are −1, −1, and 1.
 integration.rubi04_01_03_01Rule046ThreePowersOfLinearInCosSubstitutionAtZeroSlope	real	instance	Take a=b=c=−1, d=A=1, m=n=p=B=0, e=π/2, x=0 and f=0. The source bases are −1, −1, and 1.
 integration.rubi04_01_03_01Rule046ThreePowersOfLinearInCosSubstitutionWithAbsoluteJacobian	real	instance	Take a=b=c=−1, d=A=1, m=n=p=B=0, e=π/2, x=0 and f=1. The source bases are −1, −1, and 1.
+integration.rubi04_01_04_01Rule002SinPowerTimesQuadraticBinomialInSinClosedFormAtZeroSlope	real	instance	Take b=C=1, A=x=0, m=−1, e=π/2 and f=0. The source has value 1.
+integration.rubi04_01_04_01Rule002SinPowerTimesQuadraticBinomialInSinClosedFormAtZeroSlope	complex	instance	Take b=C=1, A=x=0, m=−1, e=π/2 and f=0. The source has value 1.
+integration.rubi04_01_04_01Rule002SinPowerTimesQuadraticBinomialInSinClosedFormAtOrderMinusOne	real	instance	Take b=C=1, A=x=0, m=−1, e=π/2 and f=1. The source has value 1.
+integration.rubi04_01_04_01Rule002SinPowerTimesQuadraticBinomialInSinClosedFormAtOrderMinusOne	complex	instance	Take b=C=1, A=x=0, m=−1, e=π/2 and f=1. The source has value 1.
