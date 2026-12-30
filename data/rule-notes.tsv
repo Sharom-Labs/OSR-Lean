@@ -7467,6 +7467,8 @@
 =93bba1bc66	corrected: Cancel the common affine factor of the quadratic denominator, shifting the power at its original base.
 =504eefb883	corrected: Pull the unchanged power of the stationary second affine factor out of the integral.
 =489ada9e57	result: The literal result has no value at a zero second resultant on a regular source.
+=aa236ffe18	corrected: Raise the homogeneous quadratic weight order; the source guarantees the new x divisor is nonzero.
+=b1b5a9180c	corrected: Raise the quadratic weight order without dividing by the quartic resultant.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -27142,11 +27144,11 @@ integration.rubi01_02_03_06Rule017XPowerTimesPolynomialTimesTrinomialPowerSubsti
 integration.rubi01_02_03_05Rule012PolynomialTimesQuadraticPowerReductionAtWrittenDegreeBalance	=94572b170e
 integration.rubi01_02_03_05Rule013PolynomialTimesQuadraticPowerReductionAtWrittenDegreeBalance	=94572b170e
 integration.rubi01_02_03_05Rule014PolynomialTimesQuadraticPowerReductionAtWrittenDegreeBalance	=94572b170e
-integration.rubi01_02_02_07Rule004QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticBinomialReductionRaiseWeightAtZeroIntercept	=58e726ffe5
-integration.rubi01_02_02_07Rule004QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticBinomialReductionRaiseWeightWithoutResultant	=140274e01d
+integration.rubi01_02_02_07Rule004QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticBinomialReductionRaiseWeightAtZeroIntercept	=aa236ffe18
+integration.rubi01_02_02_07Rule004QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticBinomialReductionRaiseWeightWithoutResultant	=b1b5a9180c
 integration.rubi01_02_02_07Rule004QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticBinomialReductionAsPrinted	=05237fa194
-integration.rubi01_02_02_07Rule003QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticTrinomialReductionRaiseWeightAtZeroIntercept	=58e726ffe5
-integration.rubi01_02_02_07Rule003QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticTrinomialReductionRaiseWeightWithoutResultant	=140274e01d
+integration.rubi01_02_02_07Rule003QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticTrinomialReductionRaiseWeightAtZeroIntercept	=aa236ffe18
+integration.rubi01_02_02_07Rule003QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticTrinomialReductionRaiseWeightWithoutResultant	=b1b5a9180c
 integration.rubi01_02_02_07Rule003QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticTrinomialReductionAsPrinted	=05237fa194
 integration.rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormAsPrinted	=4044f60680
 integration.rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormByRationalWeightDivision	=12ccb6dcf9

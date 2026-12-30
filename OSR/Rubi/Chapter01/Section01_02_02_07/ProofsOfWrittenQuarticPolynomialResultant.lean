@@ -277,6 +277,8 @@ noncomputable def rubi01_02_02_07Rule003QuadraticBinomialPowerTimesPolynomialInX
 
 /-- Raise the weight order without the quartic resultant. -/
 def rubi01_02_02_07Rule003QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticTrinomialReductionRaiseWeightWithoutResultant : CalculusRule := { raiseWeight true false with
+    result := (raiseWeight true false).result
+    integrals := [("I1", residual true false)]
     conditions := polynomialTests true ++ [.ne (den false) (z 0)]
     legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p.m:3" }
 
@@ -285,6 +287,8 @@ noncomputable def rubi01_02_02_07Rule003QuadraticBinomialPowerTimesPolynomialInX
 
 /-- Raise the weight order on the zero-intercept chart. -/
 def rubi01_02_02_07Rule003QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticTrinomialReductionRaiseWeightAtZeroIntercept : CalculusRule := { raiseWeight true true with
+    result := (raiseWeight true true).result
+    integrals := [("I1", residual true true)]
     conditions := polynomialTests true ++ [.eq d (z 0)] ++ [.ne (den true) (z 0)]
     legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p.m:3" }
 
@@ -337,6 +341,8 @@ noncomputable def rubi01_02_02_07Rule004QuadraticBinomialPowerTimesPolynomialInX
 
 /-- Raise the weight order without the quartic resultant. -/
 def rubi01_02_02_07Rule004QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticBinomialReductionRaiseWeightWithoutResultant : CalculusRule := { raiseWeight false false with
+    result := (raiseWeight false false).result
+    integrals := [("I1", residual false false)]
     conditions := polynomialTests false ++ [.ne (den false) (z 0)]
     legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p.m:4" }
 
@@ -345,6 +351,8 @@ noncomputable def rubi01_02_02_07Rule004QuadraticBinomialPowerTimesPolynomialInX
 
 /-- Raise the weight order on the zero-intercept chart. -/
 def rubi01_02_02_07Rule004QuadraticBinomialPowerTimesPolynomialInXSquaredOverSqrtQuarticBinomialReductionRaiseWeightAtZeroIntercept : CalculusRule := { raiseWeight false true with
+    result := (raiseWeight false true).result
+    integrals := [("I1", residual false true)]
     conditions := polynomialTests false ++ [.eq d (z 0)] ++ [.ne (den true) (z 0)]
     legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p.m:4" }
 
