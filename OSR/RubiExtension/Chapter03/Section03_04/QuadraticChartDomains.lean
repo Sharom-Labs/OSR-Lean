@@ -1,8 +1,6 @@
 module
 
 public import OSR.Heads.PolyLog
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
 
 @[expose] public section
 

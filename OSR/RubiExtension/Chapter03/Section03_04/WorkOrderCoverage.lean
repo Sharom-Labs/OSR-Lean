@@ -1,7 +1,9 @@
 module
 
-public import OSR.RubiExtension.Chapter03.Section03_04.QuadraticChartDomains
-import Mathlib.Logic.Relation
+public import Mathlib.Algebra.CharZero.Defs
+public import Mathlib.Algebra.Field.Defs
+public import Mathlib.Logic.Relation
+import OSR.RubiExtension.Chapter03.Section03_04.QuadraticChartDomains
 
 @[expose] public section
 
@@ -19,14 +21,14 @@ reciprocal or first-order base according to their sign. -/
 def workOrderBase (m : ℤ) : ℤ :=
   if m % 2 = 0 then 0 else if m < 0 then -1 else 1
 
-private theorem lower_preserves_base {m : ℤ} (h : 1 < m) :
+theorem lower_preserves_base {m : ℤ} (h : 1 < m) :
     workOrderBase (m-2) = workOrderBase m := by
   unfold workOrderBase
   have e : (m-2) % 2 = m % 2 := by omega
   rw [e]
   simp [show ¬ m < 0 by omega, show ¬ m-2 < 0 by omega]
 
-private theorem raise_preserves_base {m : ℤ} (h : m < -1) :
+theorem raise_preserves_base {m : ℤ} (h : m < -1) :
     workOrderBase (m+2) = workOrderBase m := by
   unfold workOrderBase
   have e : (m+2) % 2 = m % 2 := by omega

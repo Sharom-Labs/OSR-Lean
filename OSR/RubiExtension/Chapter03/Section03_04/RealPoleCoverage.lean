@@ -1,7 +1,8 @@
 module
 
-public import OSR.RubiExtension.Chapter03.Section03_04.RationalLogRealCharts
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Topology.Algebra.Module.ModuleTopology
+import OSR.RubiExtension.Chapter03.Section03_04.RationalLogRealCharts
 
 @[expose] public noncomputable section
 

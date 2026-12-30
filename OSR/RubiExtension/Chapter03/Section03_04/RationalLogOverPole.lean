@@ -1,11 +1,10 @@
 module
 
-public import OSR.RubiExtension.Chapter03.Section03_04.RationalLogRealCharts
+public import OSR.RubiExtension.Chapter03.Section03_04.AlignedQuadratic
 public import OSR.RubiExtension.Chapter03.Section03_04.RationalLogComplexCharts
-import OSR.Toolkit.UniqueSquareRoots
-import OSR.Toolkit.ComplexSquareRoots
+public import OSR.RubiExtension.Chapter03.Section03_04.RationalLogRealCharts
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Tactic.FieldSimp
+import OSR.Toolkit.UniqueSquareRoots
 
 @[expose] public noncomputable section
 

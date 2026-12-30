@@ -1,6 +1,7 @@
-(* Place after productive weighted-log rules, before the corresponding
-   quadratic/monomial Unintegrable fallbacks in 3.4. The written logarithm
-   is retained. See the rule ledger for the local principal-value domains. *)
+(* Extends 3.4 u (a+b log(c (d+e x^m)^n))^p.m and
+   3.3 u (a+b log(c (d+e x)^n))^p.m. These rules are not part of released Rubi.
+   Try after productive weighted-log rules and before the corresponding
+   fallbacks. The ledger records the local principal-value domains. *)
 
 (* integration.rubiExtension03_04Homogeneous *)
 Int[x_^m_.*(g_.*x_^2)^r_.*(a_.+b_.*Log[c_.*(v_.*x_^2)^p_.]),x_Symbol] :=
@@ -166,3 +167,12 @@ Int[(a_.+b_.*Log[c_.*(f_.+g_.*x_^2)^p_.])/(e_.+h_.*x_),x_Symbol] :=
     With[{z=(x-q)/(r-q),w=(x-q)/(-r-q),ell=Log[Sqrt[(x-q)^2]]},
       ((L-b*p*(Log[1-z]+Log[1-w]))*ell-b*p*(PolyLog[2,z]+PolyLog[2,w]))/h]] /;
   FreeQ[{a,b,c,f,g,p,e,h},x] && NeQ[g*h,0] && GtQ[f/g,0] && NeQ[f+g*(e/h)^2,0]
+
+(* C: the real-sign chart where the released noncoincident pole rule
+   would introduce a negative logarithm argument. *)
+
+(* integration.rubiExtension03_04AffineLogAtZero *)
+Int[(a_.+b_.*Log[c_.*(d_.+e_.*x_)^p_.])/x_,x_Symbol] :=
+  With[{L=a+b*Log[c*(d+e*x)^p],z=-e*x/d},
+    (L-b*p*Log[1-z])*Log[x]-b*p*PolyLog[2,z]] /;
+  FreeQ[{a,b,c,d,e,p},x] && GtQ[e/d,0]

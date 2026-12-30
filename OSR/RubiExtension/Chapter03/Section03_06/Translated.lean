@@ -1,7 +1,7 @@
 module
 
-public import OSR.RubiExtension.Chapter03.Section03_06.MobiusStationary
-import Mathlib.Tactic.Ring
+public import OSR.RubiExtension.Chapter03.Section03_06.MobiusLogQuotient
+import OSR.RubiExtension.Chapter03.Section03_06.MobiusStationary
 
 @[expose] public section
 

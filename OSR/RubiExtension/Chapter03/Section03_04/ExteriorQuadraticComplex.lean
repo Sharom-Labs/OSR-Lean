@@ -1,12 +1,11 @@
 module
 
+public import OSR.RubiExtension.Chapter03.Section03_04.AlignedQuadratic
 public import OSR.RubiExtension.Chapter03.Section03_04.QuadraticBaseVariants
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import OSR.FractionalPower.InverseFunctions
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.UniqueSquareRoots
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
 
 @[expose] public noncomputable section
 
@@ -28,7 +27,7 @@ private theorem slit_add_pos {q : ℂ} {a : ℝ} (hq : q ∈ Complex.slitPlane) 
 
 /-- Q4, `f<0`, on the whole complex source domain, with no extra cut on the
 written `ArcSinh` or `PolyLog`. -/
-theorem rubiExtension03_04ExteriorArcsinhQuadratic_holds_complex
+theorem rubi_extension_03_04_exterior_arcsinh_quadratic_holds_complex
     (a b c d g p x : ℂ) (f : ℝ) (hf : f < 0)
     (hQ : quadratic (f : ℂ) g x ∈ Complex.slitPlane)
     (hD : PowerExtension.complex.powDefined (d*quadratic (f : ℂ) g x) p)
@@ -191,7 +190,7 @@ theorem rubiExtension03_04ExteriorArcsinhQuadratic_holds_complex
 
 /-- The reciprocal exterior base uses a nonreal argument of `ArcTanh`.
 In particular no additional chart selector is needed at a regular source point. -/
-theorem rubiExtension03_04ExteriorArctanhQuadratic_holds_complex
+theorem rubi_extension_03_04_exterior_arctanh_quadratic_holds_complex
     (a b c d g p x : ℂ) (f : ℝ) (hf : f < 0)
     (hQ : quadratic (f : ℂ) g x ∈ Complex.slitPlane)
     (hD : PowerExtension.complex.powDefined (d*quadratic (f : ℂ) g x) p)
@@ -217,7 +216,7 @@ theorem rubiExtension03_04ExteriorArctanhQuadratic_holds_complex
     exact h)
   have hx : x ≠ 0 := by intro e; simp [e] at hG
   have hg := left_ne_zero_of_mul hG
-  have h := rubiExtension03_04ArctanhBase_holds_complex a b c d r g p x false
+  have h := rubi_extension_03_04_arctanh_base_holds_complex a b c d r g p x false
     (mul_ne_zero Complex.I_ne_zero hsc) hg hx (by rwa [hr2]) (by rwa [hr2]) (by rwa [hr2])
   dsimp only at h
   rw [hr2] at h
@@ -277,7 +276,7 @@ theorem rubiExtension03_04ExteriorArctanhPair_holds_complex
   have chart (k : ℂ) (hk : k^2 = (f : ℂ)) (hki : (S/k).im ≠ 0) := by
     have hk0 : k ≠ 0 := by
       intro he; rw [he, div_zero, Complex.zero_im] at hki; exact hki rfl
-    have h := rubiExtension03_04ArctanhBase_holds_complex a b c d k g p x false
+    have h := rubi_extension_03_04_arctanh_base_holds_complex a b c d k g p x false
       hk0 hg hx (by rwa [hk]) (by rwa [hk]) (by rwa [hk])
     dsimp only at h
     rw [hk] at h

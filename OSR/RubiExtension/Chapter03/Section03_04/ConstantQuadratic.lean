@@ -1,10 +1,8 @@
 module
 
 public import OSR.RubiExtension.Chapter03.Section03_04.AlignedQuadratic
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Analysis.Calculus.Deriv.Abs
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 
 @[expose] public noncomputable section
 
@@ -29,7 +27,7 @@ private theorem const_monomial {K : Type} [NontriviallyNormedField K] [CharZero 
   field_simp
 
 /-- Q0 over the reals: the constant radical and logarithm leave a monomial. -/
-theorem constantQuadratic_monomial_real (a b c d f p r x : ℝ) (m : ℤ)
+theorem constant_quadratic_monomial_real (a b c d f p r x : ℝ) (m : ℤ)
     (hx : x ≠ 0 ∨ 0 ≤ m) (hm : m ≠ -1) :
     let k := PowerExtension.real.pow f r * logFactor PowerExtension.real Real.log a b c d f 0 p x
     HasDerivAt (fun t => k*t^(m+1)/((m : ℝ)+1))
@@ -40,7 +38,7 @@ theorem constantQuadratic_monomial_real (a b c d f p r x : ℝ) (m : ℤ)
   ring
 
 /-- Q0 over the complexes: principal values of stationary heads stay constant. -/
-theorem constantQuadratic_monomial_complex (a b c d f p r x : ℂ) (m : ℤ)
+theorem constant_quadratic_monomial_complex (a b c d f p r x : ℂ) (m : ℤ)
     (hx : x ≠ 0 ∨ 0 ≤ m) (hm : m ≠ -1) :
     let k := PowerExtension.complex.pow f r * logFactor PowerExtension.complex Complex.log a b c d f 0 p x
     HasDerivAt (fun t => k*t^(m+1)/((m : ℂ)+1))
@@ -51,12 +49,12 @@ theorem constantQuadratic_monomial_complex (a b c d f p r x : ℂ) (m : ℤ)
   ring
 
 /-- Q0 at the pole exponent, retaining the absolute value on the real line. -/
-theorem constantQuadratic_reciprocal_real (k x : ℝ) (hx : x ≠ 0) :
+theorem constant_quadratic_reciprocal_real (k x : ℝ) (hx : x ≠ 0) :
     HasDerivAt (fun t => k*Real.log |t|) (k*x^(-1:ℤ)) x := by
   simpa only [Real.log_abs, zpow_neg_one] using (Real.hasDerivAt_log hx).const_mul k
 
 /-- Q0 at the pole exponent, anchored at a point with a defined local logarithm. -/
-theorem constantQuadratic_reciprocal_complex (k x x₀ : ℂ) (h : x/x₀ ∈ Complex.slitPlane) :
+theorem constant_quadratic_reciprocal_complex (k x x₀ : ℂ) (h : x/x₀ ∈ Complex.slitPlane) :
     HasDerivAt (fun t => k*Complex.log (t/x₀)) (k*x^(-1:ℤ)) x := by
   have hn := Complex.slitPlane_ne_zero h
   have h := ((Complex.hasDerivAt_log h).comp x ((hasDerivAt_id' x).div_const x₀)).const_mul k
@@ -106,7 +104,7 @@ uses the bare weight. These are derivative identities, not assertions that
 an undefined written source subexpression has acquired a value. -/
 
 /-- The real coefficient of the logarithm has been erased. -/
-theorem zeroLogCoefficient_real (a c d f g p r x : ℝ) (m : ℤ) (J : ℝ → ℝ)
+theorem zero_log_coefficient_real (a c d f g p r x : ℝ) (m : ℤ) (J : ℝ → ℝ)
     (hJ : HasDerivAt J (weight PowerExtension.real f g r m x) x) :
     HasDerivAt (fun t => a*J t)
       (weight PowerExtension.real f g r m x *
@@ -114,7 +112,7 @@ theorem zeroLogCoefficient_real (a c d f g p r x : ℝ) (m : ℤ) (J : ℝ → �
   simpa [logFactor, mul_comm] using hJ.const_mul a
 
 /-- The complex coefficient of the logarithm has been erased. -/
-theorem zeroLogCoefficient_complex (a c d f g p r x : ℂ) (m : ℤ) (J : ℂ → ℂ)
+theorem zero_log_coefficient_complex (a c d f g p r x : ℂ) (m : ℤ) (J : ℂ → ℂ)
     (hJ : HasDerivAt J (weight PowerExtension.complex f g r m x) x) :
     HasDerivAt (fun t => a*J t)
       (weight PowerExtension.complex f g r m x *
@@ -122,7 +120,7 @@ theorem zeroLogCoefficient_complex (a c d f g p r x : ℂ) (m : ℤ) (J : ℂ �
   simpa [logFactor, mul_comm] using hJ.const_mul a
 
 /-- The zero power leaves a constant real logarithm. -/
-theorem zeroLogExponent_real (a b c d f g r x : ℝ) (m : ℤ) (J : ℝ → ℝ)
+theorem zero_log_exponent_real (a b c d f g r x : ℝ) (m : ℤ) (J : ℝ → ℝ)
     (hJ : HasDerivAt J (weight PowerExtension.real f g r m x) x) :
     HasDerivAt (fun t => (a+b*Real.log c)*J t)
       (weight PowerExtension.real f g r m x *
@@ -131,7 +129,7 @@ theorem zeroLogExponent_real (a b c d f g r x : ℝ) (m : ℤ) (J : ℝ → ℝ)
 
 /-- The zero power leaves a constant complex logarithm; its argument need
 not be off the slit because no derivative of that logarithm is taken. -/
-theorem zeroLogExponent_complex (a b c d f g r x : ℂ) (m : ℤ) (J : ℂ → ℂ)
+theorem zero_log_exponent_complex (a b c d f g r x : ℂ) (m : ℤ) (J : ℂ → ℂ)
     (hJ : HasDerivAt J (weight PowerExtension.complex f g r m x) x) :
     HasDerivAt (fun t => (a+b*Complex.log c)*J t)
       (weight PowerExtension.complex f g r m x *

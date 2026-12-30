@@ -2,8 +2,6 @@ module
 
 public import OSR.Heads.PolyLog
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
 
 @[expose] public noncomputable section
 

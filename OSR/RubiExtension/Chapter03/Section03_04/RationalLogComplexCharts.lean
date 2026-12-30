@@ -1,9 +1,9 @@
 module
 
-public import OSR.RubiExtension.Chapter03.Section03_04.RationalLogClosure
-import OSR.Toolkit.UniqueSquareRoots
+public import OSR.Heads.PolyLog
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Tactic.FieldSimp
+import OSR.RubiExtension.Chapter03.Section03_04.RationalLogKernel
+import OSR.Toolkit.UniqueSquareRoots
 
 @[expose] public noncomputable section
 

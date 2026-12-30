@@ -1,9 +1,8 @@
 module
 
-public import OSR.RubiExtension.Chapter03.Section03_04.QuadraticChartDomains
-public import OSR.RubiExtension.Chapter03.Section03_04.ExteriorQuadraticComplex
+public import OSR.RubiExtension.Chapter03.Section03_04.AlignedQuadratic
+import OSR.RubiExtension.Chapter03.Section03_04.QuadraticChartDomains
 import OSR.Toolkit.ComplexSquareRoots
-import Mathlib.Tactic.FieldSimp
 
 @[expose] public noncomputable section
 
@@ -43,7 +42,7 @@ theorem even_complex_chart_covers
   rw [hV] at hv
   have hr0 : r ≠ 0 := by intro he; exact hf (by simpa [he] using hr.symm)
   have hv0 : v ≠ 0 := by intro he; exact hg (by simpa [he] using hv.symm)
-  have h := rubiExtension03_04EulerBase_holds_complex a b c d r v p x hr0 hv0
+  have h := rubi_extension_03_04_euler_base_holds_complex a b c d r v p x hr0 hv0
     (by rwa [hr,hv]) (by rwa [hr,hv]) (by rwa [hr,hv])
   dsimp only at h
   rw [hr,hv] at h
@@ -87,7 +86,7 @@ theorem reciprocal_complex_chart_covers
   have hyp : s/r ≠ 1 := fun he => hy₂ (by rw [he,one_pow])
   have hym : s/r ≠ -1 := fun he => hy₂ (by rw [he,neg_sq,one_pow])
   obtain ⟨recip,ha⟩ := arctanh_chart_exists hy0 hyp hym
-  have h := rubiExtension03_04ArctanhBase_holds_complex a b c d r g p x recip hr0 hg hx
+  have h := rubi_extension_03_04_arctanh_base_holds_complex a b c d r g p x recip hr0 hg hx
     (by rwa [hr]) (by rwa [hr]) (by rwa [hr])
   dsimp only at h
   rw [hr] at h

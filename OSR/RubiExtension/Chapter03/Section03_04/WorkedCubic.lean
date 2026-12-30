@@ -1,11 +1,9 @@
 module
 
 public import OSR.RubiExtension.Chapter03.Section03_04.AlignedQuadratic
-import OSR.Toolkit.ComplexSquareRoots
-import OSR.FractionalPower.InverseFunctions
 import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
+import OSR.FractionalPower.InverseFunctions
+import OSR.Toolkit.ComplexSquareRoots
 
 @[expose] public noncomputable section
 
@@ -39,7 +37,7 @@ private theorem d_quadratic {K : Type} [NontriviallyNormedField K] (f g x : K) :
 
 /-- Row 52528 and the sign specializations 52515, 52541 and 52475.
 The bare residual from Q1 has been integrated, leaving no residual integrals. -/
-theorem workedCubic_real (a b c d f g p x : ℝ) (hg : g ≠ 0)
+theorem worked_cubic_real (a b c d f g p x : ℝ) (hg : g ≠ 0)
     (hQ : 0 < quadratic f g x)
     (hD : PowerExtension.real.powDefined (d*quadratic f g x) p)
     (hW : 0 < logArgument PowerExtension.real c d f g p x) :
@@ -59,7 +57,7 @@ theorem workedCubic_real (a b c d f g p x : ℝ) (hg : g ≠ 0)
   funext t; ring
 
 /-- The corresponding cubic work rows on the complex source domain. -/
-theorem workedCubic_complex (a b c d f g p x : ℂ) (hg : g ≠ 0)
+theorem worked_cubic_complex (a b c d f g p x : ℂ) (hg : g ≠ 0)
     (hQ : quadratic f g x ∈ Complex.slitPlane)
     (hD : PowerExtension.complex.powDefined (d*quadratic f g x) p)
     (hW : logArgument PowerExtension.complex c d f g p x ∈ Complex.slitPlane) :
@@ -93,7 +91,7 @@ theorem worked52475_real (x : ℝ) (hQ : 0 < 1-x^2) :
     .inl (by simpa using hQ')
   have hW : 0 < logArgument PowerExtension.real 1 1 1 (-1) 1 x := by
     simpa [logArgument, PowerExtension.real] using hQ'
-  have h := workedCubic_real 0 1 1 1 1 (-1) 1 x (by norm_num) hQ' hD hW
+  have h := worked_cubic_real 0 1 1 1 1 (-1) 1 x (by norm_num) hQ' hD hW
   dsimp only at h ⊢
   norm_num [logFactor, logArgument, PowerExtension.real, quadratic, sub_eq_add_neg] at h ⊢
   exact h
@@ -109,7 +107,7 @@ theorem worked52475_complex (x : ℂ) (hQ : 1-x^2 ∈ Complex.slitPlane) :
     .inl (by simpa using hQ')
   have hW : logArgument PowerExtension.complex 1 1 1 (-1) 1 x ∈ Complex.slitPlane := by
     simpa [logArgument, PowerExtension.complex] using hQ'
-  have h := workedCubic_complex 0 1 1 1 1 (-1) 1 x (by norm_num) hQ' hD hW
+  have h := worked_cubic_complex 0 1 1 1 1 (-1) 1 x (by norm_num) hQ' hD hW
   dsimp only at h ⊢
   norm_num [logFactor, logArgument, PowerExtension.complex, quadratic, sub_eq_add_neg] at h ⊢
   exact h

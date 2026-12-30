@@ -1,8 +1,6 @@
 module
 
 public import OSR.RubiExtension.Chapter03.Section03_04.AlignedQuadratic
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Tactic.FieldSimp
 
 @[expose] public noncomputable section
 
@@ -25,7 +23,7 @@ private theorem square_finish {K : Type} [NontriviallyNormedField K] [CharZero K
   ring
 
 /-- Q3 at the pole exponent, over the reals. -/
-theorem firstOrderResonance_holds_real (a b c d f g p x : ℝ) (h : (b*p)*g ≠ 0)
+theorem first_order_resonance_holds_real (a b c d f g p x : ℝ) (h : (b*p)*g ≠ 0)
     (hD : PowerExtension.real.powDefined (d * quadratic f g x) p)
     (hW : 0 < logArgument PowerExtension.real c d f g p x) :
     let L := logFactor PowerExtension.real Real.log a b c d f g p
@@ -34,7 +32,7 @@ theorem firstOrderResonance_holds_real (a b c d f g p x : ℝ) (h : (b*p)*g ≠ 
   exact square_finish h (dl.congr_deriv (by ring))
 
 /-- Q3 at the pole exponent, off the complex logarithm and power cuts. -/
-theorem firstOrderResonance_holds_complex (a b c d f g p x : ℂ) (h : (b*p)*g ≠ 0)
+theorem first_order_resonance_holds_complex (a b c d f g p x : ℂ) (h : (b*p)*g ≠ 0)
     (hD : PowerExtension.complex.powDefined (d * quadratic f g x) p)
     (hW : logArgument PowerExtension.complex c d f g p x ∈ Complex.slitPlane) :
     let L := logFactor PowerExtension.complex Complex.log a b c d f g p

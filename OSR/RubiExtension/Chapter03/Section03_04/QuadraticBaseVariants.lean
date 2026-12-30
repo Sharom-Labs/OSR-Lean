@@ -1,8 +1,9 @@
 module
 
-public import OSR.RubiExtension.Chapter03.Section03_04.QuadraticArcsinh
+public import OSR.RubiExtension.Chapter03.Section03_04.AlignedQuadratic
+import OSR.RubiExtension.Chapter03.Section03_04.ExteriorQuadratic
+import OSR.RubiExtension.Chapter03.Section03_04.QuadraticArcsinh
 import OSR.Toolkit.ComplexSquareRoots
-public import OSR.RubiExtension.Chapter03.Section03_04.ExteriorQuadratic
 import OSR.Toolkit.UniqueSquareRoots
 
 @[expose] public noncomputable section
@@ -33,7 +34,7 @@ theorem rubiExtension03_04ArcsinhBasePositiveQuadratic_holds_complex
   let v := Real.sqrt g
   have ef : (r : ℂ)^2 = (f : ℂ) := by exact_mod_cast Real.sq_sqrt hf.le
   have eg : (v : ℂ)^2 = (g : ℂ) := by exact_mod_cast Real.sq_sqrt hg.le
-  have h := rubiExtension03_04ArcsinhBasePositive_holds_complex a b c d p x r v
+  have h := rubi_extension_03_04_arcsinh_base_positive_holds_complex a b c d p x r v
     (Real.sqrt_pos.2 hf) (Complex.ofReal_ne_zero.2 (Real.sqrt_pos.2 hg).ne')
     (by rwa [ef,eg]) (by rwa [ef,eg]) (by rwa [ef,eg])
   rwa [ef,eg] at h
@@ -41,7 +42,7 @@ theorem rubiExtension03_04ArcsinhBasePositiveQuadratic_holds_complex
 /-- Both reciprocal-base rules with positive real constant term. The chart
 selector is fixed; on the complexes its written inverse tangent must be off
 its cut, unlike the real specialization where the sign of `g` suffices. -/
-theorem rubiExtension03_04ArctanhBasePositiveQuadratic_holds_complex
+theorem rubi_extension_03_04_arctanh_base_positive_quadratic_holds_complex
     (a b c d g p x : ℂ) (f : ℝ) (recip : Bool) (hf : 0 < f) (hg : g ≠ 0) (hx : x ≠ 0)
     (hQ : quadratic (f : ℂ) g x ∈ Complex.slitPlane)
     (hD : PowerExtension.complex.powDefined (d*quadratic (f : ℂ) g x) p)
@@ -61,7 +62,7 @@ theorem rubiExtension03_04ArctanhBasePositiveQuadratic_holds_complex
   let r := Real.sqrt f
   have hr := Real.sqrt_pos.2 hf
   have ef : (r : ℂ)^2 = (f : ℂ) := by exact_mod_cast Real.sq_sqrt hf.le
-  have h := rubiExtension03_04ArctanhBase_holds_complex a b c d r g p x recip
+  have h := rubi_extension_03_04_arctanh_base_holds_complex a b c d r g p x recip
     (Complex.ofReal_ne_zero.2 hr.ne') hg hx (by rwa [ef]) (by rwa [ef]) (by rwa [ef])
   dsimp only at h
   rw [ef] at h
@@ -71,7 +72,7 @@ theorem rubiExtension03_04ArctanhBasePositiveQuadratic_holds_complex
 
 /-- The coefficient under `Sqrt[g]` need not be positive on the complex
 branch. In particular this gives the complex rule for the inner intervals. -/
-theorem rubiExtension03_04ArcsinhBaseComplexQuadratic_holds_complex
+theorem rubi_extension_03_04_arcsinh_base_complex_quadratic_holds_complex
     (a b c d g p x : ℂ) (f : ℝ) (hf : 0 < f) (hg : g ≠ 0)
     (hQ : quadratic (f : ℂ) g x ∈ Complex.slitPlane)
     (hD : PowerExtension.complex.powDefined (d*quadratic (f : ℂ) g x) p)
@@ -89,14 +90,14 @@ theorem rubiExtension03_04ArcsinhBaseComplexQuadratic_holds_complex
   have ef : (r : ℂ)^2 = (f : ℂ) := by exact_mod_cast Real.sq_sqrt hf.le
   have eg : v^2 = g := Complex.cpow_nat_inv_pow g (n := 2) (by decide)
   have hv : v ≠ 0 := by intro e; exact hg (by simpa [e] using eg.symm)
-  have h := rubiExtension03_04ArcsinhBasePositive_holds_complex a b c d p x r v
+  have h := rubi_extension_03_04_arcsinh_base_positive_holds_complex a b c d p x r v
     (Real.sqrt_pos.2 hf) hv (by rwa [ef,eg]) (by rwa [ef,eg]) (by rwa [ef,eg])
   rwa [ef,eg] at h
 
 open Filter Topology in
 /-- One real exterior rule, with the written prefactor selecting the sign on
 both components. The sign is not differentiated across the excluded gap. -/
-theorem rubiExtension03_04ExteriorArcsinhQuadratic_holds_real
+theorem rubi_extension_03_04_exterior_arcsinh_quadratic_holds_real
     (a b c d f g p x : ℝ) (hf : f < 0) (hg : 0 < g)
     (hQ : 0 < quadratic f g x)
     (hD : PowerExtension.real.powDefined (d*quadratic f g x) p)

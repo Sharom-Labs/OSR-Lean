@@ -57,6 +57,36 @@ those charts is available away from `y=0,±1`; `g x²≠0` and `S≠0` exclude
 those three values. Examples for the real closed forms are `f=4`, `g=3`,
 `x=1/2`, `a=b=c=d=p=1`; `g=-3` also exercises the direct `ArcTanh` branch.
 
+The integer-order terminals are proved in
+[`RationalIntegerBases.lean`](../../OSR/RubiExtension/Chapter03/Section03_04/RationalIntegerBases.lean)
+and independently over ℝ in
+[`RealRationalIntegerBases.lean`](../../OSR/RubiExtension/Chapter03/Section03_04/RealRationalIntegerBases.lean).
+The four base weights are `L`, `L/Q`, `L/x`, and `L/(x Q)`. The proof
+constructs the first by parts, the second by two simple poles, and the
+fourth by a split into `L/x` and `x L/Q`. The real `L/x` terminal needs
+no real-root test: `t=x²` turns the log slope into one real letter at
+`−f/g`. The `x L/Q` child uses the log-square primitive for varying `L`,
+or a bare logarithm for zero slope.
+The proofs require no sign of the complex root letters and introduce no
+pole at `x=0` for the first two weights. These are coverage theorems,
+not additional Rubi rules or a real interpretation of conjugate letters.
+[`IntegerOrderCoverage.lean`](../../OSR/RubiExtension/Chapter03/Section03_04/IntegerOrderCoverage.lean)
+lifts these terminals to arbitrary integer quadratic and monomial orders,
+including the separate bare chains. The terminal radical indices are `0`
+and `−1`, and the first monomial order uses Q3 except at `r=−1`.
+`integer_order_resonance_example_complex` checks `m=3`, `r=−2` at `x=0`
+with `Q=x²−1` and `L=Log[Q²]`. The integer power has no radicand slit,
+and the log argument is positive at the reference point. This is a
+closure proof, not a change to the bundle's integer-order dispatch.
+For a varying log the ℝ proof needs real quadratic roots only when `m`
+is even and `r<0`: that chain uses `L/Q` as its terminal. With zero
+log slope the bare integral times the stationary log suffices. All bare reciprocals are real,
+using the released `ArcTan` formula for conjugate roots. An odd chain
+uses the real origin-pole and first-order terminals instead. In Rubi,
+the origin-pole shape stays with §3.4 rule 6 (the substitution `t=x²`);
+the Lean theorem verifies the local square-coordinate primitive without
+introducing a competing top-level rule.
+
 In K's reciprocal complex chart the extra logarithm is `Log[z]`. Taking
 `Log[-z]` would put that logarithm **on** its principal cut when the direct
 `PolyLog[2,z]` fails at `z>1`. The two logarithms of the reciprocal chart
@@ -75,6 +105,18 @@ uses the same written expression: `g x²=Q−f` is off its slit whenever `Q`
 is, so the prefactor is locally constant without requiring a sign test on
 `x`. Try `f=−4`, `g=9`, `x=±1`, or `x=1+i/8` on the complex domain, and
 `a=b=c=d=p=1`.
+
+The four sign inputs (52465, 52466, 52471, 52472) use respectively
+`(Q,W)=(Q₊,Q₊),(Q₊,Q₋),(Q₋,Q₊),(Q₋,Q₋)`, where
+`Q₊=1+x²` and `Q₋=−1−x²`; take `L=Log[W]` and `β=1`. The first two
+match the positive-constant even base, and the last two match the
+exterior even base with `f=g=−1`. Each returns its displayed
+`ArcSinh`–`PolyLog[2,...]` result directly, with no residual. At the
+common witness `x=1+i` the two radicands are `1+2i` and `−1−2i`, so
+both the original square-root and logarithm cuts are avoided.
+`even_log_signs_regular_example` verifies all four differentiated
+primitives at that point. It does not assert a holomorphic derivative
+on the real-axis boundary of the negative argument or radicand.
 
 For `f<0` the complex reciprocal base uses `r=i Sqrt[-f]` and the direct
 argument `Y=S/r`; its imaginary part is strictly negative, so neither
@@ -249,3 +291,82 @@ use real logarithmic residuals or `PolyLog` with real arguments. Neither
 interprets `ImaginaryI` or dilogarithms at complex arguments as real
 heads. Thus the symmetric expressions are tested for real values on the
 real source intervals but are not typed real rules in this bundle.
+
+### Released bare-weight children at the work order
+
+For `r=−1/2`, write `B_j=Int[x^j/Sqrt[f+g*x²],x]`. The Q1 work
+orders use the following continuations from the 4.17.3.0 table. These
+are checks of the bare children, not new integration rules.
+
+| Bare order | Released continuation |
+|---|---|
+| `1` | §1.1.2.2 rule 2, with `p=−1/2`. |
+| `3,5,7` | §1.1.2.2 rule 5 substitutes `t=x²`; §1.1.1.2 rule 12 expands `t^((j−1)/2)*(f+g*t)^(-1/2)` into affine powers, integrated by §1.1.1.1 rule 4. |
+| `2` | §1.1.2.2 rule 24 decreases to `B_0` (`c=1`). Here the binomial is elementary because `p+(m+1)/2` is integral. |
+| `0` | §1.1.2.1 rules 17 and 18 give the two real interior base formulas for `f>0`; rule 19 for `Not[GtQ[f,0]]` substitutes `x/Sqrt[f+g*x²]` and leaves a bare quadratic reciprocal. |
+| `−2` | §1.1.2.2 rule 3 has the exact resonance `m+2*p+3=0`. |
+| `−4,−6` | §1.1.2.2 rule 7 raises the monomial order by two until `B_−2`. |
+| `−3` | §1.1.2.2 rule 5 leaves `t^(-2)*(f+g*t)^(-1/2)`; §1.1.1.2 rule 11 raises `−2` to `−1` with the same second factor. |
+| `−1` | §1.1.2.2 rule 5, then §1.1.1.2 rule 40 with the square-root factor first, leaves an unweighted quadratic reciprocal in `Sqrt[f+g*t]`. For example, the inward real chart and the exact multipliers are shown for 52478 in [the Q1 trace](first-rules.md#worked-reciprocal-reductions-52478-and-52482). |
+
+[`WorkPrimitiveCoverage.lean`](../../OSR/RubiExtension/Chapter03/Section03_04/WorkPrimitiveCoverage.lean)
+checks that the Q1 steps lift the half-power bases to every admissible
+integer monomial order, with no exclusions beyond the source pole when
+`m < 0`. Over ℂ, `work_half_power_covers_complex` discharges the base
+and bare-child obligations on the regular source domain. This is a local
+existence theorem with fixed analytic chart choices, not a claim that the
+written Rubi selectors make those choices.
+[`RealWorkPrimitiveCoverage.lean`](../../OSR/RubiExtension/Chapter03/Section03_04/RealWorkPrimitiveCoverage.lean)
+closes all real bare children, including the circular `ArcSin` and the
+exterior `ArcTan` reciprocal. It closes the log-weighted chain wherever
+its terminal real log rule is available: positive odd orders for all
+nondegenerate signs, even orders with `g>0`, and negative odd orders
+with `f>0`. The circular even and exterior negative-odd log chains
+still lack a typed real terminal rule; the bare children are not the
+obstruction.
+
+[`OddOrderCoverage.lean`](../../OSR/RubiExtension/Chapter03/Section03_04/OddOrderCoverage.lean)
+extends the closure from `r=-1/2` to `r=k-1/2` for every integer `k`,
+with `m` still symbolic. It verifies that the Q1 denominator only
+vanishes at `m+2 k=0`, that one Q2 raise at that resonance decreases
+the monomial score and unblocks Q1, and that the terminal Q2 steps move
+toward `k=0`. Both the log-weighted and bare closures are proved. The
+end-to-end theorems cover complex source charts and the same real
+terminal cases as for `r=-1/2`, with both real bare bases available for
+all nondegenerate coefficient signs. These existence proofs do not replace the
+selectors or assert executable Rubi coverage for complex chart choice.
+
+These paths assume nonzero `f,g`. The degenerate constant and homogeneous
+weights go to their separate rules. The table identifies a released
+continuation on its chart; it does not enlarge the mathematical domain of
+a particular released inverse-angle formula across a cut.
+
+### Degenerate and stationary weights
+
+[`StationaryQuadraticCoverage.lean`](../../OSR/RubiExtension/Chapter03/Section03_04/StationaryQuadraticCoverage.lean)
+collects the Q0 dispatch theorems. When `g=0`, the source is a constant
+multiple of a monomial: use the released monomial rule or its order `−1`
+logarithm. When `f=0` and the source base is nonzero, the nonresonant
+formula, varying-log square, and stationary resonance cover the three
+cases. On the complex charts a pole logarithm is normalized at the
+nonzero reference point; the reference is fixed during differentiation.
+
+After removing a stationary log, a nonnegative integral quadratic power
+can be expanded into individual bare monomials. For example,
+`q=1−x²`, `r=2`, `m=0` gives `1−2x²+x⁴`, which integrates through
+`q=0` at `x=1`. At `x=0` the guard on `m` matters: `m=−1` and `q=1−x²`
+leave a pole. For a real homogeneous root the bare weight is
+`Sqrt[g]^k x^m Abs[x]^k` with `m≥0`, `g≥0`, `k>0`; the primitive is
+`Sqrt[g]^k x^(m+1) Abs[x]^k/(m+k+1)`, including at `x=0` (try
+`g=4,m=0,k=1`). This last identity concerns the continuous value of the
+written weight, not an enlargement of the nonzero-base domain used for
+fractional powers in the varying-log reductions. These are coverage
+proofs for released bare continuations, not additional `.m` rules.
+
+For `b p=0` on a regular nondegenerate radical chart, the same file
+proves stationary odd-half-power coverage at every admissible monomial
+order, over each field independently. No sign restrictions from the
+varying-log terminals are needed. For instance, with `b=0`, the circular
+case `f=4,g=−3,m=0,r=−1/2,x=1/2` reduces to the released bare `ArcSin`
+formula. Removing stationarity is not valid: with `a=b=c=d=p=1`
+at the same point the derivative of the original log is nonzero.

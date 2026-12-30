@@ -1,6 +1,5 @@
 module
 
-public import OSR.Core.Calculus
 public import OSR.HeadSemantics
 
 @[expose] public section

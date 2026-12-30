@@ -1,9 +1,8 @@
 module
 
-public import OSR.RubiExtension.Chapter03.Section03_04.RationalLogOverPole
-public import OSR.RubiExtension.Chapter03.Section03_04.ComplexPoleCoverage
-import OSR.Toolkit.ComplexSquareRoots
-import Mathlib.Tactic.FieldSimp
+public import OSR.RubiExtension.Chapter03.Section03_04.AlignedQuadratic
+import OSR.RubiExtension.Chapter03.Section03_04.ComplexPoleCoverage
+import OSR.RubiExtension.Chapter03.Section03_04.RationalLogOverPole
 
 @[expose] public noncomputable section
 

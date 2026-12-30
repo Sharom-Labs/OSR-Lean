@@ -25,6 +25,16 @@ constant logarithm. For `δ=d=0` at a point with `B≠0` one has `b=0`;
 the input is a constant and the released constant rule applies. A pole
 at `B=0` is not removed from the source domain by any of these arguments.
 
+`mobius_log_quotient_cover_real` and `mobius_log_quotient_cover_complex`
+verify the complete determinant dispatch for each of the two written
+shapes. When `δ≠0` the proof uses the varying rule; when `δ=0` and
+`d≠0` it uses the stationary rule. When both vanish and the source is
+regular, `b=0` and the released constant primitive is used. The complex
+coverage statement requires off-cut arguments only in the varying
+branch. For example, `A=-2 B` makes `Log[A/B]=Log[-2]` constant, and
+`A=B/3` makes the reciprocal numerator `Log[1-B/A]=Log[-2]` constant.
+Neither case differentiates `Log` on a cut.
+
 ## Conditions and witnesses
 
 - With `A=1+x`, `B=3+2x`, `k=1`, `x=0`, the first varying rule has

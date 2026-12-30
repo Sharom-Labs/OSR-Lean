@@ -1,10 +1,7 @@
 module
 
 public import OSR.RubiExtension.Chapter03.Section03_04.AlignedQuadratic
-import Mathlib.Analysis.SpecialFunctions.Arsinh
 import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
 
 @[expose] public noncomputable section
 

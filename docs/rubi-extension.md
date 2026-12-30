@@ -33,3 +33,11 @@ projection; the ledger records the missing typed real interpretation.
 The [Möbius logarithm quotient rules](../rubi-extension/logarithms/mobius-rules.md)
 match the two terms together, preserving the written branch of the denominator
 logarithm. The stationary ratio reduces to a constant times an inverse square.
+
+The [inverse cube-root closure](../rubi-extension/logarithms/cube-root-rules.md)
+uses the released rationalization, parts and rational expansion rules,
+adding a real-chart alternative for the last affine-letter pole.
+
+The [exponential logarithms](../rubi-extension/logarithms/exponential-rules.md)
+keep the original principal log and send polynomially weighted residuals
+to the released exponential polylogarithm rules.

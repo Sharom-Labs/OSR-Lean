@@ -1,8 +1,8 @@
 module
 
-public import OSR.RubiExtension.Chapter03.Section03_04.QuadraticArcsinh
+public import OSR.RubiExtension.Chapter03.Section03_04.AlignedQuadratic
+import OSR.RubiExtension.Chapter03.Section03_04.QuadraticArcsinh
 import OSR.Toolkit.ComplexSquareRoots
-import Mathlib.Tactic.FieldSimp
 
 @[expose] public noncomputable section
 
@@ -43,7 +43,7 @@ theorem rubiExtension03_04CircularArcsinhPair_holds_complex
   have hg0 : (g : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hg.ne
   have hv0 : v ≠ 0 := by intro he; apply hg0; rw [← hv, he, zero_pow (by decide)]
   have chart (k : ℂ) (hk : k^2 = (g : ℂ)) (hk0 : k ≠ 0) :=
-    rubiExtension03_04ArcsinhBasePositive_holds_complex a b c d p x r k
+    rubi_extension_03_04_arcsinh_base_positive_holds_complex a b c d p x r k
       (Real.sqrt_pos.2 hf) hk0 (by rwa [hr,hk]) (by rwa [hr,hk]) (by rwa [hr,hk])
   have h₁ := chart v hv hv0
   have h₂ := chart (-v) ((neg_sq v).trans hv) (neg_ne_zero.2 hv0)
@@ -53,7 +53,7 @@ theorem rubiExtension03_04CircularArcsinhPair_holds_complex
   exact ((h₁.add h₂).div_const 2).congr_deriv (by ring)
 
 /-- The written pair for the identical integrands in rows 52467 and 52481. -/
-theorem workedCircularPair_complex (x : ℂ) (hQ : 1-x^2 ∈ Complex.slitPlane) :
+theorem worked_circular_pair_complex (x : ℂ) (hQ : 1-x^2 ∈ Complex.slitPlane) :
     let L := fun t : ℂ => Complex.log (1-t^2)
     let A := fun k t : ℂ => ComplexFunctions.arcsinh (k*t)
     let Z := fun k t => -Complex.exp (-2*A k t)

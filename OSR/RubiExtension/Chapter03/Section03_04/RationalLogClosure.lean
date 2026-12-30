@@ -1,9 +1,7 @@
 module
 
-public import OSR.RubiExtension.Chapter03.Section03_04.RationalLogKernel
 public import OSR.RubiExtension.Chapter03.Section03_04.AlignedQuadratic
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Tactic.FieldSimp
+public import OSR.RubiExtension.Chapter03.Section03_04.RationalLogKernel
 
 @[expose] public noncomputable section
 

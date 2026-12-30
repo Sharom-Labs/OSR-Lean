@@ -1,8 +1,6 @@
 module
 
 public import OSR.RubiExtension.Chapter03.Section03_06.MobiusLogQuotient
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
 
 @[expose] public noncomputable section
 

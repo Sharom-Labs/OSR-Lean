@@ -1,7 +1,6 @@
 module
 
-public import OSR.RubiExtension.Chapter03.Section03_04.FirstOrderResonance
-import Mathlib.Tactic.FieldSimp
+public import OSR.RubiExtension.Chapter03.Section03_04.AlignedQuadratic
 
 @[expose] public noncomputable section
 

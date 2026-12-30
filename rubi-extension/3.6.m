@@ -1,4 +1,5 @@
-(* Two-term derivative recognizers; try before distributing Int over Plus.
+(* Extends 3.5 Miscellaneous logarithms.m; these rules are not part of released Rubi.
+   Try these two-term derivative recognizers before distributing Int over Plus.
    The affine difference is matched in expanded form. *)
 
 (* integration.rubiExtension03_06MobiusLogQuotient *)

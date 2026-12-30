@@ -1,9 +1,9 @@
 module
 
-public import OSR.RubiExtension.Chapter03.Section03_04.RationalLogClosure
-public import OSR.RubiExtension.Chapter03.Section03_04.QuadraticChartDomains
+public import OSR.Heads.PolyLog
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Tactic.FieldSimp
+import OSR.RubiExtension.Chapter03.Section03_04.QuadraticChartDomains
+import OSR.RubiExtension.Chapter03.Section03_04.RationalLogClosure
 
 @[expose] public noncomputable section
 

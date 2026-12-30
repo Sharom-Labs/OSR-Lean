@@ -69,8 +69,11 @@ square-root answer directly. For example, `a=b=c=d=g=p=x=1` gives
 
 Here `Q=1-x²`, `S=Sqrt[Q]`, and `L=Log[Q]`. The input is `x³ L/S`.
 Q1 with `m=3,r=-1/2,f=1,g=-1` gives `(x² S L-2 U+2 V)/(-3)`,
-where Q3 gives `U=-S(L-2)`, and the bare quadratic rule gives
-`V=S³/3-S`. Substitution and `x²=1-S²` give the closed result
+where Q3 gives `U=-S(L-2)`. For the bare child `V=Int[x³/S,x]`,
+the 4.17.3.0 table’s §1.1.2.2 rule 5 matches `m=3,p=-1/2` and returns
+`Subst[Int[t/Sqrt[1-t],t],t,x²]/2`. Release §1.1.1.2 rule 12
+expands the child as `1/Sqrt[1-t] - Sqrt[1-t]`, so the affine
+power rules give `V=S³/3-S`. Substitution and `x²=1-S²` give the closed result
 
 ```
 S^3*(Log[1-x^2]-2/3)/3 - S*(Log[1-x^2]-2)
@@ -83,3 +86,35 @@ quadratic and its retained logarithm, not just for integer log exponents.
 `{-1,0,1}` at every integer work order, with its sign and parity deciding
 which base. At `r=-1/2` one step divides by `m g` or by `(m+1) f`, neither
 of which vanishes in its respective nondegenerate dispatch.
+
+## Worked reciprocal reductions: 52478 and 52482
+
+Keep `Q=1-x²`, `S=Sqrt[Q]`, and `L=Log[Q]`. In 52478 the written
+monomial order is `−3`. `RaiseXOrder` gives
+`−(S L/x²−H+2B)/2`, with `H=Int[L/(x S),x]` and
+`B=Int[1/(x S),x]`. The `H` child matches `ArctanhBaseInward` directly
+with `f=1,g=−1,b=p=1`. Its terminal formula is
+
+```
+H = -(L-2*Log[S])*ArcTanh[S]
+    -PolyLog[2,1-S]-Log[S]*Log[1+S]-PolyLog[2,-S].
+```
+
+For the bare child `B`, §1.1.2.2 rule 5 applies with `m=−1,p=−1/2`.
+It gives `1/2 Subst[Int[1/(t Sqrt[1-t]),t],t,x²]`. In the child,
+§1.1.1.2 rule 40 matches first affine factor `1−t` with exponent
+`−1/2`, second factor `t` with exponent `−1`, and denominator of the
+first exponent `2`. The new variable is `s=Sqrt[1-t]`; after the
+constant multiplier from both substitutions the integral is
+`Int[1/(s²−1),s]` evaluated at `s=S`. Released §1.1.2.1 rule 15
+therefore gives `B=−ArcTanh[S]`. Inserting `H` and `B` in the Q1
+result closes 52478; all its displayed real functions are defined
+on `0<|x|<1`. The same formula applies locally over the complexes
+where the written arguments are off their cuts.
+
+For 52482 the order is `−2` and the coefficient of the log child
+is zero. The sole surviving integral is `Int[1/S,x]`, matched by
+released §1.1.2.1 rule 18 at `a=1,b=−1`. This gives the terminal
+`−S L/x−2 ArcSin[x]`. These two traces use the original quadratic
+and the exact residue exponents; neither needs an extra normalization
+of the source logarithm.

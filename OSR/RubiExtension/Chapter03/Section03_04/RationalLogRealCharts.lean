@@ -1,7 +1,7 @@
 module
 
+public import OSR.RubiExtension.Chapter03.Section03_04.AlignedQuadratic
 public import OSR.RubiExtension.Chapter03.Section03_04.RationalLogClosure
-import Mathlib.Tactic.FieldSimp
 
 @[expose] public noncomputable section
 
@@ -14,10 +14,10 @@ namespace OSR.RubiExtension.Logarithms
 
 open Filter Topology
 
-private theorem folded_dilogArgument_of_lt {u : ℝ} (h : u < 1) :
+private theorem folded_dilog_argument_of_lt {u : ℝ} (h : u < 1) :
     (1+u+|1-u|)/2 = 1 := by rw [abs_of_pos (sub_pos.2 h)]; ring
 
-private theorem folded_dilogArgument_of_gt {u : ℝ} (h : 1 < u) :
+private theorem folded_dilog_argument_of_gt {u : ℝ} (h : 1 < u) :
     (1+u+|1-u|)/2 = u := by rw [abs_of_neg (sub_neg.2 h)]; ring
 
 /-- Each real pole pair is expressed with real `PolyLog` arguments below 1.
@@ -50,11 +50,11 @@ theorem folded_real_pole_pair {T : ℝ → ℝ} {a b x τ : ℝ}
   · have hnt : ∀ᶠ t in 𝓝 x, Z t < 1 := dZ.continuousAt (Iio_mem_nhds hz)
     have eB : B =ᶠ[𝓝 x] fun t => Real.log (1-Z t) := hnt.mono fun t ht => by
       change Real.log (1-Z t/(M t)^2)+Real.log (M t) = _
-      simp [M, folded_dilogArgument_of_lt ht]
+      simp [M, folded_dilog_argument_of_lt ht]
     have eG : G =ᶠ[𝓝 x] fun t => -Heads.realPolyLog 2 (Z t) := hnt.mono fun t ht => by
       change -(1-Z t)/|1-Z t| * Heads.realPolyLog 2 (Z t/(M t)^2)+(Real.log (M t))^2/2 = _
       rw [abs_of_pos (sub_pos.2 ht), neg_div, div_self (sub_pos.2 ht).ne']
-      simp [M, folded_dilogArgument_of_lt ht]
+      simp [M, folded_dilog_argument_of_lt ht]
     have hb' : HasDerivAt (fun t => Real.log (1-Z t)) (τ/(T x-b)) x := by
       apply ((Real.hasDerivAt_log (sub_pos.2 hz).ne').comp x (dZ.neg.const_add 1)).congr_deriv
       change (1-Z x)⁻¹ * -(τ/(b-a)) = _
@@ -68,13 +68,13 @@ theorem folded_real_pole_pair {T : ℝ → ℝ} {a b x τ : ℝ}
   · have hnt : ∀ᶠ t in 𝓝 x, 1 < Z t := dZ.continuousAt (Ioi_mem_nhds hz)
     have eB : B =ᶠ[𝓝 x] fun t => Real.log (1-(Z t)⁻¹)+Real.log (Z t) := hnt.mono fun t ht => by
       change Real.log (1-Z t/(M t)^2)+Real.log (M t) = _
-      simp only [M, folded_dilogArgument_of_gt ht]
+      simp only [M, folded_dilog_argument_of_gt ht]
       rw [show Z t/(Z t)^2 = (Z t)⁻¹ by field_simp [(zero_lt_one.trans ht).ne']]
     have eG : G =ᶠ[𝓝 x] fun t => Heads.realPolyLog 2 ((Z t)⁻¹)+(Real.log (Z t))^2/2 :=
       hnt.mono fun t ht => by
         change -(1-Z t)/|1-Z t| * Heads.realPolyLog 2 (Z t/(M t)^2)+(Real.log (M t))^2/2 = _
         rw [abs_of_neg (sub_neg.2 ht), div_self (neg_ne_zero.2 (sub_neg.2 ht).ne)]
-        simp only [one_mul, M, folded_dilogArgument_of_gt ht]
+        simp only [one_mul, M, folded_dilog_argument_of_gt ht]
         rw [show Z t/(Z t)^2 = (Z t)⁻¹ by field_simp [(zero_lt_one.trans ht).ne']]
     have hd1 := (Real.hasDerivAt_log (sub_pos.2 (inv_lt_one_of_one_lt₀ hz)).ne').comp x
       ((dZ.inv hz0).neg.const_add 1)

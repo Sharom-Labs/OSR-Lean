@@ -373,6 +373,43 @@ def other():
               lambda x: x*x*L(u(x))**2, x0)
 
 
+def stationary_mobius_cuts():
+    for r, reciprocal in ((-D(2), False), (D(1)/3, True)):
+        L = mp.log(r)
+        N = mp.log(1-1/r if reciprocal else 1-r)
+        v = (-1/(r*(r-1)*L) if reciprocal else 1/((1-r)*L))+N/(r*L**2)
+        B = lambda x: 1+2*x
+        A = lambda x: r*B(x)
+
+        def source(x):
+            first = (-1/(A(x)*(A(x)-B(x))*L) if reciprocal else 1/(B(x)*(B(x)-A(x))*L))
+            return first+N/(A(x)*B(x)*L**2)
+
+        for x0 in (D('.6'), D('.1')+I/8):
+            # The ratios are exactly constant; use their actual values on
+            # the cut, not rounded quotients of complex affine factors.
+            check('M stationary principal values on cuts', lambda x: -v/(2*B(x)), source,
+                  x0, complex_direction=True)
+
+
+def cube_root_released_charts():
+    for e, y0 in ((-D(2), D(1)), (-D(2), D('1.1')+I/9), (D(1)+I, D(1)-I/10)):
+        d, p, a, b = D(1), D(2), D('.3'), D('1.1')
+        L = lambda y: a+b*mp.log((d+e*y)**2)
+        z = lambda y: -e*y/d
+        released = lambda y: L(y)*mp.log(z(y))+b*p*mp.polylog(2,1-z(y))
+        check('C released complementary letter', released, lambda y: L(y)/y, y0,
+              complex_direction=True)
+    for e, d in ((D(0), D(2)), (D(2), D(0))):
+        p, b, a = D('.7'), D('.9'), D('.3')
+        beta0 = b*p if e else 0
+        L = lambda y: a+b*mp.log((d+e*y)**p)
+        F = lambda y: (L(y)**2+2*beta0*L(y)/9+2*beta0**2/81)/(3*y**9)
+        for y0 in (D(1), D('1.1')+I/9):
+            check('C stationary or monomial letter', F, lambda y: -3*L(y)**2/y**10, y0,
+                  complex_direction=True)
+
+
 def exponential():
     rows = [(mp.tan, -I, 1, 2*I), (mp.cot, I, -1, 2*I),
             (mp.tanh, 1, 1, 2), (mp.coth, 1, -1, 2)]
@@ -435,12 +472,171 @@ def exponential():
               lambda x: x*x*mp.log(-2), x0, complex_direction=True)
 
 
+def worked_reciprocals():
+    S = lambda x: mp.sqrt(1-x*x)
+    L = lambda x: mp.log(1-x*x)
+
+    def odd(x):
+        y = S(x)
+        B = -mp.atanh(y)
+        H = ((L(x)-2*mp.log(y))*B-mp.polylog(2,1-y)
+             -mp.log(y)*mp.log(1+y)-mp.polylog(2,-y))
+        return -(y*L(x)/x**2-H+2*B)/2
+
+    for x in (D('.3'), D('-.5'), D('.6')+I/7):
+        check('Q1 worked 52478', odd, lambda t: L(t)/(t**3*S(t)), x,
+              complex_direction=bool(mp.im(x)))
+        check('Q1 worked 52482', lambda t: -S(t)*L(t)/t-2*mp.asin(t),
+              lambda t: L(t)/(t**2*S(t)), x, complex_direction=bool(mp.im(x)))
+
+
+def exponential_coverage_correction():
+    # Pairs on the auxiliary cut and a monomial numerator. The source is
+    # regular in all three cases. Freeze each choice before differentiation.
+    x0, e, f = D('.25'), D('.7'), D('1.3')
+    cases = (
+        (mp.coth, D(3), D(1), 1, -1, 2, D(4), mp.log(4)/2, False),
+        (mp.tanh, D(2), D(1), 1, 1, 2, -D(2), (mp.log(2)+I*mp.pi)/2, True),
+        (mp.tan, -I, D(1), -I, 1, 2*I, D(1), D(0), True),
+    )
+    for func,a,b,eta,sigma,k,z0,c,complex_direction in cases:
+        z = lambda x: z0*mp.exp(k*(x-x0))
+        L = lambda x: mp.log(a+b*func(c+x-x0))
+        mu = k if a-b*eta == 0 else 0
+        coeff = (0 if mu else -(a+b*eta)/(sigma*(a-b*eta)), -D(1)/sigma)
+        letters = []
+        for C in coeff:
+            if slit(C*z0, 1):
+                letters.append((lambda x, C=C: 1/(C*z(x)), -k, k))
+            else:
+                letters.append((lambda x, C=C: C*z(x), k, 0))
+        for m in range(4):
+            def primitive(x):
+                A = e+f*x
+                V = A**(m+1)/(f*(m+1))
+                H = (A**(m+2)/(f*(m+2))-e*V)/f
+                W1,K1,nu1 = letters[0]
+                W2,K2,nu2 = letters[1]
+                slope = mu+nu1-nu2
+
+                def tail(w, rate):
+                    return -mp.fsum((-1)**j*mp.factorial(m)/mp.factorial(m-j)*f**j*A**(m-j)
+                                    *mp.polylog(j+2,w)/rate**(j+1) for j in range(m+1))
+
+                return (V*(L(x)-mp.log(1-W1(x))+mp.log(1-W2(x))-slope*x)
+                        +slope*H+tail(W1(x),K1)-tail(W2(x),K2))
+
+            check('E independent chart corrections', primitive, lambda x: (e+f*x)**m*L(x), x0,
+                  complex_direction=complex_direction)
+
+
+def written_trigonometric_monomials():
+    for func, a, c, sigma in ((mp.tan, -I, D(0), -1), (mp.cot, I, mp.pi/4, 1)):
+        d, e, f = D(1), D(2), D(1)
+        k = -2*I*d
+        L = lambda x: mp.log(a+func(c+d*x))
+        v = lambda x: sigma*mp.exp(-2*I*c+k*x)
+        for m in range(4):
+            def F(x):
+                A = e+f*x
+                V = x if m == 0 else A**(m+1)/(f*(m+1))
+                tail = mp.fsum((-1)**j*mp.factorial(m)/mp.factorial(m-j)*f**j*A**(m-j)
+                               *mp.polylog(2+j,v(x))/k**(1+j) for j in range(m+1))
+                return V*(L(x)+mp.log(1-v(x)))+tail
+            for x in (D(0), D('.1')+I/10):
+                check('E written trigonometric monomials', F, lambda t: (e+f*t)**m*L(t),
+                      x, complex_direction=True)
+
+
+def written_exponential():
+    # These are the actual 3.5.m charts followed by the released continuations,
+    # without replacing the original logarithm or projecting the primitive.
+    e, f = D('.63'), D('1.25')
+    for name, func, a, b, c, d, k, alpha, beta in (
+        ('Tan', mp.tan, 2, 1, D(0), 1, 2*I, -(2-I)/(2+I), -1),
+        ('Cot', mp.cot, 2, 1, mp.pi/4, 1, 2*I, (2+I)/(2-I), 1),
+        ('Tanh', mp.tanh, 2, 1, D(0), 1, 2, -3, -1),
+        ('Tanh reflected', mp.tanh, D('.5'), 1, D(0), 1, -2, D(1)/3, -1),
+        ('Tanh zero letter', mp.tanh, 1, 1, D(0), 1, -2, 0, -1),
+        ('Coth', mp.coth, 3, 1, D(-1), 1, 2, 2, 1),
+    ):
+        L = lambda x: mp.log(a+b*func(c+d*x))
+        z = lambda x: mp.exp(k*(c/d+x))
+        for n in range(4):
+            P = lambda x: (e+f*x)**n
+            V = (lambda x: x) if not n else (lambda x: (e+f*x)**(n+1)/(f*(n+1)))
+
+            def continuation(x, w):
+                return -mp.fsum(
+                    (-1)**j * mp.factorial(n)/mp.factorial(n-j) * f**j
+                    * (e+f*x)**(n-j) * mp.polylog(j+2,w)/k**(j+1)
+                    for j in range(n+1))
+
+            def F(x):
+                u, v = alpha*z(x), beta*z(x)
+                return V(x)*(L(x)-mp.log(1-u)+mp.log(1-v))+continuation(x,u)-continuation(x,v)
+
+            for x in (D('-.1'), D('.2'), D('.1')+I/8):
+                check('E written '+name, F, lambda t: P(t)*L(t), x,
+                      complex_direction=bool(mp.im(x)))
+
+    for name, a, b, c, k, alpha in (
+        ('Coth complements', 3, 1, -1, 2, 2),
+        ('Coth complements', 3, 1, 1, 2, 2),
+        ('Coth denominator complement', 1, 2, 1, 2, -3),
+        ('Coth monomial numerator', 1, 1, 1, -2, None),
+    ):
+        L = lambda x: mp.log(a+b*mp.coth(c+x))
+
+        def folded(w):
+            B = mp.log((1-w)**2)/2
+            return B, (mp.polylog(2,1-w)+mp.log(w)*B)/k
+
+        def F(x):
+            v = mp.exp(k*(c+x))
+            Bv, Dv = folded(v)
+            if alpha is None:
+                Bu, Du = 0, 0
+            elif alpha < 0:
+                Bu, Du = mp.log(1-alpha*v), -mp.polylog(2,alpha*v)/k
+            else:
+                Bu, Du = folded(alpha*v)
+            return x*(L(x)-Bu+Bv)+Du-Dv
+
+        for x in (D('-.1'), D('.2'), D('.1')+I/8):
+            check('E written '+name, F, L, x, complex_direction=bool(mp.im(x)))
+
+
 def written_simple_poles():
     def fold(z):
         s = mp.sqrt((1-z)**2)
         m = (1+z+s)/2
         u = z/m**2
         return mp.log(1-u)+mp.log(m), -(1-z)/s*mp.polylog(2, u)+mp.log(m)**2/2
+
+    # The origin pole can use the single real letter of the square coordinate.
+    for f, g in ((1, 1), (-1, 1), (1, -1), (-1, -1)):
+        L = lambda x: 1+mp.log((f+g*x*x)**2)
+
+        def F(x):
+            z = -g*x*x/f
+            B, G = fold(z)
+            return (L(x)-2*B)*mp.log(abs(x))+G
+
+        for x in (D('-.5'), D('.5'), D('-2'), D('2')):
+            check('K real origin pole', F, lambda t: L(t)/t, x)
+
+    # For conjugate roots, the bare reciprocal remains real and elementary.
+    # Its ArcTan primitive also closes the unweighted log by parts.
+    for f, g in ((2, 3), (-2, -3)):
+        v = mp.sqrt(D(g)/f)
+        Q = lambda x: f+g*x*x
+        L = lambda x: 1+mp.log(Q(x)**2)
+        V = lambda x: mp.atan(v*x)/(f*v)
+        F = lambda x: x*(L(x)-4)+4*f*V(x)
+        for x in (D('-2'), D('-.5'), D('0'), D('2')):
+            check('K real conjugate bare reciprocal', V, lambda t: 1/Q(t), x)
+            check('K real conjugate unweighted log', F, L, x)
 
     for case, q, h, f, g, letters in (
         ('distinct real roots', -2, 2, -1, 1, ((-1, 1), (1, 1))),
@@ -524,7 +720,13 @@ if __name__ == '__main__':
     conjugate_pairs()
     degenerate()
     other()
+    stationary_mobius_cuts()
+    cube_root_released_charts()
     exponential()
+    exponential_coverage_correction()
+    written_exponential()
+    written_trigonometric_monomials()
+    worked_reciprocals()
     for case, count in sorted(counts.items()):
         print(f'{case}: {count}')
     print(f'{sum(counts.values())} derivative comparisons passed (mpmath {mp.__version__}).')

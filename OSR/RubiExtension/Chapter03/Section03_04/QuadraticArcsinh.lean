@@ -1,10 +1,8 @@
 module
 
 public import OSR.RubiExtension.Chapter03.Section03_04.AlignedQuadratic
-import OSR.Toolkit.UniqueSquareRoots
 import OSR.FractionalPower.InverseFunctions
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
+import OSR.Toolkit.UniqueSquareRoots
 
 @[expose] public noncomputable section
 
@@ -16,7 +14,7 @@ open OSR.Calculus OSR.FractionalPower Filter Topology
 
 /-- The Euler base written with `ArcSinh` once its normalized square root is
 on the same branch as the root of the integrand. -/
-theorem rubiExtension03_04ArcsinhBase_holds_complex
+theorem rubi_extension_03_04_arcsinh_base_holds_complex
     (a b c d r v p x : ℂ) (hr : r ≠ 0) (hv : v ≠ 0)
     (hQ : quadratic (r^2) (v^2) x ∈ Complex.slitPlane)
     (hD : PowerExtension.complex.powDefined (d * quadratic (r^2) (v^2) x) p)
@@ -62,7 +60,7 @@ theorem rubiExtension03_04ArcsinhBase_holds_complex
     rw [show -2*A t = -A t + -A t by ring, ea, Complex.exp_add, Complex.exp_neg, Complex.exp_log ht0, heq]
     ring
   have hz' : -(U x)^2 ∈ Heads.polyLogPlane := (e.self_of_nhds.2 : Z x = -(U x)^2) ▸ hz
-  have h := rubiExtension03_04EulerBase_holds_complex a b c d r v p x hr hv hQ hD hW ht hz'
+  have h := rubi_extension_03_04_euler_base_holds_complex a b c d r v p x hr hv hQ hD hW ht hz'
   refine h.congr_of_eventuallyEq ?_
   filter_upwards [e] with t he
   change (A t*(L t-2*(b*p)*Complex.log (1-Z t)) - (b*p)*(A t)^2 +
@@ -116,7 +114,7 @@ theorem arcsinh_arguments_positive_constant {r : ℝ} (hr : 0 < r) {v x : ℂ}
     exact neg_ne_zero.2 (mul_ne_zero (by norm_num) h1)
 
 /-- Over a positive constant term the ArcSinh form has no extra result-only cut. -/
-theorem rubiExtension03_04ArcsinhBasePositive_holds_complex
+theorem rubi_extension_03_04_arcsinh_base_positive_holds_complex
     (a b c d p x : ℂ) (r : ℝ) (v : ℂ) (hr : 0 < r) (hv : v ≠ 0)
     (hQ : quadratic (r^2 : ℂ) (v^2) x ∈ Complex.slitPlane)
     (hD : PowerExtension.complex.powDefined (d * quadratic (r^2 : ℂ) (v^2) x) p)
@@ -150,6 +148,6 @@ theorem rubiExtension03_04ArcsinhBasePositive_holds_complex
   have ez : -Complex.exp (-2*A) = -(U^2) := by
     rw [show -2*A = -A + -A by ring, ea, Complex.exp_add, Complex.exp_neg, Complex.exp_log ht0, he]
     ring
-  exact rubiExtension03_04ArcsinhBase_holds_complex a b c d r v p x hrc hv hQ hD hW hp ht (by change -Complex.exp (-2*A) ∈ Heads.polyLogPlane; rwa [ez])
+  exact rubi_extension_03_04_arcsinh_base_holds_complex a b c d r v p x hrc hv hQ hD hW hp ht (by change -Complex.exp (-2*A) ∈ Heads.polyLogPlane; rwa [ez])
 
 end OSR.RubiExtension.Logarithms

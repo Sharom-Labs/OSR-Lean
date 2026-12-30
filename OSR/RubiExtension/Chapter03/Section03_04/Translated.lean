@@ -1,13 +1,14 @@
 module
 
-public import OSR.RubiExtension.Chapter03.Section03_04.ExteriorQuadraticComplex
-public import OSR.RubiExtension.Chapter03.Section03_04.CircularQuadraticPair
-public import OSR.RubiExtension.Chapter03.Section03_04.RationalLogConjugate
-public import OSR.RubiExtension.Chapter03.Section03_04.FirstOrderResonance
-public import OSR.RubiExtension.Chapter03.Section03_04.RationalLogParts
-public import OSR.RubiExtension.Chapter03.Section03_04.RationalReciprocalSplit
-public import OSR.RubiExtension.Chapter03.Section03_04.RationalLogDoubleRoot
-import Mathlib.Tactic.LinearCombination
+public import OSR.RubiExtension.Chapter03.Section03_04.AlignedQuadratic
+public import OSR.RubiExtension.Chapter03.Section03_04.LogAffineAtZero
+import OSR.RubiExtension.Chapter03.Section03_04.CircularQuadraticPair
+import OSR.RubiExtension.Chapter03.Section03_04.ExteriorQuadraticComplex
+import OSR.RubiExtension.Chapter03.Section03_04.FirstOrderResonance
+import OSR.RubiExtension.Chapter03.Section03_04.RationalLogConjugate
+import OSR.RubiExtension.Chapter03.Section03_04.RationalLogDoubleRoot
+import OSR.RubiExtension.Chapter03.Section03_04.RationalLogParts
+import OSR.RubiExtension.Chapter03.Section03_04.RationalReciprocalSplit
 
 @[expose] public section
 
@@ -205,7 +206,7 @@ theorem rubiExtension03_04LowerQuadraticOrderEvenBase_translated_real
     : HasDerivAt (fun t => (((((t * (PowerExtension.real.pow ((f : ℝ) + ((g : ℝ) * (t ^ (2 : ℕ)))) r)) * (a + (b * (Real.log (c * (PowerExtension.real.pow ((d * (f : ℝ)) + ((d * (g : ℝ)) * (t ^ (2 : ℕ)))) p)))))) + ((((2 : ℝ) * r) * (f : ℝ)) * (I1 t))) + ((-1 : ℝ) * ((((2 : ℝ) * b) * p) * ((I2 t) + ((-1 : ℝ) * ((f : ℝ) * (I3 t))))))) * (((1 : ℝ) + ((2 : ℝ) * r)))⁻¹))
       ((PowerExtension.real.pow ((f : ℝ) + ((g : ℝ) * (x ^ (2 : ℕ)))) r) * (a + (b * (Real.log (c * (PowerExtension.real.pow ((d * (f : ℝ)) + ((d * (g : ℝ)) * (x ^ (2 : ℕ)))) p)))))) x := by
   have align (t : ℝ) : d*f + (d*g)*t^2 = d*(f+g*t^2) := by ring
-  have h := rubiExtension03_04LowerQuadraticOrder_holds_real a b c d f g p r x 0 (.inr (by norm_num)) hh hQ hD hW I1 I2 I3
+  have h := rubi_extension_03_04_lower_quadratic_order_holds_real a b c d f g p r x 0 (.inr (by norm_num)) hh hQ hD hW I1 I2 I3
   have h1 := h (by
     convert hI1 using 1 <;> simp [weight, logFactor, logArgument, quadratic, align, div_eq_mul_inv] <;> ring_nf <;> simp)
   have h2 := h1 (by
@@ -229,7 +230,7 @@ theorem rubiExtension03_04LowerQuadraticOrderEvenBase_translated_complex
     : HasDerivAt (fun t => (((((t * (PowerExtension.complex.pow ((f : ℂ) + ((g : ℂ) * (t ^ (2 : ℕ)))) r)) * (a + (b * (Complex.log (c * (PowerExtension.complex.pow ((d * (f : ℂ)) + ((d * (g : ℂ)) * (t ^ (2 : ℕ)))) p)))))) + ((((2 : ℂ) * r) * (f : ℂ)) * (I1 t))) + ((-1 : ℂ) * ((((2 : ℂ) * b) * p) * ((I2 t) + ((-1 : ℂ) * ((f : ℂ) * (I3 t))))))) * (((1 : ℂ) + ((2 : ℂ) * r)))⁻¹))
       ((PowerExtension.complex.pow ((f : ℂ) + ((g : ℂ) * (x ^ (2 : ℕ)))) r) * (a + (b * (Complex.log (c * (PowerExtension.complex.pow ((d * (f : ℂ)) + ((d * (g : ℂ)) * (x ^ (2 : ℕ)))) p)))))) x := by
   have align (t : ℂ) : d*f + (d*g)*t^2 = d*(f+g*t^2) := by ring
-  have h := rubiExtension03_04LowerQuadraticOrder_holds_complex a b c d f g p r x 0 (.inr (by norm_num)) hh hQ hD hW I1 I2 I3
+  have h := rubi_extension_03_04_lower_quadratic_order_holds_complex a b c d f g p r x 0 (.inr (by norm_num)) hh hQ hD hW I1 I2 I3
   have h1 := h (by
     convert hI1 using 1 <;> simp [weight, logFactor, logArgument, quadratic, align, div_eq_mul_inv] <;> ring_nf <;> simp)
   have h2 := h1 (by
@@ -253,7 +254,7 @@ theorem rubiExtension03_04RaiseQuadraticOrderEvenBase_translated_real
     : HasDerivAt (fun t => ((((((1 : ℝ) + ((2 : ℝ) * (r + (1 : ℝ)))) * (I1 t)) + ((-1 : ℝ) * ((t * (PowerExtension.real.pow ((f : ℝ) + ((g : ℝ) * (t ^ (2 : ℕ)))) (r + (1 : ℝ)))) * (a + (b * (Real.log (c * (PowerExtension.real.pow ((d * (f : ℝ)) + ((d * (g : ℝ)) * (t ^ (2 : ℕ)))) p)))))))) + ((((2 : ℝ) * b) * p) * ((I2 t) + ((-1 : ℝ) * ((f : ℝ) * (I3 t)))))) * ((((2 : ℝ) * (r + (1 : ℝ))) * (f : ℝ)))⁻¹))
       ((PowerExtension.real.pow ((f : ℝ) + ((g : ℝ) * (x ^ (2 : ℕ)))) r) * (a + (b * (Real.log (c * (PowerExtension.real.pow ((d * (f : ℝ)) + ((d * (g : ℝ)) * (x ^ (2 : ℕ)))) p)))))) x := by
   have align (t : ℝ) : d*f + (d*g)*t^2 = d*(f+g*t^2) := by ring
-  have h := rubiExtension03_04RaiseQuadraticOrder_holds_real a b c d f g p r x 0 (.inr (by norm_num)) hh hQ hD hW I1 I2 I3
+  have h := rubi_extension_03_04_raise_quadratic_order_holds_real a b c d f g p r x 0 (.inr (by norm_num)) hh hQ hD hW I1 I2 I3
   have h1 := h (by
     convert hI1 using 1 <;> simp [weight, logFactor, logArgument, quadratic, align, div_eq_mul_inv] <;> ring_nf <;> simp)
   have h2 := h1 (by
@@ -277,7 +278,7 @@ theorem rubiExtension03_04RaiseQuadraticOrderEvenBase_translated_complex
     : HasDerivAt (fun t => ((((((1 : ℂ) + ((2 : ℂ) * (r + (1 : ℂ)))) * (I1 t)) + ((-1 : ℂ) * ((t * (PowerExtension.complex.pow ((f : ℂ) + ((g : ℂ) * (t ^ (2 : ℕ)))) (r + (1 : ℂ)))) * (a + (b * (Complex.log (c * (PowerExtension.complex.pow ((d * (f : ℂ)) + ((d * (g : ℂ)) * (t ^ (2 : ℕ)))) p)))))))) + ((((2 : ℂ) * b) * p) * ((I2 t) + ((-1 : ℂ) * ((f : ℂ) * (I3 t)))))) * ((((2 : ℂ) * (r + (1 : ℂ))) * (f : ℂ)))⁻¹))
       ((PowerExtension.complex.pow ((f : ℂ) + ((g : ℂ) * (x ^ (2 : ℕ)))) r) * (a + (b * (Complex.log (c * (PowerExtension.complex.pow ((d * (f : ℂ)) + ((d * (g : ℂ)) * (x ^ (2 : ℕ)))) p)))))) x := by
   have align (t : ℂ) : d*f + (d*g)*t^2 = d*(f+g*t^2) := by ring
-  have h := rubiExtension03_04RaiseQuadraticOrder_holds_complex a b c d f g p r x 0 (.inr (by norm_num)) hh hQ hD hW I1 I2 I3
+  have h := rubi_extension_03_04_raise_quadratic_order_holds_complex a b c d f g p r x 0 (.inr (by norm_num)) hh hQ hD hW I1 I2 I3
   have h1 := h (by
     convert hI1 using 1 <;> simp [weight, logFactor, logArgument, quadratic, align, div_eq_mul_inv] <;> ring_nf <;> simp)
   have h2 := h1 (by
@@ -301,7 +302,7 @@ theorem rubiExtension03_04LowerQuadraticOrderReciprocalBase_translated_real
     : HasDerivAt (fun t => (((((PowerExtension.real.pow ((f : ℝ) + ((g : ℝ) * (t ^ (2 : ℕ)))) r) * (a + (b * (Real.log (c * (PowerExtension.real.pow ((d * (f : ℝ)) + ((d * (g : ℝ)) * (t ^ (2 : ℕ)))) p)))))) + ((((2 : ℝ) * r) * (f : ℝ)) * (I1 t))) + ((-1 : ℝ) * ((((2 : ℝ) * b) * p) * ((I2 t) + ((-1 : ℝ) * ((f : ℝ) * (I3 t))))))) * (((0 : ℝ) + ((2 : ℝ) * r)))⁻¹))
       (((PowerExtension.real.pow ((f : ℝ) + ((g : ℝ) * (x ^ (2 : ℕ)))) r) * (a + (b * (Real.log (c * (PowerExtension.real.pow ((d * (f : ℝ)) + ((d * (g : ℝ)) * (x ^ (2 : ℕ)))) p)))))) * (x)⁻¹) x := by
   have align (t : ℝ) : d*f + (d*g)*t^2 = d*(f+g*t^2) := by ring
-  have h := rubiExtension03_04LowerQuadraticOrder_holds_real a b c d f g p r x (-1) (.inl hx) hh hQ hD hW I1 I2 I3
+  have h := rubi_extension_03_04_lower_quadratic_order_holds_real a b c d f g p r x (-1) (.inl hx) hh hQ hD hW I1 I2 I3
   have h1 := h (by
     convert hI1 using 1 <;> simp [weight, logFactor, logArgument, quadratic, align, div_eq_mul_inv] <;> ring_nf <;> simp)
   have h2 := h1 (by
@@ -325,7 +326,7 @@ theorem rubiExtension03_04LowerQuadraticOrderReciprocalBase_translated_complex
     : HasDerivAt (fun t => (((((PowerExtension.complex.pow ((f : ℂ) + ((g : ℂ) * (t ^ (2 : ℕ)))) r) * (a + (b * (Complex.log (c * (PowerExtension.complex.pow ((d * (f : ℂ)) + ((d * (g : ℂ)) * (t ^ (2 : ℕ)))) p)))))) + ((((2 : ℂ) * r) * (f : ℂ)) * (I1 t))) + ((-1 : ℂ) * ((((2 : ℂ) * b) * p) * ((I2 t) + ((-1 : ℂ) * ((f : ℂ) * (I3 t))))))) * (((0 : ℂ) + ((2 : ℂ) * r)))⁻¹))
       (((PowerExtension.complex.pow ((f : ℂ) + ((g : ℂ) * (x ^ (2 : ℕ)))) r) * (a + (b * (Complex.log (c * (PowerExtension.complex.pow ((d * (f : ℂ)) + ((d * (g : ℂ)) * (x ^ (2 : ℕ)))) p)))))) * (x)⁻¹) x := by
   have align (t : ℂ) : d*f + (d*g)*t^2 = d*(f+g*t^2) := by ring
-  have h := rubiExtension03_04LowerQuadraticOrder_holds_complex a b c d f g p r x (-1) (.inl hx) hh hQ hD hW I1 I2 I3
+  have h := rubi_extension_03_04_lower_quadratic_order_holds_complex a b c d f g p r x (-1) (.inl hx) hh hQ hD hW I1 I2 I3
   have h1 := h (by
     convert hI1 using 1 <;> simp [weight, logFactor, logArgument, quadratic, align, div_eq_mul_inv] <;> ring_nf <;> simp)
   have h2 := h1 (by
@@ -349,7 +350,7 @@ theorem rubiExtension03_04RaiseQuadraticOrderReciprocalBase_translated_real
     : HasDerivAt (fun t => ((((((0 : ℝ) + ((2 : ℝ) * (r + (1 : ℝ)))) * (I1 t)) + ((-1 : ℝ) * ((PowerExtension.real.pow ((f : ℝ) + ((g : ℝ) * (t ^ (2 : ℕ)))) (r + (1 : ℝ))) * (a + (b * (Real.log (c * (PowerExtension.real.pow ((d * (f : ℝ)) + ((d * (g : ℝ)) * (t ^ (2 : ℕ)))) p)))))))) + ((((2 : ℝ) * b) * p) * ((I2 t) + ((-1 : ℝ) * ((f : ℝ) * (I3 t)))))) * ((((2 : ℝ) * (r + (1 : ℝ))) * (f : ℝ)))⁻¹))
       (((PowerExtension.real.pow ((f : ℝ) + ((g : ℝ) * (x ^ (2 : ℕ)))) r) * (a + (b * (Real.log (c * (PowerExtension.real.pow ((d * (f : ℝ)) + ((d * (g : ℝ)) * (x ^ (2 : ℕ)))) p)))))) * (x)⁻¹) x := by
   have align (t : ℝ) : d*f + (d*g)*t^2 = d*(f+g*t^2) := by ring
-  have h := rubiExtension03_04RaiseQuadraticOrder_holds_real a b c d f g p r x (-1) (.inl hx) hh hQ hD hW I1 I2 I3
+  have h := rubi_extension_03_04_raise_quadratic_order_holds_real a b c d f g p r x (-1) (.inl hx) hh hQ hD hW I1 I2 I3
   have h1 := h (by
     convert hI1 using 1 <;> simp [weight, logFactor, logArgument, quadratic, align, div_eq_mul_inv] <;> ring_nf <;> simp)
   have h2 := h1 (by
@@ -373,7 +374,7 @@ theorem rubiExtension03_04RaiseQuadraticOrderReciprocalBase_translated_complex
     : HasDerivAt (fun t => ((((((0 : ℂ) + ((2 : ℂ) * (r + (1 : ℂ)))) * (I1 t)) + ((-1 : ℂ) * ((PowerExtension.complex.pow ((f : ℂ) + ((g : ℂ) * (t ^ (2 : ℕ)))) (r + (1 : ℂ))) * (a + (b * (Complex.log (c * (PowerExtension.complex.pow ((d * (f : ℂ)) + ((d * (g : ℂ)) * (t ^ (2 : ℕ)))) p)))))))) + ((((2 : ℂ) * b) * p) * ((I2 t) + ((-1 : ℂ) * ((f : ℂ) * (I3 t)))))) * ((((2 : ℂ) * (r + (1 : ℂ))) * (f : ℂ)))⁻¹))
       (((PowerExtension.complex.pow ((f : ℂ) + ((g : ℂ) * (x ^ (2 : ℕ)))) r) * (a + (b * (Complex.log (c * (PowerExtension.complex.pow ((d * (f : ℂ)) + ((d * (g : ℂ)) * (x ^ (2 : ℕ)))) p)))))) * (x)⁻¹) x := by
   have align (t : ℂ) : d*f + (d*g)*t^2 = d*(f+g*t^2) := by ring
-  have h := rubiExtension03_04RaiseQuadraticOrder_holds_complex a b c d f g p r x (-1) (.inl hx) hh hQ hD hW I1 I2 I3
+  have h := rubi_extension_03_04_raise_quadratic_order_holds_complex a b c d f g p r x (-1) (.inl hx) hh hQ hD hW I1 I2 I3
   have h1 := h (by
     convert hI1 using 1 <;> simp [weight, logFactor, logArgument, quadratic, align, div_eq_mul_inv] <;> ring_nf <;> simp)
   have h2 := h1 (by
@@ -393,7 +394,7 @@ theorem rubiExtension03_04ArcsinhBasePositiveQuadratic_translated_real
     : HasDerivAt (fun t => (((((Real.arsinh (((Real.sqrt (g : ℝ)) * t) * ((Real.sqrt (f : ℝ)))⁻¹)) * ((a + (b * (Real.log (c * (PowerExtension.real.pow ((d * (f : ℝ)) + ((d * (g : ℝ)) * (t ^ (2 : ℕ)))) p))))) + ((-1 : ℝ) * ((((2 : ℝ) * b) * p) * (Real.log ((1 : ℝ) + ((-1 : ℝ) * ((-1 : ℝ) * (Real.exp (((-1 : ℝ) * (2 : ℝ)) * (Real.arsinh (((Real.sqrt (g : ℝ)) * t) * ((Real.sqrt (f : ℝ)))⁻¹)))))))))))) + ((-1 : ℝ) * ((b * p) * ((Real.arsinh (((Real.sqrt (g : ℝ)) * t) * ((Real.sqrt (f : ℝ)))⁻¹)) ^ (2 : ℕ))))) + ((b * p) * (Heads.realPolyLog (2 : ℝ) ((-1 : ℝ) * (Real.exp (((-1 : ℝ) * (2 : ℝ)) * (Real.arsinh (((Real.sqrt (g : ℝ)) * t) * ((Real.sqrt (f : ℝ)))⁻¹)))))))) * ((Real.sqrt (g : ℝ)))⁻¹))
       ((a + (b * (Real.log (c * (PowerExtension.real.pow ((d * (f : ℝ)) + ((d * (g : ℝ)) * (x ^ (2 : ℕ)))) p))))) * ((Real.sqrt ((f : ℝ) + ((g : ℝ) * (x ^ (2 : ℕ))))))⁻¹) x := by
   have align (t : ℝ) : d*f + (d*g)*t^2 = d*(f+g*t^2) := by ring
-  have h := rubiExtension03_04ArcsinhBase_holds_real a b c d f g p x hf hg hD hW
+  have h := rubi_extension_03_04_arcsinh_base_holds_real a b c d f g p x hf hg hD hW
   convert h using 1
   · funext t
     simp [logFactor, logArgument, quadratic, align, div_eq_mul_inv]
@@ -423,7 +424,7 @@ theorem rubiExtension03_04ArctanhBaseInward_translated_real
     : HasDerivAt (fun t => (((((-1 : ℝ) * ((a + (b * (Real.log (c * (PowerExtension.real.pow ((d * (f : ℝ)) + ((d * (g : ℝ)) * (t ^ (2 : ℕ)))) p))))) + ((-1 : ℝ) * ((((2 : ℝ) * b) * p) * (Real.log ((Real.sqrt ((f : ℝ) + ((g : ℝ) * (t ^ (2 : ℕ))))) * ((Real.sqrt (f : ℝ)))⁻¹)))))) * (Real.artanh ((Real.sqrt ((f : ℝ) + ((g : ℝ) * (t ^ (2 : ℕ))))) * ((Real.sqrt (f : ℝ)))⁻¹))) + ((-1 : ℝ) * ((b * p) * (((Heads.realPolyLog (2 : ℝ) ((1 : ℝ) + ((-1 : ℝ) * ((Real.sqrt ((f : ℝ) + ((g : ℝ) * (t ^ (2 : ℕ))))) * ((Real.sqrt (f : ℝ)))⁻¹)))) + ((Real.log ((Real.sqrt ((f : ℝ) + ((g : ℝ) * (t ^ (2 : ℕ))))) * ((Real.sqrt (f : ℝ)))⁻¹)) * (Real.log ((1 : ℝ) + ((Real.sqrt ((f : ℝ) + ((g : ℝ) * (t ^ (2 : ℕ))))) * ((Real.sqrt (f : ℝ)))⁻¹))))) + (Heads.realPolyLog (2 : ℝ) ((-1 : ℝ) * ((Real.sqrt ((f : ℝ) + ((g : ℝ) * (t ^ (2 : ℕ))))) * ((Real.sqrt (f : ℝ)))⁻¹))))))) * ((Real.sqrt (f : ℝ)))⁻¹))
       ((a + (b * (Real.log (c * (PowerExtension.real.pow ((d * (f : ℝ)) + ((d * (g : ℝ)) * (x ^ (2 : ℕ)))) p))))) * ((x * (Real.sqrt ((f : ℝ) + ((g : ℝ) * (x ^ (2 : ℕ)))))))⁻¹) x := by
   have align (t : ℝ) : d*f + (d*g)*t^2 = d*(f+g*t^2) := by ring
-  have h := rubiExtension03_04ArctanhBase_holds_real a b c d f g p x hf hg.ne hx hQ hD hW
+  have h := rubi_extension_03_04_arctanh_base_holds_real a b c d f g p x hf hg.ne hx hQ hD hW
   simp only [ite_eq_right (not_lt_of_gt hg)] at h
   convert h using 1
   · funext t
@@ -440,7 +441,7 @@ theorem rubiExtension03_04ArctanhBaseInward_translated_complex
     : HasDerivAt (fun t => (((((-1 : ℂ) * ((a + (b * (Complex.log (c * (PowerExtension.complex.pow ((d * (f : ℂ)) + ((d * (g : ℂ)) * (t ^ (2 : ℕ)))) p))))) + ((-1 : ℂ) * ((((2 : ℂ) * b) * p) * (Complex.log ((ComplexFunctions.sqrt ((f : ℂ) + ((g : ℂ) * (t ^ (2 : ℕ))))) * ((ComplexFunctions.sqrt (f : ℂ)))⁻¹)))))) * (ComplexFunctions.arctanh ((ComplexFunctions.sqrt ((f : ℂ) + ((g : ℂ) * (t ^ (2 : ℕ))))) * ((ComplexFunctions.sqrt (f : ℂ)))⁻¹))) + ((-1 : ℂ) * ((b * p) * (((Heads.complexPolyLog (2 : ℂ) ((1 : ℂ) + ((-1 : ℂ) * ((ComplexFunctions.sqrt ((f : ℂ) + ((g : ℂ) * (t ^ (2 : ℕ))))) * ((ComplexFunctions.sqrt (f : ℂ)))⁻¹)))) + ((Complex.log ((ComplexFunctions.sqrt ((f : ℂ) + ((g : ℂ) * (t ^ (2 : ℕ))))) * ((ComplexFunctions.sqrt (f : ℂ)))⁻¹)) * (Complex.log ((1 : ℂ) + ((ComplexFunctions.sqrt ((f : ℂ) + ((g : ℂ) * (t ^ (2 : ℕ))))) * ((ComplexFunctions.sqrt (f : ℂ)))⁻¹))))) + (Heads.complexPolyLog (2 : ℂ) ((-1 : ℂ) * ((ComplexFunctions.sqrt ((f : ℂ) + ((g : ℂ) * (t ^ (2 : ℕ))))) * ((ComplexFunctions.sqrt (f : ℂ)))⁻¹))))))) * ((ComplexFunctions.sqrt (f : ℂ)))⁻¹))
       ((a + (b * (Complex.log (c * (PowerExtension.complex.pow ((d * (f : ℂ)) + ((d * (g : ℂ)) * (x ^ (2 : ℕ)))) p))))) * ((x * (ComplexFunctions.sqrt ((f : ℂ) + ((g : ℂ) * (x ^ (2 : ℕ)))))))⁻¹) x := by
   have align (t : ℂ) : d*f + (d*g)*t^2 = d*(f+g*t^2) := by ring
-  have h := rubiExtension03_04ArctanhBasePositiveQuadratic_holds_complex a b c d g p x f false hf (Complex.ofReal_ne_zero.2 hg.ne) hx hQ hD hW hA
+  have h := rubi_extension_03_04_arctanh_base_positive_quadratic_holds_complex a b c d g p x f false hf (Complex.ofReal_ne_zero.2 hg.ne) hx hQ hD hW hA
   convert h using 1
   · funext t
     simp [logFactor, logArgument, quadratic, align, div_eq_mul_inv]
@@ -455,7 +456,7 @@ theorem rubiExtension03_04ArctanhBaseOutward_translated_real
     : HasDerivAt (fun t => (((((-1 : ℝ) * ((a + (b * (Real.log (c * (PowerExtension.real.pow ((d * (f : ℝ)) + ((d * (g : ℝ)) * (t ^ (2 : ℕ)))) p))))) + ((-1 : ℝ) * ((((2 : ℝ) * b) * p) * (Real.log ((Real.sqrt ((f : ℝ) + ((g : ℝ) * (t ^ (2 : ℕ))))) * ((Real.sqrt (f : ℝ)))⁻¹)))))) * (Real.artanh ((1 : ℝ) * (((Real.sqrt ((f : ℝ) + ((g : ℝ) * (t ^ (2 : ℕ))))) * ((Real.sqrt (f : ℝ)))⁻¹))⁻¹))) + ((-1 : ℝ) * ((b * p) * (((Heads.realPolyLog (2 : ℝ) ((1 : ℝ) + ((-1 : ℝ) * ((Real.sqrt ((f : ℝ) + ((g : ℝ) * (t ^ (2 : ℕ))))) * ((Real.sqrt (f : ℝ)))⁻¹)))) + ((Real.log ((Real.sqrt ((f : ℝ) + ((g : ℝ) * (t ^ (2 : ℕ))))) * ((Real.sqrt (f : ℝ)))⁻¹)) * (Real.log ((1 : ℝ) + ((Real.sqrt ((f : ℝ) + ((g : ℝ) * (t ^ (2 : ℕ))))) * ((Real.sqrt (f : ℝ)))⁻¹))))) + (Heads.realPolyLog (2 : ℝ) ((-1 : ℝ) * ((Real.sqrt ((f : ℝ) + ((g : ℝ) * (t ^ (2 : ℕ))))) * ((Real.sqrt (f : ℝ)))⁻¹))))))) * ((Real.sqrt (f : ℝ)))⁻¹))
       ((a + (b * (Real.log (c * (PowerExtension.real.pow ((d * (f : ℝ)) + ((d * (g : ℝ)) * (x ^ (2 : ℕ)))) p))))) * ((x * (Real.sqrt ((f : ℝ) + ((g : ℝ) * (x ^ (2 : ℕ)))))))⁻¹) x := by
   have align (t : ℝ) : d*f + (d*g)*t^2 = d*(f+g*t^2) := by ring
-  have h := rubiExtension03_04ArctanhBase_holds_real a b c d f g p x hf hg.ne' hx hQ hD hW
+  have h := rubi_extension_03_04_arctanh_base_holds_real a b c d f g p x hf hg.ne' hx hQ hD hW
   simp only [ite_eq_left hg] at h
   convert h using 1
   · funext t
@@ -472,7 +473,7 @@ theorem rubiExtension03_04ArctanhBaseOutward_translated_complex
     : HasDerivAt (fun t => (((((-1 : ℂ) * ((a + (b * (Complex.log (c * (PowerExtension.complex.pow ((d * (f : ℂ)) + ((d * (g : ℂ)) * (t ^ (2 : ℕ)))) p))))) + ((-1 : ℂ) * ((((2 : ℂ) * b) * p) * (Complex.log ((ComplexFunctions.sqrt ((f : ℂ) + ((g : ℂ) * (t ^ (2 : ℕ))))) * ((ComplexFunctions.sqrt (f : ℂ)))⁻¹)))))) * (ComplexFunctions.arctanh ((1 : ℂ) * (((ComplexFunctions.sqrt ((f : ℂ) + ((g : ℂ) * (t ^ (2 : ℕ))))) * ((ComplexFunctions.sqrt (f : ℂ)))⁻¹))⁻¹))) + ((-1 : ℂ) * ((b * p) * (((Heads.complexPolyLog (2 : ℂ) ((1 : ℂ) + ((-1 : ℂ) * ((ComplexFunctions.sqrt ((f : ℂ) + ((g : ℂ) * (t ^ (2 : ℕ))))) * ((ComplexFunctions.sqrt (f : ℂ)))⁻¹)))) + ((Complex.log ((ComplexFunctions.sqrt ((f : ℂ) + ((g : ℂ) * (t ^ (2 : ℕ))))) * ((ComplexFunctions.sqrt (f : ℂ)))⁻¹)) * (Complex.log ((1 : ℂ) + ((ComplexFunctions.sqrt ((f : ℂ) + ((g : ℂ) * (t ^ (2 : ℕ))))) * ((ComplexFunctions.sqrt (f : ℂ)))⁻¹))))) + (Heads.complexPolyLog (2 : ℂ) ((-1 : ℂ) * ((ComplexFunctions.sqrt ((f : ℂ) + ((g : ℂ) * (t ^ (2 : ℕ))))) * ((ComplexFunctions.sqrt (f : ℂ)))⁻¹))))))) * ((ComplexFunctions.sqrt (f : ℂ)))⁻¹))
       ((a + (b * (Complex.log (c * (PowerExtension.complex.pow ((d * (f : ℂ)) + ((d * (g : ℂ)) * (x ^ (2 : ℕ)))) p))))) * ((x * (ComplexFunctions.sqrt ((f : ℂ) + ((g : ℂ) * (x ^ (2 : ℕ)))))))⁻¹) x := by
   have align (t : ℂ) : d*f + (d*g)*t^2 = d*(f+g*t^2) := by ring
-  have h := rubiExtension03_04ArctanhBasePositiveQuadratic_holds_complex a b c d g p x f true hf (Complex.ofReal_ne_zero.2 hg.ne') hx hQ hD hW hA
+  have h := rubi_extension_03_04_arctanh_base_positive_quadratic_holds_complex a b c d g p x f true hf (Complex.ofReal_ne_zero.2 hg.ne') hx hQ hD hW hA
   convert h using 1
   · funext t
     simp [logFactor, logArgument, quadratic, align, div_eq_mul_inv]
@@ -487,7 +488,7 @@ theorem rubiExtension03_04ExteriorArcsinhBase_translated_real
     : HasDerivAt (fun t => ((t * ((((Real.arsinh ((Real.sqrt ((f : ℝ) + ((g : ℝ) * (t ^ (2 : ℕ))))) * ((Real.sqrt ((-1 : ℝ) * (f : ℝ))))⁻¹)) * ((a + (b * (Real.log (c * (PowerExtension.real.pow ((d * (f : ℝ)) + ((d * (g : ℝ)) * (t ^ (2 : ℕ)))) p))))) + ((-1 : ℝ) * ((((2 : ℝ) * b) * p) * (Real.log ((1 : ℝ) + ((-1 : ℝ) * (Real.exp (((-1 : ℝ) * (2 : ℝ)) * (Real.arsinh ((Real.sqrt ((f : ℝ) + ((g : ℝ) * (t ^ (2 : ℕ))))) * ((Real.sqrt ((-1 : ℝ) * (f : ℝ))))⁻¹))))))))))) + ((-1 : ℝ) * ((b * p) * ((Real.arsinh ((Real.sqrt ((f : ℝ) + ((g : ℝ) * (t ^ (2 : ℕ))))) * ((Real.sqrt ((-1 : ℝ) * (f : ℝ))))⁻¹)) ^ (2 : ℕ))))) + ((b * p) * (Heads.realPolyLog (2 : ℝ) (Real.exp (((-1 : ℝ) * (2 : ℝ)) * (Real.arsinh ((Real.sqrt ((f : ℝ) + ((g : ℝ) * (t ^ (2 : ℕ))))) * ((Real.sqrt ((-1 : ℝ) * (f : ℝ))))⁻¹)))))))) * ((Real.sqrt ((g : ℝ) * (t ^ (2 : ℕ)))))⁻¹))
       ((a + (b * (Real.log (c * (PowerExtension.real.pow ((d * (f : ℝ)) + ((d * (g : ℝ)) * (x ^ (2 : ℕ)))) p))))) * ((Real.sqrt ((f : ℝ) + ((g : ℝ) * (x ^ (2 : ℕ))))))⁻¹) x := by
   have align (t : ℝ) : d*f + (d*g)*t^2 = d*(f+g*t^2) := by ring
-  have h := rubiExtension03_04ExteriorArcsinhQuadratic_holds_real a b c d f g p x hf hg hQ hD hW
+  have h := rubi_extension_03_04_exterior_arcsinh_quadratic_holds_real a b c d f g p x hf hg hQ hD hW
   convert h using 1
   · funext t
     simp [logFactor, logArgument, quadratic, align, div_eq_mul_inv]
@@ -502,7 +503,7 @@ theorem rubiExtension03_04ExteriorArcsinhBase_translated_complex
     : HasDerivAt (fun t => ((t * ((((ComplexFunctions.arcsinh ((ComplexFunctions.sqrt ((f : ℂ) + ((g : ℂ) * (t ^ (2 : ℕ))))) * ((ComplexFunctions.sqrt ((-1 : ℂ) * (f : ℂ))))⁻¹)) * ((a + (b * (Complex.log (c * (PowerExtension.complex.pow ((d * (f : ℂ)) + ((d * (g : ℂ)) * (t ^ (2 : ℕ)))) p))))) + ((-1 : ℂ) * ((((2 : ℂ) * b) * p) * (Complex.log ((1 : ℂ) + ((-1 : ℂ) * (Complex.exp (((-1 : ℂ) * (2 : ℂ)) * (ComplexFunctions.arcsinh ((ComplexFunctions.sqrt ((f : ℂ) + ((g : ℂ) * (t ^ (2 : ℕ))))) * ((ComplexFunctions.sqrt ((-1 : ℂ) * (f : ℂ))))⁻¹))))))))))) + ((-1 : ℂ) * ((b * p) * ((ComplexFunctions.arcsinh ((ComplexFunctions.sqrt ((f : ℂ) + ((g : ℂ) * (t ^ (2 : ℕ))))) * ((ComplexFunctions.sqrt ((-1 : ℂ) * (f : ℂ))))⁻¹)) ^ (2 : ℕ))))) + ((b * p) * (Heads.complexPolyLog (2 : ℂ) (Complex.exp (((-1 : ℂ) * (2 : ℂ)) * (ComplexFunctions.arcsinh ((ComplexFunctions.sqrt ((f : ℂ) + ((g : ℂ) * (t ^ (2 : ℕ))))) * ((ComplexFunctions.sqrt ((-1 : ℂ) * (f : ℂ))))⁻¹)))))))) * ((ComplexFunctions.sqrt ((g : ℂ) * (t ^ (2 : ℕ)))))⁻¹))
       ((a + (b * (Complex.log (c * (PowerExtension.complex.pow ((d * (f : ℂ)) + ((d * (g : ℂ)) * (x ^ (2 : ℕ)))) p))))) * ((ComplexFunctions.sqrt ((f : ℂ) + ((g : ℂ) * (x ^ (2 : ℕ))))))⁻¹) x := by
   have align (t : ℂ) : d*f + (d*g)*t^2 = d*(f+g*t^2) := by ring
-  have h := rubiExtension03_04ExteriorArcsinhQuadratic_holds_complex a b c d g p x f hf hQ hD hW
+  have h := rubi_extension_03_04_exterior_arcsinh_quadratic_holds_complex a b c d g p x f hf hQ hD hW
   convert h using 1
   · funext t
     simp [logFactor, logArgument, quadratic, align, div_eq_mul_inv]
@@ -516,7 +517,7 @@ theorem rubiExtension03_04FirstXOrderPole_translated_real
     : HasDerivAt (fun t => (((a + (b * (Real.log (c * (PowerExtension.real.pow ((d * (f : ℝ)) + ((d * (g : ℝ)) * (t ^ (2 : ℕ)))) p))))) ^ (2 : ℕ)) * (((((4 : ℝ) * b) * p) * (g : ℝ)))⁻¹))
       ((x * (a + (b * (Real.log (c * (PowerExtension.real.pow ((d * (f : ℝ)) + ((d * (g : ℝ)) * (x ^ (2 : ℕ)))) p)))))) * (((f : ℝ) + ((g : ℝ) * (x ^ (2 : ℕ)))))⁻¹) x := by
   have align (t : ℝ) : d*f + (d*g)*t^2 = d*(f+g*t^2) := by ring
-  have h := firstOrderResonance_holds_real a b c d f g p x hh hD hW
+  have h := first_order_resonance_holds_real a b c d f g p x hh hD hW
   convert h using 1
   · funext t
     simp [weight, logFactor, logArgument, quadratic, align, div_eq_mul_inv]
@@ -530,7 +531,7 @@ theorem rubiExtension03_04FirstXOrderPole_translated_complex
     : HasDerivAt (fun t => (((a + (b * (Complex.log (c * (PowerExtension.complex.pow ((d * (f : ℂ)) + ((d * (g : ℂ)) * (t ^ (2 : ℕ)))) p))))) ^ (2 : ℕ)) * (((((4 : ℂ) * b) * p) * (g : ℂ)))⁻¹))
       ((x * (a + (b * (Complex.log (c * (PowerExtension.complex.pow ((d * (f : ℂ)) + ((d * (g : ℂ)) * (x ^ (2 : ℕ)))) p)))))) * (((f : ℂ) + ((g : ℂ) * (x ^ (2 : ℕ)))))⁻¹) x := by
   have align (t : ℂ) : d*f + (d*g)*t^2 = d*(f+g*t^2) := by ring
-  have h := firstOrderResonance_holds_complex a b c d f g p x hh hD hW
+  have h := first_order_resonance_holds_complex a b c d f g p x hh hD hW
   convert h using 1
   · funext t
     simp [weight, logFactor, logArgument, quadratic, align, div_eq_mul_inv]
@@ -549,7 +550,7 @@ theorem rubiExtension03_04RaiseQuadraticOrderAtXResonance_translated_real
     : HasDerivAt (fun t => (((((2 : ℝ) * (I1 t)) + ((-1 : ℝ) * (((t ^ (j+1)) * (PowerExtension.real.pow ((f : ℝ) + ((g : ℝ) * (t ^ (2 : ℕ)))) (r + (1 : ℝ)))) * (a + (b * (Real.log (c * (PowerExtension.real.pow ((d * (f : ℝ)) + ((d * (g : ℝ)) * (t ^ (2 : ℕ)))) p)))))))) + ((((2 : ℝ) * b) * p) * ((I2 t) + ((-1 : ℝ) * ((f : ℝ) * (I3 t)))))) * ((((2 : ℝ) * (r + (1 : ℝ))) * (f : ℝ)))⁻¹))
       (((x ^ j) * (PowerExtension.real.pow ((f : ℝ) + ((g : ℝ) * (x ^ (2 : ℕ)))) r)) * (a + (b * (Real.log (c * (PowerExtension.real.pow ((d * (f : ℝ)) + ((d * (g : ℝ)) * (x ^ (2 : ℕ)))) p)))))) x := by
   have align (t : ℝ) : d*f + (d*g)*t^2 = d*(f+g*t^2) := by ring
-  have h := rubiExtension03_04RaiseQuadraticOrder_holds_real a b c d f g p r x j (.inr (by omega)) hh hQ hD hW I1 I2 I3
+  have h := rubi_extension_03_04_raise_quadratic_order_holds_real a b c d f g p r x j (.inr (by omega)) hh hQ hD hW I1 I2 I3
   have h1 := h (by
     convert hI1 using 1 <;> simp [weight, logFactor, logArgument, quadratic, align, div_eq_mul_inv] <;> ring_nf <;> simp)
   have h2 := h1 (by
@@ -575,7 +576,7 @@ theorem rubiExtension03_04RaiseQuadraticOrderAtXResonance_translated_complex
     : HasDerivAt (fun t => (((((2 : ℂ) * (I1 t)) + ((-1 : ℂ) * (((t ^ (j+1)) * (PowerExtension.complex.pow ((f : ℂ) + ((g : ℂ) * (t ^ (2 : ℕ)))) (r + (1 : ℂ)))) * (a + (b * (Complex.log (c * (PowerExtension.complex.pow ((d * (f : ℂ)) + ((d * (g : ℂ)) * (t ^ (2 : ℕ)))) p)))))))) + ((((2 : ℂ) * b) * p) * ((I2 t) + ((-1 : ℂ) * ((f : ℂ) * (I3 t)))))) * ((((2 : ℂ) * (r + (1 : ℂ))) * (f : ℂ)))⁻¹))
       (((x ^ j) * (PowerExtension.complex.pow ((f : ℂ) + ((g : ℂ) * (x ^ (2 : ℕ)))) r)) * (a + (b * (Complex.log (c * (PowerExtension.complex.pow ((d * (f : ℂ)) + ((d * (g : ℂ)) * (x ^ (2 : ℕ)))) p)))))) x := by
   have align (t : ℂ) : d*f + (d*g)*t^2 = d*(f+g*t^2) := by ring
-  have h := rubiExtension03_04RaiseQuadraticOrder_holds_complex a b c d f g p r x j (.inr (by omega)) hh hQ hD hW I1 I2 I3
+  have h := rubi_extension_03_04_raise_quadratic_order_holds_complex a b c d f g p r x j (.inr (by omega)) hh hQ hD hW I1 I2 I3
   have h1 := h (by
     convert hI1 using 1 <;> simp [weight, logFactor, logArgument, quadratic, align, div_eq_mul_inv] <;> ring_nf <;> simp)
   have h2 := h1 (by
@@ -780,5 +781,36 @@ theorem rubiExtension03_04SimplePoleConjugateRoots_translated_complex
     simp [logFactor, logArgument, quadratic, div_eq_mul_inv]
     all_goals ring_nf <;> simp
   · simp [logFactor, logArgument, quadratic, div_eq_mul_inv] <;> ring_nf <;> simp
+
+theorem rubiExtension03_04AffineLogAtZero_translated_real
+    (a b c d e p x : ℝ) (hx : 0 < x) (hSign : 0 < e/d)
+    (hQ : PowerExtension.real.powDefined (d+e*x) p) (hA : 0 < affineLogArg PowerExtension.real c d e p x) :
+    HasDerivAt (fun t => ((((a + (b * (Real.log (c * (PowerExtension.real.pow (d + (e * t)) p))))) + ((-1 : ℝ) * ((b * p) * (Real.log ((1 : ℝ) + ((-1 : ℝ) * ((((-1 : ℝ) * e) * t) * (d)⁻¹))))))) * (Real.log t)) + ((-1 : ℝ) * ((b * p) * (Heads.realPolyLog (2 : ℝ) ((((-1 : ℝ) * e) * t) * (d)⁻¹))))))
+      ((a + (b * (Real.log (c * (PowerExtension.real.pow (d + (e * x)) p))))) * (x)⁻¹) x := by
+  have hz := affine_log_at_zero_chart_real hSign hx
+  have hn := hSign.ne'
+  have hd : d ≠ 0 := fun hd => hn (by simp [hd])
+  have he : e ≠ 0 := fun he => hn (by simp [he])
+  have h := rubiExtension03_04AffineLogAtZero_holds_real a b c d e p x hd he hx.ne' hz hQ hA
+  convert h using 1
+  · funext t
+    simp [affineLog, affineLogArg, div_eq_mul_inv, sub_eq_add_neg] <;> ring_nf <;> simp
+  · simp [affineLog, affineLogArg, div_eq_mul_inv]
+
+theorem rubiExtension03_04AffineLogAtZero_translated_complex
+    (a b c d e p x : ℂ) (hx : x ∈ Complex.slitPlane) (hSign : ∃ q : ℝ, 0 < q ∧ e/d = q)
+    (hQ : PowerExtension.complex.powDefined (d+e*x) p) (hA : affineLogArg PowerExtension.complex c d e p x ∈ Complex.slitPlane) :
+    HasDerivAt (fun t => ((((a + (b * (Complex.log (c * (PowerExtension.complex.pow (d + (e * t)) p))))) + ((-1 : ℂ) * ((b * p) * (Complex.log ((1 : ℂ) + ((-1 : ℂ) * ((((-1 : ℂ) * e) * t) * (d)⁻¹))))))) * (Complex.log t)) + ((-1 : ℂ) * ((b * p) * (Heads.complexPolyLog (2 : ℂ) ((((-1 : ℂ) * e) * t) * (d)⁻¹))))))
+      ((a + (b * (Complex.log (c * (PowerExtension.complex.pow (d + (e * x)) p))))) * (x)⁻¹) x := by
+  have hz := affine_log_at_zero_chart_complex hSign hx
+  obtain ⟨q, hq, heq⟩ := hSign
+  have hn : e/d ≠ 0 := by rw [heq]; exact_mod_cast hq.ne'
+  have hd : d ≠ 0 := fun hd => hn (by simp [hd])
+  have he : e ≠ 0 := fun he => hn (by simp [he])
+  have h := rubiExtension03_04AffineLogAtZero_holds_complex a b c d e p x hd he hx hz hQ hA
+  convert h using 1
+  · funext t
+    simp [affineLog, affineLogArg, div_eq_mul_inv, sub_eq_add_neg] <;> ring_nf <;> simp
+  · simp [affineLog, affineLogArg, div_eq_mul_inv]
 
 end OSR.RubiExtension.Logarithms

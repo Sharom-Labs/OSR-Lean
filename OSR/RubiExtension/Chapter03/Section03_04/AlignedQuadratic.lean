@@ -1,16 +1,13 @@
 module
 
-public import OSR.Toolkit.QuadraticPowers
-import OSR.Toolkit.Algebraic
-import OSR.FractionalPower.InverseFunctions
-import OSR.Toolkit.InverseHyperbolicTangent
-import OSR.Toolkit.HyperbolicDerivatives
+public import OSR.FractionalPower.Toolkit
 public import OSR.Heads.PolyLog
-import Mathlib.Analysis.SpecialFunctions.Arsinh
-import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import OSR.FractionalPower.InverseFunctions
+import OSR.Toolkit.Algebraic
+import OSR.Toolkit.HyperbolicDerivatives
+import OSR.Toolkit.InverseHyperbolicTangent
 
 @[expose] public noncomputable section
 
@@ -95,7 +92,19 @@ private theorem order_boundary (laws : PowerDerivativeLaws I P)
   unfold quadratic
   ring
 
-private theorem order_down (laws : PowerDerivativeLaws I P)
+/-- Derivative of the bare boundary term shared by the two monomial steps. -/
+theorem bare_order_boundary (laws : PowerDerivativeLaws I P)
+    {f g r x : K} {j : ℤ} (hq : P.powDefined (quadratic f g x) r)
+    (hx : x ≠ 0 ∨ 1 ≤ j) :
+    HasDerivAt (weight P f g (r+1) j)
+      (((j : K)+2*(r+1))*g * weight P f g r (j+1) x +
+       (j : K)*f * weight P f g r (j-1) x) x := by
+  have hL : HasDerivAt (fun _ : K => (1 : K)) (2*0*g*x/quadratic f g x) x := by
+    simpa using hasDerivAt_const x (1 : K)
+  simpa using order_boundary (beta := 0) laws hq hx hL
+
+/-- Q1 monomial lowering with a specified logarithmic derivative. -/
+theorem order_down (laws : PowerDerivativeLaws I P)
     {f g r x beta : K} {L U V : K → K} {j : ℤ} (hj : 1 ≤ j)
     (hq : P.powDefined (quadratic f g x) r) (h : ((j : K)+2*(r+1))*g ≠ 0)
     (hL : HasDerivAt L (2*beta*g*x / quadratic f g x) x)
@@ -108,7 +117,8 @@ private theorem order_down (laws : PowerDerivativeLaws I P)
   apply (div_eq_iff h).2
   ring
 
-private theorem order_up (laws : PowerDerivativeLaws I P)
+/-- Q1 monomial raising with a specified logarithmic derivative. -/
+theorem order_up (laws : PowerDerivativeLaws I P)
     {f g r x beta : K} {L U V : K → K} {j : ℤ}
     (hq : P.powDefined (quadratic f g x) r) (hx : x ≠ 0) (h : (j : K)*f ≠ 0)
     (hL : HasDerivAt L (2*beta*g*x / quadratic f g x) x)
@@ -122,7 +132,8 @@ private theorem order_up (laws : PowerDerivativeLaws I P)
   apply (div_eq_iff h).2
   ring
 
-private theorem first_order (laws : PowerDerivativeLaws I P) {f g r x beta : K} {L : K → K}
+/-- Q3 with a specified logarithmic derivative. -/
+theorem first_order (laws : PowerDerivativeLaws I P) {f g r x beta : K} {L : K → K}
     (hq : P.powDefined (quadratic f g x) r) (h : g*(r+1) ≠ 0)
     (hL : HasDerivAt L (2*beta*g*x / quadratic f g x) x) :
     HasDerivAt (fun t => P.pow (quadratic f g t) (r+1) * (L t - beta/(r+1)) / (2*g*(r+1)))
@@ -152,7 +163,18 @@ omit [CharZero K] in private theorem root_boundary (laws : PowerDerivativeLaws I
   ring
 
 omit [CharZero K] in
-private theorem root_down (laws : PowerDerivativeLaws I P) {f g r x beta : K}
+/-- Bare boundary term for lowering or raising the radical order. -/
+theorem bare_root_boundary (laws : PowerDerivativeLaws I P) {f g r x : K}
+    {m : ℤ} (hQ : P.powDefined (quadratic f g x) r) (hx : x ≠ 0 ∨ 0 ≤ m) :
+    HasDerivAt (weight P f g r (m+1))
+      (((m : K)+1+2*r)*weight P f g r m x - 2*r*f*weight P f g (r-1) m x) x := by
+  have hL : HasDerivAt (fun _ : K => (1 : K)) (2*0*g*x/quadratic f g x) x := by
+    simpa using hasDerivAt_const x (1 : K)
+  simpa using root_boundary (beta := 0) laws hQ hx hL
+
+omit [CharZero K] in
+/-- Q2 quadratic lowering with a specified logarithmic derivative. -/
+theorem root_down (laws : PowerDerivativeLaws I P) {f g r x beta : K}
     {L U V W : K → K} {m : ℤ} (hQ : P.powDefined (quadratic f g x) r)
     (hx : x ≠ 0 ∨ 0 ≤ m) (h : (m : K)+1+2*r ≠ 0)
     (hL : HasDerivAt L (2*beta*g*x / quadratic f g x) x)
@@ -168,7 +190,8 @@ private theorem root_down (laws : PowerDerivativeLaws I P) {f g r x beta : K}
   ring
 
 omit [CharZero K] in
-private theorem root_up (laws : PowerDerivativeLaws I P) {f g r x beta : K}
+/-- Q2 quadratic raising with a specified logarithmic derivative. -/
+theorem root_up (laws : PowerDerivativeLaws I P) {f g r x beta : K}
     {L U V W : K → K} {m : ℤ} (hQ : P.powDefined (quadratic f g x) r)
     (hx : x ≠ 0 ∨ 0 ≤ m) (h : 2*(r+1)*f ≠ 0)
     (hL : HasDerivAt L (2*beta*g*x / quadratic f g x) x)
@@ -361,7 +384,7 @@ theorem rubiExtension03_04FirstXOrder_holds_complex
   exact first_order PowerDerivativeLaws.complex hQ h hL'
 
 /-- Q2: lower the quadratic order by one without changing the monomial order. -/
-theorem rubiExtension03_04LowerQuadraticOrder_holds_real
+theorem rubi_extension_03_04_lower_quadratic_order_holds_real
     (a b c d f g p r x : ℝ) (m : ℤ) (hx : x ≠ 0 ∨ 0 ≤ m) (h : (m : ℝ)+1+2*r ≠ 0)
     (hQ : PowerExtension.real.powDefined (quadratic f g x) r)
     (hD : PowerExtension.real.powDefined (d * quadratic f g x) p)
@@ -382,7 +405,7 @@ theorem rubiExtension03_04LowerQuadraticOrder_holds_real
   exact root_down PowerDerivativeLaws.real hQ hx h hL' hU hV hW'
 
 /-- Q2: raise the quadratic order by one without changing the monomial order. -/
-theorem rubiExtension03_04RaiseQuadraticOrder_holds_real
+theorem rubi_extension_03_04_raise_quadratic_order_holds_real
     (a b c d f g p r x : ℝ) (m : ℤ) (hx : x ≠ 0 ∨ 0 ≤ m) (h : 2*(r+1)*f ≠ 0)
     (hQ : PowerExtension.real.powDefined (quadratic f g x) r)
     (hD : PowerExtension.real.powDefined (d * quadratic f g x) p)
@@ -403,7 +426,7 @@ theorem rubiExtension03_04RaiseQuadraticOrder_holds_real
   exact root_up PowerDerivativeLaws.real hQ hx h hL' hU hV hW'
 
 /-- Q2: lower the quadratic order by one without changing the monomial order. -/
-theorem rubiExtension03_04LowerQuadraticOrder_holds_complex
+theorem rubi_extension_03_04_lower_quadratic_order_holds_complex
     (a b c d f g p r x : ℂ) (m : ℤ) (hx : x ≠ 0 ∨ 0 ≤ m) (h : (m : ℂ)+1+2*r ≠ 0)
     (hQ : PowerExtension.complex.powDefined (quadratic f g x) r)
     (hD : PowerExtension.complex.powDefined (d * quadratic f g x) p)
@@ -424,7 +447,7 @@ theorem rubiExtension03_04LowerQuadraticOrder_holds_complex
   exact root_down PowerDerivativeLaws.complex hQ hx h hL' hU hV hW'
 
 /-- Q2: raise the quadratic order by one without changing the monomial order. -/
-theorem rubiExtension03_04RaiseQuadraticOrder_holds_complex
+theorem rubi_extension_03_04_raise_quadratic_order_holds_complex
     (a b c d f g p r x : ℂ) (m : ℤ) (hx : x ≠ 0 ∨ 0 ≤ m) (h : 2*(r+1)*f ≠ 0)
     (hQ : PowerExtension.complex.powDefined (quadratic f g x) r)
     (hD : PowerExtension.complex.powDefined (d * quadratic f g x) p)
@@ -466,7 +489,7 @@ theorem rubiExtension03_04Homogeneous_holds_real
   exact homogeneous_nonresonant PowerDerivativeLaws.real hQ hx hn hL'
 
 /-- Q0: the homogeneous quadratic, at resonance. -/
-theorem rubiExtension03_04HomogeneousResonant_holds_real
+theorem rubi_extension_03_04_homogeneous_resonant_holds_real
     (a b c d g p r x : ℝ) (m : ℤ) (hg : g ≠ 0) (hx : x ≠ 0)
     (hn : (m : ℝ)+1+2*r = 0)
     (hQ : PowerExtension.real.powDefined (quadratic 0 g x) r)
@@ -510,7 +533,7 @@ theorem rubiExtension03_04Homogeneous_holds_complex
   exact homogeneous_nonresonant PowerDerivativeLaws.complex hQ hx hn hL'
 
 /-- Q0: the homogeneous quadratic, at resonance. -/
-theorem rubiExtension03_04HomogeneousResonant_holds_complex
+theorem rubi_extension_03_04_homogeneous_resonant_holds_complex
     (a b c d g p r σ x : ℂ) (m : ℤ) (hg : g ≠ 0) (hx : x ≠ 0)
     (hn : (m : ℂ)+1+2*r = 0) (hσ : σ*x ∈ Complex.slitPlane)
     (hQ : PowerExtension.complex.powDefined (quadratic 0 g x) r)
@@ -534,7 +557,7 @@ theorem rubiExtension03_04HomogeneousResonant_holds_complex
   exact homogeneous_resonant PowerDerivativeLaws.complex hQ hx hn hL' (hh.congr_deriv (by field_simp))
 
 /-- Q4, even monomial base on the positive quadratic. The original logarithm supplies the constant and phase. -/
-theorem rubiExtension03_04ArcsinhBase_holds_real
+theorem rubi_extension_03_04_arcsinh_base_holds_real
     (a b c d f g p x : ℝ) (hf : 0 < f) (hg : 0 < g)
     (hD : PowerExtension.real.powDefined (d * quadratic f g x) p)
     (hW : 0 < logArgument PowerExtension.real c d f g p x) :
@@ -612,7 +635,7 @@ theorem rubiExtension03_04ArcsinhBase_holds_real
 
 /-- Q4, even monomial base, in the actual principal root. Either sign of `v` may be used.
 If the normalized root agrees with `sqrt Q/r`, `Log T` is `ArcSinh[v*x/r]`. -/
-theorem rubiExtension03_04EulerBase_holds_complex
+theorem rubi_extension_03_04_euler_base_holds_complex
     (a b c d r v p x : ℂ) (hr : r ≠ 0) (hv : v ≠ 0)
     (hQ : quadratic (r^2) (v^2) x ∈ Complex.slitPlane)
     (hD : PowerExtension.complex.powDefined (d * quadratic (r^2) (v^2) x) p)
@@ -700,7 +723,7 @@ theorem rubiExtension03_04EulerBase_holds_complex
 
 /-- Q4, reciprocal monomial base for positive constant term. `ArcTanh` uses the
 reciprocal argument when the quadratic opens upward. Both dilogarithms have real arguments below 1. -/
-theorem rubiExtension03_04ArctanhBase_holds_real
+theorem rubi_extension_03_04_arctanh_base_holds_real
     (a b c d f g p x : ℝ) (hf : 0 < f) (hg : g ≠ 0) (hx : x ≠ 0)
     (hQ : 0 < quadratic f g x)
     (hD : PowerExtension.real.powDefined (d * quadratic f g x) p)
@@ -783,7 +806,7 @@ theorem rubiExtension03_04ArctanhBase_holds_real
 /-- Q4, reciprocal monomial base over the complex numbers. A sign of `r` is chosen
 so that `sqrt Q/r` is off the log cut. The reciprocal inverse-hyperbolic chart is
 available when the direct argument meets the cut of `ArcTanh`. -/
-theorem rubiExtension03_04ArctanhBase_holds_complex
+theorem rubi_extension_03_04_arctanh_base_holds_complex
     (a b c d r g p x : ℂ) (recip : Bool) (hr : r ≠ 0) (hg : g ≠ 0) (hx : x ≠ 0)
     (hQ : quadratic (r^2) g x ∈ Complex.slitPlane)
     (hD : PowerExtension.complex.powDefined (d * quadratic (r^2) g x) p)

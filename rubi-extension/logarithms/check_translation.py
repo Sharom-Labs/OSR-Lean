@@ -135,6 +135,10 @@ def expanded(e, ty, dom, shift, point):
         head = {
             'ln': ('Real.log', 'Complex.log'),
             'exp': ('Real.exp', 'Complex.exp'),
+            'tan': ('Real.tan', 'Complex.tan'),
+            'cot': ('RealFunctions.cot', 'Complex.cot'),
+            'tanh': ('Real.tanh', 'Complex.tanh'),
+            'coth': ('RealFunctions.coth', 'ComplexFunctions.coth'),
             'arcsinh': ('Real.arsinh', 'ComplexFunctions.arcsinh'),
             'arctanh': ('Real.artanh', 'ComplexFunctions.arctanh'),
         }[e[1]][dom == 'complex']
@@ -205,19 +209,19 @@ def terminal_declaration(key, d, dom):
         quadratic_guard = f'{q} ∈ Complex.slitPlane'
     hx = '' if even else f' (hx : x ≠ 0)'
     if exterior:
-        h = ('rubiExtension03_04ExteriorArcsinhQuadratic_holds_real a b c d f g p x hf hg hQ hD hW' if real else
-             'rubiExtension03_04ExteriorArcsinhQuadratic_holds_complex a b c d g p x f hf hQ hD hW')
+        h = ('rubi_extension_03_04_exterior_arcsinh_quadratic_holds_real a b c d f g p x hf hg hQ hD hW' if real else
+             'rubi_extension_03_04_exterior_arcsinh_quadratic_holds_complex a b c d g p x f hf hQ hD hW')
         more = ''
         equivalence = ''
     elif even:
-        h = ('rubiExtension03_04ArcsinhBase_holds_real a b c d f g p x hf hg hD hW' if real else
+        h = ('rubi_extension_03_04_arcsinh_base_holds_real a b c d f g p x hf hg hD hW' if real else
              'rubiExtension03_04ArcsinhBasePositiveQuadratic_holds_complex a b c d p x f g hf hg hQ hD hW')
         more = ''
         equivalence = ''
     else:
         if real:
             neq = 'hg.ne\'' if outward else 'hg.ne'
-            h = f'rubiExtension03_04ArctanhBase_holds_real a b c d f g p x hf {neq} hx hQ hD hW'
+            h = f'rubi_extension_03_04_arctanh_base_holds_real a b c d f g p x hf {neq} hx hQ hD hW'
             gsign = 'hg' if outward else '(not_lt_of_gt hg)'
             equivalence = f' [ite_eq_{"left" if outward else "right"} {gsign}] at h'
             more = ''
@@ -226,7 +230,7 @@ def terminal_declaration(key, d, dom):
             w = f'({y})⁻¹' if outward else y
             more = f'    (hA : FieldInterpretation.complex.fnDefined .arctanh ({w}))\n'
             neq = 'hg.ne\'' if outward else 'hg.ne'
-            h = ('rubiExtension03_04ArctanhBasePositiveQuadratic_holds_complex a b c d g p x f '
+            h = ('rubi_extension_03_04_arctanh_base_positive_quadratic_holds_complex a b c d g p x f '
                  f'{str(outward).lower()} hf (Complex.ofReal_ne_zero.2 {neq}) hx hQ hD hW hA')
             equivalence = ''
     invoke = f'  have h := {h}\n'
@@ -402,7 +406,7 @@ def degenerate_declaration(key, d, dom):
     hW = f'0 < {w}' if real else f'{w} ∈ Complex.slitPlane'
     if pole:
         params = f'(a b c d f g p x : {ty}) (hh : (b*p)*g ≠ 0)'
-        h = f'firstOrderResonance_holds_{dom} a b c d f g p x hh hD hW'
+        h = f'first_order_resonance_holds_{dom} a b c d f g p x hh hD hW'
         align = f'  have align (t : {ty}) : d*f + (d*g)*t^2 = d*(f+g*t^2) := by ring\n'
     elif square:
         params = (f'(a b c d g p r x : {ty}) (j : ℤ) (hβ : b*p ≠ 0)\n'
@@ -429,8 +433,40 @@ def degenerate_declaration(key, d, dom):
 '''
 
 
+def affine_at_zero_proof(key, d, dom):
+    name = key.split('.')[1]
+    ty = 'ℝ' if dom == 'real' else 'ℂ'
+    P = f'PowerExtension.{dom}'
+    real = dom == 'real'
+    ht = "hx.ne'" if real else 'hx'
+    local = ('(hx : 0 < x) (hSign : 0 < e/d)' if real else
+             '(hx : x ∈ Complex.slitPlane) (hSign : ∃ q : ℝ, 0 < q ∧ e/d = q)')
+    source = f'affineLogArg {P} c d e p x'
+    aperture = f'0 < {source}' if real else f'{source} ∈ Complex.slitPlane'
+    nz = "  have hn := hSign.ne'" if real else ("  obtain ⟨q, hq, heq⟩ := hSign\n"
+        "  have hn : e/d ≠ 0 := by rw [heq]; exact_mod_cast hq.ne'")
+    hz = f'  have hz := affine_log_at_zero_chart_{dom} hSign hx'
+    return f'''theorem {name}_translated_{dom}
+    (a b c d e p x : {ty}) {local}
+    (hQ : {P}.powDefined (d+e*x) p) (hA : {aperture}) :
+    HasDerivAt (fun t => {expanded(d['result'], ty, dom, 0, 't')})
+      {expanded(d['body'], ty, dom, 0, 'x')} x := by
+{hz}
+{nz}
+  have hd : d ≠ 0 := fun hd => hn (by simp [hd])
+  have he : e ≠ 0 := fun he => hn (by simp [he])
+  have h := {name}_holds_{dom} a b c d e p x hd he {ht} hz hQ hA
+  convert h using 1
+  · funext t
+    simp [affineLog, affineLogArg, div_eq_mul_inv, sub_eq_add_neg] <;> ring_nf <;> simp
+  · simp [affineLog, affineLogArg, div_eq_mul_inv]
+'''
+
+
 def proof_declaration(key, d, dom):
     name = key.split('.')[1]
+    if name.endswith('AffineLogAtZero'):
+        return affine_at_zero_proof(key, d, dom)
     if name.endswith(('SimplePoleRealRoots', 'SimplePoleAtRoot', 'SimplePoleDoubleLogRoot')):
         return simple_pole_declaration(key, d, dom)
     if name.endswith(('CircularArcsinhPair', 'ExteriorArctanhPair', 'SimplePoleConjugateRoots')):
@@ -465,6 +501,10 @@ def proof_declaration(key, d, dom):
         hp = 'hQ hD hW'
     else:
         raise AssertionError(key)
+    name = {
+        'rubiExtension03_04LowerQuadraticOrder': 'rubi_extension_03_04_lower_quadratic_order',
+        'rubiExtension03_04RaiseQuadraticOrder': 'rubi_extension_03_04_raise_quadratic_order',
+    }.get(name, name)
     name += f'_holds_{dom}'
     aperture = f'0 < logArgument PowerExtension.real c d f g p x' if dom == 'real' else f'logArgument PowerExtension.complex c d f g p x ∈ Complex.slitPlane'
     residuals = ''.join(f'    (h{h} : HasDerivAt {h} {expanded(e, ty, dom, shift, "x")} x)\n' for h, e in d['integrals'])
@@ -501,14 +541,15 @@ def proof_declaration(key, d, dom):
 def proofs(items):
     text = '''module
 
-public import OSR.RubiExtension.Chapter03.Section03_04.ExteriorQuadraticComplex
-public import OSR.RubiExtension.Chapter03.Section03_04.CircularQuadraticPair
-public import OSR.RubiExtension.Chapter03.Section03_04.RationalLogConjugate
-public import OSR.RubiExtension.Chapter03.Section03_04.FirstOrderResonance
-public import OSR.RubiExtension.Chapter03.Section03_04.RationalLogParts
-public import OSR.RubiExtension.Chapter03.Section03_04.RationalReciprocalSplit
-public import OSR.RubiExtension.Chapter03.Section03_04.RationalLogDoubleRoot
-import Mathlib.Tactic.LinearCombination
+public import OSR.RubiExtension.Chapter03.Section03_04.AlignedQuadratic
+public import OSR.RubiExtension.Chapter03.Section03_04.LogAffineAtZero
+import OSR.RubiExtension.Chapter03.Section03_04.CircularQuadraticPair
+import OSR.RubiExtension.Chapter03.Section03_04.ExteriorQuadraticComplex
+import OSR.RubiExtension.Chapter03.Section03_04.FirstOrderResonance
+import OSR.RubiExtension.Chapter03.Section03_04.RationalLogConjugate
+import OSR.RubiExtension.Chapter03.Section03_04.RationalLogDoubleRoot
+import OSR.RubiExtension.Chapter03.Section03_04.RationalLogParts
+import OSR.RubiExtension.Chapter03.Section03_04.RationalReciprocalSplit
 
 @[expose] public section
 
@@ -596,11 +637,181 @@ def mobius_files(args, ledger):
     section = SECTION.parent / 'Section03_06'
     header = '@[expose] public section\n\nnamespace OSR.RubiExtension.Logarithms\n\n'
     end = '\nend OSR.RubiExtension.Logarithms\n'
-    stated = 'module\n\npublic import OSR.Core.Calculus\npublic import OSR.HeadSemantics\n\n' + header + 'open OSR.Calculus\n\n'
+    stated = 'module\n\npublic import OSR.HeadSemantics\n\n' + header + 'open OSR.Calculus\n\n'
     stated += '\n'.join(declaration(key, d, rows[key], i) for i, (key, d) in enumerate(items)) + end
-    translated = ('module\n\npublic import OSR.RubiExtension.Chapter03.Section03_06.MobiusStationary\n'
-                  'import Mathlib.Tactic.Ring\n\n') + header
+    translated = ('module\n\npublic import OSR.RubiExtension.Chapter03.Section03_06.MobiusLogQuotient\n'
+                  'import OSR.RubiExtension.Chapter03.Section03_06.MobiusStationary\n\n') + header
     translated += '\n'.join(mobius_proof(key, d, dom) for key, d in items for dom in ('real', 'complex')) + end
+    check_files(args, ((section / 'Stated.lean', stated), (section / 'Translated.lean', translated)))
+    return len(items)
+
+
+def coth_complement_proof(key, d, dom):
+    name = key.split('.')[1]
+    real = dom == 'real'
+    ty, field = ('ℝ', 'Real') if real else ('ℂ', 'Complex')
+    both = name.endswith('Both')
+    z = f'{field}.exp (2*c+2*d*x)'
+    u = f'(a+b)*{z}/(a-b)'
+    if real:
+        source = '(hU : 0 < a+b*RealFunctions.coth (c+d*x))'
+        chart = f'(hv : 1-{z} ≠ 0)'
+        sign = '0 < (a+b)/(a-b)' if both else '(a+b)/(a-b) ≤ 0'
+        extra = f'(hu : 1-{u} ≠ 0)' if both else ''
+        derive = f'''  have hletter : {u} = ((a+b)/(a-b))*{z} := by ring
+  have huz : {u} {'> 0' if both else '< 1'} := by
+    rw [hletter]
+    exact {'mul_pos hSign (Real.exp_pos _)' if both else '(mul_nonpos_of_nonpos_of_nonneg hSign (Real.exp_pos _).le).trans_lt zero_lt_one'}
+'''
+        args = 'hB hv huz' + (' hu' if both else '')
+    else:
+        source = '(hU : a+b*ComplexFunctions.coth (c+d*x) ∈ Complex.slitPlane)'
+        chart = f'(hv : (1-{z})^2 ∈ Complex.slitPlane) (hv₀ : {z} ∈ Complex.slitPlane)'
+        sign = '∃ q : ℝ, '+('0 < q' if both else 'q ≤ 0')+' ∧ (a+b)/(a-b) = q'
+        extra = (f'(hu : {u} ∈ Complex.slitPlane) (hu₁ : (1-{u})^2 ∈ Complex.slitPlane)' if both else
+                 f'(hu : {u} ∈ Heads.polyLogPlane)')
+        derive = ''
+        args = 'hB hv hv₀ hU hu' + (' hu₁' if both else '')
+    sign_name = 'hSign' if real else '_hSign'
+    return f'''theorem {name}_translated_{dom}
+    (a b c d x : {ty}) (hd : d ≠ 0) (hB : a-b ≠ 0) ({sign_name} : {sign})
+    {source} {chart} {extra} :
+    HasDerivAt (fun t => {expanded(d['result'], ty, dom, 0, 't')})
+      {expanded(d['body'], ty, dom, 0, 'x')} x := by
+{derive}  have h := {name}_holds_{dom} a b c d x hd {args.rstrip()}
+  convert h using 1
+  funext t
+  simp only [div_eq_mul_inv, sub_eq_add_neg, neg_mul, one_mul] <;> ring
+'''
+
+
+def coth_monomial_proof(key, d, dom):
+    name = key.split('.')[1]
+    real = dom == 'real'
+    ty, field = ('ℝ', 'Real') if real else ('ℂ', 'Complex')
+    v = f'{field}.exp (2*(-c)+2*(-d)*x)'
+    if real:
+        guards = f'(_hU : 0 < a+b*RealFunctions.coth (c+d*x)) (hv : 1-{v} ≠ 0)'
+        extra = 'hv'
+    else:
+        guards = (f'(hU : a+b*ComplexFunctions.coth (c+d*x) ∈ Complex.slitPlane)\n'
+                  f'    (hv : (1-{v})^2 ∈ Complex.slitPlane) (hv₀ : {v} ∈ Complex.slitPlane)')
+        extra = 'hv hv₀ hU'
+    return f'''theorem {name}_translated_{dom}
+    (a b c d x : {ty}) (hd : d ≠ 0) (h₀ : a = b) (hA : a+b ≠ 0)
+    {guards} :
+    HasDerivAt (fun t => {expanded(d['result'], ty, dom, 0, 't')})
+      {expanded(d['body'], ty, dom, 0, 'x')} x := by
+  have h := {name}_holds_{dom} a b c d x hd h₀ hA {extra}
+  convert h using 1
+  funext t
+  simp only [div_eq_mul_inv, sub_eq_add_neg, neg_mul, one_mul] <;> ring
+'''
+
+
+def trig_monomial_proof(name, d):
+    tag = name.removeprefix('rubiExtension03_05').split('Log')[0]
+    assert tag in ('Tan', 'Cot')
+    weighted = name.endswith('Weight')
+    head, pole, sign = ('tan', 'cos', '-') if tag == 'Tan' else ('cot', 'sin', '')
+    zero, other = ('a+b*Complex.I', 'a-b*Complex.I') if tag == 'Tan' else ('a-b*Complex.I', 'a+b*Complex.I')
+    params = 'a b c d e f x' if weighted else 'a b c d x'
+    args = 'a b c d e f x j hf' if weighted else 'a b c d x hd'
+    order = ' (j : ℕ) (hf : f ≠ 0)' if weighted else ' (hd : d ≠ 0)'
+    integrals = d['integrals']
+    functions = ''.join(f' ({h} : ℂ → ℂ)' for h, _ in integrals)
+    hypotheses = ''.join(f'\n    (h{h} : HasDerivAt {h} {expanded(e, "ℂ", "complex", 0, "x")} x)' for h, e in integrals)
+    residuals = ''.join(f'\n    (by convert h{h} using 1 <;> simp only [sub_neg_eq_add] <;> ring_nf <;> simp)'
+                        for h, _ in integrals)
+    return f'''theorem {name}_translated_complex
+    ({params} : ℂ){order}{functions} (h₀ : {zero} = 0) (hB : {other} ≠ 0)
+    (hp : Complex.{pole} (c+d*x) ≠ 0) (hU : a+b*Complex.{head} (c+d*x) ∈ Complex.slitPlane)
+    (hv : {sign}Complex.exp (2*Complex.I*(-c)+2*Complex.I*(-d)*x) ∈ Heads.polyLogPlane){hypotheses} :
+    HasDerivAt (fun t => {expanded(d['result'], 'ℂ', 'complex', 0, 't')})
+      {expanded(d['body'], 'ℂ', 'complex', 0, 'x')} x := by
+  have h := {name}_holds_complex {args}{''.join(' '+h for h, _ in integrals)} h₀ hB hp hU hv{residuals}
+  convert h using 1
+  funext t
+  simp only [sub_neg_eq_add, div_eq_mul_inv, sub_eq_add_neg, neg_mul, one_mul] <;> ring_nf <;> simp
+'''
+
+
+def exponential_proof(key, d, dom):
+    name = key.split('.')[1]
+    if 'Complement' in name:
+        return coth_complement_proof(key, d, dom)
+    if name.endswith('MonomialNumerator'):
+        return coth_monomial_proof(key, d, dom)
+    if name.endswith(('MonomialBase', 'MonomialWeight')):
+        assert dom == 'complex'
+        return trig_monomial_proof(name, d)
+    tag = name.removeprefix('rubiExtension03_05').split('Log')[0]
+    weighted = name.endswith('Weight')
+    reflected = 'Reflected' in name
+    true_real = dom == 'real'
+    ty, field = ('ℝ', 'Real') if true_real else ('ℂ', 'Complex')
+    hyp = tag in ('Tanh', 'Coth')
+    slope = '2' if hyp else '2*Complex.I'
+    sign = '-' if tag in ('Tan', 'Tanh') else ''
+    A, B = {'Tan': ('a-b*Complex.I', 'a+b*Complex.I'),
+            'Cot': ('a+b*Complex.I', 'a-b*Complex.I'),
+            'Tanh': ('a+b', 'a-b'), 'Coth': ('a+b', 'a-b')}[tag]
+    slope_arg = f'{slope}*(-c)+{slope}*(-d)*x' if reflected else f'{slope}*c+{slope}*d*x'
+    if reflected:
+        A, B = B, A
+    z = f'{field}.exp ({slope_arg})'
+    u, v = f'{sign}({A})*{z}/({B})', sign+z
+    pole = {'Tan': 'cos', 'Cot': 'sin', 'Tanh': 'cosh', 'Coth': 'sinh'}[tag]
+    source = 'ComplexFunctions.coth' if tag == 'Coth' else 'Complex.'+tag.lower()
+    params = 'a b c d e f x' if weighted else 'a b c d x'
+    order = ' (j : ℕ) (hf : f ≠ 0)' if weighted else ' (hd : d ≠ 0)'
+    selector = (' (_hSign : a-b ≤ 0)' if true_real else
+                ' (_hSign : ∃ q : ℝ, q ≤ 0 ∧ a-b = q)') if reflected else ''
+    if true_real:
+        guards = f'(hu : {u} < 1)'
+        guards += f' (hv : {v} < 1)' if tag == 'Coth' else ''
+        extra = 'hu hv' if tag == 'Coth' else f'hu (by linarith [{field}.exp_pos ({slope_arg})])'
+    else:
+        guards = f'''(hp : Complex.{pole} (c+d*x) ≠ 0)
+    (hU : a+b*{source} (c+d*x) ∈ Complex.slitPlane)
+    (hu : {u} ∈ Heads.polyLogPlane) (hv : {v} ∈ Heads.polyLogPlane)'''
+        extra = 'hp hU hu hv'
+    integrals = d['integrals']
+    functions = ''.join(f' ({h} : {ty} → {ty})' for h, _ in integrals)
+    hypotheses = ''.join(f'\n    (h{h} : HasDerivAt {h} {expanded(e, ty, dom, 0, "x")} x)' for h, e in integrals)
+    args = ('a b c d e f x j hf ' + ' '.join(h for h, _ in integrals) if weighted else 'a b c d x hd')
+    normalize = 'simp only [div_eq_mul_inv, sub_eq_add_neg, neg_mul, one_mul] <;> ring_nf <;> simp'
+    proof = f'  have h := {name}_holds_{dom} {args} hB {extra}'
+    if weighted:
+        proof += ''.join(f'\n    (by convert h{h} using 1 <;> {normalize})' for h, _ in integrals)
+    return f'''theorem {name}_translated_{dom}
+    ({params} : {ty}){order}{functions} (hB : {B} ≠ 0){selector}
+    {guards}{hypotheses} :
+    HasDerivAt (fun t => {expanded(d['result'], ty, dom, 0, 't')})
+      {expanded(d['body'], ty, dom, 0, 'x')} x := by
+{proof}
+  convert h using 1
+  funext t
+  {normalize}
+'''
+
+
+def exponential_files(args, ledger):
+    items = list(translate_file(ROOT / 'rubi-extension/3.5.m'))
+    rows = {k: row for k, row in ledger.items() if k.startswith('integration.rubiExtension03_05')}
+    assert len(items) == len(rows) and {key for key, _ in items} == rows.keys(), 'ledger and source differ'
+    section = SECTION.parent / 'Section03_05'
+    header = '@[expose] public section\n\nnamespace OSR.RubiExtension.Logarithms\n\n'
+    end = '\nend OSR.RubiExtension.Logarithms\n'
+    stated = ('module\n\npublic import OSR.Heads.ImaginaryUnit\npublic import OSR.Heads.PolyLog\n\n') + header + 'open OSR.Calculus\n\n'
+    stated += '\n'.join(declaration(key, d, rows[key], i) for i, (key, d) in enumerate(items)) + end
+    translated = ('module\n\npublic import OSR.Heads.PolyLog\n'
+                  'import OSR.RubiExtension.Chapter03.Section03_05.CothLogComplement\n'
+                  'import OSR.RubiExtension.Chapter03.Section03_05.ExponentialHyperbolicLog\n'
+                  'import OSR.RubiExtension.Chapter03.Section03_05.ExponentialMobiusLog\n'
+                  'import OSR.RubiExtension.Chapter03.Section03_05.ExponentialReflection\n\n') + header
+    translated += '\n'.join(exponential_proof(key, d, dom) for key, d in items for dom in ('real', 'complex')
+                            if dom == 'complex' or 'nums1#i' not in d['heads']) + end
     check_files(args, ((section / 'Stated.lean', stated), (section / 'Translated.lean', translated)))
     return len(items)
 
@@ -616,7 +827,6 @@ def main():
     assert len(items) == len(rows) and {key for key, _ in items} == rows.keys(), 'ledger and source differ'
     text = '''module
 
-public import OSR.Core.Calculus
 public import OSR.Heads.ImaginaryUnit
 public import OSR.Heads.PolyLog
 
@@ -632,7 +842,7 @@ open OSR.Calculus
     text += '\n'.join(declaration(key, d, rows[key], i) for i, (key, d) in enumerate(items))
     text += '\nend OSR.RubiExtension.Logarithms\n'
     check_files(args, ((OUT, text), (SECTION / 'Translated.lean', proofs(items))))
-    count = len(items) + mobius_files(args, ledger)
+    count = len(items) + mobius_files(args, ledger) + exponential_files(args, ledger)
     print(f'{count} extension rule declarations match the Rubi source')
 
 

@@ -1,8 +1,8 @@
 module
 
+public import OSR.RubiExtension.Chapter03.Section03_04.AlignedQuadratic
 public import OSR.RubiExtension.Chapter03.Section03_04.RationalLogCoincident
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Tactic.FieldSimp
+import OSR.RubiExtension.Chapter03.Section03_04.RationalLogOverPole
 
 @[expose] public noncomputable section
 
