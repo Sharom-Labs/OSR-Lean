@@ -1,5 +1,7 @@
 module
 
+public import OSR.Rubi.Chapter01.Section01_02_02_04.RefutationsOfWrittenQuarticExpansionsAtACommonRoot
+
 public import OSR.Rubi.Chapter01.Section01_02_02_04.ProofsForSharedQuarticDenominators
 import OSR.FractionalPower.PrincipalValues.Transfer -- shake: keep
 
@@ -54,12 +56,6 @@ theorem rubi01_02_02_04Version4_16Rule059XPowerTimesQuarticTrinomialPowerOverQua
 theorem rubi01_02_02_04Version4_16Rule059XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtConstantQuadraticDivisor_holds_complex :
     rubi01_02_02_04Version4_16Rule059XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtConstantQuadraticDivisor.HoldsForAllExponents .complex :=
   CalculusRule.HoldsForAllExponents.of_off_all_cuts (by decide) (QuadraticDenominatorDegeneracies.holds InterpretationLaws.complex false (mul scale (.pow (q true) p)))
-
-/-- Keep all written selectors, without shape-matching coefficient assumptions. -/
-def rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted : CalculusRule :=
-  { quarticSourceWithSelectors rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion "AsPrinted"
-    [.gt (z (-1)) p, .gt (v "m") (z 2)] with
-    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p:60" }
 
 /-- Reduce the same source integrand on this quadratic denominator chart. -/
 def rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtSharedQuadraticFactor : CalculusRule :=
@@ -130,12 +126,6 @@ theorem rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQua
 theorem rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtConstantQuadraticDivisor_holds_complex :
     rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtConstantQuadraticDivisor.HoldsForAllExponents .complex :=
   CalculusRule.HoldsForAllExponents.of_off_all_cuts (by decide) (QuadraticDenominatorDegeneracies.holds InterpretationLaws.complex false (mul scale (.pow (q true) p)))
-
-/-- Keep all written selectors, without shape-matching coefficient assumptions. -/
-def rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted : CalculusRule :=
-  { quarticSourceWithSelectors rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion "AsPrinted"
-    [.gt (z (-1)) p, .gt (v "m") (z 0)] with
-    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p:62" }
 
 /-- Reduce the same source integrand on this quadratic denominator chart. -/
 def rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtSharedQuadraticFactor : CalculusRule :=

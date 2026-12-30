@@ -56,14 +56,14 @@ theorem rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQua
   let r := rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsWritten
   refine not_holdsOnDomain_of_reduction_result_undefined (r := r) rfl ?_ (sample : String → ℝ) 2 ?_ ?_ ?_
   · intro i hi
-    simp [r, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsWritten, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors] at hi
+    simp [r, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsWritten, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, WrittenQuarticExpansionsAtACommonRoot.asPrinted, List.take] at hi
     rcases hi with rfl | rfl <;> rfl
-  · real_defined [real_pow_four, r, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsWritten, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, sample, z, add, mul, v, p, SharedQuarticDenominator.sq, a, b, c, intValue?_eq_some_iff]
+  · real_defined [real_pow_four, r, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsWritten, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, WrittenQuarticExpansionsAtACommonRoot.asPrinted, List.take, sample, z, add, mul, v, p, SharedQuarticDenominator.sq, a, b, c, intValue?_eq_some_iff]
   · filter_upwards [around_real] with u hu
     obtain ⟨hX, hQ, hD⟩ := hu
-    real_defined [real_pow_four, r, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsWritten, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, sample, z, add, mul, v, p, SharedQuarticDenominator.sq, a, b, c, intValue?_eq_some_iff, hX, hQ, hD, hX.ne', hQ.ne', Real.rpow_natCast]
+    real_defined [real_pow_four, r, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsWritten, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, WrittenQuarticExpansionsAtACommonRoot.asPrinted, List.take, sample, z, add, mul, v, p, SharedQuarticDenominator.sq, a, b, c, intValue?_eq_some_iff, hX, hQ, hD, hX.ne', hQ.ne', Real.rpow_natCast]
   · intro Φ
-    real_defined [real_pow_four, r, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsWritten, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, sample, z, add, mul, v, p, SharedQuarticDenominator.sq, a, b, c, intValue?_eq_some_iff, List.head!]
+    real_defined [real_pow_four, r, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsWritten, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, WrittenQuarticExpansionsAtACommonRoot.asPrinted, List.take, sample, z, add, mul, v, p, SharedQuarticDenominator.sq, a, b, c, intValue?_eq_some_iff, List.head!]
 
 /-- The three cases between them contain the entire written source domain. -/
 theorem rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsWritten_covered_by_variants_real :
@@ -71,10 +71,10 @@ theorem rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQua
   refine ⟨by simp, ?_, ⟨.none, (sample : String → ℝ), 2, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
   · simp only [List.mem_cons, List.not_mem_nil, or_false]
     rintro r (rfl | rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
-  · real_defined [real_pow_four, CoverageReading.real, PowerExtension.realWithHeads, FieldInterpretation.withHeadInterpretation, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsWritten, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, sample, z, add, mul, v, p, SharedQuarticDenominator.sq, a, b, c, intValue?_eq_some_iff]
+  · real_defined [real_pow_four, CoverageReading.real, PowerExtension.realWithHeads, FieldInterpretation.withHeadInterpretation, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsWritten, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, WrittenQuarticExpansionsAtACommonRoot.asPrinted, List.take, sample, z, add, mul, v, p, SharedQuarticDenominator.sq, a, b, c, intValue?_eq_some_iff]
   · filter_upwards [around_real] with u hu
     obtain ⟨hX, hQ, hD⟩ := hu
-    real_defined [real_pow_four, CoverageReading.real, PowerExtension.realWithHeads, FieldInterpretation.withHeadInterpretation, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsWritten, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, sample, z, add, mul, v, p, SharedQuarticDenominator.sq, a, b, c, intValue?_eq_some_iff, hX, hQ, hD, hX.ne', hQ.ne', Real.rpow_natCast]
+    real_defined [real_pow_four, CoverageReading.real, PowerExtension.realWithHeads, FieldInterpretation.withHeadInterpretation, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsWritten, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, WrittenQuarticExpansionsAtACommonRoot.asPrinted, List.take, sample, z, add, mul, v, p, SharedQuarticDenominator.sq, a, b, c, intValue?_eq_some_iff, hX, hQ, hD, hX.ne', hQ.ne', Real.rpow_natCast]
   · intro E _ env t ht
     have K := PowerDerivativeLaws.realWithHeads E
     by_cases he : env "e" = 0
@@ -92,14 +92,14 @@ theorem rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQua
   let r := rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsWritten
   refine not_holdsOnDomain_of_reduction_result_undefined (r := r) rfl ?_ (sample : String → ℂ) 2 ?_ ?_ ?_
   · intro i hi
-    simp [r, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsWritten, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors] at hi
+    simp [r, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsWritten, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, WrittenQuarticExpansionsAtACommonRoot.asPrinted, List.take] at hi
     rcases hi with rfl | rfl <;> rfl
-  · read_complex [r, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsWritten, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, sample, z, add, mul, v, p, SharedQuarticDenominator.sq, a, b, c, intValue?_eq_some_iff]
+  · read_complex [r, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsWritten, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, WrittenQuarticExpansionsAtACommonRoot.asPrinted, List.take, sample, z, add, mul, v, p, SharedQuarticDenominator.sq, a, b, c, intValue?_eq_some_iff]
   · filter_upwards [around_complex] with u hu
     obtain ⟨hX, hQ, hD⟩ := hu
-    read_complex [r, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsWritten, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, sample, z, add, mul, v, p, SharedQuarticDenominator.sq, a, b, c, intValue?_eq_some_iff, hX, hQ, hD, Complex.slitPlane_ne_zero hX, Complex.slitPlane_ne_zero hQ]
+    read_complex [r, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsWritten, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, WrittenQuarticExpansionsAtACommonRoot.asPrinted, List.take, sample, z, add, mul, v, p, SharedQuarticDenominator.sq, a, b, c, intValue?_eq_some_iff, hX, hQ, hD, Complex.slitPlane_ne_zero hX, Complex.slitPlane_ne_zero hQ]
   · intro Φ
-    read_complex [r, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsWritten, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, sample, z, add, mul, v, p, SharedQuarticDenominator.sq, a, b, c, intValue?_eq_some_iff, List.head!]
+    read_complex [r, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsWritten, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, WrittenQuarticExpansionsAtACommonRoot.asPrinted, List.take, sample, z, add, mul, v, p, SharedQuarticDenominator.sq, a, b, c, intValue?_eq_some_iff, List.head!]
 
 /-- The three cases between them contain the entire written source domain. -/
 theorem rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsWritten_covered_by_variants_complex :
@@ -107,10 +107,10 @@ theorem rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQua
   refine ⟨by simp, ?_, ⟨.none, (sample : String → ℂ), 2, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
   · simp only [List.mem_cons, List.not_mem_nil, or_false]
     rintro r (rfl | rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
-  · read_complex [rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsWritten, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, sample, z, add, mul, v, p, SharedQuarticDenominator.sq, a, b, c, intValue?_eq_some_iff]
+  · read_complex [rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsWritten, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, WrittenQuarticExpansionsAtACommonRoot.asPrinted, List.take, sample, z, add, mul, v, p, SharedQuarticDenominator.sq, a, b, c, intValue?_eq_some_iff]
   · filter_upwards [around_complex] with u hu
     obtain ⟨hX, hQ, hD⟩ := hu
-    read_complex [rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsWritten, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, sample, z, add, mul, v, p, SharedQuarticDenominator.sq, a, b, c, intValue?_eq_some_iff, hX, hQ, hD, Complex.slitPlane_ne_zero hX, Complex.slitPlane_ne_zero hQ]
+    read_complex [rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsWritten, rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, WrittenQuarticExpansionsAtACommonRoot.asPrinted, List.take, sample, z, add, mul, v, p, SharedQuarticDenominator.sq, a, b, c, intValue?_eq_some_iff, hX, hQ, hD, Complex.slitPlane_ne_zero hX, Complex.slitPlane_ne_zero hQ]
   · intro E _ env t ht
     have K := PowerDerivativeLaws.complexWithHeads E
     by_cases he : env "e" = 0
@@ -122,31 +122,16 @@ theorem rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQua
     · refine ⟨rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionWithWrittenDivisor, by simp, ?_, ht.2⟩
       read_complex [rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionWithWrittenDivisor, resultant, add, SharedQuarticDenominator.sq, mul, v, z, a, b, c, QuadraticDenominatorDegeneracies.d, QuadraticDenominatorDegeneracies.e, K.pow_two] at hR ⊢ <;> assumption
 
-/-- A zero resultant makes the original printed coefficient undefined. -/
-theorem rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted_not_holds_real :
-    ¬ rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted.HoldsForAllExponents .real := by
-  let r := rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted
-  refine not_holdsOnDomain_of_reduction_result_undefined (r := r) rfl ?_ (sample : String → ℝ) 2 ?_ ?_ ?_
-  · intro i hi
-    simp [r, rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted, rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors] at hi
-    rcases hi with rfl | rfl <;> rfl
-  · real_defined [real_pow_four, r, rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted, rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, sample, z, add, mul, v, p, SharedQuarticDenominator.sq, a, b, c, intValue?_eq_some_iff]
-  · filter_upwards [around_real] with u hu
-    obtain ⟨hX, hQ, hD⟩ := hu
-    real_defined [real_pow_four, r, rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted, rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, sample, z, add, mul, v, p, SharedQuarticDenominator.sq, a, b, c, intValue?_eq_some_iff, hX, hQ, hD, hX.ne', hQ.ne', Real.rpow_natCast]
-  · intro Φ
-    real_defined [real_pow_four, r, rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted, rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, sample, z, add, mul, v, p, SharedQuarticDenominator.sq, a, b, c, intValue?_eq_some_iff, List.head!]
-
 /-- The three cases between them contain the entire written source domain. -/
 theorem rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted_covered_by_variants_real :
     CalculusRule.CoveredByVariants rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted [] [rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtConstantQuadraticDivisor, rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtSharedQuadraticFactor, rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionWithWrittenDivisor] .real := by
   refine ⟨by simp, ?_, ⟨.none, (sample : String → ℝ), 2, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
   · simp only [List.mem_cons, List.not_mem_nil, or_false]
     rintro r (rfl | rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
-  · real_defined [real_pow_four, CoverageReading.real, PowerExtension.realWithHeads, FieldInterpretation.withHeadInterpretation, rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted, rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, sample, z, add, mul, v, p, SharedQuarticDenominator.sq, a, b, c, intValue?_eq_some_iff]
+  · real_defined [real_pow_four, CoverageReading.real, PowerExtension.realWithHeads, FieldInterpretation.withHeadInterpretation, rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted, rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, WrittenQuarticExpansionsAtACommonRoot.asPrinted, List.take, sample, z, add, mul, v, p, SharedQuarticDenominator.sq, a, b, c, intValue?_eq_some_iff]
   · filter_upwards [around_real] with u hu
     obtain ⟨hX, hQ, hD⟩ := hu
-    real_defined [real_pow_four, CoverageReading.real, PowerExtension.realWithHeads, FieldInterpretation.withHeadInterpretation, rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted, rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, sample, z, add, mul, v, p, SharedQuarticDenominator.sq, a, b, c, intValue?_eq_some_iff, hX, hQ, hD, hX.ne', hQ.ne', Real.rpow_natCast]
+    real_defined [real_pow_four, CoverageReading.real, PowerExtension.realWithHeads, FieldInterpretation.withHeadInterpretation, rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted, rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, WrittenQuarticExpansionsAtACommonRoot.asPrinted, List.take, sample, z, add, mul, v, p, SharedQuarticDenominator.sq, a, b, c, intValue?_eq_some_iff, hX, hQ, hD, hX.ne', hQ.ne', Real.rpow_natCast]
   · intro E _ env t ht
     have K := PowerDerivativeLaws.realWithHeads E
     by_cases he : env "e" = 0
@@ -158,31 +143,16 @@ theorem rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuad
     · refine ⟨rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionWithWrittenDivisor, by simp, ?_, ht.2⟩
       real_defined [real_pow_four, CoverageReading.real, PowerExtension.realWithHeads, FieldInterpretation.withHeadInterpretation, rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionWithWrittenDivisor, resultant, add, SharedQuarticDenominator.sq, mul, v, z, a, b, c, QuadraticDenominatorDegeneracies.d, QuadraticDenominatorDegeneracies.e, K.pow_two] at hR ⊢ <;> assumption
 
-/-- A zero resultant makes the original printed coefficient undefined. -/
-theorem rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted_not_holds_complex :
-    ¬ rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted.HoldsForAllExponents .complex := by
-  let r := rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted
-  refine not_holdsOnDomain_of_reduction_result_undefined (r := r) rfl ?_ (sample : String → ℂ) 2 ?_ ?_ ?_
-  · intro i hi
-    simp [r, rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted, rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors] at hi
-    rcases hi with rfl | rfl <;> rfl
-  · read_complex [r, rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted, rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, sample, z, add, mul, v, p, SharedQuarticDenominator.sq, a, b, c, intValue?_eq_some_iff]
-  · filter_upwards [around_complex] with u hu
-    obtain ⟨hX, hQ, hD⟩ := hu
-    read_complex [r, rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted, rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, sample, z, add, mul, v, p, SharedQuarticDenominator.sq, a, b, c, intValue?_eq_some_iff, hX, hQ, hD, Complex.slitPlane_ne_zero hX, Complex.slitPlane_ne_zero hQ]
-  · intro Φ
-    read_complex [r, rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted, rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, sample, z, add, mul, v, p, SharedQuarticDenominator.sq, a, b, c, intValue?_eq_some_iff, List.head!]
-
 /-- The three cases between them contain the entire written source domain. -/
 theorem rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted_covered_by_variants_complex :
     CalculusRule.CoveredByVariants rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted [] [rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtConstantQuadraticDivisor, rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtSharedQuadraticFactor, rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionWithWrittenDivisor] .complex := by
   refine ⟨by simp, ?_, ⟨.none, (sample : String → ℂ), 2, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
   · simp only [List.mem_cons, List.not_mem_nil, or_false]
     rintro r (rfl | rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
-  · read_complex [rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted, rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, sample, z, add, mul, v, p, SharedQuarticDenominator.sq, a, b, c, intValue?_eq_some_iff]
+  · read_complex [rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted, rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, WrittenQuarticExpansionsAtACommonRoot.asPrinted, List.take, sample, z, add, mul, v, p, SharedQuarticDenominator.sq, a, b, c, intValue?_eq_some_iff]
   · filter_upwards [around_complex] with u hu
     obtain ⟨hX, hQ, hD⟩ := hu
-    read_complex [rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted, rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, sample, z, add, mul, v, p, SharedQuarticDenominator.sq, a, b, c, intValue?_eq_some_iff, hX, hQ, hD, Complex.slitPlane_ne_zero hX, Complex.slitPlane_ne_zero hQ]
+    read_complex [rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted, rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion, quarticSourceWithSelectors, WrittenQuarticExpansionsAtACommonRoot.asPrinted, List.take, sample, z, add, mul, v, p, SharedQuarticDenominator.sq, a, b, c, intValue?_eq_some_iff, hX, hQ, hD, Complex.slitPlane_ne_zero hX, Complex.slitPlane_ne_zero hQ]
   · intro E _ env t ht
     have K := PowerDerivativeLaws.complexWithHeads E
     by_cases he : env "e" = 0
