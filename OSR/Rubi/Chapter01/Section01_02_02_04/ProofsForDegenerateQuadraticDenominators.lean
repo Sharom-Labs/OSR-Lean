@@ -1,8 +1,9 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_02_04.ProofsWeightedQuarticQuotientExactScale
+public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedVersion4_16Rules044To066OfXPowerWithQuadraticBinomialAndQuartic
 public import OSR.Toolkit.ConstantAffinePower
-public import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 

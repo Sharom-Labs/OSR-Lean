@@ -1,9 +1,11 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_02_04.ProofsForDegenerateQuadraticDenominators
+public import OSR.Rubi.Chapter01.Section01_02_02_04.ProofsWeightedQuarticQuotientExactScale
 public import OSR.Toolkit.VariantCoverage
-import OSR.Toolkit.UndefinedWrittenResult
+import Mathlib.Data.String.Basic
 import OSR.FractionalPower.RealCounterexample
+import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section
 

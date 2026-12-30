@@ -1,10 +1,11 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_02_04.ProofsForSharedQuarticDenominators
+public import OSR.Rubi.Chapter01.Section01_02_02_04.ProofsQuarticRationalExpansionsWithWrittenDivisorsByTwo
 public import OSR.Toolkit.VariantCoverage
-import OSR.Toolkit.UndefinedWrittenResult
-import OSR.FractionalPower.WithExt
 import OSR.FractionalPower.RealCounterexample
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section
 

@@ -1,8 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_02_04.ProofsForSharedQuarticDenominators
-public import OSR.Rubi.Chapter01.Section01_02_02_04.ProofsQuarticRationalExpansionsWithWrittenDivisorsByFour
-public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedVersion4_16Rules044To066OfXPowerWithQuadraticBinomialAndQuartic
+import OSR.FractionalPower.PrincipalValues.Transfer -- shake: keep
 
 @[expose] public section
 
@@ -33,11 +32,11 @@ def rubi01_02_02_04Version4_16Rule059XPowerTimesQuarticTrinomialPowerOverQuadrat
 
 theorem rubi01_02_02_04Version4_16Rule059XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtSharedQuadraticFactor_holds_real :
     rubi01_02_02_04Version4_16Rule059XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtSharedQuadraticFactor.HoldsForAllExponents .real :=
-  .of_off_all_cuts_real (holds InterpretationLaws.real scale true)
+  CalculusRule.HoldsForAllExponents.of_off_all_cuts_real (holds InterpretationLaws.real scale true)
 
 theorem rubi01_02_02_04Version4_16Rule059XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtSharedQuadraticFactor_holds_complex :
     rubi01_02_02_04Version4_16Rule059XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtSharedQuadraticFactor.HoldsForAllExponents .complex :=
-  .of_off_all_cuts (by decide) (holds InterpretationLaws.complex scale true)
+  CalculusRule.HoldsForAllExponents.of_off_all_cuts (by decide) (holds InterpretationLaws.complex scale true)
 
 /-- Reduce the same source integrand on this quadratic denominator chart. -/
 def rubi01_02_02_04Version4_16Rule059XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtConstantQuadraticDivisor : CalculusRule :=
@@ -49,11 +48,11 @@ def rubi01_02_02_04Version4_16Rule059XPowerTimesQuarticTrinomialPowerOverQuadrat
 
 theorem rubi01_02_02_04Version4_16Rule059XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtConstantQuadraticDivisor_holds_real :
     rubi01_02_02_04Version4_16Rule059XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtConstantQuadraticDivisor.HoldsForAllExponents .real :=
-  .of_off_all_cuts_real (QuadraticDenominatorDegeneracies.holds InterpretationLaws.real false (mul scale (.pow (q true) p)))
+  CalculusRule.HoldsForAllExponents.of_off_all_cuts_real (QuadraticDenominatorDegeneracies.holds InterpretationLaws.real false (mul scale (.pow (q true) p)))
 
 theorem rubi01_02_02_04Version4_16Rule059XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtConstantQuadraticDivisor_holds_complex :
     rubi01_02_02_04Version4_16Rule059XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtConstantQuadraticDivisor.HoldsForAllExponents .complex :=
-  .of_off_all_cuts (by decide) (QuadraticDenominatorDegeneracies.holds InterpretationLaws.complex false (mul scale (.pow (q true) p)))
+  CalculusRule.HoldsForAllExponents.of_off_all_cuts (by decide) (QuadraticDenominatorDegeneracies.holds InterpretationLaws.complex false (mul scale (.pow (q true) p)))
 
 /-- Keep all written selectors, without shape-matching coefficient assumptions. -/
 def rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted : CalculusRule :=
@@ -70,11 +69,11 @@ def rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuadrati
 
 theorem rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtSharedQuadraticFactor_holds_real :
     rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtSharedQuadraticFactor.HoldsForAllExponents .real :=
-  .of_off_all_cuts_real (holds InterpretationLaws.real scale false)
+  CalculusRule.HoldsForAllExponents.of_off_all_cuts_real (holds InterpretationLaws.real scale false)
 
 theorem rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtSharedQuadraticFactor_holds_complex :
     rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtSharedQuadraticFactor.HoldsForAllExponents .complex :=
-  .of_off_all_cuts (by decide) (holds InterpretationLaws.complex scale false)
+  CalculusRule.HoldsForAllExponents.of_off_all_cuts (by decide) (holds InterpretationLaws.complex scale false)
 
 /-- Reduce the same source integrand on this quadratic denominator chart. -/
 def rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtConstantQuadraticDivisor : CalculusRule :=
@@ -86,11 +85,11 @@ def rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuadrati
 
 theorem rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtConstantQuadraticDivisor_holds_real :
     rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtConstantQuadraticDivisor.HoldsForAllExponents .real :=
-  .of_off_all_cuts_real (QuadraticDenominatorDegeneracies.holds InterpretationLaws.real false (mul scale (.pow (q false) p)))
+  CalculusRule.HoldsForAllExponents.of_off_all_cuts_real (QuadraticDenominatorDegeneracies.holds InterpretationLaws.real false (mul scale (.pow (q false) p)))
 
 theorem rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtConstantQuadraticDivisor_holds_complex :
     rubi01_02_02_04Version4_16Rule060XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtConstantQuadraticDivisor.HoldsForAllExponents .complex :=
-  .of_off_all_cuts (by decide) (QuadraticDenominatorDegeneracies.holds InterpretationLaws.complex false (mul scale (.pow (q false) p)))
+  CalculusRule.HoldsForAllExponents.of_off_all_cuts (by decide) (QuadraticDenominatorDegeneracies.holds InterpretationLaws.complex false (mul scale (.pow (q false) p)))
 
 /-- Keep all written selectors, without shape-matching coefficient assumptions. -/
 def rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAsWritten : CalculusRule :=
@@ -107,11 +106,11 @@ def rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadrat
 
 theorem rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtSharedQuadraticFactor_holds_real :
     rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtSharedQuadraticFactor.HoldsForAllExponents .real :=
-  .of_off_all_cuts_real (holds InterpretationLaws.real scale true)
+  CalculusRule.HoldsForAllExponents.of_off_all_cuts_real (holds InterpretationLaws.real scale true)
 
 theorem rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtSharedQuadraticFactor_holds_complex :
     rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtSharedQuadraticFactor.HoldsForAllExponents .complex :=
-  .of_off_all_cuts (by decide) (holds InterpretationLaws.complex scale true)
+  CalculusRule.HoldsForAllExponents.of_off_all_cuts (by decide) (holds InterpretationLaws.complex scale true)
 
 /-- Reduce the same source integrand on this quadratic denominator chart. -/
 def rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtConstantQuadraticDivisor : CalculusRule :=
@@ -123,11 +122,11 @@ def rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadrat
 
 theorem rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtConstantQuadraticDivisor_holds_real :
     rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtConstantQuadraticDivisor.HoldsForAllExponents .real :=
-  .of_off_all_cuts_real (QuadraticDenominatorDegeneracies.holds InterpretationLaws.real false (mul scale (.pow (q true) p)))
+  CalculusRule.HoldsForAllExponents.of_off_all_cuts_real (QuadraticDenominatorDegeneracies.holds InterpretationLaws.real false (mul scale (.pow (q true) p)))
 
 theorem rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtConstantQuadraticDivisor_holds_complex :
     rubi01_02_02_04Version4_16Rule061XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionAtConstantQuadraticDivisor.HoldsForAllExponents .complex :=
-  .of_off_all_cuts (by decide) (QuadraticDenominatorDegeneracies.holds InterpretationLaws.complex false (mul scale (.pow (q true) p)))
+  CalculusRule.HoldsForAllExponents.of_off_all_cuts (by decide) (QuadraticDenominatorDegeneracies.holds InterpretationLaws.complex false (mul scale (.pow (q true) p)))
 
 /-- Keep all written selectors, without shape-matching coefficient assumptions. -/
 def rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAsPrinted : CalculusRule :=
@@ -144,11 +143,11 @@ def rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadrati
 
 theorem rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtSharedQuadraticFactor_holds_real :
     rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtSharedQuadraticFactor.HoldsForAllExponents .real :=
-  .of_off_all_cuts_real (holds InterpretationLaws.real scale false)
+  CalculusRule.HoldsForAllExponents.of_off_all_cuts_real (holds InterpretationLaws.real scale false)
 
 theorem rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtSharedQuadraticFactor_holds_complex :
     rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtSharedQuadraticFactor.HoldsForAllExponents .complex :=
-  .of_off_all_cuts (by decide) (holds InterpretationLaws.complex scale false)
+  CalculusRule.HoldsForAllExponents.of_off_all_cuts (by decide) (holds InterpretationLaws.complex scale false)
 
 /-- Reduce the same source integrand on this quadratic denominator chart. -/
 def rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtConstantQuadraticDivisor : CalculusRule :=
@@ -160,10 +159,10 @@ def rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadrati
 
 theorem rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtConstantQuadraticDivisor_holds_real :
     rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtConstantQuadraticDivisor.HoldsForAllExponents .real :=
-  .of_off_all_cuts_real (QuadraticDenominatorDegeneracies.holds InterpretationLaws.real false (mul scale (.pow (q false) p)))
+  CalculusRule.HoldsForAllExponents.of_off_all_cuts_real (QuadraticDenominatorDegeneracies.holds InterpretationLaws.real false (mul scale (.pow (q false) p)))
 
 theorem rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtConstantQuadraticDivisor_holds_complex :
     rubi01_02_02_04Version4_16Rule062XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionAtConstantQuadraticDivisor.HoldsForAllExponents .complex :=
-  .of_off_all_cuts (by decide) (QuadraticDenominatorDegeneracies.holds InterpretationLaws.complex false (mul scale (.pow (q false) p)))
+  CalculusRule.HoldsForAllExponents.of_off_all_cuts (by decide) (QuadraticDenominatorDegeneracies.holds InterpretationLaws.complex false (mul scale (.pow (q false) p)))
 
 end OSR.Rubi
