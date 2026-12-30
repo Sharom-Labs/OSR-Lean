@@ -1,8 +1,10 @@
 module
 
-public import OSR.Toolkit.LinearCombinationPolynomials
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Heads.Identity
+public import OSR.Heads.Identity
+public import OSR.Heads.Polynomial
+import OSR.Toolkit.LinearCombinationPolynomials
 
 @[expose] public section
 

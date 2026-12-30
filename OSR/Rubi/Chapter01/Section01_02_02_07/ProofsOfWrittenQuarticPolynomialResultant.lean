@@ -1,11 +1,11 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_02_07.ProofsOfQuarticPolynomialWeightOrderRaising
-import OSR.Toolkit.UndefinedWrittenResult
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.QuarticWeightOrderRaising
-import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section
 

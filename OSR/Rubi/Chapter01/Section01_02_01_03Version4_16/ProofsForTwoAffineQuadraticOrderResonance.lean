@@ -1,13 +1,12 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_01_03Version4_16.StatedVersion4_16Rules001To026WithPowersOfLinear
-public import OSR.Rubi.Chapter01.Section01_02_01_03Version4_16.ProofsVersion4_16Rule013TwoLinearsTimesQuadraticPowerClosedForm
 public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter01.Section01_02_01_03Version4_16.ProofsVersion4_16Rule013TwoLinearsTimesQuadraticPowerClosedForm
+public import OSR.Rubi.Chapter01.Section01_02_01_03Version4_16.StatedVersion4_16Rules001To026WithPowersOfLinear
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.QuadraticToolkit
 import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.UndefinedWrittenResult
-import OSR.Toolkit.LinearCombination
 
 @[expose] public section
 

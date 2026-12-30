@@ -5,7 +5,6 @@ public import OSR.Rubi.Chapter01.Section01_02_02_04.ProofsQuarticRationalExpansi
 public import OSR.Toolkit.VariantCoverage
 import OSR.FractionalPower.RealCounterexample
 import OSR.FractionalPower.WithExt
-import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section
 

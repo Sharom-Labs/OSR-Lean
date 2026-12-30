@@ -1,10 +1,10 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_03_05.StatedRules001To022
+public import OSR.Toolkit.PolynomialDegreeAtZero
+import OSR.Rubi.Chapter01.Section01_02_03_05.ProofsPolynomialCuts
 import OSR.Rubi.Chapter01.Section01_02_03_05.ProofsQuadraticLogReductionWithPrincipalValues
 import OSR.Rubi.Chapter01.Section01_02_03_05.ProofsWithPrincipalValuesByRotation
-import OSR.Rubi.Chapter01.Section01_02_03_05.ProofsPolynomialCuts
-public import OSR.Toolkit.PolynomialDegreeAtZero
 
 @[expose] public section
 noncomputable section

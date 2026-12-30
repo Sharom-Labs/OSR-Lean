@@ -1,7 +1,5 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_02_04.RefutationsOfWrittenQuarticExpansionsAtACommonRoot
-
 public import OSR.Rubi.Chapter01.Section01_02_02_04.ProofsForSharedQuarticDenominators
 import OSR.FractionalPower.PrincipalValues.Transfer -- shake: keep
 

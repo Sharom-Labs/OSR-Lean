@@ -1,8 +1,6 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_02_07.StatedRules001To048AndUnreleasedRules025To040AndVersion4_16Rules007To018
-import OSR.Toolkit.QuarticWeightOrderRaising
-import OSR.Toolkit.PolynomialCoefficients
 public import OSR.Toolkit.VariantCoverage
 
 @[expose] public section

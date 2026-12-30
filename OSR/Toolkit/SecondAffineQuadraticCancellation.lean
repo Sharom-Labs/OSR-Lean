@@ -1,7 +1,6 @@
 module
 
 public import OSR.Toolkit.LinearCombination
-import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 

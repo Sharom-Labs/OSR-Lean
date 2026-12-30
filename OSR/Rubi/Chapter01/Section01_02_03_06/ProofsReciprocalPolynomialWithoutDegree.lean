@@ -2,8 +2,6 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_02_03_06.ProofsReciprocalSubstitutionWithZeroPolynomial
 import OSR.FractionalPower.WithExt
-import OSR.Toolkit.ReciprocalSubstitution
-import OSR.Toolkit.VariantCoverage
 
 @[expose] public section
 

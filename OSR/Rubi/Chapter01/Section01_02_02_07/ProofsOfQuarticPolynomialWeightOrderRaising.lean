@@ -1,13 +1,12 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_02_07.ProofsForQuarticPolynomialWeightOrderRaising
-import OSR.Toolkit.QuarticWeightOrderRaising
-import OSR.Toolkit.PolynomialCoefficients
 public import OSR.Toolkit.LinearCombinationPolynomials
-public import OSR.Toolkit.ReductionGivenDerivative
-import OSR.Toolkit.PolynomialReduction
-import OSR.Toolkit.IntegerLiterals
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.PolynomialCoefficients
+import OSR.Toolkit.PolynomialReduction
+import OSR.Toolkit.QuarticWeightOrderRaising
 
 @[expose] public section
 

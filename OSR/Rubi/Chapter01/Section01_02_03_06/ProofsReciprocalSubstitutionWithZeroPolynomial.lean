@@ -1,9 +1,8 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_03_06.ProofsReciprocalPolynomial
-public import OSR.Rubi.Chapter01.Section01_02_03_06.ProofsReciprocalFactor
+public import OSR.Rubi.Chapter01.Section01_02_03_06.StatedRules001To022AndUnreleasedRule022AndVersion4_16Rules011To019
 public import OSR.Toolkit.PolynomialDegreeAtZero
-import OSR.Toolkit.UndefinedWrittenResult
 public import OSR.Toolkit.VariantCoverage
 
 @[expose] public section

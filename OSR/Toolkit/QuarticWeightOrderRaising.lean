@@ -1,8 +1,7 @@
 module
 
-public import OSR.Toolkit.ReductionGivenDerivative
-public import OSR.FractionalPower.InverseFunctions
-public import OSR.FractionalPower.QuadraticToolkit
+public import OSR.FractionalPower.Toolkit
+import OSR.FractionalPower.QuadraticToolkit
 
 @[expose] public section
 
