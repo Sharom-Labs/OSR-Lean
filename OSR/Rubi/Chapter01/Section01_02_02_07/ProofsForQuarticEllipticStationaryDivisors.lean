@@ -2,11 +2,10 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_02_02_07.ProofsForQuarticEllipticRationalWeight
 public import OSR.Toolkit.VariantCoverage
-public import OSR.Heads.EllipticPi
-import OSR.FractionalPower.RealCounterexample
 import OSR.FractionalPower.PrincipalValues.VaryingCuts
-import OSR.Toolkit.UndefinedWrittenResult
+import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.ComplexSquareRoots
+import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section
 noncomputable section

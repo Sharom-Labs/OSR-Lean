@@ -1,7 +1,6 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-import OSR.FractionalPower.Toolkit
 import OSR.FractionalPower.WithExt
 
 @[expose] public section

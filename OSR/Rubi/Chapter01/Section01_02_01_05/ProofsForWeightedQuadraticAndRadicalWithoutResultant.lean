@@ -1,12 +1,13 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_01_05.ProofsWithPrincipalValues
-public import OSR.Toolkit.VariantCoverage
+public import OSR.Rubi.Chapter01.Section01_02_01_05.StatedRules042To058WithPowersOfLinear
 public import OSR.Toolkit.QuadraticRadicalCharts
-public import OSR.FractionalPower.PrincipalValues.Statement
-import OSR.Toolkit.UndefinedWrittenResult
-import OSR.Toolkit.ComplexSquareRoots
+import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.VaryingCuts
+import OSR.Rubi.Chapter01.Section01_02_01_05.ProofsWithPrincipalValues
+import OSR.Toolkit.ComplexSquareRoots
+import OSR.Toolkit.SubstitutionRule
+import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section
 

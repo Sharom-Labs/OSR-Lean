@@ -1,8 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_07.StatedRules013To016AndUnreleasedRules031To032
-public import OSR.Toolkit.LinearCombination
-public import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
+import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
 
 @[expose] public section
 noncomputable section

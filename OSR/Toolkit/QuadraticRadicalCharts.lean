@@ -1,10 +1,9 @@
 module
 
-public import OSR.Toolkit.SubstitutionRule
 public import OSR.Toolkit.VariantCoverage
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 import OSR.FractionalPower.PrincipalValues.VaryingCuts
 import OSR.Toolkit.ComplexSquareRoots
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 
 @[expose] public section
 noncomputable section

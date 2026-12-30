@@ -1,9 +1,10 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsWithPrincipalValues
+public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules001To027OfQuadraticBinomialPowerTimesOrOverQuartic
 public import OSR.Toolkit.PrincipalConstantRootFromWrittenSource
 public import OSR.Toolkit.VariantCoverage
 import OSR.FractionalPower.WithExt
+import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsWithPrincipalValues
 
 @[expose] public section
 
