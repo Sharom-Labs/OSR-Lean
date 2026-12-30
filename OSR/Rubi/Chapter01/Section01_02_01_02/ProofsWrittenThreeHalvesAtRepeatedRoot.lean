@@ -1,15 +1,14 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules023To040WithPowersOfQuadratic
+public import OSR.Toolkit.AffineQuadraticReciprocals
 public import OSR.Toolkit.VariantCoverage
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.FractionalPower.QuadraticToolkit
 import OSR.FractionalPower.RealCounterexample
-import OSR.Toolkit.UndefinedWrittenResult
 import OSR.Toolkit.LogarithmicDerivative
 import OSR.Toolkit.SubstitutionDomain
-public import OSR.Toolkit.AffineQuadraticReciprocals
-import OSR.FractionalPower.QuadraticToolkit
+import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section
 

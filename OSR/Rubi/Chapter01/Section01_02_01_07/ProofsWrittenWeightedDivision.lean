@@ -1,19 +1,14 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_01_07.StatedRules001To032
-public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.AffineQuadraticResonance
+public import OSR.Toolkit.VariantCoverage
+import OSR.FractionalPower.PrincipalValues.Refutations
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearCombinationPolynomials
 import OSR.Toolkit.PolynomialReduction
 import OSR.Toolkit.ReductionFormula
-import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.FractionalPower.PrincipalValues.Refutations
-import OSR.FractionalPower.RealCounterexample
-import OSR.Toolkit.PolynomialQuadraticOrderSplitting
-import OSR.Toolkit.UndefinedWrittenResult
-public import OSR.Toolkit.VariantCoverage
+import OSR.Toolkit.WeightedDegreeReductions
 
 @[expose] public section
 noncomputable section

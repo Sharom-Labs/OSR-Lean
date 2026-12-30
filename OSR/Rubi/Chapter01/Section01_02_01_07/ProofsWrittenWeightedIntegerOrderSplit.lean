@@ -1,14 +1,12 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_01_07.StatedLocallyConstantFactor
 public import OSR.Rubi.Chapter01.Section01_02_01_07.ProofsWrittenWeightedCofactors
-public import OSR.Toolkit.VariantCoverage
+public import OSR.Rubi.Chapter01.Section01_02_01_07.StatedLocallyConstantFactor
 import OSR.FractionalPower.PrincipalValues.Refutations
-import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.IntegerPowerShift
 import OSR.Toolkit.BranchCuts
-import OSR.Toolkit.PolynomialQuadraticOrderSplitting
-import OSR.Toolkit.UndefinedWrittenResult
+import OSR.Toolkit.IntegerPowerShift
+import OSR.Toolkit.PolynomialHead
+import OSR.Toolkit.WeightedDegreeReductions
 
 @[expose] public section
 noncomputable section

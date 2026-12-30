@@ -1,9 +1,8 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsForHalfAffineSquareCoordinate
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRule063AndVersion4_16Rules099To100
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules078To088AndUnreleasedRules129To137AndVersion4_16Rules001To002WithRootsOfQuadratic
-public import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsForHalfAffineSquareCoordinate
 import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.UndefinedWrittenResult
 
