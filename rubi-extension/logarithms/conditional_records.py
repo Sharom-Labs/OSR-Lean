@@ -105,7 +105,7 @@ def exp_form(rule):
             if weighted:
                 selectors += 'IGtQ[m,0] && '
             selectors += f'NeQ[{parameter if monomial else f"{parameter}*({constant})"},0]'
-            statement = f'conditionalExp{"Monomial" if monomial else ""}{mode}Statement'
+            statement = f'ConditionalExp{"Monomial" if monomial else ""}{mode}Statement'
             flags = (right,) if monomial else (left, right)
             sig = ': '+statement+' .'+head.lower()+''.join(' true' if b else ' false' for b in flags)
             proof = '_holds_complex' if monomial else '_result_holds_complex'
