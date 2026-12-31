@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Derivative probes for the signed quartic quotient paths (no stored answers)."""
+import argparse
 from fractions import Fraction
+from functools import lru_cache
+import json
 from math import comb, prod
 from hashlib import sha256
 import re
@@ -35,18 +38,18 @@ def number(node):
 def factors(node, mult=Fraction(1)):
     if isinstance(node, list):
         head, *args = node
-        if head == 'Multiply':
+        if head == 'Multiply' and mult.denominator == 1:
             for a in args:
                 yield from factors(a, mult)
             return
-        if head == 'Power':
+        if head == 'Power' and mult.denominator == 1:
             if args[1] == 'q' and mult == 1:
                 yield args[0], 'q'
             else:
                 yield from factors(args[0], mult * number(args[1]))
             return
-        if head == 'Sqrt':
-            yield from factors(args[0], mult / 2)
+        if head == 'Sqrt' and mult.denominator == 1:
+            yield args[0], mult / 2
             return
     yield node, mult
 
@@ -55,7 +58,7 @@ def polynomial(node, env, x):
     if isinstance(node, int):
         return sp.Integer(node)
     if isinstance(node, str):
-        return x if node == 'x' else sp.sympify(env[node])
+        return x if node == 'x' else sp.sympify(env.get(node, sp.Symbol(node)))
     head, *args = node
     a = [polynomial(z, env, x) for z in args]
     return {'Add': sp.Add, 'Multiply': sp.Mul, 'Power': sp.Pow}[head](*a)
@@ -189,40 +192,60 @@ def elliptic_weight(data, t):
 
 def hermite(weight, cubic, u):
     """Reduce an exact rational witness by pole excess and polynomial degree."""
+    from collections import defaultdict
+
     poly, terms = partial_fractions(weight, u)
-    boundary, residual = 0, poly.as_expr()
-    slope = cubic.diff(u)
-    for r, order, value in terms:
-        residual += value/(u-r)**order
-    excess = 0
+    top = defaultdict(lambda: sp.S.Zero, {i: v for (i,), v in poly.terms()})
+    boundary, residual, excess = 0, 0, 0
+    F = sp.Poly(cubic, u)
     for r in dict.fromkeys(r for r, _, _ in terms):
-        branch = cubic.subs(u, r) == 0
-        tip = slope.subs(u, r) if branch else cubic.subs(u, r)
+        f = [F.diff((u, i)).eval(r)/sp.factorial(i) for i in range(4)]
+        branch = f[0] == 0
+        tip = f[1] if branch else f[0]
         if tip == 0:
             raise ValueError('singular cubic')
-        for n in range(max(order for pole, order, _ in terms if pole == r), 0 if branch else 1, -1):
-            _, current = partial_fractions(residual, u)
-            value = next((a for pole, order, a in current if pole == r and order == n), 0)
+        coeff = defaultdict(lambda: sp.S.Zero, {-n: v for p, n, v in terms if p == r})
+        for n in range(-min(coeff), 0 if branch else 1, -1):
+            value = coeff[-n]
             if not value:
                 continue
             k = n if branch else n-1
             scale = (sp.Rational(1, 2)-k)*tip if branch else -k*tip
-            step = value/scale/(u-r)**k
-            boundary += step
-            residual = sp.cancel(residual - cubic*step.diff(u) - slope*step/2)
+            a = value/scale
+            boundary += a/(u-r)**k
+            for i, v in enumerate(f):
+                coeff[i-k-1] -= a*v*(sp.Rational(i, 2)-k)
             excess += 1
-    while (poly := partial_fractions(residual, u)[0]).degree() >= 2:
-        n = int(poly.degree())-2
-        step = poly.LC()*u**n/((n+sp.Rational(3, 2))*sp.Poly(cubic, u).LC())
-        boundary += step
-        residual = sp.cancel(residual - cubic*step.diff(u) - slope*step/2)
+        for i, v in coeff.items():
+            if i < 0 and v:
+                residual += v*(u-r)**i
+            elif i >= 0:
+                for (j,), w in sp.Poly(v*(u-r)**i, u).terms():
+                    top[j] += w
+    for deg in range(max(top), 1, -1):
+        value = top[deg]
+        if not value:
+            continue
+        n = deg-2
+        a = value/((n+sp.Rational(3, 2))*F.LC())
+        boundary += a*u**n
+        for (i,), v in F.terms():
+            if i+n > 0:
+                top[i+n-1] -= a*v*(n+sp.Rational(i, 2))
         excess += 1
+    residual += top[0]+top[1]*u
     remainder = sp.Poly(sp.cancel(u*residual), u)
     if remainder.degree() > 2:
         raise AssertionError('unreduced cubic weight')
-    if sp.cancel(weight-cubic*sp.diff(boundary, u)-slope*boundary/2-residual) != 0:
+    if sp.cancel(weight-cubic*sp.diff(boundary, u)-sp.diff(cubic, u)*boundary/2-residual) != 0:
         raise AssertionError('invalid exact Hermite decomposition')
     return boundary, remainder, excess
+
+
+@lru_cache(maxsize=256)
+def prepare_split(data_items, t):
+    u, cubic, weight = elliptic_weight(dict(data_items), t)
+    return u, cubic, *hermite(weight, cubic, u)
 
 
 def split_witness(data, t, at):
@@ -231,8 +254,7 @@ def split_witness(data, t, at):
     This is a derivative witness, not dispatch or a general cubic terminal.
     The sine argument is formed with x itself, not sqrt(x*x).
     """
-    u, cubic, weight = elliptic_weight(data, t)
-    boundary, residual, steps = hermite(weight, cubic, u)
+    u, cubic, boundary, residual, steps = prepare_split(tuple(data.items()), t)
     D, T = data['D'], data['T']
     d, e = D.subs(t, 0), D.diff(t)
     center = 1/d
@@ -286,7 +308,108 @@ def named_witnesses(ids):
             yield i, tree[1]
 
 
+def work_inputs():
+    """Return only the work partition, with the same split as the plan."""
+    uri = CORPUS.resolve().as_uri() + '?mode=ro'
+    with sqlite3.connect(uri, uri=True) as db:
+        for i, cmd in db.execute("""select global_integral_number, command_in_rubi from main
+            where (output_folder like '%/121_1.2.2.7' or output_folder like '%/122_1.2.2.8')
+              and rubi_grade like 'F%' order by global_integral_number"""):
+            if int.from_bytes(sha256(re.sub(r'\d+', '#', cmd).encode()).digest(), 'big') % 4:
+                yield i, term(cmd)[1]
+
+
+def input_shape(body):
+    """A conservative structural candidate, not a rule applicability claim."""
+    x = sp.Dummy('x')
+    orders, polys, degree, m = {}, {}, 0, 0
+    try:
+        for base, order in factors(body):
+            if base == 'x' and order % 2 == 0:
+                m += int(order/2)
+                continue
+            g = sp.Poly(polynomial(base, {}, x), x)
+            if any(i % 2 for (i,), _ in g.terms()):
+                return None
+            deg = g.degree() // 2
+            if order == 1:
+                degree += deg
+            elif deg in (1, 2) and deg not in orders:
+                orders[deg] = order
+                polys[deg] = g.as_expr()
+            else:
+                return None
+    except (TypeError, ValueError, KeyError, sp.PolynomialError):
+        return None
+    if degree > 3 or m < -7 or set(orders) != {1, 2}:
+        return None
+    q, p = orders[1], orders[2]
+    if p == -2 and q == 'q':
+        return {'family': 'symbolic'}
+    if isinstance(q, Fraction) and q.denominator == 2:
+        if p == -2:
+            return {'family': 'conic'}
+        if isinstance(p, Fraction) and p.denominator == 2:
+            curve = sp.Poly(x*x*polys[1]*polys[2], x)
+            # All source factors are even. Their gcd with the derivative
+            # always contains x; any extra degree is a singular t-curve.
+            return {'family': 'elliptic', 'squarefree_in_t': sp.gcd(curve, curve.diff()).degree() == 1}
+    return None
+
+
+def released_shape_candidates():
+    """Identify literal released successes worth auditing after rule dispatch."""
+    uri = CORPUS.resolve().as_uri() + '?mode=ro'
+    with sqlite3.connect(uri, uri=True) as db:
+        for i, cmd in db.execute("""select global_integral_number, command_in_rubi from main
+            where (output_folder like '%/121_1.2.2.7' or output_folder like '%/122_1.2.2.8')
+              and rubi_grade like 'A%' order by global_integral_number"""):
+            tree = term(cmd)
+            if tree[0] == 'Int' and tree[2] == 'x' and (kind := input_shape(tree[1])):
+                print(json.dumps({'id': i, 'released_shape_candidate': kind}))
+
+
+def work_probes():
+    cases = list(work_inputs())
+    if len(cases) != 146:
+        raise ValueError(f'expected 146 work inputs, found {len(cases)}')
+    t = sp.Symbol('t')
+    with mp.workdps(65):
+        q = mp.mpf(2)/7
+        points = (mp.mpf('-.25'), mp.mpf('.2'), mp.mpc('.31', '.11'))
+        for i, body in cases:
+            params = dict(A=2, B=3, C=5, D=7, d=3, e=1, a=4, b=-5, c=1)
+            data = normalize(body, params, t)
+            if data['T'] == 4+t*t:
+                params['c'] = -1  # Choose the split fixture for the printed pure plus form.
+                data = normalize(body, params, t)
+            kind = 'symbolic' if data['D_order'] == 'q' else 'conic' if data['T_order'] == -2 else 'elliptic'
+            for x in points:
+                if kind == 'symbolic':
+                    f = symbolic(data, t, q)
+                elif kind == 'conic':
+                    f = conic(data, t, x, real=not x.imag)
+                else:
+                    f, _, _ = split_witness(data, t, x)
+                try:
+                    check(body, params | {'q': q}, f, x, direction=1+1j if x.imag else 1)
+                except AssertionError as err:
+                    raise AssertionError(f'{i}: {err}') from err
+            print(json.dumps({'id': i, 'fixture': kind, 'derivative_probes': len(points)}))
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--work-probes', action='store_true', help='run specialized probes on the work partition only')
+    parser.add_argument('--released-shape-candidates', action='store_true',
+                        help='inventory already solved inputs of the same literal source shape')
+    args = parser.parse_args()
+    if args.work_probes:
+        work_probes()
+        return
+    if args.released_shape_candidates:
+        released_shape_candidates()
+        return
     work = dict(named_witnesses([39361, 39460, 39596, 39604, 39725]))
     t = sp.Symbol('t')
     params = dict(A=2, B=3, C=5, d=3, e=1, a=1, b=0, c=-1)
