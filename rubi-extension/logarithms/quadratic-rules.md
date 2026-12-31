@@ -263,6 +263,14 @@ sign and the reciprocal choice stay fixed on the neighborhood. For K,
 complex pole letters with a frozen direct or reciprocal choice and a
 normalized pole logarithm. This removes the fold's result-only
 exclusions at theorem level, not from the written single-form rules.
+`ComplexPoleObstruction.lean` shows that this is necessarily a local
+coverage result. For `Log[1+x^2]/(x-1)` the source logarithm is analytic
+throughout the disc `|x-1| ≤ 1/4` and the full boundary circle is regular
+for the integrand. The circle integral is `2 Pi I Log[2]`, which is
+nonzero, so no single-valued result can have the required derivative at
+every point of that circle. Removing a written fold's result-only cut
+therefore requires overlapping local alternatives, not gluing those
+alternatives into an everywhere differentiable piecewise result.
 `RealPoleCoverage.lean` covers finite sums of real letters independently;
 it does not cover a conjugate pair of nonreal roots in a real integrand.
 
