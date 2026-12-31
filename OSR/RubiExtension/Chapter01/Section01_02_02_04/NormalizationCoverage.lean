@@ -264,23 +264,25 @@ theorem complex_single_conic_normalizes (E : HeadInterpretation ℂ) (env : Stri
 
 /-- In the unweighted slice with just one radical, a real finite
 or infinity chart applies at each point of the original source domain. -/
-theorem real_unweighted_single_conic_normalizes (E : HeadInterpretation ℝ) (env : String → ℝ) (t : ℝ)
+theorem real_unweighted_single_conic_normalizes_for (literal : Bool) (E : HeadInterpretation ℝ) (env : String → ℝ) (t : ℝ)
     (hd : env "d" ≠ 0) (he : env "e" ≠ 0) {j k : ℤ}
     (hj : env "p" = j) (hk : env "q" + 1 / 2 = k)
-    (h : ∀ᶠ v in 𝓝 t, (CoverageReading.real E).defined WrittenConic.unweightedFiniteRealRule
-      (Function.update env "x" v) (WrittenConic.unweightedIntegrand WrittenConic.x WrittenConic.q)) :
-    ∃ r ∈ [WrittenConic.unweightedFiniteRealRule, WrittenConic.unweightedInfinityRealRule], (CoverageReading.real E).AppliesAt r env t := by
+    (h : ∀ᶠ v in 𝓝 t, (CoverageReading.real E).defined (WrittenConic.unweightedFiniteRealRuleFor literal)
+      (Function.update env "x" v) (WrittenConic.unweightedIntegrandFor literal WrittenConic.x WrittenConic.q)) :
+    ∃ r ∈ [WrittenConic.unweightedFiniteRealRuleFor literal, WrittenConic.unweightedInfinityRealRuleFor literal], (CoverageReading.real E).AppliesAt r env t := by
   let I := FieldInterpretation.real.withHeadInterpretation E
   let P := PowerExtension.realWithHeads E
   let L := InterpretationLaws.realWithHeads E
   have hk' : env "q" + (2 : ℝ)⁻¹ = k := by simpa only [div_eq_mul_inv, one_mul] using hk
   have hTerm := (L.evalWithPowers_eq_exprValue_and_defined_iff (Function.update env "x" t)
-    (WrittenConic.unweightedIntegrand WrittenConic.x WrittenConic.q)).2.1 h.self_of_nhds
+    (WrittenConic.unweightedIntegrandFor literal WrittenConic.x WrittenConic.q)).2.1 h.self_of_nhds
   have hRad : P.powDefined (env "d" + env "e" * t ^ 2) (env "q") := by
-    simp only [WrittenConic.unweightedIntegrand, WrittenConic.binomial, WrittenConic.quartic, WrittenConic.x, WrittenConic.m, WrittenConic.d,
-      WrittenConic.e, WrittenConic.q, WrittenConic.p, WrittenConic.sq, WrittenConic.mul, WrittenConic.add] at hTerm
-    read_rule at hTerm
-    exact hTerm.1
+    cases literal <;>
+      simp only [WrittenConic.unweightedIntegrandFor, WrittenConic.literalQuartic,
+        WrittenConic.unweightedIntegrand, WrittenConic.binomial, WrittenConic.quartic, WrittenConic.x,
+        WrittenConic.d, WrittenConic.e, WrittenConic.q, WrittenConic.p, WrittenConic.sq,
+        WrittenConic.mul, WrittenConic.add, Bool.false_eq_true, ite_false, ite_true] at hTerm <;>
+      read_rule at hTerm <;> exact hTerm.1
   have hRoot := L.root_of_half _ _ k hRad hk'
   have hPos : 0 < env "d" + env "e" * t ^ 2 :=
     lt_of_le_of_ne hRoot.2 (L.pow.ne_zero _ _ hRad).symm
@@ -293,8 +295,9 @@ theorem real_unweighted_single_conic_normalizes (E : HeadInterpretation ℝ) (en
     refine ⟨⟨j, (I.toInt?_eq _ _).2 hj⟩, ?_, ⟨k, (I.toInt?_eq _ _).2 hk'⟩⟩
     exact .inl ⟨-1, (I.toInt?_eq _ _).2 (by norm_num), fun _ => trivial⟩
   rcases WrittenConic.real_chart_cover hd he hPos with h₁ | h₂
-  · refine ⟨WrittenConic.unweightedFiniteRealRule, by simp, ?_, h⟩
+  · refine ⟨WrittenConic.unweightedFiniteRealRuleFor literal, by simp, ?_, h⟩
     intro c hc
+    change c ∈ WrittenConic.unweightedConditions ++ _ at hc
     rcases List.mem_append.1 hc with hc | hc
     · exact hCommon c hc
     · simp only [List.mem_cons, List.mem_nil_iff, or_false] at hc
@@ -303,8 +306,9 @@ theorem real_unweighted_single_conic_normalizes (E : HeadInterpretation ℝ) (en
           DefinedWithPowers, evalWithPowers, realWithHeads_lt] using h₁.1
       · simpa [CoverageReading.real, ConditionHoldsWithPowers, conditionHoldsWithPowers_pred, WrittenConic.e,
           DefinedWithPowers, evalWithPowers] using he
-  · refine ⟨WrittenConic.unweightedInfinityRealRule, by simp, ?_, h⟩
+  · refine ⟨WrittenConic.unweightedInfinityRealRuleFor literal, by simp, ?_, h⟩
     intro c hc
+    change c ∈ WrittenConic.unweightedConditions ++ _ at hc
     rcases List.mem_append.1 hc with hc | hc
     · exact hCommon c hc
     · simp only [List.mem_cons, List.mem_nil_iff, or_false] at hc
@@ -316,16 +320,17 @@ theorem real_unweighted_single_conic_normalizes (E : HeadInterpretation ℝ) (en
 
 /-- The unweighted complex infinity chart preserves the principal source domain.
 Its square root of the nonzero constant coefficient needs no sign test. -/
-theorem complex_unweighted_single_conic_normalizes (E : HeadInterpretation ℂ) (env : String → ℂ) (t : ℂ)
+theorem complex_unweighted_single_conic_normalizes_for (literal : Bool) (E : HeadInterpretation ℂ) (env : String → ℂ) (t : ℂ)
     (hd : env "d" ≠ 0) (he : env "e" ≠ 0) {j k : ℤ}
     (hj : env "p" = j) (hk : env "q" + 1 / 2 = k)
-    (h : ∀ᶠ v in 𝓝 t, (CoverageReading.complex E).defined WrittenConic.unweightedInfinityComplexRule
-      (Function.update env "x" v) (WrittenConic.unweightedIntegrand WrittenConic.x WrittenConic.q)) :
-    (CoverageReading.complex E).AppliesAt WrittenConic.unweightedInfinityComplexRule env t := by
+    (h : ∀ᶠ v in 𝓝 t, (CoverageReading.complex E).defined (WrittenConic.unweightedInfinityComplexRuleFor literal)
+      (Function.update env "x" v) (WrittenConic.unweightedIntegrandFor literal WrittenConic.x WrittenConic.q)) :
+    (CoverageReading.complex E).AppliesAt (WrittenConic.unweightedInfinityComplexRuleFor literal) env t := by
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let L := InterpretationLaws.complexWithHeads E
   refine ⟨?_, h⟩
-  simp only [WrittenConic.unweightedInfinityComplexRule, WrittenConic.unweightedRule, WrittenConic.unweightedConditions,
+  simp only [WrittenConic.unweightedInfinityComplexRuleFor, WrittenConic.unweightedRuleFor,
+    WrittenConic.unweightedConditions,
     WrittenConic.shifted, WrittenConic.m, WrittenConic.p, WrittenConic.q, WrittenConic.d,
     WrittenConic.e, WrittenConic.div, WrittenConic.mul, WrittenConic.add, CoverageReading.complex,
     List.cons_append, List.nil_append, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
@@ -438,9 +443,9 @@ abbrev unweightedSingleConicSource : CalculusRule := WrittenConic.unweightedInfi
 
 /-- The real chart alternatives cover every local source point of the
 unweighted nondegenerate single-conic problem. -/
-theorem unweighted_single_conic_covered_real :
-    unweightedSingleConicSource.CoveredByVariants []
-      [WrittenConic.unweightedFiniteRealRule, WrittenConic.unweightedInfinityRealRule] .real := by
+theorem unweighted_single_conic_covered_real (literal : Bool := false) :
+    (WrittenConic.unweightedInfinityComplexRuleFor literal).CoveredByVariants []
+      [WrittenConic.unweightedFiniteRealRuleFor literal, WrittenConic.unweightedInfinityRealRuleFor literal] .real := by
   refine ⟨by simp, ?_, ?_, ?_⟩
   · intro v hv
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hv
@@ -450,7 +455,7 @@ theorem unweighted_single_conic_covered_real :
     let I := FieldInterpretation.real.withHeadInterpretation E
     let L := InterpretationLaws.realWithHeads E
     refine ⟨E, env, 0, by simp [HeadInterpretation.Admits], ?_, ?_⟩
-    · simp only [unweightedSingleConicSource, WrittenConic.unweightedInfinityComplexRule, WrittenConic.unweightedRule, WrittenConic.unweightedConditions,
+    · simp only [WrittenConic.unweightedInfinityComplexRuleFor, WrittenConic.unweightedRuleFor, WrittenConic.unweightedConditions,
         WrittenConic.shifted, WrittenConic.p, WrittenConic.q, WrittenConic.d, WrittenConic.e,
         WrittenConic.div, WrittenConic.add, WrittenConic.mul, CoverageReading.real, List.cons_append,
         List.nil_append, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq,
@@ -463,19 +468,20 @@ theorem unweighted_single_conic_covered_real :
     · apply Filter.Eventually.of_forall
       intro v
       apply (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.2
-      change TermIsDefined _ _ _ (WrittenConic.unweightedIntegrand WrittenConic.x WrittenConic.q)
-      simp only [WrittenConic.unweightedIntegrand, WrittenConic.binomial, WrittenConic.quartic, WrittenConic.x,
-        WrittenConic.d, WrittenConic.e, WrittenConic.q, WrittenConic.p, WrittenConic.sq, WrittenConic.mul,
-        WrittenConic.add]
-      read_rule
-      simp only [unweightedSingleConicSource, WrittenConic.unweightedInfinityComplexRule, WrittenConic.unweightedRule, WrittenConic.x, Function.update_apply,
-        env, String.reduceEq, ite_true, ite_false, one_mul]
+      change TermIsDefined _ _ _ (WrittenConic.unweightedIntegrandFor literal WrittenConic.x WrittenConic.q)
+      cases literal <;>
+      simp only [WrittenConic.unweightedIntegrandFor, WrittenConic.literalQuartic, WrittenConic.unweightedIntegrand,
+        WrittenConic.binomial, WrittenConic.quartic, WrittenConic.x, WrittenConic.d, WrittenConic.e,
+        WrittenConic.q, WrittenConic.p, WrittenConic.sq, WrittenConic.mul, WrittenConic.add,
+        Bool.false_eq_true, ite_true, ite_false] <;> read_rule <;>
+      simp only [WrittenConic.unweightedInfinityComplexRuleFor, WrittenConic.unweightedRuleFor, WrittenConic.x, Function.update_apply,
+        env, String.reduceEq, ite_true, ite_false, one_mul] <;>
       exact ⟨.inl (by positivity), .inl (by positivity)⟩
   · intro E _ env t ht
     obtain ⟨hc, h⟩ := ht
     let I := FieldInterpretation.real.withHeadInterpretation E
     let L := InterpretationLaws.realWithHeads E
-    simp only [unweightedSingleConicSource, WrittenConic.unweightedInfinityComplexRule, WrittenConic.unweightedRule, WrittenConic.unweightedConditions,
+    simp only [WrittenConic.unweightedInfinityComplexRuleFor, WrittenConic.unweightedRuleFor, WrittenConic.unweightedConditions,
       WrittenConic.shifted, WrittenConic.p, WrittenConic.q, WrittenConic.d, WrittenConic.e,
       WrittenConic.div, WrittenConic.add, WrittenConic.mul, CoverageReading.real, List.cons_append,
       List.nil_append, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq,
@@ -483,13 +489,13 @@ theorem unweighted_single_conic_covered_real :
     read_rule at hc
     simp only [L.pow.pow_neg_one, one_mul] at hc
     obtain ⟨⟨j, hj⟩, ⟨_, ⟨k, hk⟩⟩, hd, he⟩ := hc
-    exact real_unweighted_single_conic_normalizes E env t hd he ((I.toInt?_eq _ _).1 hj)
+    exact real_unweighted_single_conic_normalizes_for literal E env t hd he ((I.toInt?_eq _ _).1 hj)
       (by simpa only [div_eq_mul_inv, one_mul] using (I.toInt?_eq _ _).1 hk) h
 
 /-- The single principal-complex chart covers the same nondegenerate
 unweighted source, without constraining the signs of the coefficients. -/
-theorem unweighted_single_conic_covered_complex :
-    unweightedSingleConicSource.CoveredByVariants [] [WrittenConic.unweightedInfinityComplexRule] .complex := by
+theorem unweighted_single_conic_covered_complex (literal : Bool := false) :
+    (WrittenConic.unweightedInfinityComplexRuleFor literal).CoveredByVariants [] [WrittenConic.unweightedInfinityComplexRuleFor literal] .complex := by
   refine ⟨by simp, ?_, ?_, ?_⟩
   · intro v hv
     obtain rfl := List.mem_singleton.1 hv
@@ -500,21 +506,22 @@ theorem unweighted_single_conic_covered_complex :
     have hh : ∀ᶠ v : ℂ in 𝓝 0, 1 + v ^ 2 ∈ Complex.slitPlane := by
       have h : ContinuousAt (fun v : ℂ => 1 + v ^ 2) 0 := by fun_prop
       exact h.eventually (Complex.isOpen_slitPlane.mem_nhds (by simp))
-    have hbody : ∀ᶠ v : ℂ in 𝓝 0, (CoverageReading.complex E).defined WrittenConic.unweightedInfinityComplexRule
-        (Function.update env "x" v) (WrittenConic.unweightedIntegrand WrittenConic.x WrittenConic.q) := by
+    have hbody : ∀ᶠ v : ℂ in 𝓝 0, (CoverageReading.complex E).defined (WrittenConic.unweightedInfinityComplexRuleFor literal)
+        (Function.update env "x" v) (WrittenConic.unweightedIntegrandFor literal WrittenConic.x WrittenConic.q) := by
       have h4 (u : ℂ) : (PowerExtension.complexWithHeads E).pow u 4 = u ^ 4 := by simpa using L.pow.pow_int u 4
       filter_upwards [hh] with v hv
-      simp (config := { decide := true }) [CoverageReading.complex, WrittenConic.unweightedInfinityComplexRule,
-        WrittenConic.unweightedRule, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles,
-        WrittenConic.unweightedIntegrand, WrittenConic.binomial, WrittenConic.quartic, WrittenConic.x,
+      cases literal <;> simp (config := { decide := true }) [CoverageReading.complex,
+        WrittenConic.unweightedInfinityComplexRuleFor, WrittenConic.unweightedRuleFor,
+        CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles,
+        WrittenConic.unweightedIntegrandFor, WrittenConic.literalQuartic, WrittenConic.unweightedIntegrand, WrittenConic.binomial, WrittenConic.quartic, WrittenConic.x,
         WrittenConic.d, WrittenConic.e, WrittenConic.q, WrittenConic.p, WrittenConic.sq, WrittenConic.mul,
         WrittenConic.add, HasValueOffCuts, Expr.variesWith, Expr.varList, Expr.closed, evalWithPowers,
-        L.pow.pow_two, h4, env, Function.update_apply]
+        L.pow.pow_two, h4, env, Function.update_apply] <;>
       exact ⟨.inl hv, .inl Complex.one_mem_slitPlane⟩
-    have hchart := complex_unweighted_single_conic_normalizes E env 0 (j := 0) (k := 0)
+    have hchart := complex_unweighted_single_conic_normalizes_for literal E env 0 (j := 0) (k := 0)
       (by simp [env]) (by simp [env]) (by simp [env]) (by norm_num [env]) hbody
     exact ⟨E, env, 0, by simp [HeadInterpretation.Admits], hchart⟩
   · intro E _ env t ht
-    exact ⟨WrittenConic.unweightedInfinityComplexRule, List.mem_singleton_self _, ht⟩
+    exact ⟨WrittenConic.unweightedInfinityComplexRuleFor literal, List.mem_singleton_self _, ht⟩
 
 end OSR.RubiExtension.Trinomials

@@ -52,7 +52,7 @@ def numeric(tree, env):
         return numeric(body, env | {binder: numeric(value, env)})
     operators = {
         'Add': mp.fsum, 'Multiply': mp.fprod, 'Power': mp.power,
-        'Sqrt': mp.sqrt, 'Log': mp.log, 'Abs': abs, 'Atan': mp.atan,
+        'Sqrt': mp.sqrt, 'Log': mp.log, 'Abs': abs, 'Atan': mp.atan, 'Atanh': mp.atanh,
         'Sin': mp.sin, 'Cos': mp.cos, 'EllipticF': mp.ellipf,
         'EllipticE': mp.ellipe, 'EllipticPi': mp.ellippi, 'AppellF1': mp.appellf1,
     }
@@ -158,6 +158,114 @@ class SharedFactorHandoff(unittest.TestCase):
 
 
 class ReleasedRationalTerminal(unittest.TestCase):
+    def euler_terminals(self):
+        rules = [release_rule(section, number) for section, number in (
+            ('1.1.2.1', 9), ('1.1.2.2', 2), ('1.1.2.1', 10), ('1.1.2.1', 13),
+        )]
+        trace = Counter()
+
+        def no_residual(body):
+            self.fail(f'unresolved Euler residual: {body}')
+
+        def exact_root(a, n):
+            self.assertEqual(n, 2)
+            self.assertIn(a, (1, 2))
+            return 1 if a == 1 else ('Sqrt', 2)
+
+        solver = Downvalues(rules, trace, utilities={
+            'PosQ': lambda a: a > 0, 'NegQ': lambda a: a < 0, 'Rt': exact_root,
+        })
+        return rules, trace, solver, no_residual
+
+    def test_work_38135_euler_residual_reaches_released_real_terminals(self):
+        # Supply the exact partial fractions of the Euler residual in z,
+        # not an implementation of the general rational solver.
+        parse = lambda text: eval_term(freeze(term(text)), {})
+        plus = parse('(x-1)/(4*(2-x^2)^2)+1/(2*(2-x^2))')
+        minus = parse('(-x-1)/(4*(2-x^2)^2)+1/(2*(2-x^2))')
+        whole = parse('-1/(1+x^2)+4/(1+x^2)^2-6/(1+x^2)^3+4/(1+x^2)^4')
+        # The common denominator is P^2 of degree 16 and the cleared
+        # numerators have degree at most 14. Use 15 exact regular samples.
+        for z in map(Fraction, range(-7, 8)):
+            d = 1-z*z
+            p = d**4-16*z**4
+            self.assertNotEqual(p, 0)
+            self.assertEqual(eval_term(plus, {'x': z+1}) + eval_term(minus, {'x': z-1})
+                             + eval_term(whole, {'x': z}), 2*d**7/p**2)
+
+        rules, trace, solver, no_residual = self.euler_terminals()
+        # Rubi extracts the polynomial numerator sum before the monomial
+        # rule. Expose the two summands without splitting either quadratic.
+        right = solver.solve(parse('x/(4*(2-x^2)^2)-1/(4*(2-x^2)^2)+1/(2*(2-x^2))'), no_residual)
+        left = solver.solve(parse('-x/(4*(2-x^2)^2)-1/(4*(2-x^2)^2)+1/(2*(2-x^2))'), no_residual)
+        center = solver.solve(whole, no_residual)
+        self.assertEqual(trace, {rules[0].id: 4, **{r.id: 1 for r in rules[1:]}})
+
+        def primitive(x):
+            z = x/(mp.sqrt(1+x*x)+1)
+            return (numeric(right, {'x': z+1}) + numeric(left, {'x': z-1})
+                    + numeric(center, {'x': z}))
+
+        with mp.workdps(60):
+            # On this interval both translated Atanh arguments lie in (-1,1).
+            for x in map(mp.mpf, ('-0.8', '-0.3', '0', '0.3', '0.8')):
+                got = mp.diff(primitive, x)
+                want = 1/(mp.sqrt(1+x*x)*(1-x**4)**2)
+                self.assertLessEqual(abs(got-want), mp.mpf('1e-44') * max(1, abs(want)))
+
+    def test_work_37791_from_literal_conic_to_released_terminals(self):
+        key = 'integration.rubiExtension01_02_02_03ConicLiteralFiniteReal'
+        rule = next(r for r in read_rules() if r.id == key)
+        parse = lambda text: eval_term(freeze(term(text)), {})
+        source = parse('(1+x^2)^(5/2)*(1-x^4)^(-2)')
+        trace = Counter()
+        pullback = Downvalues([rule], trace, utilities={'Sqrt': lambda a: 1 if a == 1 else ('Sqrt', a)}).solve(source, self.fail)
+        self.assertEqual(trace, {key: 1})
+        _, (_, residual, binder), _, value = pullback
+        self.assertEqual(binder, 'x')
+        split = parse('2*x/(x^2+2*x-1)^2-2*x/(x^2-2*x-1)^2-1/(x^2+2*x-1)-1/(x^2-2*x-1)')
+        # The reduced order q+1/2 is integral even when represented by Fraction.
+        def integer_atoms(node):
+            if isinstance(node, tuple):
+                return tuple(map(integer_atoms, node))
+            return int(node) if isinstance(node, Fraction) and node.denominator == 1 else node
+
+        residual = integer_atoms(residual)
+        # The residual is 2*(1-z²)*(1+z²)² / ((z²+2z-1)*(z²-2z-1))².
+        # The degree after clearing that denominator is at most six.
+        for z in map(Fraction, ('-3', '-2', '-1/2', '0', '1/2', '2', '3')):
+            self.assertEqual(eval_term(residual, {'x': z}), eval_term(split, {'x': z}))
+
+        rules, trace, solver, no_residual = self.euler_terminals()
+        # Center the two quadratics separately, preserving the numerator.
+        plus = solver.solve(parse('2*x/(2-x^2)^2-2/(2-x^2)^2+1/(2-x^2)'), no_residual)
+        minus = solver.solve(parse('-2*x/(2-x^2)^2-2/(2-x^2)^2+1/(2-x^2)'), no_residual)
+        self.assertEqual(trace, {r.id: 1 for r in (rules[0], rules[1], rules[3])})
+
+        def primitive(x):
+            z = numeric(value, {'x': x})
+            return numeric(plus, {'x': z+1}) + numeric(minus, {'x': z-1})
+
+        with mp.workdps(60):
+            for x in map(mp.mpf, ('-0.8', '-0.3', '0', '0.3', '0.8')):
+                got, want = mp.diff(primitive, x), numeric(source, {'x': x})
+                self.assertLessEqual(abs(got-want), mp.mpf('1e-44') * max(1, abs(want)))
+
+    def test_literal_infinity_conic_charts_keep_their_rational_residual(self):
+        for suffix, d, e, point in (('Real', -1, 1, '2'), ('Complex', 1, -1, '0')):
+            key = 'integration.rubiExtension01_02_02_03ConicLiteralInfinity' + suffix
+            rule = next(r for r in read_rules() if r.id == key)
+            source = eval_term(freeze(term('(d+e*x^2)^(5/2)*(2-x^4)^(-2)')), {'d': d, 'e': e})
+            trace = Counter()
+            _, (_, residual, _), _, value = Downvalues([rule], trace).solve(source, self.fail)
+            self.assertEqual(trace, {key: 1})
+            with mp.workdps(60):
+                x = mp.mpf(point)
+                z = numeric(value, {'x': x})
+                got = numeric(residual, {'x': z}) * mp.diff(lambda v: numeric(value, {'x': v}), x)
+                want = numeric(source, {'x': x})
+                self.assertLessEqual(abs(got-want), mp.mpf('1e-44') * max(1, abs(want)))
+
     def test_work_38659_specialization_reaches_released_elementary_results(self):
         # Match the released substitution before supplying a partial-fraction
         # certificate for the resulting rational integral. No new downvalue.
