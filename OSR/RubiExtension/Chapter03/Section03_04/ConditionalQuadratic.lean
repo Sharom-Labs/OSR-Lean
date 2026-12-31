@@ -117,4 +117,92 @@ theorem arctanhConditionalChart_cover {f g x : ℂ} (hf : f ≠ 0) (hg : g ≠ 0
   · exact .inl h.2
   · exact .inr h.2
 
+/-- Fix either sign of a constant principal square root. -/
+def chartRoot (negative : Bool) (z : ℂ) : ℂ := if negative then -sqrt z else sqrt z
+
+private theorem chartRoot_sq (negative : Bool) (z : ℂ) : (chartRoot negative z)^2 = z := by
+  have h : (sqrt z)^2 = z := Complex.cpow_nat_inv_pow z (n := 2) (by decide)
+  cases negative <;> simp [chartRoot, h]
+
+private theorem chartRoot_ne_zero (negative : Bool) {z : ℂ} (h : z ≠ 0) :
+    chartRoot negative z ≠ 0 := by
+  intro hzero
+  exact h (by rw [← chartRoot_sq negative z, hzero]; norm_num)
+
+private theorem one_sub_slit_iff_polyLog {z : ℂ} :
+    1-z ∈ slitPlane ↔ z ∈ Heads.polyLogPlane := by
+  simp only [mem_slitPlane_iff, sub_re, one_re, sub_im, one_im, zero_sub, neg_ne_zero,
+    sub_pos, Heads.polyLogPlane, Set.mem_setOf_eq]
+  exact or_comm
+
+/-- The even base in the Euler expression in the source variable. The two
+root signs are held fixed and both displayed logarithms are off their cuts. -/
+def evenConditionalStatement (negativeR negativeV : Bool) : Prop :=
+  ∀ (a b c d f g p x : ℂ), f ≠ 0 → g ≠ 0 →
+  quadratic f g x ∈ slitPlane →
+  PowerExtension.complex.powDefined (d*quadratic f g x) p →
+  logArgument PowerExtension.complex c d f g p x ∈ slitPlane →
+  let r := chartRoot negativeR f
+  let v := chartRoot negativeV g
+  let S := fun t => sqrt (quadratic f g t)
+  let T := fun t => (S t+v*t)/r
+  let Z := fun t => -((S t-v*t)/r)^2
+  let A := fun t => log (T t)
+  let L := logFactor PowerExtension.complex log a b c d f g p
+  T x ∈ slitPlane → 1-Z x ∈ slitPlane →
+  HasDerivAt (fun t => (A t*(L t-2*b*p*log (1-Z t))-b*p*(A t)^2+
+    b*p*Heads.complexPolyLog 2 (Z t))/v) (L x/S x) x
+
+theorem evenConditionalChart_holds (negativeR negativeV : Bool) :
+    evenConditionalStatement negativeR negativeV := by
+  intro a b c d f g p x hf hg hQ hD hW
+  have hr := chartRoot_sq negativeR f
+  have hv := chartRoot_sq negativeV g
+  have h := rubi_extension_03_04_euler_base_holds_complex a b c d _ _ p x
+    (chartRoot_ne_zero negativeR hf) (chartRoot_ne_zero negativeV hg)
+    (by rwa [hr,hv]) (by rwa [hr,hv]) (by rwa [hr,hv])
+  dsimp only at h ⊢
+  rw [hr,hv] at h
+  intro hT hZ
+  have he (t : ℂ) : 2*(b*p)*t = 2*b*p*t := by ring
+  simpa only [he] using h hT (one_sub_slit_iff_polyLog.1 hZ)
+
+private theorem exists_chartRoot {w z : ℂ} (hw : w^2 = z) : ∃ s, w = chartRoot s z := by
+  rw [← chartRoot_sq false z] at hw
+  rcases sq_eq_sq_iff_eq_or_eq_neg.1 hw with h | h
+  · exact ⟨false,h⟩
+  · exact ⟨true,h⟩
+
+/-- All four even-base guards jointly cover the regular nondegenerate source. -/
+theorem evenConditionalChart_cover {f g x : ℂ} (hf : f ≠ 0)
+    (hQ : quadratic f g x ∈ slitPlane) :
+    ∃ negativeR negativeV : Bool,
+      let r := chartRoot negativeR f
+      let v := chartRoot negativeV g
+      let s := sqrt (quadratic f g x)
+      (s+v*x)/r ∈ slitPlane ∧ (1-(-((s-v*x)/r)^2)) ∈ slitPlane := by
+  let s := sqrt (quadratic f g x)
+  have hS : s^2 = (chartRoot false f)^2+(chartRoot false g)^2*x^2 := by
+    rw [chartRoot_sq, chartRoot_sq, show s^2 = quadratic f g x from
+      Complex.cpow_nat_inv_pow _ (n := 2) (by decide)]
+    rfl
+  have hs := (OSR.Toolkit.complex_sqrt_eq_zero _).not.2 (slitPlane_ne_zero hQ)
+  obtain ⟨R,V,hr,hv,hT,hZ⟩ := euler_chart_signs hs (chartRoot_ne_zero false hf) hS
+  rw [chartRoot_sq] at hr hv
+  obtain ⟨sr,rfl⟩ := exists_chartRoot hr
+  obtain ⟨sv,rfl⟩ := exists_chartRoot hv
+  exact ⟨sr,sv,hT,one_sub_slit_iff_polyLog.2 hZ⟩
+
+theorem rubiExtension03_04EulerBaseChartPlusPlus_holds_complex :
+    evenConditionalStatement false false := evenConditionalChart_holds false false
+
+theorem rubiExtension03_04EulerBaseChartMinusPlus_holds_complex :
+    evenConditionalStatement true false := evenConditionalChart_holds true false
+
+theorem rubiExtension03_04EulerBaseChartPlusMinus_holds_complex :
+    evenConditionalStatement false true := evenConditionalChart_holds false true
+
+theorem rubiExtension03_04EulerBaseChartMinusMinus_holds_complex :
+    evenConditionalStatement true true := evenConditionalChart_holds true true
+
 end OSR.RubiExtension.Logarithms

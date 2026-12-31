@@ -271,6 +271,20 @@ coverage, and `distinctPoleConditionalChart_holds` proves their derivatives.
 The `D` and `R` in a result name denote the direct and reciprocal letter
 choices. The alternatives are local and are not pasted into one function.
 
+The even base has four source-variable Euler formulas, using the signs
+of the two constant square roots. They preserve the actual source
+square root. `evenConditionalChart_cover` proves joint coverage of the
+written angle and dilogarithm cuts. On the normalized `ArcSinh` chart the
+logarithmic angle agrees with the usual inverse hyperbolic sine; the
+Euler logarithm is retained for the other fixed signs.
+
+For a pole at one of the nonzero roots, only the other letter needs a
+dilogarithm. `coincidentPoleConditionalChart_cover` checks the two bare
+logarithms and the two choices for that letter. When the quadratic has a
+double root away from the pole, the distinct-pole formula uses the same
+letter twice. At a double root coinciding with the pole the homogeneous
+log-square or constant route applies.
+
 ### Proven local coverage versus written dispatch
 
 `ComplexBaseCoverage.lean` proves that the two Q4 bases have local complex

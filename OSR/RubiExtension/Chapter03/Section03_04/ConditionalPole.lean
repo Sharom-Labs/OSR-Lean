@@ -50,7 +50,7 @@ private theorem finish_pole_deriv {L F : ℂ → ℂ} {x e h q : ℂ}
 /-- The distinct-pole rule permits both log letters to be arbitrary complex
 roots. The three booleans fix the pole and the two dilogarithm charts. -/
 def distinctPoleConditionalStatement (negative leftRecip rightRecip : Bool) : Prop :=
-  ∀ (a b c f g p e h x : ℂ), f ≠ 0 → g ≠ 0 → h ≠ 0 →
+  ∀ (a b c f g p e h x : ℂ), g ≠ 0 → h ≠ 0 →
   quadratic f g (-e/h) ≠ 0 →
   PowerExtension.complex.powDefined (quadratic f g x) p →
   logArgument PowerExtension.complex c 1 f g p x ∈ slitPlane →
@@ -71,7 +71,7 @@ def distinctPoleConditionalStatement (negative leftRecip rightRecip : Bool) : Pr
 on the argument of the integrand. -/
 theorem distinctPoleConditionalChart_holds (negative leftRecip rightRecip : Bool) :
     distinctPoleConditionalStatement negative leftRecip rightRecip := by
-  intro a b c f g p e h x hf hg hh hpole hD hW
+  intro a b c f g p e h x hg hh hpole hD hW
   dsimp only
   intro hE hZ hU
   let q := -e/h
@@ -141,5 +141,75 @@ theorem rubiExtension03_04SimplePoleChartRRPlus_holds_complex :
 
 theorem rubiExtension03_04SimplePoleChartRRMinus_holds_complex :
     distinctPoleConditionalStatement true true true := distinctPoleConditionalChart_holds true true true
+
+/-- Conditional simple pole at a nonzero quadratic root. Only the other
+root needs a dilogarithm chart; the coincident letter uses the square. -/
+def coincidentPoleConditionalStatement (negative recip : Bool) : Prop :=
+  ∀ (a b c f g p e h x : ℂ), e ≠ 0 → h ≠ 0 →
+  quadratic f g (-e/h) = 0 →
+  PowerExtension.complex.powDefined (quadratic f g x) p →
+  logArgument PowerExtension.complex c 1 f g p x ∈ slitPlane →
+  let q := -e/h
+  let Z := fun t => (t-q)/(-q-q)
+  let L := logFactor PowerExtension.complex log a b c 1 f g p
+  let E := fun t => log (poleChartArgument negative q t)
+  poleChartArgument negative q x ∈ slitPlane → Z x ∈ complexLetterChartDomain recip →
+  HasDerivAt (fun t => ((L t-b*p*complexLetterLog recip (Z t))*E t -
+    b*p*(E t)^2/2+b*p*complexLetterDilog recip (Z t))/h) (L x/(e+h*x)) x
+
+theorem coincidentPoleConditionalChart_holds (negative recip : Bool) :
+    coincidentPoleConditionalStatement negative recip := by
+  intro a b c f g p e h x he hh hpole hD hW
+  dsimp only
+  intro hE hZ
+  let q := -e/h
+  let L := logFactor PowerExtension.complex log a b c 1 f g p
+  have hf' : f = g*q*(-q) := by
+    change f+g*q^2 = 0 at hpole
+    linear_combination hpole
+  have hfac (t : ℂ) : quadratic f g t = g*(t-q)*(t+q) := by rw [quadratic, hf']; ring
+  have hD₀ := PowerDerivativeLaws.complex.ne_zero _ _ hD
+  have hg : g ≠ 0 := by intro hz; exact hD₀ (by rw [hfac, hz, zero_mul, zero_mul])
+  have hxq : x ≠ q := by intro hz; exact hD₀ (by rw [hfac, hz, sub_self, mul_zero, zero_mul])
+  have hxnr : x ≠ -q := by intro hz; exact hD₀ (by rw [hfac, hz, neg_add_cancel, mul_zero])
+  have hqnr : -q ≠ q := by
+    intro heq
+    apply div_ne_zero (neg_ne_zero.2 he) hh
+    apply (mul_left_cancel₀ (show (2 : ℂ) ≠ 0 by norm_num))
+    linear_combination -heq
+  have dL := hasDerivAt_logFactor_complex (a := a) (b := b) (d := 1) (by simpa using hD) hW
+  have dl : HasDerivAt L (b*p*(1/(x-q)+1/(x-(-q)))) x := dL.congr_deriv (by
+    rw [show 2*b*p*g*x/quadratic f g x = 2*(b*p)*g*x/quadratic f g x by ring,
+      quadratic_log_slope_at_roots hg hf' (add_neg_cancel q) hxq hxnr]
+    ring)
+  obtain ⟨dB,dG⟩ := poleLetterDerivs recip hqnr hxq hxnr hZ
+  have dE := poleLogDeriv negative hE
+  have d := (((dl.sub (dB.const_mul (b*p))).mul dE).sub
+    (((dE.pow 2).const_mul (b*p)).div_const 2)).add (dG.const_mul (b*p))
+  exact finish_pole_deriv hh rfl (d.congr_deriv (by simp only [Pi.sub_apply]; ring))
+
+/-- Either signed pole logarithm, paired with either dilogarithm guard,
+serves every regular point of the nonzero coincident-pole source. -/
+theorem coincidentPoleConditionalChart_cover {q x : ℂ}
+    (hq : -q ≠ q) (hxq : x ≠ q) (hxnr : x ≠ -q) :
+    ∃ negative recip : Bool, poleChartArgument negative q x ∈ slitPlane ∧
+      (x-q)/(-q-q) ∈ complexLetterChartDomain recip := by
+  obtain ⟨recip, hZ⟩ := complex_letter_chart_neighborhood
+    (T := id) continuousAt_id hq hxq hxnr
+  rcases slit_or_neg (sub_ne_zero.2 hxq) with h | h
+  · exact ⟨false, recip, h, hZ.self_of_nhds⟩
+  · exact ⟨true, recip, by simpa [poleChartArgument, neg_sub] using h, hZ.self_of_nhds⟩
+
+theorem rubiExtension03_04SimplePoleAtRootChartDPlus_holds_complex :
+    coincidentPoleConditionalStatement false false := coincidentPoleConditionalChart_holds false false
+
+theorem rubiExtension03_04SimplePoleAtRootChartDMinus_holds_complex :
+    coincidentPoleConditionalStatement true false := coincidentPoleConditionalChart_holds true false
+
+theorem rubiExtension03_04SimplePoleAtRootChartRPlus_holds_complex :
+    coincidentPoleConditionalStatement false true := coincidentPoleConditionalChart_holds false true
+
+theorem rubiExtension03_04SimplePoleAtRootChartRMinus_holds_complex :
+    coincidentPoleConditionalStatement true true := coincidentPoleConditionalChart_holds true true
 
 end OSR.RubiExtension.Logarithms

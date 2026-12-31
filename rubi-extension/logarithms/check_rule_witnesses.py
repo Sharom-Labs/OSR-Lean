@@ -17,6 +17,10 @@ Q = {
     'ArctanhDirectChart': ({'g': -1, 'v': -1}, Fraction(3, 5)),
     'ArctanhReciprocalChart': ({}, Fraction(3, 4)),
     'CircularArcsinhPair': ({'g': -1, 'v': -1}, Fraction(1, 2)),
+    'EulerBaseChartPlusPlus': ({}, 1+I/4),
+    'EulerBaseChartMinusPlus': ({}, 1+I/4),
+    'EulerBaseChartPlusMinus': ({}, 1+I/4),
+    'EulerBaseChartMinusMinus': ({}, 1+I/4),
     'ExteriorArcsinhBase': ({'f': -1, 'u': -1}, 2),
     'ExteriorArctanhPair': ({'f': -1, 'u': -1}, 2),
     'FirstXOrder': ({'r': Fraction(-1, 2)}, 1),
@@ -42,6 +46,10 @@ Q = {
     'SimplePoleChartRDMinus': ({'f': -1, 'e': -2}, (-2+I/8)),
     'SimplePoleChartRRPlus': ({'f': -1, 'e': 2}, (2+I/8)),
     'SimplePoleChartRRMinus': ({'f': -1, 'e': -2}, (-2+I/8)),
+    'SimplePoleAtRootChartDPlus': ({'f': -1, 'e': 1}, 2+I/8),
+    'SimplePoleAtRootChartDMinus': ({'f': -1, 'e': -1}, -2+I/8),
+    'SimplePoleAtRootChartRPlus': ({'f': -1, 'e': 1}, 2+I/8),
+    'SimplePoleAtRootChartRMinus': ({'f': -1, 'e': -1}, -2+I/8),
     'SplitReciprocalPole': ({}, 1),
 }
 E = {
@@ -141,6 +149,34 @@ def value(tree, env, x, anchor=None, real=False):
     return result
 
 
+
+def check_alternative_guards(rules, defaults):
+    cases = [
+        ('ArctanhDirectChart', 'ArctanhReciprocalChart', {}, Fraction(3, 4)),
+        ('ArctanhReciprocalChart', 'ArctanhDirectChart', {'g': -1, 'v': -1}, Fraction(3, 5)),
+        ('SimplePoleChartDDPlus', 'SimplePoleChartRRPlus', {'f': -1, 'e': 2}, 2),
+        ('SimplePoleChartDDMinus', 'SimplePoleChartRRMinus', {'f': -1, 'e': -2}, -2),
+        ('SimplePoleAtRootChartDPlus', 'SimplePoleAtRootChartRPlus', {'f': -1}, 2),
+        ('SimplePoleAtRootChartDMinus', 'SimplePoleAtRootChartRMinus', {'f': -1, 'e': -1}, -2),
+    ]
+    for rejected, accepted, coefficients, point in cases:
+        env = {k: scale(v) for k, v in (defaults | coefficients).items()}
+        x = scale(point)
+        for name in (rejected, accepted):
+            rule = rules['rubiExtension03_04'+name]
+            assert value(freeze(rule.guards), env, x) is True
+            assert mp.isfinite(value(freeze(rule.pattern[1]), env, x))
+            if name == accepted:
+                assert mp.isfinite(value(freeze(rule.result), env, x))
+            else:
+                try:
+                    value(freeze(rule.result), env, x)
+                except AssertionError as err:
+                    assert err.args[0] == ('ConditionalExpression', x), (name, err)
+                else:
+                    raise AssertionError((name, x, 'the result guard should reject this point'))
+    print(f'{len(cases)} regular sources with a rejected result chart and an accepted alternative')
+
 def main():
     defaults = dict.fromkeys('a b c d e f g h k m p r u v'.split(), 1)
     params = {**{('04', name): (defaults | coefficients, x) for name, (coefficients, x) in Q.items()},
@@ -150,7 +186,8 @@ def main():
     with (shared.ROOT / 'data/rubi-extension.tsv').open() as stream:
         ledger = {r['id']: r for r in csv.DictReader(stream, delimiter='\t')}
     seen = set()
-    for rule in shared.read_rules():
+    rules = {rule.name: rule for rule in shared.read_rules()}
+    for rule in rules.values():
         if not rule.name.startswith('rubiExtension03_'):
             continue
         suffix = rule.name.removeprefix('rubiExtension03_')
@@ -173,6 +210,7 @@ def main():
     assert seen == params.keys()
     print(f'{len(seen)} written rules: regular witnesses and {sum(counts.values())} derivative comparisons '
           f'(mpmath {mp.__version__})')
+    check_alternative_guards(rules, defaults)
 
 
 if __name__ == '__main__':
