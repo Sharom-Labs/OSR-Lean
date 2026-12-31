@@ -1,7 +1,7 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_02.StatedRules037To038
+public import OSR.Toolkit.WrittenQuarticEllipticWitness
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.EllipticArc
@@ -279,5 +279,39 @@ theorem rubi01_02_02_02Rule038XSquaredOverSqrtQuarticTrinomialClosedFormAtNonneg
 
 
 end
+
+section WrittenEllipticRadicand
+
+open OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+open OSR.Toolkit.WrittenQuarticEllipticWitness
+open scoped OSR.Toolkit.WrittenQuarticEllipticWitness
+
+/-- The written selectors without extra signs of the quartic coefficients. -/
+def rubi01_02_02_02Rule038XSquaredOverSqrtQuarticTrinomialClosedFormAsPrinted : CalculusRule :=
+  { rubi01_02_02_02Rule038XSquaredOverSqrtQuarticTrinomialClosedForm with
+    id := rubi01_02_02_02Rule038XSquaredOverSqrtQuarticTrinomialClosedForm.id ++ "AsPrinted"
+    conditions := tangentTests
+    offCutReal := []
+    offCutComplex := [] }
+
+noncomputable def rubi01_02_02_02Rule038XSquaredOverSqrtQuarticTrinomialClosedFormAsPrinted.heads : List HeadSemantics :=
+  rubi01_02_02_02Rule038XSquaredOverSqrtQuarticTrinomialClosedForm.heads
+
+/-- At `(a,b,c,x)=(-1,0,1,2)` the source quartic is positive, but the
+written ratio under the square root is negative. -/
+theorem rubi01_02_02_02Rule038XSquaredOverSqrtQuarticTrinomialClosedFormAsPrinted_not_holds_real :
+    ¬ rubi01_02_02_02Rule038XSquaredOverSqrtQuarticTrinomialClosedFormAsPrinted.HoldsForAllExponentsWithHeads rubi01_02_02_02Rule038XSquaredOverSqrtQuarticTrinomialClosedFormAsPrinted.heads .real := by
+  intro h
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  refine not_holdsOnDomain_of_closed_form_undefined (r := rubi01_02_02_02Rule038XSquaredOverSqrtQuarticTrinomialClosedFormAsPrinted) rfl (tangentEnv : String → ℝ) 2 ?_ ?_ ?_ (h.2 E hE)
+  · read_written_quartic_real [rubi01_02_02_02Rule038XSquaredOverSqrtQuarticTrinomialClosedFormAsPrinted, rubi01_02_02_02Rule038XSquaredOverSqrtQuarticTrinomialClosedForm]
+  · filter_upwards [real_positive_near (-1) 0 1 2 (by norm_num)] with t ht
+    try simp only [neg_mul, one_mul, zero_mul, add_zero] at ht
+    read_written_quartic_real [rubi01_02_02_02Rule038XSquaredOverSqrtQuarticTrinomialClosedFormAsPrinted, rubi01_02_02_02Rule038XSquaredOverSqrtQuarticTrinomialClosedForm, ht, ht.ne', ht.le, (Real.sqrt_pos.2 ht).ne']
+  · have h4 : Real.sqrt (4 : ℝ) = 2 := by
+      convert Real.sqrt_sq (show 0 ≤ (2 : ℝ) by norm_num) using 1 <;> norm_num
+    read_written_quartic_real [rubi01_02_02_02Rule038XSquaredOverSqrtQuarticTrinomialClosedFormAsPrinted, rubi01_02_02_02Rule038XSquaredOverSqrtQuarticTrinomialClosedForm, h4]
+
+end WrittenEllipticRadicand
 
 end OSR.Rubi
