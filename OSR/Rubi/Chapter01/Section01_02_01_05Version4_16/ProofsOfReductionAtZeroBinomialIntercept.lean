@@ -128,6 +128,9 @@ theorem rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPow
     rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAtConstantBinomial.HoldsForAllExponents .complex :=
   .of_off_all_cuts (by decide) (stationary_holds InterpretationLaws.complex)
 
+/-- At `x=1`, `a=0`, `c=d=e=f=1`, `p=-2`, and `q=1/2`, the
+written selectors hold and the source has a value locally. The result
+inverts a zero scalar. -/
 theorem rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten_not_holds_real :
     ¬ rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten.HoldsForAllExponents .real := by
   intro hw
@@ -146,7 +149,8 @@ theorem rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPow
       simp only [rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten, rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsPrinted, List.take, List.mem_cons, List.mem_nil_iff, or_false] at hz
       rcases hz with rfl | rfl | rfl | rfl <;>
         real_defined [CoverageReading.real, ConditionHoldsWithPowers, FieldInterpretation.real, PowerExtension.realWithHeads, PowerExtension.real, FieldInterpretation.withHeadInterpretation,
-          intValue?_eq_some_iff, env] <;> exact half_not_int
+          intValue?_eq_some_iff, env]
+      exact half_not_int
     · filter_upwards [base_0_real, base_1_real] with t h0 h1
       real_defined [CoverageReading.real, ConditionHoldsWithPowers, FieldInterpretation.real, PowerExtension.realWithHeads, PowerExtension.real, FieldInterpretation.withHeadInterpretation,
         rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten,
@@ -164,6 +168,9 @@ theorem rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPow
       simp only [List.mem_cons, List.mem_nil_iff, or_false] at hv
       rcases hv with rfl | rfl | rfl <;> exact h.2
 
+/-- At `x=1`, `a=0`, `c=d=e=f=1`, `p=-2`, and `q=1/2`, the
+written selectors hold and the source has a value locally. The result
+inverts a zero scalar. -/
 theorem rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten_not_holds_complex :
     ¬ rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten.HoldsForAllExponents .complex := by
   intro hw
@@ -182,7 +189,8 @@ theorem rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPow
       simp only [rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten, rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsPrinted, List.take, List.mem_cons, List.mem_nil_iff, or_false] at hz
       rcases hz with rfl | rfl | rfl | rfl <;>
         complex_defined [CoverageReading.complex, FieldInterpretation.complex, PowerExtension.complexWithHeads, PowerExtension.complex, FieldInterpretation.withHeadInterpretation,
-          intValue?_eq_some_iff, env] <;> exact half_not_int
+          intValue?_eq_some_iff, env]
+      exact half_not_int
     · filter_upwards [base_0_complex, base_1_complex] with t h0 h1
       complex_defined [CoverageReading.complex, FieldInterpretation.complex, PowerExtension.complexWithHeads, PowerExtension.complex, FieldInterpretation.withHeadInterpretation,
         rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten,
