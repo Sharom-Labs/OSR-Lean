@@ -13,7 +13,7 @@ from pathlib import Path
 import re
 
 from check_work_orders import residuals
-from check_released_overlaps import shared
+from check_released_overlaps import selector, shared
 from rubi_extension_match import at, eval_term, freeze, match, mul, power
 from rubi_restated import term
 
@@ -95,26 +95,23 @@ def apply_released(rule, body, order, degree):
     return result, children[0]
 
 
-def apply_written(rule, source, values, order, residual_count):
-    bindings = list(match(freeze(rule.pattern[1]), source, {'x': 'x'}))
-    assert bindings, (rule.id, source)
-    guards = freeze(rule.guards)
-    candidates = []
-    for env in bindings:
-        if order and env['m'] != order:
-            continue
-        # LeQ occurs only in coefficient selectors, for numeric examples here.
-        def guard(g):
-            if at(g, 'LeQ'):
-                a, b = (eval_term(t, env) for t in g[1:])
-                return a <= b
-            return eval_term(g, env) is True
-        clauses = guards[1:] if at(guards, 'And') else (guards,)
-        if all(map(guard, clauses)) and all(env[k] == v for k, v in values.items()):
-            candidates.append(env)
-    assert len(candidates) == 1, (rule.id, source, candidates)
+def written_bindings(rule, source):
+    pattern, guards = freeze(rule.pattern[1]), freeze(rule.guards)
+    return [env for env in match(pattern, source, {'x': 'x'}) if selector(guards, env) is True]
+
+
+def apply_written(written, name, source, values, order, residual_count):
+    # Match from the top of the written E block. In particular an
+    # applicable complement or reflection must precede the direct chart.
+    matches = ((key, envs) for key, rule in written.items()
+               if (envs := written_bindings(rule, source)))
+    first, bindings = next(matches, (None, []))
+    assert first == name, (name, first, source)
+    candidates = [env for env in bindings if (env.get('m') == order if order else 'm' not in env)
+                  and all(env[k] == v for k, v in values.items())]
+    assert len(candidates) == 1, (name, source, candidates)
     # Normalize Log[1] for the zero-letter residual in the a=b case.
-    result = freeze(rule.result)
+    result = freeze(written[first].result)
     children = [child for child in residuals(eval_term(result, candidates[0]))
                 if not contains_zero_log(child)]
     assert len(children) == residual_count, children
@@ -138,7 +135,7 @@ def main():
     counts = Counter()
 
     def trace(rule, source, values, order, child_count):
-        children = apply_written(written[rule], source, values, order, child_count)
+        children = apply_written(written, rule, source, values, order, child_count)
         counts['written matches'] += 1
         for child in children:
             body = exp_as_power(child)
@@ -157,6 +154,10 @@ def main():
             suffix = 'Weight' if order else 'Base'
             trace(head+'LogExponential'+suffix, source, {'a': 'a', 'b': 'b', 'c': 'c', 'd': 'd'}, order,
                   2 if order else 0)
+            if head in ('Tan', 'Cot'):
+                values = {'a': mul(-1 if head == 'Tan' else 1, 'I'), 'b': 1}
+                trace(head+'LogMonomial'+suffix, eval_term(source, values), values, order,
+                      1 if order else 0)
             if head == 'Tanh':
                 for a, b, children in ((2, 3, 2), (1, 1, 1)):
                     # Try the reflected route at a<b and a=b, respectively.
@@ -165,7 +166,7 @@ def main():
                           children if order else 0)
             if head == 'Coth':
                 for name, a, b in (('ComplementBoth', 3, 1), ('ComplementDenominator', 1, 2),
-                                   ('MonomialNumerator', 1, 1)):
+                                   ('ComplementDenominator', 1, -1), ('MonomialNumerator', 1, 1)):
                     values = {'a': a, 'b': b}
                     trace('CothLog'+name, eval_term(source, values), values, 0, 0)
     print(f'{sum(map(len, WORK.values()))} E work inputs')

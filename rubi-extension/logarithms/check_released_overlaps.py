@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Screen the separate already-solved corpus for top-level literal overlaps.
+"""Screen the separate already-solved corpus for literal overlaps at the top level and after linearity.
 
 This is not a Rubi dispatcher or a no-regression result. It reuses the
 restricted ordered/flat pattern fragment, checks no released result, and does
-not model recursive normalization or general symbolic selectors.
+not model other normalization or general symbolic selectors.
 """
 import argparse
 import csv
@@ -16,7 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts'))
 import check_rubi_extension as shared
-from rubi_extension_match import at, eval_term, freeze, match, power
+from rubi_extension_match import at, eval_term, free_of, freeze, match, mul, power
 from rubi_restated import term
 
 
@@ -101,6 +101,44 @@ def first_released(body, rules, numbers):
     return None
 
 
+def linearity_children(body):
+    """Possible children after sum splitting or removing free factors.
+
+    IntSum/IntTerm can also solve an affine power directly. These candidates
+    overapproximate which children could reach other released downvalues.
+    """
+    if at(body, 'Add'):
+        return [t for t in body[1:] if not free_of(t, 'x')]
+    if at(body, 'Multiply'):
+        nonfree = [t for t in body[1:] if not free_of(t, 'x')]
+        if nonfree and len(nonfree) != len(body)-1:
+            return [mul(*nonfree)]
+    return []
+
+
+def linearity_descendants(body):
+    seen, pending = {body}, linearity_children(body)
+    while pending:
+        child = pending.pop()
+        if child not in seen:
+            seen.add(child)
+            pending.extend(linearity_children(child))
+            yield child
+
+
+def matching_rules(body, rules):
+    heads = use_heads(body)
+    for rule_id, required, pattern, guards in rules:
+        if required - heads:
+            continue
+        for env in match(pattern, body, {'x': 'x'}):
+            try:
+                applicable = selector(guards, env)
+            except (ValueError, IndexError, TypeError, ArithmeticError):
+                applicable = None
+            yield rule_id, applicable
+
+
 def main():
     arg = argparse.ArgumentParser()
     arg.add_argument('corpus', type=Path)
@@ -118,6 +156,7 @@ def main():
     counts = Counter()
     earlier = Counter()
     hits, undecided, errors = {}, {}, {}
+    child_hits, child_undecided, child_unplaced = {}, {}, {}
     for row in json.loads(source.read_text()):
         key, integrand = row['id'], row['integrand']
         counts['rows'] += 1
@@ -126,27 +165,34 @@ def main():
         except (ValueError, IndexError, TypeError, ArithmeticError) as err:
             errors[key] = type(err).__name__
             continue
-        heads = use_heads(body)
         counts['parsed'] += 1
-        for rule_id, required, pattern, guards in rules:
-            if required - heads:
-                continue
-            for env in match(pattern, body, {'x': 'x'}):
-                try:
-                    guard = selector(guards, env)
-                except (ValueError, IndexError, TypeError, ArithmeticError):
-                    guard = None
-                if guard is True:
-                    hits.setdefault(key, set()).add(rule_id)
-                    if rule_id == 'integration.rubiExtension03_04AffinePowerLogParts':
-                        first = first_released(body, raw, raw_ids)
-                        assert first is not None, (key, rule_id)
-                        assert raw_ids[first] == first_released(body, converted, raw_ids.values()), key
-                        earlier[first] += 1
-                elif guard is not False:
-                    undecided.setdefault(key, set()).add(rule_id)
+        for rule_id, applicable in matching_rules(body, rules):
+            if applicable is True:
+                hits.setdefault(key, set()).add(rule_id)
+                if rule_id == 'integration.rubiExtension03_04AffinePowerLogParts':
+                    first = first_released(body, raw, raw_ids)
+                    assert first is not None, (key, rule_id)
+                    assert raw_ids[first] == first_released(body, converted, raw_ids.values()), key
+                    earlier[first] += 1
+            elif applicable is not False:
+                undecided.setdefault(key, set()).add(rule_id)
+        for child in linearity_descendants(body):
+            counts['children'] += 1
+            for rule_id, applicable in matching_rules(child, rules):
+                if applicable is True:
+                    child_hits.setdefault(key, set()).add(rule_id)
+                    first = first_released(child, raw, raw_ids)
+                    if rule_id != 'integration.rubiExtension03_04AffinePowerLogParts' or first is None:
+                        child_unplaced.setdefault(key, set()).add(rule_id)
+                    else:
+                        assert raw_ids[first] == first_released(child, converted, raw_ids.values()), key
+                elif applicable is not False:
+                    child_undecided.setdefault(key, set()).add(rule_id)
     print(f"{counts['parsed']}/{counts['rows']} parsed")
-    for label, group in [('literal overlap', hits), ('unevaluated selector', undecided)]:
+    print(f"{counts['children']} descendant bodies after linearity")
+    for label, group in [('literal overlap', hits), ('unevaluated selector', undecided),
+                         ('child overlap', child_hits), ('child without checked precedence', child_unplaced),
+                         ('unevaluated child selector', child_undecided)]:
         print(f'{len(group)} inputs: {label}')
         for key, names in sorted(group.items()):
             print(f'  {key}: {", ".join(sorted(names))}')

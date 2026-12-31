@@ -117,15 +117,18 @@ For Tanh and Coth these direct traces still require the output chart and
 nonzero constant term of the exponential numerator.
 
 `check_exponential_work.py PATH_TO_WORK_JSON` matches all 16 designated E
-inputs to the written direct rules and also tests the Tanh reflected and
-Coth complementary or monomial alternatives at their coefficient selectors.
+inputs to the written direct rules and checks the first applicable rule
+in file order on the tested coefficient specializations. These exercise
+the Tanh reflection, Coth complementary and monomial cases, and Tan/Cot
+monomial numerators. Symbolically undecided sign selectors are not
+assumed true; the pointwise analytic guards are checked separately.
 It checks every surviving exponential-log child against §3.5 and every
 polylogarithm child against §8.8, including the drop in weight, the unchanged
 letter, the rise in polylogarithm order, and the absence of a residual at
 order zero. It compares the evaluated rules from both the raw and converted
-tables (rows 14/7 in §3.5 and 25/21, 26/22 in §8.8). The run gave 30 written
-matches, 22 released logarithm steps, 27 weighted polylogarithm steps and
-22 unweighted endings. This is a literal check of those paths, not a dispatch
+tables (rows 14/7 in §3.5 and 25/21, 26/22 in §8.8). The run gave 42 written
+matches, 28 released logarithm steps, 33 weighted polylogarithm steps and
+28 unweighted endings. This is a literal check of those paths, not a dispatch
 replay or an analytic domain check.
 
 ### Monomial Tan and Cot numerators

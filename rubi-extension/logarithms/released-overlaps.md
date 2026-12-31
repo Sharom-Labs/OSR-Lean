@@ -3,12 +3,17 @@
 Run `python3 rubi-extension/logarithms/check_released_overlaps.py PATH_TO_ALREADY_SOLVED_JSON`
 on the separate 3,114-entry compatibility corpus. The screen uses the
 common `.m` parser and the restricted flat/orderless matcher on the
-original inputs, with the same arithmetic and reciprocal half-power
-normalization on both sides. It does not dispatch released rules, test recursive
-normalization, or compare antiderivatives. A row omitted by the screen
-is not certified disjoint.
+original inputs and candidate children after linearity, with the same
+arithmetic and reciprocal half-power normalization on both sides. It
+does not dispatch released rules, model other normalization, or compare
+antiderivatives. A row omitted by the screen is not certified disjoint.
 
-All 3,114 inputs parsed. The 13 top-level matches are for
+All 3,114 inputs parsed. Sum splitting and removal of free factors give
+50 candidate descendant bodies, with no additional match or unevaluated
+selector. These children overapproximate those passed to `Int` by
+`IntSum` and `IntTerm`, which can solve affine powers directly.
+
+The 13 top-level matches are for
 `AffinePowerLogParts`. They must stay with these earlier released routes
 in the 4.17.3.0 raw release table. The screen checks the first matching
 selector among these three in both that table and the converted table
