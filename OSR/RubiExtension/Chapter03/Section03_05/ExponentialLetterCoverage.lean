@@ -64,6 +64,62 @@ private theorem one_sub_exponential_letter_slit {w : ℂ} (hw : w ∈ Heads.poly
   · exact .inr (by simp [h])
   · exact .inl (by simpa using sub_pos.mpr h)
 
+/-- Orientation of a single normalized exponential letter. -/
+def orientedExpLetter {K : Type} [Inv K] (recip : Bool) (w : K) : K :=
+  if recip then w⁻¹ else w
+
+/-- The shift in logarithmic slope from replacing a letter by its reciprocal. -/
+def expLetterSlopeShift {K : Type} [Zero K] (recip : Bool) (k : K) : K :=
+  if recip then k else 0
+
+/-- A reciprocal chart needs a nonzero original letter; the direct log
+can be used at the identically zero letter. -/
+def complexExpLetterChartDomain (recip : Bool) (w : ℂ) : Prop :=
+  (recip = true → w ≠ 0) ∧ orientedExpLetter recip w ∈ Heads.polyLogPlane
+
+/-- The logarithmic correction for either fixed complex orientation. -/
+theorem complex_exponential_letter_on_chart {w : ℂ → ℂ} {k x : ℂ}
+    (hW : HasDerivAt w (k*w x) x) (h1 : w x ≠ 1) (recip : Bool)
+    (h : complexExpLetterChartDomain recip (w x)) :
+    HasDerivAt (fun t => Complex.log (1-orientedExpLetter recip (w t)))
+      (-k*w x/(1-w x)-expLetterSlopeShift recip k) x := by
+  cases recip
+  · simpa [orientedExpLetter, expLetterSlopeShift] using exponential_letter_log hW
+      (Complex.hasDerivAt_log (one_sub_exponential_letter_slit h.2))
+  · have h₀ := h.1 rfl
+    have dv := exponential_letter_inv hW h₀
+    exact (exponential_letter_log dv
+      (Complex.hasDerivAt_log (one_sub_exponential_letter_slit h.2))).congr_deriv
+      (reciprocal_letter_slope h₀ h1)
+
+/-- The direct and reciprocal result conditions jointly cover every finite
+letter other than the original zero of its affine factor. -/
+theorem complexExpLetterChartDomain_cover {w : ℂ} (h1 : w ≠ 1) :
+    complexExpLetterChartDomain false w ∨ complexExpLetterChartDomain true w := by
+  rcases polyLogPlane_or_inv h1 with h | ⟨hi, hw⟩
+  · exact .inl ⟨by simp, h⟩
+  · exact .inr ⟨fun _ => Complex.slitPlane_ne_zero hw, hi⟩
+
+/-- Rate and closed unweighted primitive of either fixed complex letter. -/
+def expLetterRate {K : Type} [Neg K] (recip : Bool) (k : K) : K :=
+  if recip then -k else k
+
+theorem complex_exp_dilog_on_chart {w : ℂ → ℂ} {k x : ℂ} (hk : k ≠ 0)
+    (hW : HasDerivAt w (k*w x) x) (hz : w = 0 ∨ w x ≠ 0) (recip : Bool)
+    (h : complexExpLetterChartDomain recip (w x)) :
+    HasDerivAt (fun t => -Heads.complexPolyLog 2 (orientedExpLetter recip (w t))/
+      expLetterRate recip k) (Complex.log (1-orientedExpLetter recip (w x))) x := by
+  cases recip
+  · rcases hz with rfl | hn
+    · simpa [orientedExpLetter, expLetterRate, Heads.complexPolyLog_zero_right]
+        using hasDerivAt_const x (0 : ℂ)
+    · have hp := derivative_complex_exp_dilog hW h.2 hn
+      exact (hp.div_const k).congr_deriv (by dsimp [orientedExpLetter]; field_simp)
+  · have h₀ := h.1 rfl
+    have dv := exponential_letter_inv hW h₀
+    have hp := derivative_complex_exp_dilog dv h.2 (inv_ne_zero h₀)
+    exact (hp.div_const (-k)).congr_deriv (by dsimp [orientedExpLetter]; field_simp)
+
 /-- The complex choice covers every finite nonunit letter, without assuming
 that the cut of the original log is a cut of either auxiliary letter. -/
 theorem complex_exponential_letter_chart {w : ℂ → ℂ} {k x : ℂ}

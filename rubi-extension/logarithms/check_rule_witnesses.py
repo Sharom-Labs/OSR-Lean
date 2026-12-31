@@ -72,6 +72,19 @@ E = {
     'TanhLogExponentialReflectedWeight': {'a': 1, 'b': 2},
     'TanhLogExponentialWeight': {},
 }
+# Both orientations are regular at these points; cut-specific alternatives
+# are checked separately below.
+for head in ('Tan', 'Cot', 'Tanh', 'Coth'):
+    for mode in ('Base', 'Weight'):
+        name = f'{head}LogExponential{mode}'
+        for chart in ('DR', 'RD', 'RR'):
+            E[name+'Chart'+chart] = E[name] | ({'c': -1+I/7} if head == 'Coth' else {})
+
+for head, a, c in (('Tan', -I, 0), ('Cot', I, Fraction(1, 2)), ('Tanh', 1, 0), ('Coth', 1, 1+I/7)):
+    for mode in ('Base', 'Weight'):
+        for chart in ('D', 'R'):
+            E[f'{head}LogExponentialMonomial{mode}Chart{chart}'] = {'a': a, 'c': c}
+
 M = {
     'MobiusLogQuotient': {'a': 1, 'b': 1, 'c': 3, 'd': 2, 'e': 2, 'f': 1},
     'MobiusLogQuotientReciprocal': {'a': 3, 'b': 2, 'c': 1, 'd': 1, 'e': 2, 'f': 1},
@@ -89,6 +102,7 @@ HEADS = {
     'Power': lambda x, p: mp.power(x, p),
     'Sqrt': mp.sqrt, 'Log': mp.log, 'Exp': mp.exp, 'PolyLog': mp.polylog,
     'Asinh': mp.asinh, 'Atanh': mp.atanh,
+    'Sin': mp.sin, 'Cos': mp.cos, 'Sinh': mp.sinh, 'Cosh': mp.cosh,
     'Tan': mp.tan, 'Cot': mp.cot, 'Tanh': mp.tanh, 'Coth': mp.coth,
     'Arg': mp.arg, 'Abs': abs, 'Less': lambda a, b: a < b,
     'Unequal': lambda a, b: a != b,
@@ -160,23 +174,51 @@ def check_alternative_guards(rules, defaults):
         ('SimplePoleAtRootChartDPlus', 'SimplePoleAtRootChartRPlus', {'f': -1}, 2),
         ('SimplePoleAtRootChartDMinus', 'SimplePoleAtRootChartRMinus', {'f': -1, 'e': -1}, -2),
     ]
+    for mode in ('Base', 'Weight'):
+        name = f'CothLogExponential{mode}'
+        for chart, a, b, c in (('DR', 1, 2, 1), ('RD', -3, -2, Fraction(-1, 2)), ('RR', 3, 1, 1)):
+            cases.append(('05'+name, '05'+name+'Chart'+chart, {'a': a, 'b': b, 'c': c, 'm': 2}, 0))
     for rejected, accepted, coefficients, point in cases:
         env = {k: scale(v) for k, v in (defaults | coefficients).items()}
         x = scale(point)
         for name in (rejected, accepted):
-            rule = rules['rubiExtension03_04'+name]
+            rule = rules['rubiExtension03_'+(name if name.startswith('05') else '04'+name)]
             assert value(freeze(rule.guards), env, x) is True
             assert mp.isfinite(value(freeze(rule.pattern[1]), env, x))
             if name == accepted:
-                assert mp.isfinite(value(freeze(rule.result), env, x))
+                assert mp.isfinite(value(freeze(rule.result), env, x, x))
             else:
                 try:
-                    value(freeze(rule.result), env, x)
+                    value(freeze(rule.result), env, x, x)
                 except AssertionError as err:
                     assert err.args[0] == ('ConditionalExpression', x), (name, err)
                 else:
                     raise AssertionError((name, x, 'the result guard should reject this point'))
     print(f'{len(cases)} regular sources with a rejected result chart and an accepted alternative')
+
+def check_affine_fallback(rules, defaults):
+    direct = rules['rubiExtension03_04AffineLogAtZeroDirectChart']
+    x = 1+I/2
+    env = defaults | {'e': 2/x}
+    assert value(freeze(direct.guards), env, x)
+    z = -env['e']*x/env['d']
+    assert mp.im(z) == 0 and mp.re(z) < 0
+    assert mp.isfinite(value(freeze(direct.pattern[1]), env, x))
+    assert mp.isfinite(value(freeze(direct.result), env, x, x))
+    # Changing only the slope swaps the cut: z=2 makes Log[1-z]
+    # fail in the direct result while the released Log[z] is regular.
+    x = 1+I/2
+    env = env | {'d': -3, 'e': 6/x}
+    assert mp.re(-env['e']*x/env['d']) > 1
+    assert value(freeze(direct.guards), env, x)
+    assert mp.isfinite(value(freeze(direct.pattern[1]), env, x))
+    try:
+        value(freeze(direct.result), env, x, x)
+    except AssertionError as err:
+        assert err.args[0] == ('ConditionalExpression', x), err
+    else:
+        raise AssertionError('expected the affine direct result to be off its chart')
+
 
 def main():
     defaults = dict.fromkeys('a b c d e f g h k m p r u v'.split(), 1)
@@ -212,6 +254,7 @@ def main():
     print(f'{len(seen)} written rules: regular witnesses and {sum(counts.values())} derivative comparisons '
           f'(mpmath {mp.__version__})')
     check_alternative_guards(rules, defaults)
+    check_affine_fallback(rules, defaults)
 
 
 if __name__ == '__main__':

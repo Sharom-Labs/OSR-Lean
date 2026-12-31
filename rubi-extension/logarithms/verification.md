@@ -10,19 +10,19 @@ is sampled with nonzero initial value and midpoint quadrature over the
 small differentiation interval. The numerical derivative check is not a
 replacement for its translated Lean proof.
 
-At 65 decimal digits, centered differences with step `10^-19` pass 153
-comparisons for the 64 rules (mpmath 1.4.1). Every rule is tested in both
+At 65 decimal digits, centered differences with step `10^-19` pass 233
+comparisons for the 104 rules (mpmath 1.4.1). Every rule is tested in both
 complex coordinate directions, with an additional real test for each of
 the 25 real statements. Principal log, root, noninteger power,
 inverse-angle and dilogarithm domains are checked separately at the
 sampled arguments. Complex-only results are not treated as typed real
-rules merely because a particular value is real. Six further cases exercise a
+rules merely because a particular value is real. Twelve further cases exercise a
 rejected result condition and a valid alternative at the same regular
 source point.
 
 `check_guard_counterexamples.py` verifies 144 counterexamples to written
 selectors across Q0–Q4, K, the first-order and affine poles and parts,
-all four Möbius rules, and all 17 exponential rules. Each example keeps
+all four Möbius rules, and the 17 original exponential rules. Each example keeps
 the written source regular and violates only its target selector. The
 check distinguishes a wrong derivative, a zero divisor or result cut,
 and an order step moving away from its terminal. This is separate from

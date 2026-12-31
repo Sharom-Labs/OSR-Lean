@@ -3,7 +3,7 @@ module
 public import OSR.Heads.PolyLog
 public import OSR.Toolkit.ArctanByParts
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import OSR.RubiExtension.Chapter03.Section03_05.ExponentialLetterCoverage
+public import OSR.RubiExtension.Chapter03.Section03_05.ExponentialLetterCoverage
 import OSR.RubiExtension.Chapter03.Section03_05.ExponentialLogKernel
 
 @[expose] public noncomputable section
@@ -63,7 +63,7 @@ private theorem complex_polyLogPlane_to_log_cut {w : ℂ} (h : w ∈ Heads.polyL
   · exact .inr (by simp [h])
   · exact .inl (by simpa using sub_pos.2 h)
 
-private theorem affine_exp_ratio_eq {z σ a b η : ℂ} (hz : z+σ ≠ 0) (hσ : σ ≠ 0) (hB : a-b*η ≠ 0) :
+theorem affine_exp_ratio_eq {z σ a b η : ℂ} (hz : z+σ ≠ 0) (hσ : σ ≠ 0) (hB : a-b*η ≠ 0) :
     a+b*(η*((z-σ)*(z+σ)⁻¹)) =
       (a-b*η)*(1-(-(a+b*η)/(σ*(a-b*η)))*z)/(1-(-σ⁻¹)*z) := by
   have hden : 1-(-σ⁻¹)*z = (z+σ)/σ := by field_simp [hσ]; ring
@@ -107,6 +107,90 @@ theorem exp_weighted_direct_complex {T z V N₁ N₂ : ℂ → ℂ} {a b η σ �
     change a+b*T t = u t at ht
     change V t*(Complex.log (a+b*T t)-Complex.log (1-w₁ t)+Complex.log (1-w₂ t))+N₁ t-N₂ t = _
     rw [ht])
+
+/-- The fixed-orientation version of the weighted exponential terminal.
+`J'=V` supplies just the extra polynomial correction for the change of
+letter rates. The two residuals use their own normalized letters. -/
+theorem exp_weighted_conditional_complex {T z V J N₁ N₂ : ℂ → ℂ} {a b η σ κ x P : ℂ}
+    (R : OSR.Toolkit.ExponentialRatioInArctanByParts T z η σ κ x)
+    (hB : a-b*η ≠ 0) (hU : a+b*T x ∈ Complex.slitPlane) (leftRecip rightRecip : Bool)
+    (hV : HasDerivAt V P x) (hJ : HasDerivAt J (V x) x) :
+    let w₁ := fun t => (-(a+b*η)/(σ*(a-b*η)))*z t
+    let w₂ := fun t => (-σ⁻¹)*z t
+    let B₁ := fun t => Complex.log (1-orientedExpLetter leftRecip (w₁ t))
+    let B₂ := fun t => Complex.log (1-orientedExpLetter rightRecip (w₂ t))
+    let ν := expLetterSlopeShift leftRecip κ-expLetterSlopeShift rightRecip κ
+    complexExpLetterChartDomain leftRecip (w₁ x) → complexExpLetterChartDomain rightRecip (w₂ x) →
+    HasDerivAt N₁ (P*B₁ x) x → HasDerivAt N₂ (P*B₂ x) x →
+    HasDerivAt (fun t => V t*(Complex.log (a+b*T t)-B₁ t+B₂ t)-ν*J t+N₁ t-N₂ t)
+      (P*Complex.log (a+b*T x)) x := by
+  dsimp only
+  intro h₁ h₂ hN₁ hN₂
+  let w₁ := fun t => (-(a+b*η)/(σ*(a-b*η)))*z t
+  let w₂ := fun t => (-σ⁻¹)*z t
+  let u := fun t => (a-b*η)*(1-w₁ t)/(1-w₂ t)
+  have hσ : σ ≠ 0 := fun h => by simpa [h] using R.sq
+  have d₁ : HasDerivAt w₁ (κ*w₁ x) x := (R.deriv.const_mul _).congr_deriv (by dsimp [w₁]; ring)
+  have d₂ : HasDerivAt w₂ (κ*w₂ x) x := (R.deriv.const_mul _).congr_deriv (by dsimp [w₂]; ring)
+  have he₂ : 1-w₂ x = (z x+σ)/σ := by dsimp [w₂]; field_simp [hσ]; ring
+  have hn₂ : 1-w₂ x ≠ 0 := he₂ ▸ div_ne_zero R.ne hσ
+  have eqU : (fun t => a+b*T t) =ᶠ[𝓝 x] u := by
+    filter_upwards [(R.deriv.continuousAt.add continuousAt_const).eventually_ne R.ne] with t ht
+    change a+b*T t = u t
+    rw [R.eq]
+    exact affine_exp_ratio_eq ht hσ hB
+  have hU' : u x ∈ Complex.slitPlane := eqU.self_of_nhds ▸ hU
+  have hn₁ : 1-w₁ x ≠ 0 := by
+    intro h
+    apply Complex.slitPlane_ne_zero hU'
+    simp [u, h]
+  have dL := log_ratio_of_exp (u := u) hB hn₁ hn₂ d₁ d₂ (fun _ => rfl)
+    (Complex.hasDerivAt_log hU')
+  have dL' := dL.congr_of_eventuallyEq (eqU.mono fun _ h => congrArg Complex.log h)
+  have dB₁ := complex_exponential_letter_on_chart d₁ (fun h => hn₁ (by simp [h])) leftRecip h₁
+  have dB₂ := complex_exponential_letter_on_chart d₂ (fun h => hn₂ (by simp [h])) rightRecip h₂
+  have ds := (dL'.sub dB₁).add dB₂
+  exact ((((hV.mul ds).sub (hJ.const_mul _)).add hN₁).sub hN₂).congr_deriv
+    (by simp only [Pi.sub_apply, Pi.add_apply]; ring)
+
+/-- Unweighted closed form on either orientation of both letters. -/
+theorem exp_base_conditional_complex {T z : ℂ → ℂ} {a b η σ κ x : ℂ}
+    (R : OSR.Toolkit.ExponentialRatioInArctanByParts T z η σ κ x)
+    (hκ : κ ≠ 0) (hB : a-b*η ≠ 0) (hU : a+b*T x ∈ Complex.slitPlane)
+    (leftRecip rightRecip : Bool) :
+    let w₁ := fun t => (-(a+b*η)/(σ*(a-b*η)))*z t
+    let w₂ := fun t => (-σ⁻¹)*z t
+    let u := fun t => orientedExpLetter leftRecip (w₁ t)
+    let v := fun t => orientedExpLetter rightRecip (w₂ t)
+    let ν := expLetterSlopeShift leftRecip κ-expLetterSlopeShift rightRecip κ
+    complexExpLetterChartDomain leftRecip (w₁ x) → complexExpLetterChartDomain rightRecip (w₂ x) →
+    HasDerivAt (fun t => t*(Complex.log (a+b*T t)-Complex.log (1-u t)+Complex.log (1-v t))-
+      ν*t^2/2-Heads.complexPolyLog 2 (u t)/expLetterRate leftRecip κ+
+      Heads.complexPolyLog 2 (v t)/expLetterRate rightRecip κ) (Complex.log (a+b*T x)) x := by
+  dsimp only
+  intro h₁ h₂
+  let C₁ := -(a+b*η)/(σ*(a-b*η))
+  let C₂ := -σ⁻¹
+  let w₁ := fun t => C₁*z t
+  let w₂ := fun t => C₂*z t
+  have d₁ : HasDerivAt w₁ (κ*w₁ x) x := (R.deriv.const_mul C₁).congr_deriv (by dsimp [w₁]; ring)
+  have d₂ : HasDerivAt w₂ (κ*w₂ x) x := (R.deriv.const_mul C₂).congr_deriv (by dsimp [w₂]; ring)
+  have hz (C : ℂ) : (fun t => C*z t) = 0 ∨ C*z x ≠ 0 := by
+    by_cases h : C = 0
+    · exact .inl (funext fun t => by simp [h])
+    · exact .inr (mul_ne_zero h R.exp_ne)
+  have hN₁ := complex_exp_dilog_on_chart hκ d₁ (hz C₁) leftRecip h₁
+  have hN₂ := complex_exp_dilog_on_chart hκ d₂ (hz C₂) rightRecip h₂
+  have hJ : HasDerivAt (fun t => t^2/2) (id x) x := by
+    apply (((hasDerivAt_id' x).pow 2).div_const 2).congr_deriv
+    simp <;> ring
+  have h := exp_weighted_conditional_complex R hB hU leftRecip rightRecip (hasDerivAt_id' x) hJ
+    h₁ h₂ (by simpa only [one_mul] using hN₁) (by simpa only [one_mul] using hN₂)
+  convert h using 1
+  · funext t
+    dsimp only [id_eq, w₁, w₂, C₁, C₂]
+    ring
+  · rw [one_mul]
 
 /-- The complex exponential Möbius chart with a nonzero constant numerator
 coefficient has a locally terminating weighted primitive at every regular

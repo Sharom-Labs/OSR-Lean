@@ -265,11 +265,37 @@ V*(L-Log[1-W1]+Log[1-W2]-(mu+nu1-nu2)*x)
 Use each chosen letter's slope (`k` or `-k`) in its `D_m`. A zero
 letter contributes zero and needs no division by the letter. A
 monomial numerator contributes its slope and no numerator letter.
-These arguments are Lean coverage proofs, not a new dispatch step in
-the `.m` file. In particular, the written weighted Coth rule uses only
-the direct chart; `a=3,b=c=d=1,x=0` has a regular positive source but
-both of its written letters exceed `1`. Real Tan/Cot interpretations
-are not supplied by the complex coverage proofs.
+The written complex results use fixed direct/direct, direct/reciprocal,
+reciprocal/direct and reciprocal/reciprocal letters, in that order. The
+source pole and the three slit tests are result conditions, not selectors
+of `Int`. `conditionalExpChart_cover` proves that at least one of the
+four results is available when the constant numerator coefficient does
+not vanish. The result uses the equivalent correction `−(nu1−nu2) J`,
+where `J'=V`, instead of the two terms involving `x` and `H`. Its
+reciprocal exponential is written with negative rate so the corresponding
+released log and polylogarithm rows can close the residual. The trace
+checker exercises 24 log steps, 24 degree-lowering polylogarithm steps,
+and 24 unweighted endings on these alternate charts.
+
+The monomial numerator (`a−b η=0`) instead uses the reflected rate `−k`.
+The reflected numerator is constant after division by the reflected
+denominator, so only the denominator letter remains. Its direct and
+reciprocal charts jointly cover this case (`conditionalExpMonomialChart_cover`),
+including the weighted case. Independent real proofs for the positive
+source Tanh and Coth families do not use the complex implementation.
+There is no typed real Tan/Cot rule or projection of a complex result.
+
+For Coth, `a=1,b=2,c=1,x=0` cuts only the direct denominator;
+`a=−3,b=−2,c=−1/2,x=0` cuts only the direct numerator; and
+`a=3,b=1,c=1,x=0` cuts both. The original logarithm is regular in
+all three examples. With `d=e=f=1,m=2`, the same tests exercise the
+weighted results. An original source cut still excludes the chart (for
+example, `a=−3,b=1,c=1`), and `c=0,x=0` is a Coth source pole even if
+a subsequent simplification erases a pole factor. At a zero numerator
+letter, its reciprocal is undefined even though the source is regular:
+for Tanh take `a=1,b=−1,c=x=0`. The direct orientation permits this
+case. The reciprocal of the denominator letter never divides by zero
+because that letter is a nonzero exponential.
 
 `ExponentialPolynomialCoverage.lean` lifts these proofs from affine
 powers to arbitrary polynomial weights by the finite monomial expansion

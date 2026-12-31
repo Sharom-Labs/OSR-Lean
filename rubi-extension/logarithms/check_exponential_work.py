@@ -134,9 +134,7 @@ def main():
     work = {row['id']: row['integrand'] for row in json.loads(path.read_text())}
     counts = Counter()
 
-    def trace(rule, source, values, order, child_count):
-        children = apply_written(written, rule, source, values, order, child_count)
-        counts['written matches'] += 1
+    def walk(children, order, tally):
         for child in children:
             body = exp_as_power(child)
             degree = None
@@ -146,7 +144,12 @@ def main():
                 assert (actual, next_child) == apply_released(converted[key], body, m, degree)
                 body = next_child
                 degree = 2 if degree is None else degree+1
-                counts[key] += 1
+                tally[key] += 1
+
+    def trace(rule, source, values, order, child_count):
+        children = apply_written(written, rule, source, values, order, child_count)
+        counts['written matches'] += 1
+        walk(children, order, counts)
 
     for head, orders in WORK.items():
         for key, order in orders.items():
@@ -169,9 +172,36 @@ def main():
                                    ('ComplementDenominator', 1, -1), ('MonomialNumerator', 1, 1)):
                     values = {'a': a, 'b': b}
                     trace('CothLog'+name, eval_term(source, values), values, 0, 0)
+    # A reciprocal result has the same selectors as the direct result. Its
+    # analytic result condition is not decided by the symbolic matcher.
+    # Check the released path separately for every reciprocal residual shape.
+    alternate = Counter()
+    for head in WORK:
+        source = freeze(term(f'(e+f*x)^2*Log[a+b*{head}[c+d*x]]'))
+        for orientation in ('DR', 'RD', 'RR'):
+            rule = written[f'{head}LogExponentialWeightChart{orientation}']
+            envs = written_bindings(rule, eval_term(source, {}))
+            assert envs and all(env['m'] == 2 for env in envs), (head, orientation, envs)
+            children = list(residuals(eval_term(freeze(rule.result), envs[0])))
+            assert len(children) == 2, children
+            walk(children, 2, alternate)
+    assert alternate == {'Log': 24, 'Weighted': 24, 'Unweighted': 24}, alternate
+    monomial = Counter()
+    for head, a in (('Tan', mul(-1, 'I')), ('Cot', 'I'), ('Tanh', 1), ('Coth', 1)):
+        source = freeze(term(f'(e+f*x)^2*Log[a+b*{head}[c+d*x]]'))
+        for orientation in 'DR':
+            rule = written[f'{head}LogExponentialMonomialWeightChart{orientation}']
+            envs = written_bindings(rule, eval_term(source, {'a': a, 'b': 1}))
+            assert envs and all(env['m'] == 2 for env in envs), (head, orientation, envs)
+            children = list(residuals(eval_term(freeze(rule.result), envs[0])))
+            assert len(children) == 1, children
+            walk(children, 2, monomial)
+    assert monomial == {'Log': 8, 'Weighted': 8, 'Unweighted': 8}, monomial
     print(f'{sum(map(len, WORK.values()))} E work inputs')
     for key, count in counts.items():
         print(f'{key}: {count}')
+    print('Alternate-chart steps:', dict(alternate))
+    print('Reflected monomial-chart steps:', dict(monomial))
 
 
 if __name__ == '__main__':
