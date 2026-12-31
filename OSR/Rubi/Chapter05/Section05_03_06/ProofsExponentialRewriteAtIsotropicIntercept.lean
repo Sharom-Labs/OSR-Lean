@@ -1,12 +1,10 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules019To040OfExpOfArctanTimesXPowersOrOfLinear
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules072To077AndVersion4_16Rule033WithExpOfArccotOrArccothOfLinear
 public import OSR.Toolkit.VariantCoverage
 import OSR.ComplexArctan
 import OSR.Toolkit.ErrorIntegrals
-
 import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public noncomputable section

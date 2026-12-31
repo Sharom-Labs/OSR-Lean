@@ -24,8 +24,12 @@ abbrev doubleOuterResidual := expBinomialPhaseBody
 /-- Use the logarithmic phase of the binomial or of the combined exterior
 exponential as an affine coordinate. No logarithm of a moving value is taken. -/
 def doubleGaussPhase (parent : CalculusRule) (offset rate H : Expr) (suffix : String) : CalculusRule :=
-  { expBinomialOnLogPhase parent offset rate H suffix with
-    legacyId := parent.legacyId }
+  { parent with
+    id := parent.id ++ suffix, shape := .antiderivSubst, x := "x"
+    conditions := [.ne rate (.int 0)], offCutComplex := []
+    result := phaseMul (phaseDiv (.int 1) rate) (.var "I1")
+    integrals := [("I1", H)]
+    substs := [("I1", expPhase offset rate)] }
 
 local notation "D" => HasValueOffCuts FieldInterpretation.complex PowerExtension.complex PrincipalDomain.complex ["x", "I1"]
 local notation "V" => evalWithPowers FieldInterpretation.complex PowerExtension.complex
@@ -111,7 +115,7 @@ private theorem double_gauss_on_phase (r₀ : CalculusRule)
   change r.HoldsOnDomain FieldInterpretation.complex PowerExtension.complex D
     (ConditionHoldsWithPrincipalValues _ _ .complex) r.body
   simp only [CalculusRule.HoldsOnDomain, r,
-    doubleGaussPhase, expBinomialOnLogPhase, hb]
+    doubleGaussPhase, hb]
   intro env hc q hF
   let u := V env offset
   let s := V env rate

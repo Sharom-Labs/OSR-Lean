@@ -4,8 +4,6 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Topology.Algebra.Module.ModuleTopology
 import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-
 
 @[expose] public section
 

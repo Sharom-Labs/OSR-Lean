@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_03.ProofsDoubleExponentialGaussOnFullComplexSource
 import OSR.Toolkit.Hypergeometric2F1Calc
 import OSR.Toolkit.UndefinedWrittenResult

@@ -1,16 +1,15 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_12.StatedRules025To026
 public import OSR.Toolkit.VariantCoverage
-import OSR.Toolkit.EvenSlopeIntegralAbs
-import OSR.Toolkit.UndefinedWrittenResult
-import OSR.Rubi.Chapter04.Section04_01_12.ProofsCosineIntegralAtPositiveArgument
 import OSR.FractionalPower.WithExt
+import OSR.Rubi.Chapter04.Section04_01_12.ProofsCosineIntegralAtPositiveArgument
 import OSR.Rubi.Chapter08.Section08_04.Lemmas
+import OSR.Toolkit.EvenSlopeIntegralAbs
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.PowerSubstitution
 import OSR.Toolkit.RealPowers
+import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section
 noncomputable section

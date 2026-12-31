@@ -3,13 +3,11 @@ module
 public import OSR.Rubi.Chapter08.Section08_08.StatedRules002To026
 public import OSR.Toolkit.VariantCoverage
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-
 import OSR.FractionalPower.PrincipalValues.Refutations
 import OSR.FractionalPower.RealCounterexample
 import OSR.FractionalPower.WithExt
-import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.JumpNoAntiderivative
-
+import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.PolyLog
 import OSR.Toolkit.UndefinedWrittenResult
 

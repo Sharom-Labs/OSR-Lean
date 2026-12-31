@@ -1,5 +1,4 @@
 module
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_06.StatedLocallyConstantFactor
 public import OSR.Toolkit.VariantCoverage
 import OSR.Toolkit.BranchCuts
