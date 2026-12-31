@@ -181,3 +181,53 @@ end OSR.RubiExtension.Exponentials
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class ConditionalAdapterTest(unittest.TestCase):
+    def test_wrong_open_condition_or_chart_is_rejected(self):
+        from dataclasses import replace
+        from check_rubi_extension import check_conditional
+        from rubi_extension_conditional import ConditionalForm
+
+        key = 'integration.rubiExtensionExampleOpenChart'
+        rhs = ('With[{u=x-a},ConditionalExpression[With[{v=Log[u]},v],'
+               'Unequal[u,0] && Less[Abs[Arg[u]],Pi]]]')
+        rule = WrittenRule(key, Path('rubi-extension/example.m'),
+                           pattern('Int[1/(x_-a_),x_Symbol]'), term(rhs), term('FreeQ[a,x]'))
+        signature = '(positive : Bool) : Prop := ∀ a x : ℂ, x - a ∈ Complex.slitPlane → True'
+        schema = ConditionalForm('Int[1/(x_-a_),x]', rhs, 'FreeQ[a,x]',
+                                 {'complex': ('Fixture.direct', ': chart true')}, {'Fixture.chart': signature})
+        row = {'lean_real': '', 'lean_complex': 'Fixture.direct'}
+        fixture = '''namespace Fixture
+
+def chart (positive : Bool) : Prop := ∀ a x : ℂ, x - a ∈ Complex.slitPlane → True
+
+theorem direct : chart true := proof
+
+theorem other : chart false := proof
+
+end Fixture
+'''
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            p = root / 'OSR/RubiExtension/Fixture.lean'
+            p.parent.mkdir(parents=True)
+            p.write_text(fixture)
+            index = declarations(root)
+            check_conditional(index, rule, row, schema)
+            for old, new, field in (
+                ('Less[Abs[Arg[u]],Pi]', 'Less[Abs[Arg[u]],2*Pi]', 'condition'),
+                ('v=Log[u]', 'v=Log[-u]', 'value'),
+                ('u=x-a', 'u=a-x', 'local bindings'),
+            ):
+                with self.subTest(field=field), self.assertRaisesRegex(ValueError, field):
+                    check_conditional(index, replace(rule, result=term(rhs.replace(old, new))), row, schema)
+            with self.assertRaisesRegex(ValueError, 'expected the complex conditional theorem'):
+                check_conditional(index, rule, row | {'lean_complex': 'Fixture.other'}, schema)
+            for old, new, field in (
+                ('chart true', 'chart false', 'theorem statement'),
+                ('x - a ∈ Complex.slitPlane', 'x ≠ a', 'chart definition'),
+            ):
+                p.write_text(fixture.replace(old, new))
+                with self.subTest(field=field), self.assertRaisesRegex(ValueError, field):
+                    check_conditional(declarations(root), rule, row, schema)
