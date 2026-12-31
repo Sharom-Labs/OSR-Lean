@@ -15,6 +15,30 @@ Number = (int, Fraction)
 DEFAULT = {'Add': 0, 'Multiply': 1, 'Power': 1}
 
 
+class WrittenConditionExcluded(ValueError):
+    """A primitive's written condition rejected a probe."""
+
+    def __init__(self, condition):
+        super().__init__('point excluded by a written condition')
+        self.condition = condition
+
+
+def check_with_redispatch(result, check, alternative):
+    """Retry once with a separately selected result; never drop a condition.
+
+    The caller's family must justify the alternative from the failed condition
+    and exact probe parameters. `check` verifies each attempted result at the
+    original probe. Derivative failures are not eligible for redispatch.
+    """
+    try:
+        return check(result), None
+    except WrittenConditionExcluded as exc:
+        specialized = alternative(exc.condition)
+        if specialized is None:
+            raise
+        return check(specialized), specialized
+
+
 def freeze(t):
     return tuple(map(freeze, t)) if isinstance(t, list) else t
 
