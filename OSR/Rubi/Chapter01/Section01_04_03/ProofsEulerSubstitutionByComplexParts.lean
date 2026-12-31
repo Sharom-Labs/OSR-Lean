@@ -16,9 +16,15 @@ abbrev eulerComplexPartsConditions : List Condition :=
 /-- Use the same parts residual on either complex square-root chart;
 the repeated root has no neighborhood in the written complex source. -/
 def rubi01_04_03Rule016PowerOfBinomialInSumOfXAndSqrtQuadraticSubstitutionByFoldPartsOffComplexCut : CalculusRule :=
-  { rubi01_04_03Rule016PowerOfBinomialInSumOfXAndSqrtQuadraticSubstitutionByFoldParts with
+  let parts := rubi01_04_03Rule016PowerOfBinomialInSumOfXAndSqrtQuadraticSubstitutionByFoldParts
+  { rubi01_04_03Rule016PowerOfBinomialInSumOfXAndSqrtQuadraticSubstitutionAsPrinted with
     id := "integration.rubi01_04_03Rule016PowerOfBinomialInSumOfXAndSqrtQuadraticSubstitutionByFoldPartsOffComplexCut"
-    conditions := eulerComplexPartsConditions }
+    shape := .antiderivSubst
+    x := "x"
+    conditions := eulerComplexPartsConditions
+    result := parts.result
+    integrals := parts.integrals
+    substs := parts.substs }
 
 local notation "complexFoldParts" => rubi01_04_03Rule016PowerOfBinomialInSumOfXAndSqrtQuadraticSubstitutionByFoldPartsOffComplexCut
 local notation "EulerEC(" E ")" => evalWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
