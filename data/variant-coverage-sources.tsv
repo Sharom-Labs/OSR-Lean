@@ -445,3 +445,7 @@ integration.rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction
 
 # Keep the affine factor inside its original variable power.
 integration.rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAsPrinted
+
+# Split the affine weight without the displayed intercept divisor.
+integration.rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsPrinted
+integration.rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPrinted
