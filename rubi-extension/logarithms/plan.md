@@ -2,6 +2,8 @@
 
 Base `aa5d407f1`. Prioritize the 55 aligned quadratics. Then add two small closures and an exponential-log family (19 more IDs); leave nine mixed-log inputs for a separate pass. IDs refer to the [12000.org integration collection](https://12000.org/). This is a formula and coverage plan, not a proof or a report of executed Rubi dispatch.
 
+For executable evidence and the proved-rule notes, see [verification.md](verification.md).
+
 ## 1. Aligned quadratic times one logarithm (55)
 
 Write `Q=f+g x²`, `D=d Q`, `W=c D^p`, `L=a+b Log W`, `β=b p`; the source is `x^m Q^(k/2) L`. Absorb a minus sign into `g` or `d` as appropriate, **not** into a split principal root or logarithm. All work cases have `k=−1`, including the two with radicand `−1−x²`. The proposed lattice uses integral `m,k`.
