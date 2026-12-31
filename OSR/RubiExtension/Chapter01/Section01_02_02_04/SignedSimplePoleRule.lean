@@ -61,7 +61,7 @@ def ruleFor (literal : Bool) : CalculusRule where
   description := "Use the signed chart when the unweighted radical quotient has only a simple pole"
   provenance := ⟨.derived, []⟩
 
-abbrev rule := ruleFor false
+def rule : CalculusRule := ruleFor false
 abbrev literalRule := ruleFor true
 
 def middle (literal : Bool) (env : String → ℝ) : ℝ := if literal then 0 else env "b"

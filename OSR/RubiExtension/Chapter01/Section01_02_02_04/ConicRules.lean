@@ -79,9 +79,9 @@ def infinityComplexRuleFor (literal : Bool) : CalculusRule :=
   ruleFor literal (if literal then "LiteralInfinityComplex" else "InfinityComplex")
     [.ne d (.int 0), .ne e (.int 0)] infinityZ (div (integrandFor literal infinityX shifted) (mul (root e) x))
 
-abbrev finiteRealRule := finiteRealRuleFor false
-abbrev infinityRealRule := infinityRealRuleFor false
-abbrev infinityComplexRule := infinityComplexRuleFor false
+def finiteRealRule : CalculusRule := finiteRealRuleFor false
+def infinityRealRule : CalculusRule := infinityRealRuleFor false
+def infinityComplexRule : CalculusRule := infinityComplexRuleFor false
 abbrev literalWeightedFiniteRealRule := finiteRealRuleFor true
 abbrev literalWeightedInfinityRealRule := infinityRealRuleFor true
 abbrev literalWeightedInfinityComplexRule := infinityComplexRuleFor true
@@ -402,7 +402,7 @@ def ruleFor (literal : Bool) : CalculusRule where
   description := "Extract the principal monomial radical before squaring the variable"
   provenance := ⟨.derived, []⟩
 
-abbrev rule := ruleFor false
+def rule : CalculusRule := ruleFor false
 abbrev literalRule := ruleFor true
 
 theorem rule_for_holds_complex (literal : Bool) : CalculusRule.HoldsForAllExponentsWithHeads [] (ruleFor literal) .complex := by
@@ -563,7 +563,7 @@ def ruleFor (literal : Bool) : CalculusRule where
   description := "Extract the principal monomial radical before squaring the variable"
   provenance := ⟨.derived, []⟩
 
-abbrev rule := ruleFor false
+def rule : CalculusRule := ruleFor false
 abbrev literalRule := ruleFor true
 
 private theorem source_domain (literal : Bool) (E : HeadInterpretation ℂ) (env : String → ℂ) (v : ℂ) :

@@ -77,7 +77,7 @@ def ruleFor (literal : Bool) : CalculusRule where
   description := "Expose the cubic and its whole quadratic branch factor before reduction"
   provenance := ⟨.derived, []⟩
 
-abbrev rule := ruleFor false
+def rule : CalculusRule := ruleFor false
 abbrev literalRule := ruleFor true
 
 noncomputable abbrev realField (E : HeadInterpretation ℝ) := FieldInterpretation.real.withHeadInterpretation E
@@ -422,7 +422,7 @@ def ruleFor (literal : Bool) : CalculusRule where
   description := "Extract a monomial radical and reduce an even real weight to a quadratic in x squared"
   provenance := ⟨.derived, []⟩
 
-abbrev rule := ruleFor false
+def rule : CalculusRule := ruleFor false
 abbrev literalRule := ruleFor true
 
 private theorem residual_reading (literal : Bool) (E : HeadInterpretation ℝ) (env : String → ℝ) {v : ℝ} {j k : ℤ}
@@ -560,7 +560,7 @@ def ruleFor (literal : Bool) : CalculusRule where
   description := "Extract a monomial radical before reducing to a quadratic in x squared"
   provenance := ⟨.derived, []⟩
 
-abbrev rule := ruleFor false
+def rule : CalculusRule := ruleFor false
 abbrev literalRule := ruleFor true
 
 private theorem residual_reading (literal : Bool) (E : HeadInterpretation ℝ) (env : String → ℝ) {v : ℝ} {k : ℤ}
@@ -683,35 +683,35 @@ def ruleFor (literal : Bool) : CalculusRule where
   description := "Expose the real cubic with a branch at zero before shared reduction"
   provenance := ⟨.derived, []⟩
 
-abbrev rule := ruleFor false
+def rule : CalculusRule := ruleFor false
 abbrev literalRule := ruleFor true
 
 private noncomputable def constantValue (literal : Bool) (env : String → ℝ) : ℝ :=
   if literal then 1 else env "d" ^ env "q"
 
-private def constantDefined (literal : Bool) (E : HeadInterpretation ℝ) (env : String → ℝ) : Prop :=
+private def ConstantDefined (literal : Bool) (E : HeadInterpretation ℝ) (env : String → ℝ) : Prop :=
   if literal then True else (realPowers E).powDefined (env "d") (env "q")
 
 private theorem body_read (literal : Bool) (E : HeadInterpretation ℝ) (env : String → ℝ) (v : ℝ)
     (he : literal = false → env "e" = 0) :
     let T := CubicNormalization.quad (env "a") (linearCoeff literal env) (env "c") (v ^ 2)
     (TermIsDefined (realField E) (realPowers E) (Function.update env "x" v) (bodyFor literal) ↔
-      ((realPowers E).powDefined (env "f" * v) (env "m") ∧ constantDefined literal E env) ∧
+      ((realPowers E).powDefined (env "f" * v) (env "m") ∧ ConstantDefined literal E env) ∧
       (realPowers E).powDefined T (env "p")) ∧
     exprValue (realField E) (realPowers E) (Function.update env "x" v) (bodyFor literal) =
       (env "f" * v) ^ env "m" * constantValue literal env * T ^ env "p" := by
   cases literal
-  · simpa [bodyFor, WrittenConic.integrandFor, constantDefined, constantValue, CubicNormalization.linear, he rfl] using
+  · simpa [bodyFor, WrittenConic.integrandFor, ConstantDefined, constantValue, CubicNormalization.linear, he rfl] using
       source_reading false E env v
   · simp only [bodyFor, ite_true, WrittenConic.literalQuartic, f, x, m, p, add, mul]
     read_rule
-    simp [CubicNormalization.quad, linearCoeff, constantDefined, constantValue, ← pow_mul,
+    simp [CubicNormalization.quad, linearCoeff, ConstantDefined, constantValue, ← pow_mul,
       show 2 * 2 = (4 : ℕ) by decide, realWithHeads_pow]
 
 private theorem residual_read (literal : Bool) (E : HeadInterpretation ℝ) (env : String → ℝ) (t : ℝ) {j l : ℤ}
     (hΔ : linearCoeff literal env ^ 2 < 4 * env "a" * env "c") (hc : 0 < env "c")
     (hj : env "m" / 2 = j) (hl : env "p" + 1 / 2 = l) (ht : t ≠ 0) (hf : env "f" ≠ 0)
-    (hd : constantDefined literal E env) :
+    (hd : ConstantDefined literal E env) :
     let T := CubicNormalization.quad (env "a") (linearCoeff literal env) (env "c") (t ^ 2)
     Reads E (Function.update env "x" (t ^ 2)) (residualFor literal)
       (((env "f" ^ 2) ^ j * (t ^ 2) ^ j * constantValue literal env * T ^ l) / (2 * (|t| * sqrt T))) := by
@@ -776,7 +776,7 @@ theorem rule_for_holds_real (literal : Bool) : CalculusRule.HoldsForAllExponents
   have hl : env "p" + 1 / 2 = l := by simpa only [div_eq_mul_inv, one_mul] using hl₀
   let T := fun t : ℝ => CubicNormalization.quad (env "a") (linearCoeff literal env) (env "c") (t ^ 2)
   have data (v : ℝ) (h : TermIsDefined (realField E) (realPowers E) (Function.update env "x" v) (bodyFor literal)) :
-      v ≠ 0 ∧ env "f" ≠ 0 ∧ 0 < T v ∧ constantDefined literal E env := by
+      v ≠ 0 ∧ env "f" ≠ 0 ∧ 0 < T v ∧ ConstantDefined literal E env := by
     obtain ⟨⟨hf, hd⟩, hT⟩ := (body_read literal E env v he).1.mp h
     have hn := mul_ne_zero_iff.mp (L.pow.ne_zero _ _ hf)
     exact ⟨hn.2, hn.1, source_positive E hT hl, hd⟩
