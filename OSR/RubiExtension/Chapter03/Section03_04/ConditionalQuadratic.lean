@@ -69,7 +69,7 @@ def ArctanhConditionalStatement (recip : Bool) : Prop :=
 
 /-- The `ArcTanh` formulas from the two result charts; the sign of the
 constant square root is the principal one in both charts. -/
-theorem arctanhConditionalChart_holds
+theorem arctanh_conditional_chart_holds
     (recip : Bool) : ArctanhConditionalStatement recip := by
   intro a b c d f g p x hf hg hx hQ hD hW
   have hr : (sqrt f)^2 = f := Complex.cpow_nat_inv_pow f (n := 2) (by decide)
@@ -86,17 +86,17 @@ theorem arctanhConditionalChart_holds
   · exact plus_one_slit hy
   · exact plus_one_slit (inv_slit hy)
 
-theorem rubiExtension03_04ArctanhDirectChart_holds_complex :
+theorem rubi_extension03_04_arctanh_direct_chart_holds_complex :
     ArctanhConditionalStatement false :=
-  arctanhConditionalChart_holds false
+  arctanh_conditional_chart_holds false
 
-theorem rubiExtension03_04ArctanhReciprocalChart_holds_complex :
+theorem rubi_extension03_04_arctanh_reciprocal_chart_holds_complex :
     ArctanhConditionalStatement true :=
-  arctanhConditionalChart_holds true
+  arctanh_conditional_chart_holds true
 
 /-- The direct argument is tried first; its reciprocal covers the missing
 points of the result guard on the regular source domain. -/
-theorem arctanhConditionalChart_cover {f g x : ℂ} (hf : f ≠ 0) (hg : g ≠ 0)
+theorem arctanh_conditional_chart_cover {f g x : ℂ} (hf : f ≠ 0) (hg : g ≠ 0)
     (hx : x ≠ 0) (hQ : quadratic f g x ∈ slitPlane) :
     let y := sqrt (quadratic f g x)/sqrt f
     (1-y ∈ slitPlane) ∨ (1-y⁻¹ ∈ slitPlane) := by
@@ -153,7 +153,7 @@ def EvenConditionalStatement (negativeR negativeV : Bool) : Prop :=
   HasDerivAt (fun t => (A t*(L t-2*b*p*log (1-Z t))-b*p*(A t)^2+
     b*p*Heads.complexPolyLog 2 (Z t))/v) (L x/S x) x
 
-theorem evenConditionalChart_holds (negativeR negativeV : Bool) :
+theorem even_conditional_chart_holds (negativeR negativeV : Bool) :
     EvenConditionalStatement negativeR negativeV := by
   intro a b c d f g p x hf hg hQ hD hW
   have hr := chartRoot_sq negativeR f
@@ -174,7 +174,7 @@ private theorem exists_chartRoot {w z : ℂ} (hw : w^2 = z) : ∃ s, w = chartRo
   · exact ⟨true,h⟩
 
 /-- All four even-base guards jointly cover the regular nondegenerate source. -/
-theorem evenConditionalChart_cover {f g x : ℂ} (hf : f ≠ 0)
+theorem even_conditional_chart_cover {f g x : ℂ} (hf : f ≠ 0)
     (hQ : quadratic f g x ∈ slitPlane) :
     ∃ negativeR negativeV : Bool,
       let r := chartRoot negativeR f
@@ -193,16 +193,16 @@ theorem evenConditionalChart_cover {f g x : ℂ} (hf : f ≠ 0)
   obtain ⟨sv,rfl⟩ := exists_chartRoot hv
   exact ⟨sr,sv,hT,one_sub_slit_iff_polyLog.2 hZ⟩
 
-theorem rubiExtension03_04EulerBaseChartPlusPlus_holds_complex :
-    EvenConditionalStatement false false := evenConditionalChart_holds false false
+theorem rubi_extension03_04_euler_base_chart_plus_plus_holds_complex :
+    EvenConditionalStatement false false := even_conditional_chart_holds false false
 
-theorem rubiExtension03_04EulerBaseChartMinusPlus_holds_complex :
-    EvenConditionalStatement true false := evenConditionalChart_holds true false
+theorem rubi_extension03_04_euler_base_chart_minus_plus_holds_complex :
+    EvenConditionalStatement true false := even_conditional_chart_holds true false
 
-theorem rubiExtension03_04EulerBaseChartPlusMinus_holds_complex :
-    EvenConditionalStatement false true := evenConditionalChart_holds false true
+theorem rubi_extension03_04_euler_base_chart_plus_minus_holds_complex :
+    EvenConditionalStatement false true := even_conditional_chart_holds false true
 
-theorem rubiExtension03_04EulerBaseChartMinusMinus_holds_complex :
-    EvenConditionalStatement true true := evenConditionalChart_holds true true
+theorem rubi_extension03_04_euler_base_chart_minus_minus_holds_complex :
+    EvenConditionalStatement true true := even_conditional_chart_holds true true
 
 end OSR.RubiExtension.Logarithms

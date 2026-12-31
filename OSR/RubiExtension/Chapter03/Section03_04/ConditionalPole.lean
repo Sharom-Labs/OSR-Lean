@@ -18,7 +18,7 @@ open Complex
 def poleChartArgument (negative : Bool) (q z : ℂ) : ℂ :=
   if negative then q-z else z-q
 
-private theorem poleLogDeriv {q x : ℂ} (negative : Bool)
+private theorem pole_log_deriv {q x : ℂ} (negative : Bool)
     (h : poleChartArgument negative q x ∈ slitPlane) :
     HasDerivAt (fun t => log (poleChartArgument negative q t)) (1/(x-q)) x := by
   cases negative
@@ -29,7 +29,7 @@ private theorem poleLogDeriv {q x : ℂ} (negative : Bool)
     change (q-x)⁻¹ * (-1) = _
     rw [show q-x = -(x-q) by ring, inv_neg, neg_mul_neg, mul_one, one_div]
 
-private theorem poleLetterDerivs {q r x : ℂ} (recip : Bool)
+private theorem pole_letter_derivs {q r x : ℂ} (recip : Bool)
     (hr : r ≠ q) (hq : x ≠ q) (hx : x ≠ r)
     (hz : (x-q)/(r-q) ∈ complexLetterChartDomain recip) :
     let Z := fun t => (t-q)/(r-q)
@@ -69,7 +69,7 @@ def DistinctPoleConditionalStatement (negative leftRecip rightRecip : Bool) : Pr
 
 /-- Differentiation under the literal result guards, without any selection
 on the argument of the integrand. -/
-theorem distinctPoleConditionalChart_holds (negative leftRecip rightRecip : Bool) :
+theorem distinct_pole_conditional_chart_holds (negative leftRecip rightRecip : Bool) :
     DistinctPoleConditionalStatement negative leftRecip rightRecip := by
   intro a b c f g p e h x hg hh hpole hD hW
   dsimp only
@@ -95,15 +95,15 @@ theorem distinctPoleConditionalChart_holds (negative leftRecip rightRecip : Bool
     rw [show 2*b*p*g*x/quadratic f g x = 2*(b*p)*g*x/quadratic f g x by ring,
       quadratic_log_slope_at_roots hg hf' (add_neg_cancel r) hxr hxnr]
     ring)
-  obtain ⟨dB,dG⟩ := poleLetterDerivs leftRecip hqr.symm hxq hxr hZ
-  obtain ⟨dC,dH⟩ := poleLetterDerivs rightRecip hqnr.symm hxq hxnr hU
-  have d := ((dl.sub ((dB.add dC).const_mul (b*p))).mul (poleLogDeriv negative hE)).add
+  obtain ⟨dB,dG⟩ := pole_letter_derivs leftRecip hqr.symm hxq hxr hZ
+  obtain ⟨dC,dH⟩ := pole_letter_derivs rightRecip hqnr.symm hxq hxnr hU
+  have d := ((dl.sub ((dB.add dC).const_mul (b*p))).mul (pole_log_deriv negative hE)).add
     ((dG.add dH).const_mul (b*p))
   exact finish_pole_deriv hh rfl (d.congr_deriv (by simp only [Pi.sub_apply, Pi.add_apply]; ring))
 
 /-- All eight written distinct-pole guards, jointly. The two signs and
 reciprocal choices are kept as constants in their respective formulas. -/
-theorem distinctPoleConditionalChart_cover {q r x : ℂ}
+theorem distinct_pole_conditional_chart_cover {q r x : ℂ}
     (hqr : q ≠ r) (hqnr : q ≠ -r) (hxq : x ≠ q) (hxr : x ≠ r) (hxnr : x ≠ -r) :
     ∃ negative leftRecip rightRecip : Bool,
       poleChartArgument negative q x ∈ slitPlane ∧
@@ -118,29 +118,29 @@ theorem distinctPoleConditionalChart_cover {q r x : ℂ}
   · refine ⟨true, leftRecip, rightRecip, ?_, hZ.self_of_nhds, hU.self_of_nhds⟩
     simpa [poleChartArgument, neg_sub] using h
 
-theorem rubiExtension03_04SimplePoleChartDDPlus_holds_complex :
-    DistinctPoleConditionalStatement false false false := distinctPoleConditionalChart_holds false false false
+theorem rubi_extension03_04_simple_pole_chart_dd_plus_holds_complex :
+    DistinctPoleConditionalStatement false false false := distinct_pole_conditional_chart_holds false false false
 
-theorem rubiExtension03_04SimplePoleChartDDMinus_holds_complex :
-    DistinctPoleConditionalStatement true false false := distinctPoleConditionalChart_holds true false false
+theorem rubi_extension03_04_simple_pole_chart_dd_minus_holds_complex :
+    DistinctPoleConditionalStatement true false false := distinct_pole_conditional_chart_holds true false false
 
-theorem rubiExtension03_04SimplePoleChartDRPlus_holds_complex :
-    DistinctPoleConditionalStatement false false true := distinctPoleConditionalChart_holds false false true
+theorem rubi_extension03_04_simple_pole_chart_dr_plus_holds_complex :
+    DistinctPoleConditionalStatement false false true := distinct_pole_conditional_chart_holds false false true
 
-theorem rubiExtension03_04SimplePoleChartDRMinus_holds_complex :
-    DistinctPoleConditionalStatement true false true := distinctPoleConditionalChart_holds true false true
+theorem rubi_extension03_04_simple_pole_chart_dr_minus_holds_complex :
+    DistinctPoleConditionalStatement true false true := distinct_pole_conditional_chart_holds true false true
 
-theorem rubiExtension03_04SimplePoleChartRDPlus_holds_complex :
-    DistinctPoleConditionalStatement false true false := distinctPoleConditionalChart_holds false true false
+theorem rubi_extension03_04_simple_pole_chart_rd_plus_holds_complex :
+    DistinctPoleConditionalStatement false true false := distinct_pole_conditional_chart_holds false true false
 
-theorem rubiExtension03_04SimplePoleChartRDMinus_holds_complex :
-    DistinctPoleConditionalStatement true true false := distinctPoleConditionalChart_holds true true false
+theorem rubi_extension03_04_simple_pole_chart_rd_minus_holds_complex :
+    DistinctPoleConditionalStatement true true false := distinct_pole_conditional_chart_holds true true false
 
-theorem rubiExtension03_04SimplePoleChartRRPlus_holds_complex :
-    DistinctPoleConditionalStatement false true true := distinctPoleConditionalChart_holds false true true
+theorem rubi_extension03_04_simple_pole_chart_rr_plus_holds_complex :
+    DistinctPoleConditionalStatement false true true := distinct_pole_conditional_chart_holds false true true
 
-theorem rubiExtension03_04SimplePoleChartRRMinus_holds_complex :
-    DistinctPoleConditionalStatement true true true := distinctPoleConditionalChart_holds true true true
+theorem rubi_extension03_04_simple_pole_chart_rr_minus_holds_complex :
+    DistinctPoleConditionalStatement true true true := distinct_pole_conditional_chart_holds true true true
 
 /-- Conditional simple pole at a nonzero quadratic root. Only the other
 root needs a dilogarithm chart; the coincident letter uses the square. -/
@@ -157,7 +157,7 @@ def CoincidentPoleConditionalStatement (negative recip : Bool) : Prop :=
   HasDerivAt (fun t => ((L t-b*p*complexLetterLog recip (Z t))*E t -
     b*p*(E t)^2/2+b*p*complexLetterDilog recip (Z t))/h) (L x/(e+h*x)) x
 
-theorem coincidentPoleConditionalChart_holds (negative recip : Bool) :
+theorem coincident_pole_conditional_chart_holds (negative recip : Bool) :
     CoincidentPoleConditionalStatement negative recip := by
   intro a b c f g p e h x he hh hpole hD hW
   dsimp only
@@ -182,15 +182,15 @@ theorem coincidentPoleConditionalChart_holds (negative recip : Bool) :
     rw [show 2*b*p*g*x/quadratic f g x = 2*(b*p)*g*x/quadratic f g x by ring,
       quadratic_log_slope_at_roots hg hf' (add_neg_cancel q) hxq hxnr]
     ring)
-  obtain ⟨dB,dG⟩ := poleLetterDerivs recip hqnr hxq hxnr hZ
-  have dE := poleLogDeriv negative hE
+  obtain ⟨dB,dG⟩ := pole_letter_derivs recip hqnr hxq hxnr hZ
+  have dE := pole_log_deriv negative hE
   have d := (((dl.sub (dB.const_mul (b*p))).mul dE).sub
     (((dE.pow 2).const_mul (b*p)).div_const 2)).add (dG.const_mul (b*p))
   exact finish_pole_deriv hh rfl (d.congr_deriv (by simp only [Pi.sub_apply]; ring))
 
 /-- Either signed pole logarithm, paired with either dilogarithm guard,
 serves every regular point of the nonzero coincident-pole source. -/
-theorem coincidentPoleConditionalChart_cover {q x : ℂ}
+theorem coincident_pole_conditional_chart_cover {q x : ℂ}
     (hq : -q ≠ q) (hxq : x ≠ q) (hxnr : x ≠ -q) :
     ∃ negative recip : Bool, poleChartArgument negative q x ∈ slitPlane ∧
       (x-q)/(-q-q) ∈ complexLetterChartDomain recip := by
@@ -200,16 +200,16 @@ theorem coincidentPoleConditionalChart_cover {q x : ℂ}
   · exact ⟨false, recip, h, hZ.self_of_nhds⟩
   · exact ⟨true, recip, by simpa [poleChartArgument, neg_sub] using h, hZ.self_of_nhds⟩
 
-theorem rubiExtension03_04SimplePoleAtRootChartDPlus_holds_complex :
-    CoincidentPoleConditionalStatement false false := coincidentPoleConditionalChart_holds false false
+theorem rubi_extension03_04_simple_pole_at_root_chart_d_plus_holds_complex :
+    CoincidentPoleConditionalStatement false false := coincident_pole_conditional_chart_holds false false
 
-theorem rubiExtension03_04SimplePoleAtRootChartDMinus_holds_complex :
-    CoincidentPoleConditionalStatement true false := coincidentPoleConditionalChart_holds true false
+theorem rubi_extension03_04_simple_pole_at_root_chart_d_minus_holds_complex :
+    CoincidentPoleConditionalStatement true false := coincident_pole_conditional_chart_holds true false
 
-theorem rubiExtension03_04SimplePoleAtRootChartRPlus_holds_complex :
-    CoincidentPoleConditionalStatement false true := coincidentPoleConditionalChart_holds false true
+theorem rubi_extension03_04_simple_pole_at_root_chart_r_plus_holds_complex :
+    CoincidentPoleConditionalStatement false true := coincident_pole_conditional_chart_holds false true
 
-theorem rubiExtension03_04SimplePoleAtRootChartRMinus_holds_complex :
-    CoincidentPoleConditionalStatement true true := coincidentPoleConditionalChart_holds true true
+theorem rubi_extension03_04_simple_pole_at_root_chart_r_minus_holds_complex :
+    CoincidentPoleConditionalStatement true true := coincident_pole_conditional_chart_holds true true
 
 end OSR.RubiExtension.Logarithms

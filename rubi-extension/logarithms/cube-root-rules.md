@@ -111,7 +111,7 @@ The positive-real-ratio rule remains the real fallback. The complex
 cube-root coordinate with arbitrary nonzero complex slope and intercept.
 It keeps `Log[y]` and `PolyLog[2,z]` in the result, whose condition tests
 `y` and `1-z` against the log cut. The released `Log[z]` chart stays first
-where regular, and `affineAtZeroConditionalChart_cover` verifies the two
+where regular, and `affine_at_zero_conditional_chart_cover` verifies the two
 conditions jointly. For instance, take `d=1`, `y=1+I/2` and
 `e=2/y`. Then `z=-2` rejects the released logarithm but the direct result
 is regular. No test of a running `y` is used as an `Int` selector.

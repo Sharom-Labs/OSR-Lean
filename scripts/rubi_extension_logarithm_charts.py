@@ -1,4 +1,5 @@
 """Translation recipes for conditional complex logarithm charts (§3.4)."""
+import re
 from itertools import product
 
 from rubi_extension_conditional import ConditionalForm
@@ -10,6 +11,13 @@ SOURCE_POWER = 'Unequal[d0,0] && (Element[p,Integers] || Less[Abs[Arg[d0]],Pi])'
 ALIGNED_GUARD = 'FreeQ[{f,g,a,b,c,u,v,p},x] && EqQ[u*g-v*f,0] && NeQ[f*g,0]'
 ALIGNED = '(a_.+b_.*Log[c_.*(u_.+v_.*x_^2)^p_.])'
 POLE = 'Int[(a_.+b_.*Log[c_.*(f_.+g_.*x_^2)^p_.])/(e_.+h_.*x_),x]'
+
+
+def chart_proof_name(rule, suffix):
+    """Translate the written chart ID to its snake_case Lean theorem name."""
+    name = re.sub(r'([A-Z]+)([A-Z][a-z])', r'\1_\2', rule.name)
+    name = re.sub(r'([a-z0-9])([A-Z])', r'\1_\2', name)
+    return NS + name.lower() + suffix
 
 
 def slit(s):
@@ -98,7 +106,7 @@ def conditional_form(rule):
             signature = ': ' + prop + ''.join(' true' if b else ' false' for b in flags)
             definitions = {NS + key: DEFINITIONS[key] for key in (prop, *helpers)}
             return ConditionalForm(pattern, result, selectors,
-                                   {'complex': (NS + rule.name + '_holds_complex', signature)}, definitions)
+                                   {'complex': (chart_proof_name(rule, '_holds_complex'), signature)}, definitions)
     return None
 
 

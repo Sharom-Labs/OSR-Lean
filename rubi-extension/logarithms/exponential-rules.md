@@ -268,7 +268,7 @@ monomial numerator contributes its slope and no numerator letter.
 The written complex results use fixed direct/direct, direct/reciprocal,
 reciprocal/direct and reciprocal/reciprocal letters, in that order. The
 source pole and the three slit tests are result conditions, not selectors
-of `Int`. `conditionalExpChart_cover` proves that at least one of the
+of `Int`. `conditional_exp_chart_cover` proves that at least one of the
 four results is available when the constant numerator coefficient does
 not vanish. The result uses the equivalent correction `−(nu1−nu2) J`,
 where `J'=V`, instead of the two terms involving `x` and `H`. Its
@@ -280,7 +280,7 @@ and 24 unweighted endings on these alternate charts.
 The monomial numerator (`a−b η=0`) instead uses the reflected rate `−k`.
 The reflected numerator is constant after division by the reflected
 denominator, so only the denominator letter remains. Its direct and
-reciprocal charts jointly cover this case (`conditionalExpMonomialChart_cover`),
+reciprocal charts jointly cover this case (`conditional_exp_monomial_chart_cover`),
 including the weighted case. Independent real proofs for the positive
 source Tanh and Coth families do not use the complex implementation.
 There is no typed real Tan/Cot rule or projection of a complex result.

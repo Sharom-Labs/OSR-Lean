@@ -43,7 +43,7 @@ def expLogFrequency : ExpLogHead → ℂ
 def expLogExp (F : ExpLogHead) (c d t : ℂ) : ℂ :=
   exp (expLogFrequency F*c + expLogFrequency F*d*t)
 
-private theorem expLogRatio {F : ExpLogHead} {c d x : ℂ}
+private theorem exp_log_ratio {F : ExpLogHead} {c d x : ℂ}
     (hp : expLogPoleFactor F (c+d*x) ≠ 0) :
     OSR.Toolkit.ExponentialRatioInArctanByParts (fun t => expLogFunction F (c+d*t))
       (expLogExp F c d) (expLogScale F) (expLogSign F) (expLogFrequency F*d) x := by
@@ -79,12 +79,12 @@ def ConditionalExpBaseStatement (F : ExpLogHead) (left right : Bool) : Prop :=
     ν*t^2/2-Heads.complexPolyLog 2 (u t)/expLetterRate left k+
     Heads.complexPolyLog 2 (v t)/expLetterRate right k) (log (expLogSource F a b c d x)) x
 
-theorem conditionalExpBase_holds (F : ExpLogHead) (left right : Bool) : ConditionalExpBaseStatement F left right := by
+theorem conditional_exp_base_holds (F : ExpLogHead) (left right : Bool) : ConditionalExpBaseStatement F left right := by
   intro a b c d x hd hb hp hu h₁ h₂
   have hk : expLogFrequency F*d ≠ 0 := by
     apply mul_ne_zero _ hd
     cases F <;> simp [expLogFrequency, I_ne_zero]
-  exact exp_base_conditional_complex (expLogRatio hp) hk hb hu left right h₁ ⟨fun _ => expLogSecond_ne_zero F c d x, h₂⟩
+  exact exp_base_conditional_complex (exp_log_ratio hp) hk hb hu left right h₁ ⟨fun _ => expLogSecond_ne_zero F c d x, h₂⟩
 
 def expLogWeight (e f : ℂ) (m : ℕ) (t : ℂ) : ℂ := (e+f*t)^(m+1)/(f*((m : ℂ)+1))
 
@@ -105,20 +105,20 @@ def ConditionalExpWeightStatement (F : ExpLogHead) (left right : Bool) : Prop :=
   HasDerivAt (fun t => expLogWeight e f m t*(L t-log (1-u t)+log (1-v t))-
     ν*expLogWeightPrimitive e f m t+N₁ t-N₂ t) ((e+f*x)^m*L x) x
 
-theorem conditionalExpWeight_holds (F : ExpLogHead) (left right : Bool) : ConditionalExpWeightStatement F left right := by
+theorem conditional_exp_weight_holds (F : ExpLogHead) (left right : Bool) : ConditionalExpWeightStatement F left right := by
   intro a b c d e f x m N₁ N₂ _hm hf hb hp hu h₁ h₂ k u v ν L hN₁ hN₂
-  exact exp_weighted_conditional_complex (expLogRatio hp) hb hu left right
+  exact exp_weighted_conditional_complex (exp_log_ratio hp) hb hu left right
     (affine_nat_primitive e f x m hf) ((affine_nat_primitive e f x (m+1) hf).div_const _)
     h₁ ⟨fun _ => expLogSecond_ne_zero F c d x, h₂⟩ hN₁ hN₂
 
 /-- The two independent direct/reciprocal tests cover every regular source
 with nonzero constant numerator coefficient. -/
-theorem conditionalExpChart_cover {F : ExpLogHead} {a b c d x : ℂ}
+theorem conditional_exp_chart_cover {F : ExpLogHead} {a b c d x : ℂ}
     (hb : a-b*expLogScale F ≠ 0) (hp : expLogPoleFactor F (c+d*x) ≠ 0)
     (hu : expLogSource F a b c d x ∈ slitPlane) :
     ∃ left right, ComplexExpLetterChartDomain left (expLogFirst F a b c d x) ∧
       ComplexExpLetterChartDomain right (expLogSecond F c d x) := by
-  have R := expLogRatio hp
+  have R := exp_log_ratio hp
   have hs : expLogSign F ≠ 0 := fun h => by simpa [h] using R.sq
   have h₂ : 1-expLogSecond F c d x = (expLogExp F c d x+expLogSign F)/expLogSign F := by
     dsimp [expLogSecond]
@@ -144,100 +144,100 @@ theorem conditionalExpChart_cover {F : ExpLogHead} {a b c d x : ℂ}
   · exact ⟨true, true, h₁, h₂⟩
 
 theorem rubiExtension03_05TanLogExponentialBase_result_holds_complex : ConditionalExpBaseStatement .tan false false :=
-  conditionalExpBase_holds .tan false false
+  conditional_exp_base_holds .tan false false
 
-theorem rubiExtension03_05TanLogExponentialBaseChartDR_result_holds_complex : ConditionalExpBaseStatement .tan false true :=
-  conditionalExpBase_holds .tan false true
+theorem rubi_extension03_05_tan_log_exponential_base_chart_dr_result_holds_complex : ConditionalExpBaseStatement .tan false true :=
+  conditional_exp_base_holds .tan false true
 
-theorem rubiExtension03_05TanLogExponentialBaseChartRD_result_holds_complex : ConditionalExpBaseStatement .tan true false :=
-  conditionalExpBase_holds .tan true false
+theorem rubi_extension03_05_tan_log_exponential_base_chart_rd_result_holds_complex : ConditionalExpBaseStatement .tan true false :=
+  conditional_exp_base_holds .tan true false
 
-theorem rubiExtension03_05TanLogExponentialBaseChartRR_result_holds_complex : ConditionalExpBaseStatement .tan true true :=
-  conditionalExpBase_holds .tan true true
+theorem rubi_extension03_05_tan_log_exponential_base_chart_rr_result_holds_complex : ConditionalExpBaseStatement .tan true true :=
+  conditional_exp_base_holds .tan true true
 
 theorem rubiExtension03_05TanLogExponentialWeight_result_holds_complex : ConditionalExpWeightStatement .tan false false :=
-  conditionalExpWeight_holds .tan false false
+  conditional_exp_weight_holds .tan false false
 
-theorem rubiExtension03_05TanLogExponentialWeightChartDR_result_holds_complex : ConditionalExpWeightStatement .tan false true :=
-  conditionalExpWeight_holds .tan false true
+theorem rubi_extension03_05_tan_log_exponential_weight_chart_dr_result_holds_complex : ConditionalExpWeightStatement .tan false true :=
+  conditional_exp_weight_holds .tan false true
 
-theorem rubiExtension03_05TanLogExponentialWeightChartRD_result_holds_complex : ConditionalExpWeightStatement .tan true false :=
-  conditionalExpWeight_holds .tan true false
+theorem rubi_extension03_05_tan_log_exponential_weight_chart_rd_result_holds_complex : ConditionalExpWeightStatement .tan true false :=
+  conditional_exp_weight_holds .tan true false
 
-theorem rubiExtension03_05TanLogExponentialWeightChartRR_result_holds_complex : ConditionalExpWeightStatement .tan true true :=
-  conditionalExpWeight_holds .tan true true
+theorem rubi_extension03_05_tan_log_exponential_weight_chart_rr_result_holds_complex : ConditionalExpWeightStatement .tan true true :=
+  conditional_exp_weight_holds .tan true true
 
 theorem rubiExtension03_05CotLogExponentialBase_result_holds_complex : ConditionalExpBaseStatement .cot false false :=
-  conditionalExpBase_holds .cot false false
+  conditional_exp_base_holds .cot false false
 
-theorem rubiExtension03_05CotLogExponentialBaseChartDR_result_holds_complex : ConditionalExpBaseStatement .cot false true :=
-  conditionalExpBase_holds .cot false true
+theorem rubi_extension03_05_cot_log_exponential_base_chart_dr_result_holds_complex : ConditionalExpBaseStatement .cot false true :=
+  conditional_exp_base_holds .cot false true
 
-theorem rubiExtension03_05CotLogExponentialBaseChartRD_result_holds_complex : ConditionalExpBaseStatement .cot true false :=
-  conditionalExpBase_holds .cot true false
+theorem rubi_extension03_05_cot_log_exponential_base_chart_rd_result_holds_complex : ConditionalExpBaseStatement .cot true false :=
+  conditional_exp_base_holds .cot true false
 
-theorem rubiExtension03_05CotLogExponentialBaseChartRR_result_holds_complex : ConditionalExpBaseStatement .cot true true :=
-  conditionalExpBase_holds .cot true true
+theorem rubi_extension03_05_cot_log_exponential_base_chart_rr_result_holds_complex : ConditionalExpBaseStatement .cot true true :=
+  conditional_exp_base_holds .cot true true
 
 theorem rubiExtension03_05CotLogExponentialWeight_result_holds_complex : ConditionalExpWeightStatement .cot false false :=
-  conditionalExpWeight_holds .cot false false
+  conditional_exp_weight_holds .cot false false
 
-theorem rubiExtension03_05CotLogExponentialWeightChartDR_result_holds_complex : ConditionalExpWeightStatement .cot false true :=
-  conditionalExpWeight_holds .cot false true
+theorem rubi_extension03_05_cot_log_exponential_weight_chart_dr_result_holds_complex : ConditionalExpWeightStatement .cot false true :=
+  conditional_exp_weight_holds .cot false true
 
-theorem rubiExtension03_05CotLogExponentialWeightChartRD_result_holds_complex : ConditionalExpWeightStatement .cot true false :=
-  conditionalExpWeight_holds .cot true false
+theorem rubi_extension03_05_cot_log_exponential_weight_chart_rd_result_holds_complex : ConditionalExpWeightStatement .cot true false :=
+  conditional_exp_weight_holds .cot true false
 
-theorem rubiExtension03_05CotLogExponentialWeightChartRR_result_holds_complex : ConditionalExpWeightStatement .cot true true :=
-  conditionalExpWeight_holds .cot true true
+theorem rubi_extension03_05_cot_log_exponential_weight_chart_rr_result_holds_complex : ConditionalExpWeightStatement .cot true true :=
+  conditional_exp_weight_holds .cot true true
 
 theorem rubiExtension03_05TanhLogExponentialBase_result_holds_complex : ConditionalExpBaseStatement .tanh false false :=
-  conditionalExpBase_holds .tanh false false
+  conditional_exp_base_holds .tanh false false
 
-theorem rubiExtension03_05TanhLogExponentialBaseChartDR_result_holds_complex : ConditionalExpBaseStatement .tanh false true :=
-  conditionalExpBase_holds .tanh false true
+theorem rubi_extension03_05_tanh_log_exponential_base_chart_dr_result_holds_complex : ConditionalExpBaseStatement .tanh false true :=
+  conditional_exp_base_holds .tanh false true
 
-theorem rubiExtension03_05TanhLogExponentialBaseChartRD_result_holds_complex : ConditionalExpBaseStatement .tanh true false :=
-  conditionalExpBase_holds .tanh true false
+theorem rubi_extension03_05_tanh_log_exponential_base_chart_rd_result_holds_complex : ConditionalExpBaseStatement .tanh true false :=
+  conditional_exp_base_holds .tanh true false
 
-theorem rubiExtension03_05TanhLogExponentialBaseChartRR_result_holds_complex : ConditionalExpBaseStatement .tanh true true :=
-  conditionalExpBase_holds .tanh true true
+theorem rubi_extension03_05_tanh_log_exponential_base_chart_rr_result_holds_complex : ConditionalExpBaseStatement .tanh true true :=
+  conditional_exp_base_holds .tanh true true
 
 theorem rubiExtension03_05TanhLogExponentialWeight_result_holds_complex : ConditionalExpWeightStatement .tanh false false :=
-  conditionalExpWeight_holds .tanh false false
+  conditional_exp_weight_holds .tanh false false
 
-theorem rubiExtension03_05TanhLogExponentialWeightChartDR_result_holds_complex : ConditionalExpWeightStatement .tanh false true :=
-  conditionalExpWeight_holds .tanh false true
+theorem rubi_extension03_05_tanh_log_exponential_weight_chart_dr_result_holds_complex : ConditionalExpWeightStatement .tanh false true :=
+  conditional_exp_weight_holds .tanh false true
 
-theorem rubiExtension03_05TanhLogExponentialWeightChartRD_result_holds_complex : ConditionalExpWeightStatement .tanh true false :=
-  conditionalExpWeight_holds .tanh true false
+theorem rubi_extension03_05_tanh_log_exponential_weight_chart_rd_result_holds_complex : ConditionalExpWeightStatement .tanh true false :=
+  conditional_exp_weight_holds .tanh true false
 
-theorem rubiExtension03_05TanhLogExponentialWeightChartRR_result_holds_complex : ConditionalExpWeightStatement .tanh true true :=
-  conditionalExpWeight_holds .tanh true true
+theorem rubi_extension03_05_tanh_log_exponential_weight_chart_rr_result_holds_complex : ConditionalExpWeightStatement .tanh true true :=
+  conditional_exp_weight_holds .tanh true true
 
 theorem rubiExtension03_05CothLogExponentialBase_result_holds_complex : ConditionalExpBaseStatement .coth false false :=
-  conditionalExpBase_holds .coth false false
+  conditional_exp_base_holds .coth false false
 
-theorem rubiExtension03_05CothLogExponentialBaseChartDR_result_holds_complex : ConditionalExpBaseStatement .coth false true :=
-  conditionalExpBase_holds .coth false true
+theorem rubi_extension03_05_coth_log_exponential_base_chart_dr_result_holds_complex : ConditionalExpBaseStatement .coth false true :=
+  conditional_exp_base_holds .coth false true
 
-theorem rubiExtension03_05CothLogExponentialBaseChartRD_result_holds_complex : ConditionalExpBaseStatement .coth true false :=
-  conditionalExpBase_holds .coth true false
+theorem rubi_extension03_05_coth_log_exponential_base_chart_rd_result_holds_complex : ConditionalExpBaseStatement .coth true false :=
+  conditional_exp_base_holds .coth true false
 
-theorem rubiExtension03_05CothLogExponentialBaseChartRR_result_holds_complex : ConditionalExpBaseStatement .coth true true :=
-  conditionalExpBase_holds .coth true true
+theorem rubi_extension03_05_coth_log_exponential_base_chart_rr_result_holds_complex : ConditionalExpBaseStatement .coth true true :=
+  conditional_exp_base_holds .coth true true
 
 theorem rubiExtension03_05CothLogExponentialWeight_result_holds_complex : ConditionalExpWeightStatement .coth false false :=
-  conditionalExpWeight_holds .coth false false
+  conditional_exp_weight_holds .coth false false
 
-theorem rubiExtension03_05CothLogExponentialWeightChartDR_result_holds_complex : ConditionalExpWeightStatement .coth false true :=
-  conditionalExpWeight_holds .coth false true
+theorem rubi_extension03_05_coth_log_exponential_weight_chart_dr_result_holds_complex : ConditionalExpWeightStatement .coth false true :=
+  conditional_exp_weight_holds .coth false true
 
-theorem rubiExtension03_05CothLogExponentialWeightChartRD_result_holds_complex : ConditionalExpWeightStatement .coth true false :=
-  conditionalExpWeight_holds .coth true false
+theorem rubi_extension03_05_coth_log_exponential_weight_chart_rd_result_holds_complex : ConditionalExpWeightStatement .coth true false :=
+  conditional_exp_weight_holds .coth true false
 
-theorem rubiExtension03_05CothLogExponentialWeightChartRR_result_holds_complex : ConditionalExpWeightStatement .coth true true :=
-  conditionalExpWeight_holds .coth true true
+theorem rubi_extension03_05_coth_log_exponential_weight_chart_rr_result_holds_complex : ConditionalExpWeightStatement .coth true true :=
+  conditional_exp_weight_holds .coth true true
 
 private theorem expLogSource_reflect (F : ExpLogHead) (a b c d t : ℂ) :
     expLogSource F a (-b) (-c) (-d) t = expLogSource F a b c d t := by
@@ -254,7 +254,7 @@ private theorem expLogPoleFactor_reflect {F : ExpLogHead} {c d x : ℂ}
   cases F <;> simpa only [expLogPoleFactor, Complex.cos_neg, Complex.sin_neg, Complex.cosh_neg,
     Complex.sinh_neg, neg_ne_zero] using h
 
-private theorem expLog_reflect_nonzero {F : ExpLogHead} {a b c d x : ℂ}
+private theorem exp_log_reflect_nonzero {F : ExpLogHead} {a b c d x : ℂ}
     (hb : a-b*expLogScale F = 0) (hu : expLogSource F a b c d x ∈ slitPlane) :
     a-(-b)*expLogScale F ≠ 0 := by
   intro hn
@@ -278,14 +278,14 @@ def ConditionalExpMonomialBaseStatement (F : ExpLogHead) (right : Bool) : Prop :
     expLetterSlopeShift right k*t^2/2+Heads.complexPolyLog 2 (v t)/expLetterRate right k)
     (log (expLogSource F a b c d x)) x
 
-theorem conditionalExpMonomialBase_holds (F : ExpLogHead) (right : Bool) :
+theorem conditional_exp_monomial_base_holds (F : ExpLogHead) (right : Bool) :
     ConditionalExpMonomialBaseStatement F right := by
   intro a b c d x hd hb hp hu hv
   have h₁ : ComplexExpLetterChartDomain false (expLogFirst F a (-b) (-c) (-d) x) := by
     rw [expLogFirst_reflect_zero hb]
     exact ⟨by simp, .inr (by simp [orientedExpLetter])⟩
-  have h := conditionalExpBase_holds F false right a (-b) (-c) (-d) x (neg_ne_zero.mpr hd)
-    (expLog_reflect_nonzero hb hu) (expLogPoleFactor_reflect hp) (by rw [expLogSource_reflect]; exact hu) h₁ hv
+  have h := conditional_exp_base_holds F false right a (-b) (-c) (-d) x (neg_ne_zero.mpr hd)
+    (exp_log_reflect_nonzero hb hu) (expLogPoleFactor_reflect hp) (by rw [expLogSource_reflect]; exact hu) h₁ hv
   dsimp only at h ⊢
   convert h using 1
   · funext t
@@ -305,14 +305,14 @@ def ConditionalExpMonomialWeightStatement (F : ExpLogHead) (right : Bool) : Prop
   HasDerivAt (fun t => expLogWeight e f m t*(L t+log (1-v t))+
     expLetterSlopeShift right k*expLogWeightPrimitive e f m t-N t) ((e+f*x)^m*L x) x
 
-theorem conditionalExpMonomialWeight_holds (F : ExpLogHead) (right : Bool) :
+theorem conditional_exp_monomial_weight_holds (F : ExpLogHead) (right : Bool) :
     ConditionalExpMonomialWeightStatement F right := by
   intro a b c d e f x m N hm hf hb hp hu hv k v L hN
   have h₁ : ComplexExpLetterChartDomain false (expLogFirst F a (-b) (-c) (-d) x) := by
     rw [expLogFirst_reflect_zero hb]
     exact ⟨by simp, .inr (by simp [orientedExpLetter])⟩
-  have h := conditionalExpWeight_holds F false right a (-b) (-c) (-d) e f x m (fun _ => 0) N
-    hm hf (expLog_reflect_nonzero hb hu) (expLogPoleFactor_reflect hp) (by rw [expLogSource_reflect]; exact hu) h₁ hv
+  have h := conditional_exp_weight_holds F false right a (-b) (-c) (-d) e f x m (fun _ => 0) N
+    hm hf (exp_log_reflect_nonzero hb hu) (expLogPoleFactor_reflect hp) (by rw [expLogSource_reflect]; exact hu) h₁ hv
     (by simpa [expLogFirst_reflect_zero hb, orientedExpLetter] using hasDerivAt_const x (0 : ℂ)) hN
   dsimp only at h
   convert h using 1
@@ -323,60 +323,60 @@ theorem conditionalExpMonomialWeight_holds (F : ExpLogHead) (right : Bool) :
   · simp only [expLogSource_reflect, L]
 
 /-- The constant-coefficient resonance leaves just one denominator letter. -/
-theorem conditionalExpMonomialChart_cover {F : ExpLogHead} {a b c d x : ℂ}
+theorem conditional_exp_monomial_chart_cover {F : ExpLogHead} {a b c d x : ℂ}
     (hb : a-b*expLogScale F = 0) (hp : expLogPoleFactor F (c+d*x) ≠ 0)
     (hu : expLogSource F a b c d x ∈ slitPlane) :
     ∃ right : Bool, orientedExpLetter right (expLogSecond F (-c) (-d) x) ∈ Heads.polyLogPlane := by
-  obtain ⟨_, right, _, h⟩ := conditionalExpChart_cover (expLog_reflect_nonzero hb hu)
+  obtain ⟨_, right, _, h⟩ := conditional_exp_chart_cover (exp_log_reflect_nonzero hb hu)
     (expLogPoleFactor_reflect hp) (by rw [expLogSource_reflect]; exact hu)
   exact ⟨right, h.2⟩
 
-theorem rubiExtension03_05TanLogExponentialMonomialBaseChartD_holds_complex : ConditionalExpMonomialBaseStatement .tan false :=
-  conditionalExpMonomialBase_holds .tan false
+theorem rubi_extension03_05_tan_log_exponential_monomial_base_chart_d_holds_complex : ConditionalExpMonomialBaseStatement .tan false :=
+  conditional_exp_monomial_base_holds .tan false
 
-theorem rubiExtension03_05TanLogExponentialMonomialBaseChartR_holds_complex : ConditionalExpMonomialBaseStatement .tan true :=
-  conditionalExpMonomialBase_holds .tan true
+theorem rubi_extension03_05_tan_log_exponential_monomial_base_chart_r_holds_complex : ConditionalExpMonomialBaseStatement .tan true :=
+  conditional_exp_monomial_base_holds .tan true
 
-theorem rubiExtension03_05TanLogExponentialMonomialWeightChartD_holds_complex : ConditionalExpMonomialWeightStatement .tan false :=
-  conditionalExpMonomialWeight_holds .tan false
+theorem rubi_extension03_05_tan_log_exponential_monomial_weight_chart_d_holds_complex : ConditionalExpMonomialWeightStatement .tan false :=
+  conditional_exp_monomial_weight_holds .tan false
 
-theorem rubiExtension03_05TanLogExponentialMonomialWeightChartR_holds_complex : ConditionalExpMonomialWeightStatement .tan true :=
-  conditionalExpMonomialWeight_holds .tan true
+theorem rubi_extension03_05_tan_log_exponential_monomial_weight_chart_r_holds_complex : ConditionalExpMonomialWeightStatement .tan true :=
+  conditional_exp_monomial_weight_holds .tan true
 
-theorem rubiExtension03_05CotLogExponentialMonomialBaseChartD_holds_complex : ConditionalExpMonomialBaseStatement .cot false :=
-  conditionalExpMonomialBase_holds .cot false
+theorem rubi_extension03_05_cot_log_exponential_monomial_base_chart_d_holds_complex : ConditionalExpMonomialBaseStatement .cot false :=
+  conditional_exp_monomial_base_holds .cot false
 
-theorem rubiExtension03_05CotLogExponentialMonomialBaseChartR_holds_complex : ConditionalExpMonomialBaseStatement .cot true :=
-  conditionalExpMonomialBase_holds .cot true
+theorem rubi_extension03_05_cot_log_exponential_monomial_base_chart_r_holds_complex : ConditionalExpMonomialBaseStatement .cot true :=
+  conditional_exp_monomial_base_holds .cot true
 
-theorem rubiExtension03_05CotLogExponentialMonomialWeightChartD_holds_complex : ConditionalExpMonomialWeightStatement .cot false :=
-  conditionalExpMonomialWeight_holds .cot false
+theorem rubi_extension03_05_cot_log_exponential_monomial_weight_chart_d_holds_complex : ConditionalExpMonomialWeightStatement .cot false :=
+  conditional_exp_monomial_weight_holds .cot false
 
-theorem rubiExtension03_05CotLogExponentialMonomialWeightChartR_holds_complex : ConditionalExpMonomialWeightStatement .cot true :=
-  conditionalExpMonomialWeight_holds .cot true
+theorem rubi_extension03_05_cot_log_exponential_monomial_weight_chart_r_holds_complex : ConditionalExpMonomialWeightStatement .cot true :=
+  conditional_exp_monomial_weight_holds .cot true
 
-theorem rubiExtension03_05TanhLogExponentialMonomialBaseChartD_holds_complex : ConditionalExpMonomialBaseStatement .tanh false :=
-  conditionalExpMonomialBase_holds .tanh false
+theorem rubi_extension03_05_tanh_log_exponential_monomial_base_chart_d_holds_complex : ConditionalExpMonomialBaseStatement .tanh false :=
+  conditional_exp_monomial_base_holds .tanh false
 
-theorem rubiExtension03_05TanhLogExponentialMonomialBaseChartR_holds_complex : ConditionalExpMonomialBaseStatement .tanh true :=
-  conditionalExpMonomialBase_holds .tanh true
+theorem rubi_extension03_05_tanh_log_exponential_monomial_base_chart_r_holds_complex : ConditionalExpMonomialBaseStatement .tanh true :=
+  conditional_exp_monomial_base_holds .tanh true
 
-theorem rubiExtension03_05TanhLogExponentialMonomialWeightChartD_holds_complex : ConditionalExpMonomialWeightStatement .tanh false :=
-  conditionalExpMonomialWeight_holds .tanh false
+theorem rubi_extension03_05_tanh_log_exponential_monomial_weight_chart_d_holds_complex : ConditionalExpMonomialWeightStatement .tanh false :=
+  conditional_exp_monomial_weight_holds .tanh false
 
-theorem rubiExtension03_05TanhLogExponentialMonomialWeightChartR_holds_complex : ConditionalExpMonomialWeightStatement .tanh true :=
-  conditionalExpMonomialWeight_holds .tanh true
+theorem rubi_extension03_05_tanh_log_exponential_monomial_weight_chart_r_holds_complex : ConditionalExpMonomialWeightStatement .tanh true :=
+  conditional_exp_monomial_weight_holds .tanh true
 
-theorem rubiExtension03_05CothLogExponentialMonomialBaseChartD_holds_complex : ConditionalExpMonomialBaseStatement .coth false :=
-  conditionalExpMonomialBase_holds .coth false
+theorem rubi_extension03_05_coth_log_exponential_monomial_base_chart_d_holds_complex : ConditionalExpMonomialBaseStatement .coth false :=
+  conditional_exp_monomial_base_holds .coth false
 
-theorem rubiExtension03_05CothLogExponentialMonomialBaseChartR_holds_complex : ConditionalExpMonomialBaseStatement .coth true :=
-  conditionalExpMonomialBase_holds .coth true
+theorem rubi_extension03_05_coth_log_exponential_monomial_base_chart_r_holds_complex : ConditionalExpMonomialBaseStatement .coth true :=
+  conditional_exp_monomial_base_holds .coth true
 
-theorem rubiExtension03_05CothLogExponentialMonomialWeightChartD_holds_complex : ConditionalExpMonomialWeightStatement .coth false :=
-  conditionalExpMonomialWeight_holds .coth false
+theorem rubi_extension03_05_coth_log_exponential_monomial_weight_chart_d_holds_complex : ConditionalExpMonomialWeightStatement .coth false :=
+  conditional_exp_monomial_weight_holds .coth false
 
-theorem rubiExtension03_05CothLogExponentialMonomialWeightChartR_holds_complex : ConditionalExpMonomialWeightStatement .coth true :=
-  conditionalExpMonomialWeight_holds .coth true
+theorem rubi_extension03_05_coth_log_exponential_monomial_weight_chart_r_holds_complex : ConditionalExpMonomialWeightStatement .coth true :=
+  conditional_exp_monomial_weight_holds .coth true
 
 end OSR.RubiExtension.Logarithms

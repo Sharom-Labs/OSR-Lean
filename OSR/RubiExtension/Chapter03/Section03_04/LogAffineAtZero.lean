@@ -171,7 +171,7 @@ def AffineAtZeroConditionalStatement : Prop :=
     HasDerivAt (fun t => (L t-b*p*Complex.log (1-z t))*Complex.log t-
       b*p*Heads.complexPolyLog 2 (z t)) (L x/x) x
 
-theorem rubiExtension03_04AffineLogAtZeroDirectChart_holds_complex :
+theorem rubi_extension03_04_affine_log_at_zero_direct_chart_holds_complex :
     AffineAtZeroConditionalStatement := by
   intro a b c d e p x hd he hQ hA hx hz
   have hpoly : -e*x/d ∈ Heads.polyLogPlane := by
@@ -182,7 +182,7 @@ theorem rubiExtension03_04AffineLogAtZeroDirectChart_holds_complex :
 
 /-- The released chart and the new direct result jointly cover the regular
 complex affine terminal on the principal inverse-cube-root coordinate. -/
-theorem affineAtZeroConditionalChart_cover {d e x : ℂ}
+theorem affine_at_zero_conditional_chart_cover {d e x : ℂ}
     (hx : x ∈ Complex.slitPlane) :
     -e*x/d ∈ Complex.slitPlane ∨ (x ∈ Complex.slitPlane ∧ 1-(-e*x/d) ∈ Complex.slitPlane) := by
   by_cases hz : -e*x/d ∈ Complex.slitPlane

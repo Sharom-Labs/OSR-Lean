@@ -50,7 +50,7 @@ def stationaryPolynomialPrimitive {K : Type} [Field K] (ell : K → K) (a f g : 
     (m : ℤ) (n : ℕ) (t : K) : K :=
   ∑ j ∈ Finset.range (n+1), (a*g^j*f^(n-j)*n.choose j)*stationaryMonomial ell (m+(2*j : ℕ)) t
 
-private theorem stationaryPolynomial_deriv {K : Type} [NontriviallyNormedField K] [CharZero K]
+private theorem stationary_polynomial_deriv {K : Type} [NontriviallyNormedField K] [CharZero K]
     {ell : K → K} {x : K} (hLog : x ≠ 0 → HasDerivAt ell x⁻¹ x)
     (a f g : K) (m : ℤ) (n : ℕ) (hx : x ≠ 0 ∨ 0 ≤ m) :
     HasDerivAt (stationaryPolynomialPrimitive ell a f g m n) (a*x^m*(quadratic f g x)^n) x := by
@@ -70,7 +70,7 @@ stationary. The possible Laurent term uses `Log[Abs[x]]`. -/
 theorem stationary_polynomial_quadratic_real (a f g x : ℝ) (m : ℤ) (n : ℕ)
     (hx : x ≠ 0 ∨ 0 ≤ m) :
     HasDerivAt (stationaryPolynomialPrimitive Real.log a f g m n) (a*x^m*(quadratic f g x)^n) x :=
-  stationaryPolynomial_deriv (fun h => Real.hasDerivAt_log h) a f g m n hx
+  stationary_polynomial_deriv (fun h => Real.hasDerivAt_log h) a f g m n hx
 
 /-- Complex algebraic weights retain regular zeros without a radical
 cut. When a Laurent term needs a log, the argument is normalized at the
@@ -79,7 +79,7 @@ theorem stationary_polynomial_quadratic_complex (a f g x : ℂ) (m : ℤ) (n : �
     (hx : x ≠ 0 ∨ 0 ≤ m) :
     HasDerivAt (stationaryPolynomialPrimitive (fun t => Complex.log (t/x)) a f g m n)
       (a*x^m*(quadratic f g x)^n) x := by
-  refine stationaryPolynomial_deriv (fun h => ?_) a f g m n hx
+  refine stationary_polynomial_deriv (fun h => ?_) a f g m n hx
   simpa only [one_mul, zpow_neg_one] using constant_quadratic_reciprocal_complex 1 x x
     (by rw [div_self h]; simp)
 

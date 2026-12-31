@@ -2,6 +2,7 @@
 from itertools import product
 
 from rubi_extension_conditional import ConditionalForm
+from rubi_extension_logarithm_charts import chart_proof_name
 
 NS = 'OSR.RubiExtension.Logarithms.'
 
@@ -28,7 +29,7 @@ def affine_form(rule):
             'Unequal[d0,0]', '(Element[p,Integers] || Less[Abs[Arg[d0]],Pi])',
             slit('w0'), slit('x'), slit('1-z')))),
         'FreeQ[{a,b,c,d,e,p},x] && NeQ[d*e,0]',
-        {'complex': (NS + rule.name + '_holds_complex', ': AffineAtZeroConditionalStatement')},
+        {'complex': (chart_proof_name(rule, '_holds_complex'), ': AffineAtZeroConditionalStatement')},
         {NS+k: DEFINITIONS[k] for k in ('AffineAtZeroConditionalStatement', 'affineLog', 'affineLogArg')})
 
 
@@ -109,7 +110,8 @@ def exp_form(rule):
             flags = (right,) if monomial else (left, right)
             sig = ': '+statement+' .'+head.lower()+''.join(' true' if b else ' false' for b in flags)
             proof = '_holds_complex' if monomial else '_result_holds_complex'
-            statements = {'complex': (NS+rule.name+proof, sig)}
+            name = NS+rule.name+proof if direct else chart_proof_name(rule, proof)
+            statements = {'complex': (name, sig)}
             if direct and head in ('Tanh', 'Coth'):
                 statements['real'] = (NS+rule.name+'_result_holds_real', REAL_SIGNATURES[(head, mode)])
             defs = [statement, *common]
