@@ -43,6 +43,8 @@ def rubi01_01_02_03Rule053SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritin
     offCutComplex := []
     conditions := [balance, .or (.ge (mul (v "a") (v "c")) (.int 0)) (.ge (.int 0) (mul (v "a") (v "b")))] }
 
+noncomputable def rubi01_01_02_03Rule053SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingAsPrinted.heads : List HeadSemantics := []
+
 
 private theorem source_quadratics_positive_near {a b c d t : ℝ}
     (hA : 0 < a + b * t ^ 2) (hC : 0 < c + d * t ^ 2) :
@@ -53,13 +55,13 @@ private theorem source_quadratics_positive_near {a b c d t : ℝ}
 /-- At `x=2` the first normalized radicand is `-3`, while both source
 radicands are positive. The printed exceptional-pattern test is satisfied. -/
 theorem rubi01_01_02_03Rule053SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingAsPrinted_not_holds_real :
-    ¬ rubi01_01_02_03Rule053SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingAsPrinted.HoldsForAllExponentsWithHeads [] .real := by
+    ¬ rubi01_01_02_03Rule053SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingAsPrinted.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule053SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingAsPrinted.heads .real := by
   intro h
   let E : HeadInterpretation ℝ := HeadInterpretation.none
   let env : String → ℝ := fun k => if k = "a" then -1 else 1
   refine not_holdsOnDomain_of_reduction_residual_undefined (r := rubi01_01_02_03Rule053SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingAsPrinted) rfl env 2 ?_ ?_
     rubi01_01_02_03Rule053SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingAsPrinted.integrals.head! (by simp [rubi01_01_02_03Rule053SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingAsPrinted, rubi01_01_02_03Rule053SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewriting, List.head!]) ?_
-    (h.2 E (by simp [HeadInterpretation.Admits]))
+    (h.2 E (by simp [HeadInterpretation.Admits, rubi01_01_02_03Rule053SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingAsPrinted.heads]))
   · real_defined [rubi01_01_02_03Rule053SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingAsPrinted, rubi01_01_02_03Rule053SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewriting, balance, mul, v, add, nz, env,
       FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads]
   · have hN := source_quadratics_positive_near (a := -1) (b := 1) (c := 1) (d := 1) (t := 2)
@@ -114,10 +116,10 @@ theorem rubi01_01_02_03Rule053SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewr
 
 /-- Every regular point of the written source admits the root-of-quotient reduction. -/
 theorem rubi01_01_02_03Rule053SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingAsPrinted_covered_by_variants_real :
-    CalculusRule.CoveredByVariants rubi01_01_02_03Rule053SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingAsPrinted [] [rubi01_01_02_03Rule053SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingAsOneRoot] .real := by
+    CalculusRule.CoveredByVariants rubi01_01_02_03Rule053SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingAsPrinted rubi01_01_02_03Rule053SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingAsPrinted.heads [rubi01_01_02_03Rule053SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingAsOneRoot] .real := by
   let E : HeadInterpretation ℝ := .none
   let env : String → ℝ := fun k => if k = "a" then -1 else 1
-  refine ⟨by simp, ?_, ⟨E, env, 2, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
+  refine ⟨by simp, ?_, ⟨E, env, 2, by simp [HeadInterpretation.Admits, rubi01_01_02_03Rule053SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingAsPrinted.heads], ?_, ?_⟩, ?_⟩
   · intro v hv
     obtain rfl := List.mem_singleton.1 hv
     exact ⟨rfl, rfl, rfl⟩

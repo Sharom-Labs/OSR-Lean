@@ -19,9 +19,9 @@ abbrev v := Expr.var
 abbrev mul := Expr.app2 .mul
 abbrev add := Expr.app2 .add
 abbrev inv (e : Expr) := Expr.pow e (.int (-1))
-abbrev A := add (v "d") (mul (v "e") (v "x"))
-abbrev B := add (v "f") (mul (v "g") (v "x"))
-abbrev W := Expr.pow (add (v "a") (mul (v "c") (.pow (v "x") (.int 2)))) (v "p")
+abbrev firstAffine := add (v "d") (mul (v "e") (v "x"))
+abbrev secondAffine := add (v "f") (mul (v "g") (v "x"))
+abbrev weight := Expr.pow (add (v "a") (mul (v "c") (.pow (v "x") (.int 2)))) (v "p")
 abbrev nz (s : String) := Condition.ne (v s) (.int 0)
 abbrev proportional : Condition := .eq (add (mul (v "e") (v "f")) (mul (mul (.int (-1)) (v "d")) (v "g"))) (.int 0)
 abbrev written : List Condition := [proportional]
@@ -79,16 +79,18 @@ open ProportionalAffineCharts OSR.Toolkit.BinomialOrderSplitting
 def rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritingAsPrinted : CalculusRule :=
   {rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewriting with id := rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewriting.id ++ "AsPrinted", offCutComplex := [], conditions := written }
 
+noncomputable def rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritingAsPrinted.heads : List HeadSemantics := []
 
-/-- `A=2` but `B=-2` at the witness. The source order on `B` is `1`;
-the written destination instead raises `B` to `3/2`. -/
+
+/-- `firstAffine=2` but `secondAffine=-2` at the witness. The source order on `secondAffine` is `1`;
+the written destination instead raises `secondAffine` to `3/2`. -/
 theorem rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritingAsPrinted_not_holds_real :
-    ¬ rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritingAsPrinted.HoldsForAllExponentsWithHeads [] .real := by
+    ¬ rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritingAsPrinted.HoldsForAllExponentsWithHeads rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritingAsPrinted.heads .real := by
   intro h
   let E : HeadInterpretation ℝ := .none
   have hn := not_integer_three_halves
   refine not_holdsOnDomain_of_reduction_residual_undefined (r := rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritingAsPrinted) rfl env 1 ?_ ?_
-    rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritingAsPrinted.integrals.head! (by simp [rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritingAsPrinted, rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewriting, List.head!]) ?_ (h.2 E (by simp [HeadInterpretation.Admits]))
+    rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritingAsPrinted.integrals.head! (by simp [rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritingAsPrinted, rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewriting, List.head!]) ?_ (h.2 E (by simp [HeadInterpretation.Admits, rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritingAsPrinted.heads]))
   · real_defined [rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritingAsPrinted, written, proportional, nz, v, add, mul, env, E, FieldInterpretation.withHeadInterpretation,
       PowerExtension.realWithHeads]
   · filter_upwards [sample_source] with x hx
@@ -101,7 +103,7 @@ theorem rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritin
 /-- Split the first affine order without merging powers on oppositely signed bases. -/
 def rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritingAsPrintedByBinomialOrderSplitting : CalculusRule :=
   splitOrder rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritingAsPrinted
-    (.left (.left .factor (.pow B (.var "n"))) W) "d" "e" (.var "x") (.var "m")
+    (.left (.left .factor (.pow secondAffine (.var "n"))) weight) "d" "e" (.var "x") (.var "m")
 
 def rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritingAsPrintedByBinomialOrderSplitting.heads : List HeadSemantics := []
 
@@ -111,9 +113,9 @@ theorem rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritin
 
 /-- The split does not need a sign test or an order test on the written source. -/
 theorem rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritingAsPrinted_covered_by_variants_real :
-    CalculusRule.CoveredByVariants rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritingAsPrinted [] [rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritingAsPrintedByBinomialOrderSplitting] .real := by
+    CalculusRule.CoveredByVariants rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritingAsPrinted rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritingAsPrinted.heads [rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritingAsPrintedByBinomialOrderSplitting] .real := by
   let E : HeadInterpretation ℝ := .none
-  refine ⟨by simp, ?_, ⟨E, env, 1, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
+  refine ⟨by simp, ?_, ⟨E, env, 1, by simp [HeadInterpretation.Admits, rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritingAsPrinted.heads], ?_, ?_⟩, ?_⟩
   · intro w hw
     obtain rfl := List.mem_singleton.1 hw
     exact ⟨rfl, rfl, rfl⟩

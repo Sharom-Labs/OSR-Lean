@@ -164,7 +164,7 @@ def rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPrinted
     id := rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPrinted.id ++ "OnWrittenSelectors"
     conditions := rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPrinted.conditions.take 3 }
 
-/-- The same regular-source witness satisfies the release tests. -/
+/-- The source is defined near zero under the release tests, but the written result divides by zero. -/
 theorem rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPrintedOnWrittenSelectors_not_holds_real :
     ¬ rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPrintedOnWrittenSelectors.HoldsForAllExponents .real := by
   let r := rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPrintedOnWrittenSelectors
@@ -184,6 +184,7 @@ theorem rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPri
   · intro Φ
     real_defined [r, rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPrintedOnWrittenSelectors, rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPrinted, rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansion, env, FieldInterpretation.real, PowerExtension.real, intValue?_eq_some_iff]
 
+/-- The regular complex source at zero still gives a zero divisor in the written result. -/
 theorem rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPrintedOnWrittenSelectors_not_holds_complex :
     ¬ rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPrintedOnWrittenSelectors.HoldsForAllExponents .complex := by
   let r := rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPrintedOnWrittenSelectors
@@ -271,7 +272,7 @@ def rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpans
     id := rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansionAsPrinted.id ++ "OnWrittenSelectors"
     conditions := rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansionAsPrinted.conditions.take 4 }
 
-/-- The same regular-source witness satisfies the release tests. -/
+/-- The source is defined near zero under the release tests, but the written result divides by zero. -/
 theorem rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansionAsPrintedOnWrittenSelectors_not_holds_real :
     ¬ rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansionAsPrintedOnWrittenSelectors.HoldsForAllExponents .real := by
   let r := rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansionAsPrintedOnWrittenSelectors
@@ -295,6 +296,7 @@ theorem rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearEx
   · intro Φ
     real_defined [r, rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansionAsPrintedOnWrittenSelectors, rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansionAsPrinted, rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansion, env, FieldInterpretation.real, PowerExtension.real, intValue?_eq_some_iff]
 
+/-- The regular complex source at zero still gives a zero divisor in the written result. -/
 theorem rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansionAsPrintedOnWrittenSelectors_not_holds_complex :
     ¬ rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansionAsPrintedOnWrittenSelectors.HoldsForAllExponents .complex := by
   let r := rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansionAsPrintedOnWrittenSelectors

@@ -330,7 +330,7 @@ def rubi01_01_02_09Rule040LinearPowerTimesLinearTimesQuadraticBinomialPowerClose
     id := rubi01_01_02_09Rule040LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedFormAsPrinted.id ++ "OnWrittenSelectors"
     conditions := rubi01_01_02_09Rule040LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedFormAsPrinted.conditions.take 2 }
 
-/-- The same regular-source witness satisfies the release tests. -/
+/-- The source is defined near zero under the release tests, but the written result divides by zero. -/
 theorem rubi01_01_02_09Rule040LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedFormAsPrintedOnWrittenSelectors_not_holds_real :
     ¬ rubi01_01_02_09Rule040LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedFormAsPrintedOnWrittenSelectors.HoldsForAllExponents .real := by
   let r := rubi01_01_02_09Rule040LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedFormAsPrintedOnWrittenSelectors
@@ -341,6 +341,7 @@ theorem rubi01_01_02_09Rule040LinearPowerTimesLinearTimesQuadraticBinomialPowerC
     real_defined [r, rubi01_01_02_09Rule040LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedFormAsPrintedOnWrittenSelectors, rubi01_01_02_09Rule040LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedFormAsPrinted, rubi01_01_02_09Rule040LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedForm, env, FieldInterpretation.real, PowerExtension.real, intValue?_eq_some_iff, Function.update, hL, hL.ne', hQ, hQ.ne', (Real.sqrt_pos.2 hL).ne', (Real.sqrt_pos.2 hQ).ne', mul_comm v]
   · real_defined [r, rubi01_01_02_09Rule040LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedFormAsPrintedOnWrittenSelectors, rubi01_01_02_09Rule040LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedFormAsPrinted, rubi01_01_02_09Rule040LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedForm, env, FieldInterpretation.real, PowerExtension.real, intValue?_eq_some_iff]
 
+/-- The regular complex source at zero still gives a zero divisor in the written result. -/
 theorem rubi01_01_02_09Rule040LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedFormAsPrintedOnWrittenSelectors_not_holds_complex :
     ¬ rubi01_01_02_09Rule040LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedFormAsPrintedOnWrittenSelectors.HoldsForAllExponents .complex := by
   let r := rubi01_01_02_09Rule040LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedFormAsPrintedOnWrittenSelectors
@@ -409,7 +410,7 @@ def rubi01_01_02_09Rule062LinearPowerTimesQuadraticBinomialPowerOverLinearReduct
     id := rubi01_01_02_09Rule062LinearPowerTimesQuadraticBinomialPowerOverLinearReductionAsPrinted.id ++ "OnWrittenSelectors"
     conditions := rubi01_01_02_09Rule062LinearPowerTimesQuadraticBinomialPowerOverLinearReductionAsPrinted.conditions.take 6 }
 
-/-- The same regular-source witness satisfies the release tests. -/
+/-- The source is defined near zero under the release tests, but the written result divides by zero. -/
 theorem rubi01_01_02_09Rule062LinearPowerTimesQuadraticBinomialPowerOverLinearReductionAsPrintedOnWrittenSelectors_not_holds_real :
     ¬ rubi01_01_02_09Rule062LinearPowerTimesQuadraticBinomialPowerOverLinearReductionAsPrintedOnWrittenSelectors.HoldsForAllExponents .real := by
   let r := rubi01_01_02_09Rule062LinearPowerTimesQuadraticBinomialPowerOverLinearReductionAsPrintedOnWrittenSelectors
@@ -424,6 +425,7 @@ theorem rubi01_01_02_09Rule062LinearPowerTimesQuadraticBinomialPowerOverLinearRe
   · intro Φ
     real_defined [r, rubi01_01_02_09Rule062LinearPowerTimesQuadraticBinomialPowerOverLinearReductionAsPrintedOnWrittenSelectors, rubi01_01_02_09Rule062LinearPowerTimesQuadraticBinomialPowerOverLinearReductionAsPrinted, rubi01_01_02_09Rule062LinearPowerTimesQuadraticBinomialPowerOverLinearReduction, env, FieldInterpretation.real, PowerExtension.real, intValue?_eq_some_iff]
 
+/-- The regular complex source at zero still gives a zero divisor in the written result. -/
 theorem rubi01_01_02_09Rule062LinearPowerTimesQuadraticBinomialPowerOverLinearReductionAsPrintedOnWrittenSelectors_not_holds_complex :
     ¬ rubi01_01_02_09Rule062LinearPowerTimesQuadraticBinomialPowerOverLinearReductionAsPrintedOnWrittenSelectors.HoldsForAllExponents .complex := by
   let r := rubi01_01_02_09Rule062LinearPowerTimesQuadraticBinomialPowerOverLinearReductionAsPrintedOnWrittenSelectors
@@ -496,7 +498,7 @@ def rubi01_01_02_09Rule093LinearPowerTimesSqrtQuadraticBinomialOverSqrtLinearRed
     id := rubi01_01_02_09Rule093LinearPowerTimesSqrtQuadraticBinomialOverSqrtLinearReductionAsPrinted.id ++ "OnWrittenSelectors"
     conditions := rubi01_01_02_09Rule093LinearPowerTimesSqrtQuadraticBinomialOverSqrtLinearReductionAsPrinted.conditions.take 2 }
 
-/-- The same regular-source witness satisfies the release tests. -/
+/-- The source is defined near zero under the release tests, but the written result divides by zero. -/
 theorem rubi01_01_02_09Rule093LinearPowerTimesSqrtQuadraticBinomialOverSqrtLinearReductionAsPrintedOnWrittenSelectors_not_holds_real :
     ¬ rubi01_01_02_09Rule093LinearPowerTimesSqrtQuadraticBinomialOverSqrtLinearReductionAsPrintedOnWrittenSelectors.HoldsForAllExponents .real := by
   let r := rubi01_01_02_09Rule093LinearPowerTimesSqrtQuadraticBinomialOverSqrtLinearReductionAsPrintedOnWrittenSelectors
@@ -511,6 +513,7 @@ theorem rubi01_01_02_09Rule093LinearPowerTimesSqrtQuadraticBinomialOverSqrtLinea
   · intro Φ
     real_defined [r, rubi01_01_02_09Rule093LinearPowerTimesSqrtQuadraticBinomialOverSqrtLinearReductionAsPrintedOnWrittenSelectors, rubi01_01_02_09Rule093LinearPowerTimesSqrtQuadraticBinomialOverSqrtLinearReductionAsPrinted, rubi01_01_02_09Rule093LinearPowerTimesSqrtQuadraticBinomialOverSqrtLinearReduction, env, FieldInterpretation.real, PowerExtension.real, intValue?_eq_some_iff]
 
+/-- The regular complex source at zero still gives a zero divisor in the written result. -/
 theorem rubi01_01_02_09Rule093LinearPowerTimesSqrtQuadraticBinomialOverSqrtLinearReductionAsPrintedOnWrittenSelectors_not_holds_complex :
     ¬ rubi01_01_02_09Rule093LinearPowerTimesSqrtQuadraticBinomialOverSqrtLinearReductionAsPrintedOnWrittenSelectors.HoldsForAllExponents .complex := by
   let r := rubi01_01_02_09Rule093LinearPowerTimesSqrtQuadraticBinomialOverSqrtLinearReductionAsPrintedOnWrittenSelectors
@@ -583,7 +586,7 @@ def rubi01_01_02_09Rule104LinearPowerOverProductOfSqrtLinearAndSqrtQuadraticBino
     id := rubi01_01_02_09Rule104LinearPowerOverProductOfSqrtLinearAndSqrtQuadraticBinomialReductionAsPrinted.id ++ "OnWrittenSelectors"
     conditions := rubi01_01_02_09Rule104LinearPowerOverProductOfSqrtLinearAndSqrtQuadraticBinomialReductionAsPrinted.conditions.take 2 }
 
-/-- The same regular-source witness satisfies the release tests. -/
+/-- The source is defined near zero under the release tests, but the written result divides by zero. -/
 theorem rubi01_01_02_09Rule104LinearPowerOverProductOfSqrtLinearAndSqrtQuadraticBinomialReductionAsPrintedOnWrittenSelectors_not_holds_real :
     ¬ rubi01_01_02_09Rule104LinearPowerOverProductOfSqrtLinearAndSqrtQuadraticBinomialReductionAsPrintedOnWrittenSelectors.HoldsForAllExponents .real := by
   let r := rubi01_01_02_09Rule104LinearPowerOverProductOfSqrtLinearAndSqrtQuadraticBinomialReductionAsPrintedOnWrittenSelectors
@@ -598,6 +601,7 @@ theorem rubi01_01_02_09Rule104LinearPowerOverProductOfSqrtLinearAndSqrtQuadratic
   · intro Φ
     real_defined [r, rubi01_01_02_09Rule104LinearPowerOverProductOfSqrtLinearAndSqrtQuadraticBinomialReductionAsPrintedOnWrittenSelectors, rubi01_01_02_09Rule104LinearPowerOverProductOfSqrtLinearAndSqrtQuadraticBinomialReductionAsPrinted, rubi01_01_02_09Rule104LinearPowerOverProductOfSqrtLinearAndSqrtQuadraticBinomialReduction, env, FieldInterpretation.real, PowerExtension.real, intValue?_eq_some_iff]
 
+/-- The regular complex source at zero still gives a zero divisor in the written result. -/
 theorem rubi01_01_02_09Rule104LinearPowerOverProductOfSqrtLinearAndSqrtQuadraticBinomialReductionAsPrintedOnWrittenSelectors_not_holds_complex :
     ¬ rubi01_01_02_09Rule104LinearPowerOverProductOfSqrtLinearAndSqrtQuadraticBinomialReductionAsPrintedOnWrittenSelectors.HoldsForAllExponents .complex := by
   let r := rubi01_01_02_09Rule104LinearPowerOverProductOfSqrtLinearAndSqrtQuadraticBinomialReductionAsPrintedOnWrittenSelectors
@@ -670,9 +674,11 @@ def rubi01_01_02_09Rule012TwoLinearPowersTimesQuadraticBinomialPowerReductionAsP
     id := rubi01_01_02_09Rule012TwoLinearPowersTimesQuadraticBinomialPowerReductionAsPrinted.id ++ "OnWrittenSelectors"
     conditions := rubi01_01_02_09Rule012TwoLinearPowersTimesQuadraticBinomialPowerReductionAsPrinted.conditions.take 5 }
 
-/-- The same regular-source witness satisfies the release tests. -/
+noncomputable def rubi01_01_02_09Rule012TwoLinearPowersTimesQuadraticBinomialPowerReductionAsPrintedOnWrittenSelectors.heads : List HeadSemantics := rubi01_01_02_09Rule012TwoLinearPowersTimesQuadraticBinomialPowerReductionAsPrinted.heads
+
+/-- The source is defined near zero under the release tests, but the written result divides by zero. -/
 theorem rubi01_01_02_09Rule012TwoLinearPowersTimesQuadraticBinomialPowerReductionAsPrintedOnWrittenSelectors_not_holds_real :
-    ¬ rubi01_01_02_09Rule012TwoLinearPowersTimesQuadraticBinomialPowerReductionAsPrintedOnWrittenSelectors.HoldsForAllExponentsWithHeads rubi01_01_02_09Rule012TwoLinearPowersTimesQuadraticBinomialPowerReductionAsPrinted.heads .real := by
+    ¬ rubi01_01_02_09Rule012TwoLinearPowersTimesQuadraticBinomialPowerReductionAsPrintedOnWrittenSelectors.HoldsForAllExponentsWithHeads rubi01_01_02_09Rule012TwoLinearPowersTimesQuadraticBinomialPowerReductionAsPrintedOnWrittenSelectors.heads .real := by
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   let r := rubi01_01_02_09Rule012TwoLinearPowersTimesQuadraticBinomialPowerReductionAsPrintedOnWrittenSelectors
@@ -691,8 +697,9 @@ theorem rubi01_01_02_09Rule012TwoLinearPowersTimesQuadraticBinomialPowerReductio
   · intro Φ
     real_defined [r, rubi01_01_02_09Rule012TwoLinearPowersTimesQuadraticBinomialPowerReductionAsPrintedOnWrittenSelectors, rubi01_01_02_09Rule012TwoLinearPowersTimesQuadraticBinomialPowerReductionAsPrinted, rubi01_01_02_09Rule012TwoLinearPowersTimesQuadraticBinomialPowerReduction, env, FieldInterpretation.real, PowerExtension.real, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, intValue?_eq_some_iff]
 
+/-- The regular complex source at zero still gives a zero divisor in the written result. -/
 theorem rubi01_01_02_09Rule012TwoLinearPowersTimesQuadraticBinomialPowerReductionAsPrintedOnWrittenSelectors_not_holds_complex :
-    ¬ rubi01_01_02_09Rule012TwoLinearPowersTimesQuadraticBinomialPowerReductionAsPrintedOnWrittenSelectors.HoldsForAllExponentsWithHeads rubi01_01_02_09Rule012TwoLinearPowersTimesQuadraticBinomialPowerReductionAsPrinted.heads .complex := by
+    ¬ rubi01_01_02_09Rule012TwoLinearPowersTimesQuadraticBinomialPowerReductionAsPrintedOnWrittenSelectors.HoldsForAllExponentsWithHeads rubi01_01_02_09Rule012TwoLinearPowersTimesQuadraticBinomialPowerReductionAsPrintedOnWrittenSelectors.heads .complex := by
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   let r := rubi01_01_02_09Rule012TwoLinearPowersTimesQuadraticBinomialPowerReductionAsPrintedOnWrittenSelectors

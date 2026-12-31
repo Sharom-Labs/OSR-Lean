@@ -35,7 +35,7 @@ private theorem real_neg_one_integral : ∃ k : ℤ, (-1 : ℝ) = k := ⟨-1, by
 /-- The upper parameter `1/2` matches `3/2 = 1/2 + 1`, and is not a pole.
 The other upper parameter may terminate the series. This is a statement
 about the registered head, not about alternative continuations. -/
-theorem balancedQuadraticGauss_head_domain (p z : ℝ) :
+theorem balanced_quadratic_gauss_head_domain (p z : ℝ) :
     Hypergeometric2F1Domain (· < 1) (1/2) (-p) (3/2) z ↔
       z < 1 ∨ IsNonpositiveInteger (-p) := by
   have half : ¬ IsNonpositiveInteger (1/2 : ℝ) := not_nonpositive_integer_of_positive (by norm_num)
@@ -54,7 +54,7 @@ private theorem sample_head_undefined (E : HeadInterpretation ℝ)
   intro h
   have hc : Hypergeometric2F1Domain (· < 1) (1/2) (-(-1 : ℝ)) (3/2) (5/4) := by
     simpa only [neg_neg] using (hm _).2.1 h
-  rw [balancedQuadraticGauss_head_domain] at hc
+  rw [balanced_quadratic_gauss_head_domain] at hc
   rcases hc with hcut | hpoly
   · norm_num at hcut
   · exact (not_nonpositive_integer_of_positive (show 0 < -(-1 : ℝ) by norm_num)) hpoly
@@ -71,6 +71,8 @@ def rubi01_01_02_03Rule014TwoQuadraticBinomialPowersClosedFormOnWrittenSelectors
     conditions := rubi01_01_02_03Rule014TwoQuadraticBinomialPowersClosedForm.conditions.take 4
     offCutComplex := [] }
 
+noncomputable def rubi01_01_02_03Rule014TwoQuadraticBinomialPowersClosedFormOnWrittenSelectors.heads : List HeadSemantics := rubi01_01_02_03Rule014TwoQuadraticBinomialPowersClosedForm.heads
+
 /-- The literal Gauss result on the release tests, including optional coefficients. -/
 def rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedFormOnWrittenSelectors : CalculusRule :=
   { rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedForm with
@@ -78,9 +80,11 @@ def rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedFormOnWrittenSelectors
     conditions := rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedForm.conditions.take 2
     offCutComplex := [] }
 
+noncomputable def rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedFormOnWrittenSelectors.heads : List HeadSemantics := rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedForm.heads
+
 /-- The printed nonterminating Gauss head is at `5/4`, not on its real chart. -/
 theorem rubi01_01_02_03Rule014TwoQuadraticBinomialPowersClosedFormOnWrittenSelectors_not_holds_real :
-    ¬ rubi01_01_02_03Rule014TwoQuadraticBinomialPowersClosedFormOnWrittenSelectors.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule014TwoQuadraticBinomialPowersClosedForm.heads .real := by
+    ¬ rubi01_01_02_03Rule014TwoQuadraticBinomialPowersClosedFormOnWrittenSelectors.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule014TwoQuadraticBinomialPowersClosedFormOnWrittenSelectors.heads .real := by
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   have hb := sample_head_undefined E hE
@@ -98,7 +102,7 @@ theorem rubi01_01_02_03Rule014TwoQuadraticBinomialPowersClosedFormOnWrittenSelec
 
 /-- The version with movable orders has the same failure at the same sample. -/
 theorem rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedFormOnWrittenSelectors_not_holds_real :
-    ¬ rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedFormOnWrittenSelectors.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedForm.heads .real := by
+    ¬ rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedFormOnWrittenSelectors.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedFormOnWrittenSelectors.heads .real := by
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   have hb := sample_head_undefined E hE
@@ -140,7 +144,7 @@ theorem rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedFormOnWrittenSelec
 
 /-- The algebraic complement of the Gauss argument. Here `u = x²` and
 `k = b/a`. This does not assume either intercept is positive. -/
-theorem balancedQuadraticGauss_signed_complement {c d k u : ℝ} (h : 0 < c + d * u) :
+theorem balanced_quadratic_gauss_signed_complement {c d k u : ℝ} (h : 0 < c + d * u) :
     -(k*c-d)*u/(c+d*u) < 1 ↔ 0 < c * (1+k*u) := by
   rw [div_lt_iff₀ h, one_mul]
   constructor <;> intro h' <;> nlinarith only [h']
@@ -160,7 +164,7 @@ private theorem exists_right_with_affine_positive {t a b : ℝ} (h : 0 < a + b *
 The quantified source chart is `u=x²≥0`, `1+k*u≠0` (an integral first
 order), and `c+d*u>0` (a nonintegral second order). The last disjunct is
 an empty source, not a real analytic continuation. -/
-theorem balancedQuadraticGauss_nonterminating_covers_source_iff {c d k : ℝ} (hc : c ≠ 0) :
+theorem balanced_quadratic_gauss_nonterminating_covers_source_iff {c d k : ℝ} (hc : c ≠ 0) :
     (∀ u : ℝ, 0 ≤ u → 1 + k*u ≠ 0 → 0 < c + d*u → -(k*c-d)*u/(c+d*u) < 1) ↔
       0 ≤ k*c-d ∨ (0 < c ∧ 0 ≤ k) ∨ (c < 0 ∧ d ≤ 0) := by
   constructor
@@ -181,7 +185,7 @@ theorem balancedQuadraticGauss_nonterminating_covers_source_iff {c d k : ℝ} (h
         exact div_pos (sub_pos.mpr (sub_neg.mp hΔ)) hd
       obtain ⟨u, hu, hA⟩ := exists_right_with_affine_positive hA₀
       have hC : 0 < c + d*u := by linarith [mul_pos hd (sub_pos.mpr hu)]
-      have hbad := (balancedQuadraticGauss_signed_complement hC).mp (H u (hu₀.trans hu).le hA.ne' hC)
+      have hbad := (balanced_quadratic_gauss_signed_complement hC).mp (H u (hu₀.trans hu).le hA.ne' hC)
       exact (not_lt_of_ge (mul_neg_of_neg_of_pos hneg hA).le) hbad
     · by_cases hk0 : 0 ≤ k
       · exact Or.inr (Or.inl ⟨hpos, hk0⟩)
@@ -200,26 +204,26 @@ theorem balancedQuadraticGauss_nonterminating_covers_source_iff {c d k : ℝ} (h
         exact div_pos_of_neg_of_neg hΔ hk
       obtain ⟨u, hu, hC⟩ := exists_right_with_affine_positive hC₀
       have hA : 1+k*u < 0 := by linarith [mul_neg_of_neg_of_pos hk (sub_pos.mpr hu)]
-      have hbad := (balancedQuadraticGauss_signed_complement hC).mp (H u (hu₀.trans hu).le hA.ne hC)
+      have hbad := (balanced_quadratic_gauss_signed_complement hC).mp (H u (hu₀.trans hu).le hA.ne hC)
       exact (not_lt_of_ge (mul_neg_of_pos_of_neg hpos hA).le) hbad
   · intro H u hu _ hC
     rcases H with hΔ | ⟨hc, hk⟩ | ⟨hc, hd⟩
     · exact (div_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hΔ) hu)
         hC.le).trans_lt zero_lt_one
-    · apply (balancedQuadraticGauss_signed_complement hC).mpr
+    · apply (balanced_quadratic_gauss_signed_complement hC).mpr
       exact mul_pos hc (by linarith [mul_nonneg hk hu])
     · exfalso
       linarith [mul_nonpos_of_nonpos_of_nonneg hd hu]
 
 /-- A defined variable real power cannot have a zero base. -/
-private theorem variableRealPower_ne_zero {u e : ℝ} (h : PowerExtension.real.powDefined u e) : u ≠ 0 :=
+private theorem variable_real_power_ne_zero {u e : ℝ} (h : PowerExtension.real.powDefined u e) : u ≠ 0 :=
   ((real_powDefined_iff _ _).1 h).elim (fun hp => hp.ne') And.left
 
 /-- Over a defined source point for Rule 15, the head test is also exact
 for availability of the prefactor. `r` is the Gauss complement, and `C`
 is the second quadratic base. This does not assert a derivative on a new
 parameter chart. -/
-theorem balancedQuadraticGauss_prefactor_and_head_domain
+theorem balanced_quadratic_gauss_prefactor_and_head_domain
     {C q p r c : ℝ} (hC : PowerExtension.real.powDefined C q)
     (hbalance : p + q = -(3 / 2)) (hr : r ≠ 0) (hc : c ≠ 0) :
     (PowerExtension.real.powDefined r p ∧ PowerExtension.real.powDefined C (p + 1/2) ∧
@@ -228,7 +232,7 @@ theorem balancedQuadraticGauss_prefactor_and_head_domain
     0 < r ∨ IsNonpositiveInteger (-p) := by
   have hhead : Hypergeometric2F1Domain (· < 1) (1/2) (-p) (3/2) (1-r) ↔
       0 < r ∨ IsNonpositiveInteger (-p) := by
-    rw [balancedQuadraticGauss_head_domain]
+    rw [balanced_quadratic_gauss_head_domain]
     exact or_congr (by constructor <;> intro h <;> linarith) Iff.rfl
   constructor
   · exact fun h => hhead.mp h.2.2.2
@@ -241,7 +245,7 @@ theorem balancedQuadraticGauss_prefactor_and_head_domain
       rcases h with hp | ⟨m, hm⟩
       · exact Or.inr hp
       · exact Or.inl ⟨m, by exact neg_injective (by simpa using hm)⟩
-    have hnC := variableRealPower_ne_zero hC
+    have hnC := variable_real_power_ne_zero hC
     refine ⟨(real_powDefined_iff _ _).2 (hrr.elim (fun hi => Or.inr ⟨hr, hi⟩) Or.inl),
       (real_powDefined_iff _ _).2 (hCr.elim (fun hi => Or.inr ⟨hnC, hi⟩) Or.inl),
       mul_ne_zero (mul_ne_zero hc (RealRule.rpow_ne_zero hrr hr)) (RealRule.rpow_ne_zero hCr hnC),
