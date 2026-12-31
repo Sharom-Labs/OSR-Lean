@@ -230,6 +230,23 @@ coverage theorems show that the two Tanh orientations and the three
 unweighted Coth forms cover their respective regular real inputs
 at nonzero slope, including this monomial numerator case.
 
+### Reflected Coth chart, also without a constant
+
+The Coth rules above need a constant `a` in front of `b*Coth[c+d*x]`,
+so none of them matches `x*Log[Coth[a+b*x]]`. The two reflected rules
+have an optional constant and come after the others. With
+`v=Exp[2*(-c)+2*(-d)*x]` and `u=(a-b)*v/(a+b)`, the source is
+`(a+b)*(1-u)/(1-v)`, and the formulas are those of the reflected Tanh
+chart with these letters. They need `a+b≠0` and no condition on a
+sign, so that `Log[b*Coth[c+d*x]]` with a symbol `b` is included.
+
+Over ℝ the result is defined where `u<1` and `v<1`.
+`coth_log_reflected_chart_real` shows that these are all regular points
+of the source if `a-b≤0<a+b`, which includes `a=0<b`. For `a=0`
+and `b<0` the source is real only where `v>1`; the statement over ℝ
+says nothing there, and over ℂ these points lie on the cut of
+`Log[1-v]`.
+
 ### Local coverage and written dispatch
 
 `weighted_tanh_log_cover_real` uses the written direct and reflected

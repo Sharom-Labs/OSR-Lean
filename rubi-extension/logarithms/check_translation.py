@@ -766,7 +766,7 @@ def exponential_proof(key, d, dom):
     params = 'a b c d e f x' if weighted else 'a b c d x'
     order = ' (j : ℕ) (hf : f ≠ 0)' if weighted else ' (hd : d ≠ 0)'
     selector = (' (_hSign : a-b ≤ 0)' if true_real else
-                ' (_hSign : ∃ q : ℝ, q ≤ 0 ∧ a-b = q)') if reflected else ''
+                ' (_hSign : ∃ q : ℝ, q ≤ 0 ∧ a-b = q)') if reflected and tag == 'Tanh' else ''
     if true_real:
         guards = f'(hu : {u} < 1)'
         guards += f' (hv : {v} < 1)' if tag == 'Coth' else ''

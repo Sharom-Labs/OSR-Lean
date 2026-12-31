@@ -62,6 +62,8 @@ E = {
     'CothLogComplementDenominator': {'a': 1, 'b': 2, 'c': 1},
     'CothLogExponentialBase': {'a': 3, 'c': -1},
     'CothLogExponentialWeight': {'a': 3, 'c': -1},
+    'CothLogExponentialReflectedBase': {'a': 0, 'b': 2, 'c': 1},
+    'CothLogExponentialReflectedWeight': {'a': 0, 'b': 2, 'c': 1},
     'CothLogMonomialNumerator': {'a': 1, 'c': 1},
     'TanLogExponentialBase': {},
     'TanLogExponentialWeight': {},

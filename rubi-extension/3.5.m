@@ -485,3 +485,17 @@ Int[(e_.+f_.*x_)^m_.*Log[a_+b_.*Coth[c_.+d_.*x_]],x_Symbol] :=
       Unequal[Sinh[c+d*x],0] && Unequal[w,0] && Less[Abs[Arg[w]],Pi] &&
       Unequal[1-v,0] && Less[Abs[Arg[1-v]],Pi]]] /;
   FreeQ[{a,b,c,d,e,f},x] && EqQ[a-b,0] && IGtQ[m,0] && NeQ[f,0]
+
+(* integration.rubiExtension03_05CothLogExponentialReflectedBase *)
+Int[Log[a_.+b_.*Coth[c_.+d_.*x_]],x_Symbol] :=
+  With[{z=Exp[2*(-c)+2*(-d)*x],L=Log[a+b*Coth[c+d*x]]},
+    With[{u=(a-b)*z/(a+b),v=z},
+      x*(L-Log[1-u]+Log[1-v])-(PolyLog[2,u]-PolyLog[2,v])/(2*(-d))]] /;
+  FreeQ[{a,b,c,d},x] && NeQ[d*(a+b),0]
+
+(* integration.rubiExtension03_05CothLogExponentialReflectedWeight *)
+Int[(e_.+f_.*x_)^m_.*Log[a_.+b_.*Coth[c_.+d_.*x_]],x_Symbol] :=
+  With[{z=Exp[2*(-c)+2*(-d)*x],L=Log[a+b*Coth[c+d*x]],V=(e+f*x)^(m+1)/(f*(m+1))},
+    With[{u=(a-b)*z/(a+b),v=z},
+      V*(L-Log[1-u]+Log[1-v])+Int[(e+f*x)^m*Log[1-u],x]-Int[(e+f*x)^m*Log[1-v],x]]] /;
+  FreeQ[{a,b,c,d,e,f},x] && IGtQ[m,0] && NeQ[f*(a+b),0]
