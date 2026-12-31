@@ -22,14 +22,14 @@ def rubi01_04_03Rule016PowerOfBinomialInSumOfXAndSqrtQuadraticSubstitutionByFold
 
 local notation "complexFoldParts" => rubi01_04_03Rule016PowerOfBinomialInSumOfXAndSqrtQuadraticSubstitutionByFoldPartsOffComplexCut
 local notation "EulerEC(" E ")" => evalWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
-private abbrev eulerComplexDefined (E : HeadInterpretation ℂ) := HasValueOffCuts (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) .complex ["x", "I1"]
+private abbrev EulerComplexDefined (E : HeadInterpretation ℂ) := HasValueOffCuts (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) .complex ["x", "I1"]
 
 private theorem euler_fold_parts_complex (E : HeadInterpretation ℂ) :
     (complexFoldParts).HoldsOnDomain (FieldInterpretation.complex.withHeadInterpretation E)
-      (PowerExtension.complexWithHeads E) (eulerComplexDefined E) (ConditionHoldsWithPrincipalValues (FieldInterpretation.complex.withHeadInterpretation E)
+      (PowerExtension.complexWithHeads E) (EulerComplexDefined E) (ConditionHoldsWithPrincipalValues (FieldInterpretation.complex.withHeadInterpretation E)
         (PowerExtension.complexWithHeads E) .complex) (complexFoldParts).body := by
   simp only [CalculusRule.HoldsOnDomain, rubi01_04_03Rule016PowerOfBinomialInSumOfXAndSqrtQuadraticSubstitutionByFoldPartsOffComplexCut, rubi01_04_03Rule016PowerOfBinomialInSumOfXAndSqrtQuadraticSubstitutionByFoldParts]
-  change ∀ env, _ → ∀ t, (∀ᶠ v in 𝓝 t, (eulerComplexDefined E) (Function.update env "x" v) (complexFoldParts).body) → _
+  change ∀ env, _ → ∀ t, (∀ᶠ v in 𝓝 t, (EulerComplexDefined E) (Function.update env "x" v) (complexFoldParts).body) → _
   intro env hcs t hF
   let a := env "a"; let b := env "b"; let c := env "c"
   let d := env "d"; let e := env "e"; let f := env "f"
@@ -56,7 +56,7 @@ private theorem euler_fold_parts_complex (E : HeadInterpretation ℂ) :
     simpa [eulerFoldBalance, evalWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
       PowerExtension.complexWithHeads, c, e, f, Complex.cpow_natCast] using
       (hcs eulerFoldBalance (by simp [eulerComplexPartsConditions])).2.2
-  have hS (x : ℂ) (hx : (eulerComplexDefined E) (Function.update env "x" x) (complexFoldParts).body) :
+  have hS (x : ℂ) (hx : (EulerComplexDefined E) (Function.update env "x" x) (complexFoldParts).body) :
       (a+b*x+c*x^2 ∈ Complex.slitPlane ∨ a+b*x+c*x^2 = 0) ∧ FD (Y x) := by
     simp [rubi01_04_03Rule016PowerOfBinomialInSumOfXAndSqrtQuadraticSubstitutionByFoldPartsOffComplexCut, rubi01_04_03Rule016PowerOfBinomialInSumOfXAndSqrtQuadraticSubstitutionByFoldParts,
       rubi01_04_03Rule016PowerOfBinomialInSumOfXAndSqrtQuadraticSubstitutionAsPrinted,
