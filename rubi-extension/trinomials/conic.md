@@ -14,7 +14,7 @@ Put `D=d+e x²`, `N=q+1/2` and `Y=Sqrt[D]`. Factor the source as
 
 For nonzero `d,e`, `real_chart_cover` shows that `D>0` implies either
 `d>0` or `e>0`. Try the finite chart first. For complex coefficients with `d,e != 0`,
-`complex_single_conic_normalizes` proves applicability on the entire
+`complex_single_conic_normalizes_for` proves applicability on the entire
 principal source domain at the written orders. Neither substitution introduces
 an exceptional interior point in its chart. With integer `m,p,N` the
 residual is rational in `z`, including when its rational poles coalesce;
@@ -39,6 +39,29 @@ examples. Here `x` denotes the point in the source chart.
 | Infinity needs nonzero `d` | `d=0,e=1,x=-1` gives `z=0` on a regular source chart. |
 | Real infinity needs positive `e` | `d=1,e=-1,x=0` has positive source radicand but no real `rho`. |
 | Complex infinity needs nonzero `e` | `d=1,e=0,x=0` gives `rho=0` and a zero denominator in the inverse. |
+
+## Weighted literal biquadratics
+
+The §1.2.2.4 literal rows match `a+c*x^4` without an absent `x²`
+term, including negative integer weights. The real and principal complex
+coverage lemmas apply to either quartic syntax. The replay checks the
+first substitution for every nonzero weight in 38130–38144 on the three
+charts. For 38134 with `a=d=e=1,c=-1`, the finite-chart residual is
+
+```
+8*z²*(1-z²)^5 / ((z²+2z-1)*(z²-2z-1)*(1+z²))²
+```
+
+The replay checks its exact partial fractions, leaves `1+z²` whole, and
+matches the released elementary rules on the centered terms before
+checking the pulled-back derivative. The zero weights use §1.2.2.3.
+
+The coefficient witnesses above already have the literal shape. For
+`FreeQ`, set `f=1+x²` and `m=2` in a chart with nonzero source:
+with `f` held constant the primitive scales by `f²`. Pulling back
+that parameter-dependent primitive and differentiating it while letting
+`f` vary adds `2*f*f'` times the primitive at unit scale. Thus the
+constant-parameter substitution is not a valid rule with a moving `f`.
 
 ## Zero intercept in a real half order
 

@@ -118,6 +118,28 @@ Int[2/((x_^2-s_)*Sqrt[(1+x_^2)^2-4*k_.*x_^2]), x_Symbol] :=
 (* Real conic charts. Use the finite chart when d is positive; otherwise
    the infinity chart covers the real locus with a nonzero radicand. *)
 
+(* Literal biquadratic conic charts. *)
+(* integration.rubiExtension01_02_02_04ConicLiteralFiniteReal *)
+Int[(f_.*x_)^m_.*(d_.+e_.*x_^2)^q_.*(a_.+c_.*x_^4)^p_, x_Symbol] :=
+  With[{u = ((2*Sqrt[d])*x)/(e-x^2)},
+    Subst[Int[(2*((f*u)^m*(d+e*u^2)^(q+1/2)*(a+c*u^4)^p))/(e-x^2),x],
+      x,(e*x)/(Sqrt[d+e*x^2]+Sqrt[d])]] /;
+  FreeQ[{a,c,d,e,f,m,p,q}, x] && IntegerQ[m] && IntegerQ[p] && IntegerQ[q+1/2] && GtQ[d,0] && NeQ[e,0]
+
+(* integration.rubiExtension01_02_02_04ConicLiteralInfinityReal *)
+Int[(f_.*x_)^m_.*(d_.+e_.*x_^2)^q_.*(a_.+c_.*x_^4)^p_, x_Symbol] :=
+  With[{u = (x-d/x)/(2*Sqrt[e])},
+    Subst[Int[((f*u)^m*(d+e*u^2)^(q+1/2)*(a+c*u^4)^p)/(Sqrt[e]*x),x],
+      x,Sqrt[d+e*x^2]+Sqrt[e]*x]] /;
+  FreeQ[{a,c,d,e,f,m,p,q}, x] && IntegerQ[m] && IntegerQ[p] && IntegerQ[q+1/2] && NeQ[d,0] && GtQ[e,0]
+
+(* integration.rubiExtension01_02_02_04ConicLiteralInfinityComplex *)
+Int[(f_.*x_)^m_.*(d_.+e_.*x_^2)^q_.*(a_.+c_.*x_^4)^p_, x_Symbol] :=
+  With[{u = (x-d/x)/(2*Sqrt[e])},
+    Subst[Int[((f*u)^m*(d+e*u^2)^(q+1/2)*(a+c*u^4)^p)/(Sqrt[e]*x),x],
+      x,Sqrt[d+e*x^2]+Sqrt[e]*x]] /;
+  FreeQ[{a,c,d,e,f,m,p,q}, x] && IntegerQ[m] && IntegerQ[p] && IntegerQ[q+1/2] && NeQ[d,0] && NeQ[e,0]
+
 (* integration.rubiExtension01_02_02_04ConicFiniteReal *)
 Int[(f_.*x_)^m_.*(d_.+e_.*x_^2)^q_.*(a_.+b_.*x_^2+c_.*x_^4)^p_, x_Symbol] :=
   With[{u = ((2*Sqrt[d])*x)/(e-x^2)},

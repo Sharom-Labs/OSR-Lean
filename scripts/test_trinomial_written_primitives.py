@@ -311,10 +311,12 @@ class ReleasedRationalTerminal(unittest.TestCase):
         })
         return rules, trace, solver, no_residual
 
-    def check_conic_work(self, q, expected_rules):
-        key = 'integration.rubiExtension01_02_02_03ConicLiteralFiniteReal'
+    def check_conic_work(self, q, expected_rules, weight=None):
+        section = '03' if weight is None else '04'
+        key = f'integration.rubiExtension01_02_02_{section}ConicLiteralFiniteReal'
         rule = next(r for r in read_rules() if r.id == key)
-        source = eval_term(freeze(term(f'(1+x^2)^({q})*(1-x^4)^(-2)')), {})
+        monomial = '' if weight is None else f'x^({weight})*'
+        source = eval_term(freeze(term(f'{monomial}(1+x^2)^({q})*(1-x^4)^(-2)')), {})
         trace = Counter()
         pullback = Downvalues([rule], trace, utilities={'Sqrt': lambda a: 1 if a == 1 else ('Sqrt', a)}).solve(source, self.fail)
         self.assertEqual(trace, {key: 1})
@@ -371,6 +373,28 @@ class ReleasedRationalTerminal(unittest.TestCase):
 
     def test_work_37791_from_literal_conic_to_released_terminals(self):
         self.check_conic_work('5/2', {0: 1, 1: 1, 3: 1})
+
+    def test_work_38134_from_weighted_literal_conic_to_released_terminals(self):
+        self.check_conic_work('-1/2', {0: 4, 1: 1, 2: 1, 3: 1}, weight=2)
+
+    def test_weighted_literal_conic_normalizes_the_weighted_work_orders(self):
+        shapes = [(38135 - m//2, m, '-1/2') for m in range(-4, 11, 2) if m]
+        shapes += [(38143 - m//2, m, '-3/2') for m in range(-2, 11, 2) if m]
+        rules = {r.id: r for r in read_rules()}
+        for suffix, d, e, x in (('FiniteReal', 1, 1, mp.mpf('0.5')),
+                                ('InfinityReal', -1, 1, mp.mpf('2')),
+                                ('InfinityComplex', 1, -1, mp.mpc('0.25', '0.125'))):
+            key = 'integration.rubiExtension01_02_02_04ConicLiteral' + suffix
+            for problem, m, q in shapes:
+                with self.subTest(problem=problem, rule=suffix), mp.workdps(60):
+                    source = eval_term(freeze(term(f'x^({m})*(d+e*x^2)^({q})*(2-x^4)^(-2)')), {'d': d, 'e': e})
+                    trace = Counter()
+                    _, (_, residual, _), _, value = Downvalues([rules[key]], trace).solve(source, self.fail)
+                    self.assertEqual(trace, {key: 1})
+                    z = numeric(value, {'x': x})
+                    got = numeric(residual, {'x': z}) * mp.diff(lambda v: numeric(value, {'x': v}), x)
+                    want = numeric(source, {'x': x})
+                    self.assertLessEqual(abs(got-want), mp.mpf('1e-44') * max(1, abs(want)))
 
     def test_literal_infinity_conic_charts_keep_their_rational_residual(self):
         for suffix, d, e, point in (('Real', -1, 1, '2'), ('Complex', 1, -1, '0')):

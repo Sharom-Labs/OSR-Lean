@@ -15,8 +15,6 @@ open OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 def unweightedConditions : List Condition := [.int p, .int shifted]
 
-def literalQuartic (v : Expr) : Expr := add (.var "a") (mul (.var "c") (.pow v (.int 4)))
-
 def unweightedIntegrandFor (literal : Bool) (v exponent : Expr) : Expr :=
   if literal then mul (.pow (binomial v) exponent) (.pow (literalQuartic v) p)
   else unweightedIntegrand v exponent
