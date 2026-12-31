@@ -15,10 +15,6 @@ open OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 def unweightedConditions : List Condition := [.int p, .int shifted]
 
-def unweightedIntegrandFor (literal : Bool) (v exponent : Expr) : Expr :=
-  if literal then mul (.pow (binomial v) exponent) (.pow (literalQuartic v) p)
-  else unweightedIntegrand v exponent
-
 def unweightedRuleFor (literal : Bool) (suffix : String) (cs : List Condition) (g H : Expr) : CalculusRule where
   id := "integration.rubiExtension01_02_02_03Conic" ++ suffix
   shape := .antiderivSubst

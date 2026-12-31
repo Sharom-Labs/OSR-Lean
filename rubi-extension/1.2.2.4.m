@@ -214,6 +214,12 @@ Int[(f_.*x_)^m_.*(d_.+e_.*x_^2)^q_.*(a_.+b_.*x_^2+c_.*x_^4)^p_, x_Symbol] :=
 (* Principal complex monomial sheet. The only moving radical in the
    multiplier is that of the source binomial. *)
 
+(* integration.rubiExtension01_02_02_04ZeroInterceptLiteralComplex *)
+Int[(f_.*x_)^m_.*(d_.+e_.*x_^2)^q_.*(a_.+c_.*x_^4)^p_, x_Symbol] :=
+  Dist[x/Sqrt[d+e*x^2],
+    Subst[Int[((f^2)^(m/2)*e^(q+1/2)/2)*(x^(m/2+(q+1/2)-1)*(a+c*x^2)^p),x],x,x^2],x] /;
+  FreeQ[{a,c,d,e,f,m,p,q},x] && EqQ[d,0] && IntegerQ[m/2] && IntegerQ[q+1/2]
+
 (* integration.rubiExtension01_02_02_04ZeroInterceptComplex *)
 Int[(f_.*x_)^m_.*(d_.+e_.*x_^2)^q_.*(a_.+b_.*x_^2+c_.*x_^4)^p_, x_Symbol] :=
   Dist[x/Sqrt[d+e*x^2],

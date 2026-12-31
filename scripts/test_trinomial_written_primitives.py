@@ -145,6 +145,32 @@ class CubicTerminals(unittest.TestCase):
                     self.close(numeric(scale, {'x': x}) * numeric(kernel, {'x': u}) * jacobian,
                                numeric(source, {'x': x}))
 
+    def test_literal_zero_intercept_reaches_released_arctangent(self):
+        rules = {r.id: r for r in read_rules()}
+        release = release_rule('1.1.2.1', 10)
+        for section, domain, text in (
+            ('03', 'Complex', '(-x^2)^(1/2)*(1+x^4)^(-1)'),
+            ('04', 'Complex', 'x^2*(-x^2)^(-1/2)*(1+x^4)^(-1)'),
+            ('03', 'Real', '(2*x^2)^(1/2)*(1+x^4)^(-1)'),
+        ):
+            with self.subTest(section=section, domain=domain), mp.workdps(60):
+                key = f'integration.rubiExtension01_02_02_{section}ZeroInterceptLiteral{domain}'
+                trace = Counter()
+                source = eval_term(freeze(term(text)), {})
+                solver = Downvalues([rules[key], release], trace, utilities={
+                    'PosQ': lambda a: a > 0,
+                    'Rt': lambda a, n: 1 if (a, n) == (1, 2) else ('Rt', a, n),
+                })
+                result = solver.solve(source, self.fail)
+                [pull] = [a for a in result[1:] if isinstance(a, tuple) and a[0] == 'Subst']
+                scale = [a for a in result[1:] if a != pull]
+                _, (_, kernel, binder), _, value = pull
+                primitive = ('Multiply', *scale, ('Subst', solver.solve(kernel, self.fail), binder, value))
+                self.assertEqual(trace, {key: 1, release.id: 1})
+                t = mp.mpc('0.1', '0.7') if domain == 'Complex' else mp.mpf('0.7')
+                for x in (t, -t):
+                    self.close(mp.diff(lambda v: numeric(primitive, {'x': v}), x), numeric(source, {'x': x}))
+
     def test_literal_degenerate_binomials_expose_the_quadratic_or_cubic(self):
         rules = {r.id: r for r in read_rules()}
         for suffix, source_text in (

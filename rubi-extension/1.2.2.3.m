@@ -139,11 +139,23 @@ Int[(d_.+e_.*x_^2)^q_.*(a_.+b_.*x_^2+c_.*x_^4)^p_, x_Symbol] :=
 (* A zero intercept leaves a quadratic in the square variable. The
    multiplier preserves the real sign or the principal complex sheet. *)
 
+(* integration.rubiExtension01_02_02_03ZeroInterceptLiteralReal *)
+Int[(d_.+e_.*x_^2)^q_.*(a_.+c_.*x_^4)^p_, x_Symbol] :=
+  Dist[x/Abs[x],
+    Subst[Int[(e^(q+1/2)/(2*Sqrt[e]))*(x^(q+1/2-1)*(a+c*x^2)^p),x],x,x^2],x] /;
+  FreeQ[{a,c,d,e,p,q},x] && EqQ[d,0] && IntegerQ[q+1/2]
+
 (* integration.rubiExtension01_02_02_03ZeroInterceptReal *)
 Int[(d_.+e_.*x_^2)^q_.*(a_.+b_.*x_^2+c_.*x_^4)^p_, x_Symbol] :=
   Dist[x/Abs[x],
     Subst[Int[(e^(q+1/2)/(2*Sqrt[e]))*(x^(q+1/2-1)*(a+b*x+c*x^2)^p),x],x,x^2],x] /;
   FreeQ[{a,b,c,d,e,p,q},x] && EqQ[d,0] && IntegerQ[q+1/2]
+
+(* integration.rubiExtension01_02_02_03ZeroInterceptLiteralComplex *)
+Int[(d_.+e_.*x_^2)^q_.*(a_.+c_.*x_^4)^p_, x_Symbol] :=
+  Dist[x/Sqrt[d+e*x^2],
+    Subst[Int[(e^(q+1/2)/2)*(x^(q+1/2-1)*(a+c*x^2)^p),x],x,x^2],x] /;
+  FreeQ[{a,c,d,e,p,q},x] && EqQ[d,0] && IntegerQ[q+1/2]
 
 (* integration.rubiExtension01_02_02_03ZeroInterceptComplex *)
 Int[(d_.+e_.*x_^2)^q_.*(a_.+b_.*x_^2+c_.*x_^4)^p_, x_Symbol] :=

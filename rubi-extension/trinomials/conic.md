@@ -107,6 +107,16 @@ The multiplier is `i`, and the residual is `1/(2u)` at `u=-1`.
   `q=-1`, at `x=1`. The source integer power is defined, but the proposed
   principal radical is on its cut.
 
+The literal rows in both sections also match `a+c*x^4` directly. With
+`e=-1` and `T=1+x^4`, the unweighted input `Sqrt[-x^2]/T` and the
+weighted input `x^2/(Sqrt[-x^2]*T)` leave `-1/(2*(1+u²))` and
+`1/(2*(1+u²))`, respectively. In both cases the replay reaches released
+§1.1.2.1 #10 and checks the pulled-back derivative on the two opposite
+principal charts. The real companion takes `Sqrt[2*x^2]/T` to
+`1/(Sqrt[2]*(1+u²))` with multiplier `x/Abs[x]`; the same released
+terminal works on both half-axes. The preceding condition witnesses
+use only the literal coefficients as well.
+
 ## The general quadratic left by the square substitution
 
 For `Q(u)=a+b*u+c*u²`, put `rho=Sqrt[c]`, `z=rho*u+Sqrt[Q(u)]`,

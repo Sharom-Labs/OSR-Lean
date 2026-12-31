@@ -457,16 +457,16 @@ theorem real_unweighted_simple_pole_normalizes (literal : Bool) (E : HeadInterpr
 
 /-- For zero intercept the real square substitution needs no coefficient
 sign guard: the nonzero local source radical already forces `e > 0`. -/
-theorem real_unweighted_zero_intercept_normalizes (E : HeadInterpretation ℝ)
+theorem real_unweighted_zero_intercept_normalizes_for (literal : Bool) (E : HeadInterpretation ℝ)
     (env : String → ℝ) (t : ℝ) {k : ℤ} (hd : env "d" = 0) (hk : env "q" + 1 / 2 = k)
-    (h : ∀ᶠ v in 𝓝 t, (CoverageReading.real E).defined WrittenCubic.UnweightedZeroIntercept.rule
-      (Function.update env "x" v) (WrittenConic.unweightedIntegrand WrittenConic.x WrittenConic.q)) :
-    (CoverageReading.real E).AppliesAt WrittenCubic.UnweightedZeroIntercept.rule env t := by
+    (h : ∀ᶠ v in 𝓝 t, (CoverageReading.real E).defined (WrittenCubic.UnweightedZeroIntercept.ruleFor literal)
+      (Function.update env "x" v) (WrittenConic.unweightedIntegrandFor literal WrittenConic.x WrittenConic.q)) :
+    (CoverageReading.real E).AppliesAt (WrittenCubic.UnweightedZeroIntercept.ruleFor literal) env t := by
   let I := FieldInterpretation.real.withHeadInterpretation E
   let L := InterpretationLaws.realWithHeads E
   have hk' : env "q" + (2 : ℝ)⁻¹ = k := by simpa only [div_eq_mul_inv, one_mul] using hk
   refine ⟨?_, h⟩
-  simp only [WrittenCubic.UnweightedZeroIntercept.rule, WrittenCubic.shift, WrittenConic.d, WrittenConic.q,
+  simp only [WrittenCubic.UnweightedZeroIntercept.ruleFor, WrittenCubic.shift, WrittenConic.d, WrittenConic.q,
     WrittenConic.div, WrittenConic.add, WrittenConic.mul, CoverageReading.real, List.mem_cons, List.not_mem_nil,
     or_false, forall_eq_or_imp, forall_eq, ConditionHoldsWithPowers, conditionHoldsWithPowers_pred]
   read_rule
@@ -475,15 +475,15 @@ theorem real_unweighted_zero_intercept_normalizes (E : HeadInterpretation ℝ)
 
 /-- For zero intercept the complex square substitution applies throughout
 the principal source domain, without testing a separate constant root. -/
-theorem complex_unweighted_zero_intercept_normalizes (E : HeadInterpretation ℂ)
+theorem complex_unweighted_zero_intercept_normalizes_for (literal : Bool) (E : HeadInterpretation ℂ)
     (env : String → ℂ) (t : ℂ) {k : ℤ} (hd : env "d" = 0) (hk : env "q" + 1 / 2 = k)
-    (h : ∀ᶠ v in 𝓝 t, (CoverageReading.complex E).defined WrittenConic.UnweightedZeroInterceptComplex.rule
-      (Function.update env "x" v) (WrittenConic.unweightedIntegrand WrittenConic.x WrittenConic.q)) :
-    (CoverageReading.complex E).AppliesAt WrittenConic.UnweightedZeroInterceptComplex.rule env t := by
+    (h : ∀ᶠ v in 𝓝 t, (CoverageReading.complex E).defined (WrittenConic.UnweightedZeroInterceptComplex.ruleFor literal)
+      (Function.update env "x" v) (WrittenConic.unweightedIntegrandFor literal WrittenConic.x WrittenConic.q)) :
+    (CoverageReading.complex E).AppliesAt (WrittenConic.UnweightedZeroInterceptComplex.ruleFor literal) env t := by
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let L := InterpretationLaws.complexWithHeads E
   refine ⟨?_, h⟩
-  simp only [WrittenConic.UnweightedZeroInterceptComplex.rule, WrittenConic.shifted, WrittenConic.q,
+  simp only [WrittenConic.UnweightedZeroInterceptComplex.ruleFor, WrittenConic.shifted, WrittenConic.q,
     WrittenConic.d, WrittenConic.div, WrittenConic.mul, WrittenConic.add, CoverageReading.complex,
     List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq, ConditionHoldsWithPrincipalValues,
     HasValueOffCuts, evalWithPowers, L.pow.pow_neg_one, one_mul, true_and]
@@ -519,16 +519,16 @@ theorem real_weighted_zero_intercept_normalizes (E : HeadInterpretation ℝ)
 
 /-- The complex square substitution covers the weighted zero-intercept
 case on the principal source domain without imposing an auxiliary cut. -/
-theorem complex_weighted_zero_intercept_normalizes (E : HeadInterpretation ℂ)
+theorem complex_weighted_zero_intercept_normalizes_for (literal : Bool) (E : HeadInterpretation ℂ)
     (env : String → ℂ) (t : ℂ) {j k : ℤ} (hd : env "d" = 0)
     (hj : env "m" / 2 = j) (hk : env "q" + 1 / 2 = k)
-    (h : ∀ᶠ v in 𝓝 t, (CoverageReading.complex E).defined WrittenConic.ZeroInterceptComplex.rule
-      (Function.update env "x" v) (WrittenConic.integrand WrittenConic.x WrittenConic.q)) :
-    (CoverageReading.complex E).AppliesAt WrittenConic.ZeroInterceptComplex.rule env t := by
+    (h : ∀ᶠ v in 𝓝 t, (CoverageReading.complex E).defined (WrittenConic.ZeroInterceptComplex.ruleFor literal)
+      (Function.update env "x" v) (WrittenConic.integrandFor literal WrittenConic.x WrittenConic.q)) :
+    (CoverageReading.complex E).AppliesAt (WrittenConic.ZeroInterceptComplex.ruleFor literal) env t := by
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let L := InterpretationLaws.complexWithHeads E
   refine ⟨?_, h⟩
-  simp only [WrittenConic.ZeroInterceptComplex.rule, WrittenConic.ZeroInterceptComplex.halfWeight,
+  simp only [WrittenConic.ZeroInterceptComplex.ruleFor, WrittenConic.ZeroInterceptComplex.halfWeight,
     WrittenConic.shifted, WrittenConic.m, WrittenConic.q, WrittenConic.d, WrittenConic.div,
     WrittenConic.mul, WrittenConic.add, CoverageReading.complex, List.mem_cons, List.not_mem_nil,
     or_false, forall_eq_or_imp, forall_eq, ConditionHoldsWithPrincipalValues, HasValueOffCuts,

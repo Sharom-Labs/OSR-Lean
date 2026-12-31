@@ -107,14 +107,7 @@ private theorem source_reading_for (literal : Bool) (E : HeadInterpretation ℝ)
     let F := WrittenConic.unweightedIntegrandFor literal x q
     (TermIsDefined (realField E) (realPowers E) (Function.update env "x" t) F ↔
       (realPowers E).powDefined D (env "q") ∧ (realPowers E).powDefined T (env "p")) ∧
-    exprValue (realField E) (realPowers E) (Function.update env "x" t) F = D ^ env "q" * T ^ env "p" := by
-  dsimp only
-  cases literal
-  · exact unweighted_source_reading E env t
-  · simp only [WrittenConic.unweightedIntegrandFor, WrittenConic.literalQuartic, binomial, x, d, e, p, q,
-      add, mul, WrittenConic.sq, ite_true]
-    read_rule
-    simp [linear, CubicNormalization.quad, middle, ← pow_mul, realWithHeads_pow]
+    exprValue (realField E) (realPowers E) (Function.update env "x" t) F = D ^ env "q" * T ^ env "p" := unweighted_source_reading_for literal E env t
 
 private theorem chart_data (literal : Bool) (E : HeadInterpretation ℝ) (env : String → ℝ) (t : ℝ)
     (hΔ : middle literal env ^ 2 < 4 * env "a" * env "c") (hd : env "d" ≠ 0) (he : env "e" ≠ 0)

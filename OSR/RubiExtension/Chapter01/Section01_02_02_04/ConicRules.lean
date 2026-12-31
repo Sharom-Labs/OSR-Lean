@@ -40,6 +40,10 @@ def integrandFor (literal : Bool) (v exponent : Expr) : Expr :=
   else integrand v exponent
 
 def unweightedIntegrand (v exponent : Expr) : Expr := mul (.pow (binomial v) exponent) (.pow (quartic v) p)
+def unweightedIntegrandFor (literal : Bool) (v exponent : Expr) : Expr :=
+  if literal then mul (.pow (binomial v) exponent) (.pow (literalQuartic v) p)
+  else unweightedIntegrand v exponent
+
 def finiteZ : Expr := div (mul e x) (add (root (binomial x)) (root d))
 def finiteX : Expr := div (mul (mul (.int 2) (root d)) x) (sub e (sq x))
 def infinityZ : Expr := add (root (binomial x)) (mul (root e) x)
@@ -366,38 +370,46 @@ theorem real_chart_cover {d e x : ℝ} (hd : d ≠ 0) (he : e ≠ 0) (h : 0 < d 
   · refine Or.inr ⟨hd, lt_of_not_ge fun hn => ?_⟩
     linarith [mul_nonpos_of_nonpos_of_nonneg hn (sq_nonneg x)]
 
+def zeroInterceptQuadratic (literal : Bool) : Expr :=
+  add (if literal then .var "a" else add (.var "a") (mul (.var "b") x)) (mul (.var "c") (sq x))
+
 namespace ZeroInterceptComplex
+
+set_option maxHeartbeats 1200000
 
 def halfWeight : Expr := div m (.int 2)
 def phase : Expr := div x (root (binomial x))
 def residualOrder : Expr := sub (add halfWeight shifted) (.int 1)
 
-def residual : Expr := mul
+def residualFor (literal : Bool) : Expr := mul
   (div (mul (.pow (sq (.var "f")) halfWeight) (.pow e shifted)) (.int 2))
-  (mul (.pow x residualOrder) (.pow (add (add (.var "a") (mul (.var "b") x)) (mul (.var "c") (sq x))) p))
+  (mul (.pow x residualOrder) (.pow (zeroInterceptQuadratic literal) p))
 
 /-- On each principal chart `x/Sqrt[d+e*x²]` is constant when `d=0`;
 retaining this multiplier preserves the source square-root sheet. -/
-def rule : CalculusRule where
-  id := "integration.rubiExtension01_02_02_04ZeroInterceptComplex"
+def ruleFor (literal : Bool) : CalculusRule where
+  id := if literal then "integration.rubiExtension01_02_02_04ZeroInterceptLiteralComplex"
+    else "integration.rubiExtension01_02_02_04ZeroInterceptComplex"
   shape := .antiderivSubst
   x := "x"
-  body := integrand x q
+  body := integrandFor literal x q
   result := mul phase (.var "I1")
-  independent := ["a", "b", "c", "d", "e", "f", "m", "p", "q"]
+  independent := if literal then ["a", "c", "d", "e", "f", "m", "p", "q"] else ["a", "b", "c", "d", "e", "f", "m", "p", "q"]
   conditions := [.eq d (.int 0), .int halfWeight, .int shifted]
-  integrals := [("I1", residual)]
+  integrals := [("I1", residualFor literal)]
   substs := [("I1", sq x)]
   priority := 100000
   description := "Extract the principal monomial radical before squaring the variable"
   provenance := ⟨.derived, []⟩
 
-set_option maxHeartbeats 1200000 in
-theorem rule_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads [] rule .complex := by
+abbrev rule := ruleFor false
+abbrev literalRule := ruleFor true
+
+theorem rule_for_holds_complex (literal : Bool) : CalculusRule.HoldsForAllExponentsWithHeads [] (ruleFor literal) .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   simp only [CalculusRule.HoldsOnDomainOffBranchCuts, CalculusRule.HoldsOnDomain,
-    rule, ne_self_iff_false, not_false_eq_true, false_implies, true_and, List.not_mem_nil, forall_const,
+    ruleFor, ne_self_iff_false, not_false_eq_true, false_implies, true_and, List.not_mem_nil, forall_const,
     undefinedOnBranchCutsOf, undefinedAtZerosOf, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles,
     List.map_cons, List.map_nil, Prod.fst]
   refine ⟨fun _ _ _ _ => trivial, ?_⟩
@@ -418,9 +430,9 @@ theorem rule_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads [] rule 
   let Y := fun v : ℂ => (complexField E).root (env "e" * v ^ 2) 2
   let κ := fun v : ℂ => v / Y v
   let U := fun v : ℂ => v ^ 2
-  let T := fun v : ℂ => env "a" + env "b" * v + env "c" * v ^ 2
+  let T := fun v : ℂ => (if literal then env "a" else env "a" + env "b" * v) + env "c" * v ^ 2
   have hh (v : ℂ) : (v ^ 2) ^ 2 = v ^ 4 := by ring
-  have hF' := hF.mono fun v h => by simpa using (body_complex_domain false E env v).1 h
+  have hF' := hF.mono fun v h => (body_complex_domain literal E env v).1 h
   have hqNear : ∀ᶠ v in 𝓝 t, (complexPowers E).powDefined (env "e" * v ^ 2) (env "q") := by
     simpa only [hd, zero_add] using hF'.mono fun v hv => hv.1.2
   have hne := mul_ne_zero_iff.1 (L.pow.ne_zero _ _ hqNear.self_of_nhds)
@@ -457,7 +469,7 @@ theorem rule_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads [] rule 
   have h4 (u : ℂ) : (complexPowers E).pow u 4 = u ^ 4 := by simpa using L.pow.pow_int u 4
   have hpw (z : ℂ) : (complexPowers E).pow z ((j : ℂ) + k + -1) = z ^ (j + k - 1) := by
     simpa only [Int.cast_sub, Int.cast_add, Int.cast_one, Int.cast_neg, sub_eq_add_neg] using L.pow.pow_int z (j + k - 1)
-  have hN : ∀ᶠ v in 𝓝 t, DomainC E (Function.update env "x" (U v)) residual := by
+  have hN : ∀ᶠ v in 𝓝 t, DomainC E (Function.update env "x" (U v)) (residualFor literal) := by
     filter_upwards [hF', hqNear] with v hv hvq
     have hf := (mul_ne_zero_iff.1 (L.pow.ne_zero _ _ hv.1.1)).1
     have hvn := (mul_ne_zero_iff.1 (L.pow.ne_zero _ _ hvq)).2
@@ -466,36 +478,35 @@ theorem rule_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads [] rule 
       simpa only [Int.cast_sub, Int.cast_add, Int.cast_one, Int.cast_neg, sub_eq_add_neg] using
         L.pow.int_defined (v ^ 2) (j + k - 1) hvn
     have hek : (complexPowers E).powDefined (env "e") (k : ℂ) := L.pow.int_defined _ _ hne.1
-    simp (config := { decide := true }) [residual, residualOrder, DomainC, halfWeight, shifted, e, x, m, q, p, sq, div, sub, mul, add,
+    cases literal <;> simp (config := { decide := true }) [residualFor, zeroInterceptQuadratic, residualOrder, DomainC, halfWeight, shifted, e, x, m, q, p, sq, div, sub, mul, add,
       HasValueOffCuts, Expr.variesWith, Expr.varList, Expr.closed, evalWithPowers, L.pow.pow_two, U,
-      L.pow.pow_neg_one, PrincipalDomain.complex, hj, hk, hj', hvj, hek, hf, hvn, hne.1, hh, hv.2]
+      L.pow.pow_neg_one, PrincipalDomain.complex, hj, hk, hj', hvj, hek, hf, hvn, hne.1, hh] <;> simpa using hv.2
   refine ⟨?_, ?_⟩
   · intro i hi
-    obtain rfl : i = ("I1", residual) := by simpa using hi
+    obtain rfl : i = ("I1", residualFor literal) := by simpa using hi
     refine ⟨Filter.Eventually.of_forall fun v g hg => ?_, ?_⟩
     · obtain rfl : sq x = g := by simpa using hg
       simp [sq, x, HasValueOffCuts, evalWithPowers]
     · rw [hZ, ← hU.map_nhds_eq (mul_ne_zero two_ne_zero ht)]
       exact hN
   · intro Φ hΦ
-    have hΦ' := hΦ ("I1", residual) (by simp)
+    have hΦ' := hΦ ("I1", residualFor literal) (by simp)
     simp only [Prod.fst, Prod.snd, hZ] at hΦ'
     let w := fun v : ℂ => (complexPowers E).pow (T (U v)) (env "p")
-    have hEval : evalWithPowers (complexField E) (complexPowers E) (Function.update env "x" (U t)) residual =
+    have hEval : evalWithPowers (complexField E) (complexPowers E) (Function.update env "x" (U t)) (residualFor literal) =
         ((env "f" ^ 2) ^ j * (t ^ 2) ^ j * (env "e" * t ^ 2) ^ k * w t) / (2 * t ^ 2) := by
-      simp [residual, residualOrder, w, T, U, halfWeight, shifted, e, x, m, q, p, sq, div, sub, mul, add,
+      cases literal <;> simp [residualFor, zeroInterceptQuadratic, residualOrder, w, T, U, halfWeight, shifted, e, x, m, q, p, sq, div, sub, mul, add,
         evalWithPowers, L.pow.pow_two, L.pow.pow_neg_one, hj, hk, L.pow.pow_int, hpw, div_eq_mul_inv,
-        zpow_sub₀ hne.2, zpow_add₀ hne.2, mul_zpow]
-      ring
+        zpow_sub₀ hne.2, zpow_add₀ hne.2, mul_zpow] <;> ring
     rw [hEval] at hΦ'
-    have hSrc : evalWithPowers (complexField E) (complexPowers E) (Function.update env "x" t) (integrand x q) =
+    have hSrc : evalWithPowers (complexField E) (complexPowers E) (Function.update env "x" t) (integrandFor literal x q) =
         ((env "f" ^ 2) ^ j * (t ^ 2) ^ j) * (((env "e" * t ^ 2) ^ k) / Y t) * w t := by
-      simp only [integrand, binomial, WrittenConic.quartic, T, U, w, x, d, e, m, q, p, sq, add, mul, evalWithPowers, Function.update_self,
+      cases literal <;> simp only [integrandFor, integrand, literalQuartic, Bool.false_eq_true, ite_true, ite_false, binomial, WrittenConic.quartic, T, U, w, x, d, e, m, q, p, sq, add, mul, evalWithPowers, Function.update_self,
         Function.update_of_ne, String.reduceEq, not_false_eq_true, Int.cast_ofNat, L.pow.pow_two,
-        h4, hd, zero_add, ← hh t]
+        h4, hd, zero_add, ← hh t] <;>
       simp (config := { decide := true }) only [Function.update_of_ne, ne_eq, String.reduceEq, not_false_eq_true,
-        hd, zero_add]
-      change _ * (complexPowers E).pow D₀ (env "q") * _ = _
+        hd, zero_add] <;>
+      change _ * (complexPowers E).pow D₀ (env "q") * _ = _ <;>
       rw [hm, L.pow.pow_int, hqVal, zpow_mul, zpow_ofNat, mul_pow, mul_zpow]
     have hassign (v : ℂ) : evalWithPowers (complexField E) (complexPowers E)
         (assignmentWithSubstitutedIntegralValuesWithPowers (complexField E) (complexPowers E) env ["I1"] [("I1", sq x)] Φ "x" v)
@@ -517,48 +528,58 @@ theorem rule_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads [] rule 
         rw [hassign, hv]
         rfl
 
+theorem rule_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads [] rule .complex := rule_for_holds_complex false
+
+theorem literal_rule_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads [] literalRule .complex :=
+  rule_for_holds_complex true
+
 end ZeroInterceptComplex
 
 namespace UnweightedZeroInterceptComplex
 
+set_option maxHeartbeats 1200000
+
 def phase : Expr := div x (root (binomial x))
 def residualOrder : Expr := sub shifted (.int 1)
 
-def residual : Expr := mul
+def residualFor (literal : Bool) : Expr := mul
   (div (.pow e shifted) (.int 2))
-  (mul (.pow x residualOrder) (.pow (add (add (.var "a") (mul (.var "b") x)) (mul (.var "c") (sq x))) p))
+  (mul (.pow x residualOrder) (.pow (zeroInterceptQuadratic literal) p))
 
 /-- On each principal chart `x/Sqrt[d+e*x²]` is constant when `d=0`;
 retaining this multiplier preserves the source square-root sheet. -/
-def rule : CalculusRule where
-  id := "integration.rubiExtension01_02_02_03ZeroInterceptComplex"
+def ruleFor (literal : Bool) : CalculusRule where
+  id := if literal then "integration.rubiExtension01_02_02_03ZeroInterceptLiteralComplex"
+    else "integration.rubiExtension01_02_02_03ZeroInterceptComplex"
   shape := .antiderivSubst
   x := "x"
-  body := unweightedIntegrand x q
+  body := unweightedIntegrandFor literal x q
   result := mul phase (.var "I1")
-  independent := ["a", "b", "c", "d", "e", "p", "q"]
+  independent := if literal then ["a", "c", "d", "e", "p", "q"] else ["a", "b", "c", "d", "e", "p", "q"]
   conditions := [.eq d (.int 0), .int shifted]
-  integrals := [("I1", residual)]
+  integrals := [("I1", residualFor literal)]
   substs := [("I1", sq x)]
   priority := 100000
   description := "Extract the principal monomial radical before squaring the variable"
   provenance := ⟨.derived, []⟩
 
-private theorem source_domain (E : HeadInterpretation ℂ) (env : String → ℂ) (v : ℂ) :
-    DomainC E (Function.update env "x" v) (unweightedIntegrand x q) ↔
+abbrev rule := ruleFor false
+abbrev literalRule := ruleFor true
+
+private theorem source_domain (literal : Bool) (E : HeadInterpretation ℂ) (env : String → ℂ) (v : ℂ) :
+    DomainC E (Function.update env "x" v) (unweightedIntegrandFor literal x q) ↔
       (complexPowers E).powDefined (env "d" + env "e" * v ^ 2) (env "q") ∧
-      (complexPowers E).powDefined (env "a" + env "b" * v ^ 2 + env "c" * v ^ 4) (env "p") := by
+      (complexPowers E).powDefined ((if literal then env "a" else env "a" + env "b" * v ^ 2) + env "c" * v ^ 4) (env "p") := by
   let L := InterpretationLaws.complexWithHeads E
   have h4 (u : ℂ) : (complexPowers E).pow u 4 = u ^ 4 := by simpa using L.pow.pow_int u 4
-  simp only [unweightedIntegrand, binomial, quartic, x, add, mul, d, e, p, q, sq, DomainC, HasValueOffCuts]
+  cases literal <;> simp only [unweightedIntegrandFor, literalQuartic, unweightedIntegrand, binomial, quartic, x, add, mul, d, e, p, q, sq, DomainC, HasValueOffCuts, Bool.false_eq_true, ite_true, ite_false] <;>
   simp (config := { decide := true }) [Expr.variesWith, Expr.varList, Expr.closed, evalWithPowers, L.pow.pow_two, h4]
 
-set_option maxHeartbeats 1200000 in
-theorem rule_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads [] rule .complex := by
+theorem rule_for_holds_complex (literal : Bool) : CalculusRule.HoldsForAllExponentsWithHeads [] (ruleFor literal) .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   simp only [CalculusRule.HoldsOnDomainOffBranchCuts, CalculusRule.HoldsOnDomain,
-    rule, ne_self_iff_false, not_false_eq_true, false_implies, true_and, List.not_mem_nil, forall_const,
+    ruleFor, ne_self_iff_false, not_false_eq_true, false_implies, true_and, List.not_mem_nil, forall_const,
     undefinedOnBranchCutsOf, undefinedAtZerosOf, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles,
     List.map_cons, List.map_nil, Prod.fst]
   refine ⟨fun _ _ _ _ => trivial, ?_⟩
@@ -572,9 +593,9 @@ theorem rule_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads [] rule 
   let Y := fun v : ℂ => (complexField E).root (env "e" * v ^ 2) 2
   let κ := fun v : ℂ => v / Y v
   let U := fun v : ℂ => v ^ 2
-  let T := fun v : ℂ => env "a" + env "b" * v + env "c" * v ^ 2
+  let T := fun v : ℂ => (if literal then env "a" else env "a" + env "b" * v) + env "c" * v ^ 2
   have hh (v : ℂ) : (v ^ 2) ^ 2 = v ^ 4 := by ring
-  have hF' := hF.mono fun v h => (source_domain E env v).1 h
+  have hF' := hF.mono fun v h => (source_domain literal E env v).1 h
   have hqNear : ∀ᶠ v in 𝓝 t, (complexPowers E).powDefined (env "e" * v ^ 2) (env "q") := by
     simpa only [hd, zero_add] using hF'.mono fun v hv => hv.1
   have hne := mul_ne_zero_iff.1 (L.pow.ne_zero _ _ hqNear.self_of_nhds)
@@ -611,43 +632,42 @@ theorem rule_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads [] rule 
   have h4 (u : ℂ) : (complexPowers E).pow u 4 = u ^ 4 := by simpa using L.pow.pow_int u 4
   have hpw (z : ℂ) : (complexPowers E).pow z ((k : ℂ) + -1) = z ^ (k - 1) := by
     simpa only [Int.cast_sub, Int.cast_add, Int.cast_one, Int.cast_neg, sub_eq_add_neg] using L.pow.pow_int z (k - 1)
-  have hN : ∀ᶠ v in 𝓝 t, DomainC E (Function.update env "x" (U v)) residual := by
+  have hN : ∀ᶠ v in 𝓝 t, DomainC E (Function.update env "x" (U v)) (residualFor literal) := by
     filter_upwards [hF', hqNear] with v hv hvq
     have hvn := (mul_ne_zero_iff.1 (L.pow.ne_zero _ _ hvq)).2
     have hvj : (complexPowers E).powDefined (v ^ 2) ((k : ℂ) + -1) := by
       simpa only [Int.cast_sub, Int.cast_add, Int.cast_one, Int.cast_neg, sub_eq_add_neg] using
         L.pow.int_defined (v ^ 2) (k - 1) hvn
     have hek : (complexPowers E).powDefined (env "e") (k : ℂ) := L.pow.int_defined _ _ hne.1
-    simp (config := { decide := true }) [residual, residualOrder, DomainC, shifted, e, x, q, p, sq, div, sub, mul, add,
+    cases literal <;> simp (config := { decide := true }) [residualFor, zeroInterceptQuadratic, residualOrder, DomainC, shifted, e, x, q, p, sq, div, sub, mul, add,
       HasValueOffCuts, Expr.variesWith, Expr.varList, Expr.closed, evalWithPowers, L.pow.pow_two, U,
-      L.pow.pow_neg_one, PrincipalDomain.complex, hk, hvj, hek, hvn, hne.1, hh, hv.2]
+      L.pow.pow_neg_one, PrincipalDomain.complex, hk, hvj, hek, hvn, hne.1, hh] <;> simpa using hv.2
   refine ⟨?_, ?_⟩
   · intro i hi
-    obtain rfl : i = ("I1", residual) := by simpa using hi
+    obtain rfl : i = ("I1", residualFor literal) := by simpa using hi
     refine ⟨Filter.Eventually.of_forall fun v g hg => ?_, ?_⟩
     · obtain rfl : sq x = g := by simpa using hg
       simp [sq, x, HasValueOffCuts, evalWithPowers]
     · rw [hZ, ← hU.map_nhds_eq (mul_ne_zero two_ne_zero ht)]
       exact hN
   · intro Φ hΦ
-    have hΦ' := hΦ ("I1", residual) (by simp)
+    have hΦ' := hΦ ("I1", residualFor literal) (by simp)
     simp only [Prod.fst, Prod.snd, hZ] at hΦ'
     let w := fun v : ℂ => (complexPowers E).pow (T (U v)) (env "p")
-    have hEval : evalWithPowers (complexField E) (complexPowers E) (Function.update env "x" (U t)) residual =
+    have hEval : evalWithPowers (complexField E) (complexPowers E) (Function.update env "x" (U t)) (residualFor literal) =
         ((env "e" * t ^ 2) ^ k * w t) / (2 * t ^ 2) := by
-      simp [residual, residualOrder, w, T, U, shifted, e, x, q, p, sq, div, sub, mul, add,
+      cases literal <;> simp [residualFor, zeroInterceptQuadratic, residualOrder, w, T, U, shifted, e, x, q, p, sq, div, sub, mul, add,
         evalWithPowers, L.pow.pow_two, L.pow.pow_neg_one, hk, L.pow.pow_int, hpw, div_eq_mul_inv,
-        zpow_sub₀ hne.2, mul_zpow]
-      ring
+        zpow_sub₀ hne.2, mul_zpow] <;> ring
     rw [hEval] at hΦ'
-    have hSrc : evalWithPowers (complexField E) (complexPowers E) (Function.update env "x" t) (unweightedIntegrand x q) =
+    have hSrc : evalWithPowers (complexField E) (complexPowers E) (Function.update env "x" t) (unweightedIntegrandFor literal x q) =
         (((env "e" * t ^ 2) ^ k) / Y t) * w t := by
-      simp only [unweightedIntegrand, binomial, WrittenConic.quartic, T, U, w, x, d, e, m, q, p, sq, add, mul, evalWithPowers, Function.update_self,
+      cases literal <;> simp only [unweightedIntegrandFor, unweightedIntegrand, literalQuartic, Bool.false_eq_true, ite_true, ite_false, binomial, WrittenConic.quartic, T, U, w, x, d, e, m, q, p, sq, add, mul, evalWithPowers, Function.update_self,
         Function.update_of_ne, String.reduceEq, not_false_eq_true, Int.cast_ofNat, L.pow.pow_two,
-        h4, hd, zero_add, ← hh t]
+        h4, hd, zero_add, ← hh t] <;>
       simp (config := { decide := true }) only [Function.update_of_ne, ne_eq, String.reduceEq, not_false_eq_true,
-        hd, zero_add]
-      change (complexPowers E).pow D₀ (env "q") * _ = _
+        hd, zero_add] <;>
+      change (complexPowers E).pow D₀ (env "q") * _ = _ <;>
       rw [hqVal]
     have hassign (v : ℂ) : evalWithPowers (complexField E) (complexPowers E)
         (assignmentWithSubstitutedIntegralValuesWithPowers (complexField E) (complexPowers E) env ["I1"] [("I1", sq x)] Φ "x" v)
@@ -668,6 +688,11 @@ theorem rule_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads [] rule 
       · filter_upwards [hconst] with v hv
         rw [hassign, hv]
         rfl
+
+theorem rule_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads [] rule .complex := rule_for_holds_complex false
+
+theorem literal_rule_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads [] literalRule .complex :=
+  rule_for_holds_complex true
 
 end UnweightedZeroInterceptComplex
 
