@@ -145,6 +145,27 @@ class CubicTerminals(unittest.TestCase):
                     self.close(numeric(scale, {'x': x}) * numeric(kernel, {'x': u}) * jacobian,
                                numeric(source, {'x': x}))
 
+    def test_literal_degenerate_binomials_expose_the_quadratic_or_cubic(self):
+        rules = {r.id: r for r in read_rules()}
+        for suffix, source_text in (
+            ('ZeroInterceptLiteralReal', 'x^(-2)*(2*x^2)^(1/2)*(1+x^4)^(1/2)'),
+            ('ConstantBinomialLiteralReal', 'x^(-2)*2^(1/2)*(1+x^4)^(1/2)'),
+        ):
+            with self.subTest(rule=suffix), mp.workdps(60):
+                key = 'integration.rubiExtension01_02_02_04' + suffix
+                source = eval_term(freeze(term(source_text)), {})
+                trace = Counter()
+                result = Downvalues([rules[key]], trace).solve(source, self.fail)
+                self.assertEqual(trace, {key: 1})
+                [pull] = [a for a in result[1:] if isinstance(a, tuple) and a[0] == 'Subst']
+                scale = ('Multiply', *(a for a in result[1:] if a != pull))
+                _, (_, kernel, binder), _, value = pull
+                self.assertEqual(binder, 'x')
+                self.assertEqual(value, ('Power', 'x', 2))
+                for x in map(mp.mpf, ('-2', '-0.4', '0.4', '2')):
+                    self.close(numeric(scale, {'x': x}) * numeric(kernel, {'x': x*x}) * (2*x),
+                               numeric(source, {'x': x}))
+
     def test_unsplit_work_38349_uses_the_written_moments_and_positive_pole(self):
         with mp.workdps(60):
             # The specialization has T(t)=1+t². The Hermite decomposition

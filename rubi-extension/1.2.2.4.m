@@ -199,6 +199,12 @@ Int[(f_.*x_)^m_.*(d_.+e_.*x_^2)^q_.*(a_.+b_.*x_^2+c_.*x_^4)^p_, x_Symbol] :=
 (* Zero intercept: the local multiplier retains the sign of the monomial
    sheet. The residual has at most one quadratic radical. *)
 
+(* integration.rubiExtension01_02_02_04ZeroInterceptLiteralReal *)
+Int[(f_.*x_)^m_.*(d_.+e_.*x_^2)^q_.*(a_.+c_.*x_^4)^p_, x_Symbol] :=
+  Dist[x/Abs[x],
+    Subst[Int[((f^2)^(m/2)*e^(q+1/2)/(2*Sqrt[e]))*(x^(m/2+(q+1/2)-1)*(a+c*x^2)^p),x], x,x^2], x] /;
+  FreeQ[{a,c,d,e,f,m,p,q}, x] && EqQ[d,0] && IntegerQ[m/2] && IntegerQ[q+1/2]
+
 (* integration.rubiExtension01_02_02_04ZeroInterceptReal *)
 Int[(f_.*x_)^m_.*(d_.+e_.*x_^2)^q_.*(a_.+b_.*x_^2+c_.*x_^4)^p_, x_Symbol] :=
   Dist[x/Abs[x],
@@ -216,6 +222,16 @@ Int[(f_.*x_)^m_.*(d_.+e_.*x_^2)^q_.*(a_.+b_.*x_^2+c_.*x_^4)^p_, x_Symbol] :=
 
 (* Constant binomial: retain its original power, and expose the cubic
    with all finite poles at branch factors. *)
+
+(* integration.rubiExtension01_02_02_04ConstantBinomialLiteralReal *)
+Int[(f_.*x_)^m_.*(a_.+c_.*x_^4)^p_, x_Symbol] :=
+  With[{al = 0},
+    With[{be = Sqrt[4*a*c]/(2*c)},
+      Dist[x/Abs[x],
+        Subst[Int[((f^2)^(m/2)*x^(m/2)*(a+c*x^2)^(p+1/2))/
+          (2*Sqrt[(c*x)*((x-al)^2+be^2)]),x],x,x^2],x]]] /;
+  FreeQ[{a,c,f,m,p}, x] && GtQ[4*a*c,0] &&
+  IntegerQ[m/2] && IntegerQ[p+1/2]
 
 (* integration.rubiExtension01_02_02_04ConstantBinomialReal *)
 Int[(f_.*x_)^m_.*(d_.+e_.*x_^2)^q_.*(a_.+b_.*x_^2+c_.*x_^4)^p_, x_Symbol] :=

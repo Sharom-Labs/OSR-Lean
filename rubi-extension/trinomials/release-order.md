@@ -13,6 +13,7 @@ these source-level overlaps are not safe places to insert an extension:
 | Unweighted signed simple pole | §1.2.2.3 #85 for its existing third-kind case, #98 for the lift in binomial order, and #101–109 for the released special coefficients and reciprocal charts. |
 | Weighted factor and conic charts | §1.2.2.4 #3–10 for monomials and the square substitution, #15–24 for constructive expansions and normalization, #29–32 and #41–60 for pole reductions and first inverse powers, #103–107 for late division and expansion. |
 | Weighted reciprocal, constant-binomial and zero-intercept charts | §1.2.2.4 #3–10, #25–36, and #61–102: keep their monomial, exponent-shift and reciprocal routes when they apply. In particular #101–102 are not inert. |
+| Literal constant-binomial cubic fallback | Use only after extracting the constant and after constructive rules for the remaining single quartic radical. It must not take a released solution for the bare quartic. |
 | Cubic moment and pole selector | These match normalized residuals, not the original quartic. They follow the shared cubic reduction and keep any released terminal for the normalized input ahead of the extension. |
 
 The terminal `Unintegrable` rules are #113–114 in §1.2.2.3 and

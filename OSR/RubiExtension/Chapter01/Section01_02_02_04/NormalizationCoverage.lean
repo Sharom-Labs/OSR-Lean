@@ -153,7 +153,7 @@ theorem real_double_half_normalizes (E : HeadInterpretation ℝ) (env : String �
   · have hΔ : 0 < 4 * env "a" * env "c" - env "b" ^ 2 := by linarith
     by_cases hd : env "d" = 0
     · refine ⟨WrittenCubic.ZeroIntercept.rule, by simp [doubleHalfNormalizations], ?_, h⟩
-      simp only [WrittenCubic.ZeroIntercept.rule, WrittenCubic.halfWeight, WrittenCubic.shift, WrittenConic.d,
+      simp only [WrittenCubic.ZeroIntercept.rule, WrittenCubic.ZeroIntercept.ruleFor, WrittenCubic.halfWeight, WrittenCubic.shift, WrittenConic.d,
         WrittenConic.m, WrittenConic.q, WrittenConic.div, WrittenConic.mul, WrittenConic.add,
         CoverageReading.real, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq,
         ConditionHoldsWithPowers, conditionHoldsWithPowers_pred]
@@ -162,7 +162,8 @@ theorem real_double_half_normalizes (E : HeadInterpretation ℝ) (env : String �
       exact ⟨hd, ⟨invdom, ⟨j, im⟩⟩, invdom, ⟨k, iq⟩⟩
     by_cases he : env "e" = 0
     · refine ⟨WrittenCubic.ConstantBinomial.rule, by simp [doubleHalfNormalizations], ?_, h⟩
-      simp only [WrittenCubic.ConstantBinomial.rule, WrittenCubic.halfWeight, WrittenCubic.shift,
+      simp only [WrittenCubic.ConstantBinomial.rule, WrittenCubic.ConstantBinomial.ruleFor, WrittenCubic.discriminantFor,
+        List.cons_append, List.nil_append, Bool.false_eq_true, ite_false, WrittenCubic.halfWeight, WrittenCubic.shift,
         WrittenCubic.discriminant, WrittenCubic.a, WrittenCubic.b, WrittenCubic.c, WrittenConic.sq, WrittenConic.sub,
         WrittenConic.e, WrittenConic.m, WrittenConic.p, WrittenConic.div, WrittenConic.mul, WrittenConic.add,
         CoverageReading.real, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq,
@@ -214,6 +215,62 @@ theorem real_literal_double_half_reciprocal_normalizes (E : HeadInterpretation �
   · simpa only [div_eq_mul_inv] using hj
   · simpa only [one_div] using hk
   · simpa only [one_div] using hl
+
+/-- First normalization at all defined real source points of the weighted
+literal biquadratic with two half orders and nonzero quartic coefficient.
+When the binomial is constant, the selected rule applies after extracting it. -/
+def literalDoubleHalfNormalizations : List CalculusRule :=
+  [Written.positiveEvenRule, Written.negativeEvenRule, WrittenCubic.ZeroIntercept.literalRule,
+    WrittenCubic.ConstantBinomial.literalRule, WrittenCubic.literalRule]
+
+theorem real_literal_double_half_normalizes (E : HeadInterpretation ℝ) (env : String → ℝ) (t : ℝ)
+    (hc : env "c" ≠ 0) {j k l : ℤ}
+    (hj : env "m" / 2 = j) (hk : env "q" + 1 / 2 = k) (hl : env "p" + 1 / 2 = l)
+    (h : ∀ᶠ v in 𝓝 t, (CoverageReading.real E).defined WrittenCubic.literalRule
+      (Function.update env "x" v) (WrittenConic.integrandFor true WrittenConic.x WrittenConic.q)) :
+    ∃ r ∈ literalDoubleHalfNormalizations, (CoverageReading.real E).AppliesAt r env t := by
+  by_cases hΔ : 0 < env "a" * env "c"
+  · let I := FieldInterpretation.real.withHeadInterpretation E
+    let L := InterpretationLaws.realWithHeads E
+    have im := (I.toInt?_eq _ j).2 (show env "m" * 2⁻¹ = j by simpa only [div_eq_mul_inv] using hj)
+    have iq := (I.toInt?_eq _ k).2 (show env "q" + 2⁻¹ = k by simpa only [one_div] using hk)
+    have ip := (I.toInt?_eq _ l).2 (show env "p" + 2⁻¹ = l by simpa only [one_div] using hl)
+    have invdom : (∃ n, I.toInt? (-1) = some n ∧ (n < 0 → True)) ∨
+        (PowerExtension.realWithHeads E).powDefined 2 (-1) :=
+      .inl ⟨-1, (I.toInt?_eq _ _).2 (by norm_num), fun _ => trivial⟩
+    by_cases hd : env "d" = 0
+    · refine ⟨WrittenCubic.ZeroIntercept.literalRule, by simp [literalDoubleHalfNormalizations], ?_, h⟩
+      simp only [WrittenCubic.ZeroIntercept.literalRule, WrittenCubic.ZeroIntercept.ruleFor,
+        WrittenCubic.halfWeight, WrittenCubic.shift, WrittenConic.d, WrittenConic.m, WrittenConic.q,
+        WrittenConic.div, WrittenConic.add, WrittenConic.mul, CoverageReading.real, List.mem_cons, List.not_mem_nil,
+        or_false, forall_eq_or_imp, forall_eq, ConditionHoldsWithPowers, conditionHoldsWithPowers_pred]
+      read_rule
+      simp only [L.pow.pow_neg_one, one_mul]
+      exact ⟨hd, ⟨invdom, j, im⟩, invdom, k, iq⟩
+    by_cases he : env "e" = 0
+    · refine ⟨WrittenCubic.ConstantBinomial.literalRule, by simp [literalDoubleHalfNormalizations], ?_, ?_⟩
+      · simp only [WrittenCubic.ConstantBinomial.literalRule, WrittenCubic.ConstantBinomial.ruleFor,
+          WrittenCubic.discriminantFor, ite_true, List.nil_append, WrittenCubic.a, WrittenCubic.c, WrittenCubic.halfWeight,
+          WrittenCubic.shift, WrittenConic.e, WrittenConic.m, WrittenConic.p,
+          WrittenConic.div, WrittenConic.add, WrittenConic.mul, CoverageReading.real, List.mem_cons, List.not_mem_nil,
+          or_false, forall_eq_or_imp, forall_eq, ConditionHoldsWithPowers, conditionHoldsWithPowers_pred]
+        read_rule
+        rw [realWithHeads_lt]
+        simp only [L.pow.pow_neg_one, one_mul]
+        exact ⟨by simpa only [mul_assoc] using mul_pos (by norm_num : (0 : ℝ) < 4) hΔ,
+          ⟨invdom, j, im⟩, invdom, l, ip⟩
+      · filter_upwards [h] with v hv
+        exact ⟨hv.1.1, hv.2⟩
+    · exact ⟨WrittenCubic.literalRule, by simp [literalDoubleHalfNormalizations],
+        real_literal_double_half_reciprocal_normalizes E env t hΔ hd he hj hk hl h⟩
+  · have hs : 0 ≤ -(4 * env "a" * env "c") := by
+      rw [neg_nonneg, mul_assoc]
+      exact mul_nonpos_of_nonneg_of_nonpos (by norm_num) (le_of_not_gt hΔ)
+    obtain ⟨b, hb, -⟩ := split_biquadratic_normalizes_real E Written.weight
+      ["a", "c", "d", "e", "f", "m", "p", "q"] "01_02_02_04" env t hc hs h
+    cases b
+    · exact ⟨Written.negativeEvenRule, by simp [literalDoubleHalfNormalizations], hb⟩
+    · exact ⟨Written.positiveEvenRule, by simp [literalDoubleHalfNormalizations], hb⟩
 
 /-- For a nondegenerate real binomial with just one radical, a real finite
 or infinity chart applies at each point of the original source domain. -/
@@ -449,7 +506,7 @@ theorem real_weighted_zero_intercept_normalizes (E : HeadInterpretation ℝ)
   have hj' : env "m" * (2 : ℝ)⁻¹ = j := by simpa only [div_eq_mul_inv] using hj
   have hk' : env "q" + (2 : ℝ)⁻¹ = k := by simpa only [div_eq_mul_inv, one_mul] using hk
   refine ⟨?_, h⟩
-  simp only [WrittenCubic.ZeroIntercept.rule, WrittenCubic.halfWeight, WrittenCubic.shift,
+  simp only [WrittenCubic.ZeroIntercept.rule, WrittenCubic.ZeroIntercept.ruleFor, WrittenCubic.halfWeight, WrittenCubic.shift,
     WrittenConic.d, WrittenConic.m, WrittenConic.q, WrittenConic.div, WrittenConic.add,
     WrittenConic.mul, CoverageReading.real, List.mem_cons, List.not_mem_nil,
     or_false, forall_eq_or_imp, forall_eq, ConditionHoldsWithPowers, conditionHoldsWithPowers_pred]

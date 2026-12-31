@@ -172,6 +172,21 @@ private theorem read_quad {t : ℝ} {U : Expr} (hU : Reads E ρ U t) :
     Reads E ρ (quad U) (CubicNormalization.quad a₀ b₀ c₀ t) :=
   ((parameter env v "a" (by decide)).plus ((parameter env v "b" (by decide)).times hU)).plus
     ((parameter env v "c" (by decide)).times hU.square)
+private theorem read_quad_for (literal : Bool) {t : ℝ} {U : Expr} (hU : Reads E ρ U t) :
+    Reads E ρ (quadFor literal U) (CubicNormalization.quad a₀ (linearCoeff literal env) c₀ t) := by
+  cases literal
+  · exact read_quad env v hU
+  · simpa [quadFor, a, c, linearCoeff, CubicNormalization.quad] using
+      (parameter env v "a" (by decide)).plus ((parameter env v "c" (by decide)).times hU.square)
+
+private theorem read_discriminant_for (literal : Bool) :
+    Reads E ρ (discriminantFor literal) (4 * a₀ * c₀ - (linearCoeff literal env) ^ 2) := by
+  have four : Reads E ρ (.int 4) 4 := by exact_mod_cast Reads.lit (E := E) (env := ρ) 4
+  have h := (four.times (parameter env v "a" (by decide))).times (parameter env v "c" (by decide))
+  cases literal
+  · exact h.subtr (parameter env v "b" (by decide)).square
+  · simpa [discriminantFor, a, c, linearCoeff] using h
+
 theorem read_linear : Reads E ρ (binomial x) (CubicNormalization.linear d₀ e₀ (v ^ 2)) :=
   (parameter env v "d" (by decide)).plus <| (parameter env v "e" (by decide)).times <|
     (show Reads E ρ x v from by simpa only [x, Function.update_self] using (Reads.var (E := E) (env := ρ) "x")).square
@@ -185,16 +200,10 @@ private theorem read_coefficients_for (literal : Bool) (hc : 0 < c₀) (hΔ : (l
   have ea := parameter (E := E) env v "e" (by decide)
   have ba := parameter (E := E) env v "b" (by decide)
   have ca := parameter (E := E) env v "c" (by decide)
-  have aa := parameter (E := E) env v "a" (by decide)
   have two : Reads E ρ (.int 2) 2 := by exact_mod_cast Reads.lit (E := E) (env := ρ) 2
-  have four : Reads E ρ (.int 4) 4 := by exact_mod_cast Reads.lit (E := E) (env := ρ) 4
-  have one : Reads E ρ (.int 1) 1 := by exact_mod_cast Reads.lit (E := E) (env := ρ) 1
   have ht : Reads E ρ τ τ₀ := da.minus.quotient ea he
   have hr : Reads E ρ r r₀ := ea.quotient da hd
-  have hA : Reads E ρ (quadFor literal τ) (CubicNormalization.quad a₀ (linearCoeff literal env) c₀ τ₀) := by
-    cases literal
-    · exact read_quad env v ht
-    · simpa [quadFor, a, c, linearCoeff, CubicNormalization.quad] using aa.plus (ca.times ht.square)
+  have hA := read_quad_for env v literal ht
   have hs : Reads E ρ (centerNum literal) (linearCoeff literal env + (2 * c₀) * τ₀) := by
     cases literal
     · exact ba.plus ((two.times ca).times ht)
@@ -202,10 +211,7 @@ private theorem read_coefficients_for (literal : Bool) (hc : 0 < c₀) (hΔ : (l
   have hAp := CubicNormalization.quad_pos hc hΔ τ₀
   have hm : 2 * CubicNormalization.quad a₀ (linearCoeff literal env) c₀ τ₀ ≠ 0 := mul_ne_zero two_ne_zero hAp.ne'
   have hα := hs.minus.quotient (two.times hA) hm
-  have hδ : Reads E ρ (discriminantFor literal) (4 * a₀ * c₀ - (linearCoeff literal env) ^ 2) := by
-    cases literal
-    · exact ((four.times aa).times ca).subtr ba.square
-    · simpa [discriminantFor, a, c, linearCoeff] using (four.times aa).times ca
+  have hδ := read_discriminant_for (E := E) env v literal
   have hβ : Reads E ρ (βFor literal) _ := (hδ.radical (sub_nonneg.2 hΔ.le)).quotient (two.times hA) hm
   have hC : Reads E ρ (leadingFor literal) _ := da.minus.times hA
   exact ⟨ht, hr, hα, hβ, hC⟩
@@ -278,13 +284,7 @@ private theorem chart_reading (literal : Bool) (E : HeadInterpretation ℝ) (env
   have hb₀ : 0 < β₀ := CubicNormalization.height_pos hc₀ hΔ
   have hU₀ : U₀ ≠ 0 := div_ne_zero he hD₀.ne'
   obtain ⟨ht, hr, hα, hβ, hC⟩ := read_coefficients_for (E := E) env U₀ literal hc₀ hΔ hd he
-  have hA : Reads E (Function.update env "x" U₀) (quadFor literal τ)
-      (CubicNormalization.quad (env "a") (linearCoeff literal env) (env "c") τ₀) := by
-    cases literal
-    · exact read_quad env U₀ ht
-    · simpa [quadFor, a, c, linearCoeff, CubicNormalization.quad] using
-        (parameter env U₀ "a" (by decide)).plus ((parameter env U₀ "c" (by decide)).times
-          ht.square)
+  have hA := read_quad_for env U₀ literal ht
   have hu : Reads E ρ x U₀ := by
     simpa only [ρ, x, Function.update_self] using (Reads.var (E := E) (env := ρ) "x")
   have hbackVal : τ₀ + 1 / U₀ = t ^ 2 := by
@@ -401,33 +401,37 @@ namespace ZeroIntercept
 def phase : Expr := div x (absE x)
 def residualOrder : Expr := sub (add halfWeight (shift q)) (.int 1)
 
-def residual : Expr := mul
+def residualFor (literal : Bool) : Expr := mul
   (div (mul (.pow (WrittenConic.sq f) halfWeight) (.pow e (shift q))) (mul (.int 2) (root e)))
-  (mul (.pow x residualOrder) (.pow (quad x) p))
+  (mul (.pow x residualOrder) (.pow (quadFor literal x) p))
 
 /-- Extract the square from the binomial with zero intercept and reduce
 in `x²`. The multiplier is the sign of `x` on the local chart. -/
-def rule : CalculusRule where
-  id := "integration.rubiExtension01_02_02_04ZeroInterceptReal"
+def ruleFor (literal : Bool) : CalculusRule where
+  id := if literal then "integration.rubiExtension01_02_02_04ZeroInterceptLiteralReal"
+    else "integration.rubiExtension01_02_02_04ZeroInterceptReal"
   shape := .antiderivSubst
   x := "x"
-  body := integrand x q
+  body := WrittenConic.integrandFor literal x q
   result := mul phase (.var "I1")
-  independent := ["a", "b", "c", "d", "e", "f", "m", "p", "q"]
+  independent := if literal then ["a", "c", "d", "e", "f", "m", "p", "q"] else ["a", "b", "c", "d", "e", "f", "m", "p", "q"]
   conditions := [.eq d (.int 0), .int halfWeight, .int (shift q)]
-  integrals := [("I1", residual)]
+  integrals := [("I1", residualFor literal)]
   substs := [("I1", WrittenConic.sq x)]
   priority := 100000
   description := "Extract a monomial radical and reduce an even real weight to a quadratic in x squared"
   provenance := ⟨.derived, []⟩
 
-private theorem residual_reading (E : HeadInterpretation ℝ) (env : String → ℝ) {v : ℝ} {j k : ℤ}
+abbrev rule := ruleFor false
+abbrev literalRule := ruleFor true
+
+private theorem residual_reading (literal : Bool) (E : HeadInterpretation ℝ) (env : String → ℝ) {v : ℝ} {j k : ℤ}
     (hv : v ≠ 0) (he : 0 < env "e") (hf : env "f" ≠ 0)
     (hj : env "m" / 2 = j) (hk : env "q" + 1 / 2 = k)
-    (hp : (realPowers E).powDefined (CubicNormalization.quad (env "a") (env "b") (env "c") v) (env "p")) :
-    Reads E (Function.update env "x" v) residual
+    (hp : (realPowers E).powDefined (CubicNormalization.quad (env "a") (linearCoeff literal env) (env "c") v) (env "p")) :
+    Reads E (Function.update env "x" v) (residualFor literal)
       ((env "f" ^ 2) ^ j * v ^ j * (env "e" * v) ^ k *
-        (CubicNormalization.quad (env "a") (env "b") (env "c") v) ^ env "p" / (2 * sqrt (env "e") * v)) := by
+        (CubicNormalization.quad (env "a") (linearCoeff literal env) (env "c") v) ^ env "p" / (2 * sqrt (env "e") * v)) := by
   let ρ := Function.update env "x" v
   have hv' : Reads E ρ x v := by
     simpa only [ρ, x, Function.update_self] using (Reads.var (E := E) (env := ρ) "x")
@@ -437,28 +441,28 @@ private theorem residual_reading (E : HeadInterpretation ℝ) (env : String → 
   have hj' : Reads E ρ halfWeight (j : ℝ) := hj ▸ (parameter env v "m" (by decide)).quotient two two_ne_zero
   have hk' : Reads E ρ (shift q) (k : ℝ) := hk ▸ (parameter env v "q" (by decide)).plus (one.quotient two two_ne_zero)
   have hp' : Reads E ρ p (env "p") := parameter env v "p" (by decide)
-  have hq' := read_quad env v hv'
-  have hT : Reads E ρ (.pow (quad x) p)
-      ((CubicNormalization.quad (env "a") (env "b") (env "c") v) ^ env "p") := by
+  have hq' := read_quad_for env v literal hv'
+  have hT : Reads E ρ (.pow (quadFor literal x) p)
+      ((CubicNormalization.quad (env "a") (linearCoeff literal env) (env "c") v) ^ env "p") := by
     refine ⟨⟨hq'.1, hp'.1, .inr ?_⟩, ?_⟩
     · rw [hq'.2, hp'.2]; exact hp
-    · change (realPowers E).pow (exprValue _ _ _ (quad x)) (exprValue _ _ _ p) = _
+    · change (realPowers E).pow (exprValue _ _ _ (quadFor literal x)) (exprValue _ _ _ p) = _
       rw [hq'.2, hp'.2, realWithHeads_pow]
   have hOrd : Reads E ρ residualOrder ((j + k - 1 : ℤ) : ℝ) := by
     push_cast
     exact (hj'.plus hk').subtr one
-  have hRead : Reads E ρ residual _ := (((parameter (E := E) env v "f" (by decide)).square.int_power hj'
+  have hRead : Reads E ρ (residualFor literal) _ := (((parameter (E := E) env v "f" (by decide)).square.int_power hj'
     (pow_ne_zero _ hf)).times (he'.int_power hk' he.ne') |>.quotient (two.times (he'.radical he.le))
       (mul_ne_zero two_ne_zero (Real.sqrt_pos.2 he).ne')).times ((hv'.int_power hOrd hv).times hT)
   refine ⟨hRead.1, hRead.2.trans ?_⟩
   simp only [zpow_sub₀ hv, zpow_add₀ hv, zpow_one, mul_zpow]
   ring
 
-theorem rule_holds_real : CalculusRule.HoldsForAllExponentsWithHeads [] rule .real := by
+theorem rule_for_holds_real (literal : Bool) : CalculusRule.HoldsForAllExponentsWithHeads [] (ruleFor literal) .real := by
   refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
   let L := InterpretationLaws.realWithHeads E
   refine L.substitution_holds_near_point fun env hc t hF => ?_
-  simp only [rule, d, halfWeight, shift, m, q, add, div, mul] at hc
+  simp only [ruleFor, d, halfWeight, shift, m, q, add, div, mul] at hc
   read_rule at hc
   obtain ⟨hd, ⟨j, hj₀⟩, ⟨k, hk₀⟩⟩ := hc
   have hj : env "m" / 2 = j := by simpa only [div_eq_mul_inv] using hj₀
@@ -466,10 +470,10 @@ theorem rule_holds_real : CalculusRule.HoldsForAllExponentsWithHeads [] rule .re
   have hm : env "m" = ((2 * j : ℤ) : ℝ) := by
     push_cast
     linarith [(div_eq_iff two_ne_zero).1 hj]
-  have data (v : ℝ) (hv : TermIsDefined (realField E) (realPowers E) (Function.update env "x" v) (integrand x q)) :
+  have data (v : ℝ) (hv : TermIsDefined (realField E) (realPowers E) (Function.update env "x" v) (WrittenConic.integrandFor literal x q)) :
       (v ≠ 0 ∧ env "f" ≠ 0 ∧ 0 < env "e" ∧
-        (realPowers E).powDefined (CubicNormalization.quad (env "a") (env "b") (env "c") (v ^ 2)) (env "p")) := by
-    obtain ⟨⟨hF, hD⟩, hT⟩ := (source_reading false E env v).1.mp hv
+        (realPowers E).powDefined (CubicNormalization.quad (env "a") (linearCoeff literal env) (env "c") (v ^ 2)) (env "p")) := by
+    obtain ⟨⟨hF, hD⟩, hT⟩ := (source_reading literal E env v).1.mp hv
     have hn := mul_ne_zero_iff.mp (L.pow.ne_zero _ _ hF)
     have hp := source_positive E hD hk
     change 0 < CubicNormalization.linear (env "d") (env "e") (v ^ 2) at hp
@@ -480,23 +484,23 @@ theorem rule_holds_real : CalculusRule.HoldsForAllExponentsWithHeads [] rule .re
   have hy : HasStrictDerivAt y (2 * t) t := by
     simpa [y] using (hasStrictDerivAt_id t).fun_pow 2
   have hy₀ : 2 * t ≠ 0 := mul_ne_zero two_ne_zero ht
-  have hnear : ∀ᶠ w in 𝓝 (y t), TermIsDefined (realField E) (realPowers E) (Function.update env "x" w) residual := by
+  have hnear : ∀ᶠ w in 𝓝 (y t), TermIsDefined (realField E) (realPowers E) (Function.update env "x" w) (residualFor literal) := by
     rw [← hy.map_nhds_eq hy₀]
     exact hF.mono fun v hv =>
       let ⟨h₁, h₂, h₃, h₄⟩ := data v hv
-      (residual_reading E env (pow_ne_zero _ h₁) h₃ h₂ hj hk h₄).1
+      (residual_reading literal E env (pow_ne_zero _ h₁) h₃ h₂ hj hk h₄).1
   refine ⟨y, 2 * t, t / |t|, hy.hasDerivAt, ?_, ?_, hnear, ?_, ?_⟩
   · exact Filter.Eventually.of_forall fun _ => ⟨trivial, fun h => False.elim (by omega)⟩
   · intro v
-    simp only [rule, WrittenConic.sq, x, exprValue, Function.update_self, zpow_ofNat, y]
-  · change exprValue (realField E) (realPowers E) (Function.update env "x" t) (integrand x q) =
-      (t / |t|) * (exprValue (realField E) (realPowers E) (Function.update env "x" (t ^ 2)) residual * (2 * t))
-    rw [(show exprValue _ _ _ (integrand x q) = _ from (source_reading false E env t).2), (residual_reading E env (pow_ne_zero _ ht) he hf hj hk hT).2]
+    simp only [ruleFor, WrittenConic.sq, x, exprValue, Function.update_self, zpow_ofNat, y]
+  · change exprValue (realField E) (realPowers E) (Function.update env "x" t) (WrittenConic.integrandFor literal x q) =
+      (t / |t|) * (exprValue (realField E) (realPowers E) (Function.update env "x" (t ^ 2)) (residualFor literal) * (2 * t))
+    rw [(source_reading literal E env t).2, (residual_reading literal E env (pow_ne_zero _ ht) he hf hj hk hT).2]
     have hpos : 0 < env "e" * t ^ 2 := mul_pos he (sq_pos_of_ne_zero ht)
     have hq : (env "e" * t ^ 2) ^ env "q" = (env "e" * t ^ 2) ^ k / sqrt (env "e" * t ^ 2) := by
       apply (eq_div_iff (Real.sqrt_pos.2 hpos).ne').2
       rw [Real.sqrt_eq_rpow, ← Real.rpow_add hpos, hk, Real.rpow_intCast]
-    simp only [CubicNormalization.linear, hd, zero_add, linearCoeff, Bool.false_eq_true, ite_false, hm, Real.rpow_intCast, hq,
+    simp only [CubicNormalization.linear, hd, zero_add, hm, Real.rpow_intCast, hq,
       Real.sqrt_mul he.le, Real.sqrt_sq_eq_abs, zpow_mul, zpow_ofNat, mul_pow, mul_zpow]
     field_simp [ht, abs_ne_zero.2 ht, (Real.sqrt_pos.2 he).ne']
   · filter_upwards [phase_near_real ht] with v hv Z
@@ -509,6 +513,10 @@ theorem rule_holds_real : CalculusRule.HoldsForAllExponentsWithHeads [] rule .re
     change (True ∧ |v| ≠ 0) ∧ v * |v|⁻¹ * Z "I1" (y v) = _
     rw [← div_eq_mul_inv, hv.2]
     exact ⟨⟨trivial, abs_ne_zero.2 hv.1⟩, rfl⟩
+
+theorem rule_holds_real : CalculusRule.HoldsForAllExponentsWithHeads [] rule .real := rule_for_holds_real false
+
+theorem literal_rule_holds_real : CalculusRule.HoldsForAllExponentsWithHeads [] literalRule .real := rule_for_holds_real true
 
 end ZeroIntercept
 
@@ -636,34 +644,67 @@ end UnweightedZeroIntercept
 
 namespace ConstantBinomial
 
-def al : Expr := div (neg b) (mul (.int 2) c)
-def be : Expr := div (root discriminant) (mul (.int 2) c)
-def branch : Expr := add (sq (sub x al)) (sq be)
-def residual : Expr := div
-  (mul (mul (mul (.pow (sq f) halfWeight) (.pow x halfWeight)) (.pow d q)) (.pow (quad x) (shift p)))
-  (mul (.int 2) (root (mul (mul c x) branch)))
+def alFor (literal : Bool) : Expr := if literal then .int 0 else div (neg b) (mul (.int 2) c)
+def beFor (literal : Bool) : Expr := div (root (discriminantFor literal)) (mul (.int 2) c)
+def branchFor (literal : Bool) : Expr := add (sq (sub x (alFor literal))) (sq (beFor literal))
+def constantWeight (literal : Bool) (u : Expr) : Expr := if literal then u else mul u (.pow d q)
 
-def rule : CalculusRule where
-  id := "integration.rubiExtension01_02_02_04ConstantBinomialReal"
+def bodyFor (literal : Bool) : Expr :=
+  if literal then mul (.pow (mul f x) m) (.pow (WrittenConic.literalQuartic x) p) else integrand x q
+
+def residualFor (literal : Bool) : Expr := div
+  (mul (constantWeight literal (mul (.pow (sq f) halfWeight) (.pow x halfWeight)))
+    (.pow (quadFor literal x) (shift p)))
+  (mul (.int 2) (root (mul (mul c x) (branchFor literal))))
+
+def ruleFor (literal : Bool) : CalculusRule where
+  id := if literal then "integration.rubiExtension01_02_02_04ConstantBinomialLiteralReal"
+    else "integration.rubiExtension01_02_02_04ConstantBinomialReal"
   shape := .antiderivSubst
   x := "x"
-  body := integrand x q
+  body := bodyFor literal
   result := mul phase (.var "I1")
-  independent := ["a", "b", "c", "d", "e", "f", "m", "p", "q"]
-  conditions := [.eq e (.int 0), .gt discriminant (.int 0), .int halfWeight, .int (shift p)]
-  integrals := [("I1", residual)]
+  independent := if literal then ["a", "c", "f", "m", "p"] else ["a", "b", "c", "d", "e", "f", "m", "p", "q"]
+  conditions := (if literal then [] else [.eq e (.int 0)]) ++
+    [.gt (discriminantFor literal) (.int 0), .int halfWeight, .int (shift p)]
+  integrals := [("I1", residualFor literal)]
   substs := [("I1", sq x)]
   priority := 100000
   description := "Expose the real cubic with a branch at zero before shared reduction"
   provenance := ⟨.derived, []⟩
 
-private theorem residual_read (E : HeadInterpretation ℝ) (env : String → ℝ) (t : ℝ) {j l : ℤ}
-    (hΔ : env "b" ^ 2 < 4 * env "a" * env "c") (hc : 0 < env "c")
+abbrev rule := ruleFor false
+abbrev literalRule := ruleFor true
+
+private noncomputable def constantValue (literal : Bool) (env : String → ℝ) : ℝ :=
+  if literal then 1 else env "d" ^ env "q"
+
+private def constantDefined (literal : Bool) (E : HeadInterpretation ℝ) (env : String → ℝ) : Prop :=
+  if literal then True else (realPowers E).powDefined (env "d") (env "q")
+
+private theorem body_read (literal : Bool) (E : HeadInterpretation ℝ) (env : String → ℝ) (v : ℝ)
+    (he : literal = false → env "e" = 0) :
+    let T := CubicNormalization.quad (env "a") (linearCoeff literal env) (env "c") (v ^ 2)
+    (TermIsDefined (realField E) (realPowers E) (Function.update env "x" v) (bodyFor literal) ↔
+      ((realPowers E).powDefined (env "f" * v) (env "m") ∧ constantDefined literal E env) ∧
+      (realPowers E).powDefined T (env "p")) ∧
+    exprValue (realField E) (realPowers E) (Function.update env "x" v) (bodyFor literal) =
+      (env "f" * v) ^ env "m" * constantValue literal env * T ^ env "p" := by
+  cases literal
+  · simpa [bodyFor, WrittenConic.integrandFor, constantDefined, constantValue, CubicNormalization.linear, he rfl] using
+      source_reading false E env v
+  · simp only [bodyFor, ite_true, WrittenConic.literalQuartic, f, x, m, p, add, mul]
+    read_rule
+    simp [CubicNormalization.quad, linearCoeff, constantDefined, constantValue, ← pow_mul,
+      show 2 * 2 = (4 : ℕ) by decide, realWithHeads_pow]
+
+private theorem residual_read (literal : Bool) (E : HeadInterpretation ℝ) (env : String → ℝ) (t : ℝ) {j l : ℤ}
+    (hΔ : linearCoeff literal env ^ 2 < 4 * env "a" * env "c") (hc : 0 < env "c")
     (hj : env "m" / 2 = j) (hl : env "p" + 1 / 2 = l) (ht : t ≠ 0) (hf : env "f" ≠ 0)
-    (hd : (realPowers E).powDefined (env "d") (env "q")) :
-    let T := CubicNormalization.quad (env "a") (env "b") (env "c") (t ^ 2)
-    Reads E (Function.update env "x" (t ^ 2)) residual
-      (((env "f" ^ 2) ^ j * (t ^ 2) ^ j * env "d" ^ env "q" * T ^ l) / (2 * (|t| * sqrt T))) := by
+    (hd : constantDefined literal E env) :
+    let T := CubicNormalization.quad (env "a") (linearCoeff literal env) (env "c") (t ^ 2)
+    Reads E (Function.update env "x" (t ^ 2)) (residualFor literal)
+      (((env "f" ^ 2) ^ j * (t ^ 2) ^ j * constantValue literal env * T ^ l) / (2 * (|t| * sqrt T))) := by
   intro T
   let u := t ^ 2
   let ρ := Function.update env "x" u
@@ -672,76 +713,87 @@ private theorem residual_read (E : HeadInterpretation ℝ) (env : String → ℝ
   have hT := CubicNormalization.quad_pos hc hΔ u
   have hu' : u ≠ 0 := pow_ne_zero _ ht
   have two : Reads E ρ (.int 2) 2 := by exact_mod_cast Reads.lit (E := E) (env := ρ) 2
-  have four : Reads E ρ (.int 4) 4 := by exact_mod_cast Reads.lit (E := E) (env := ρ) 4
   have one : Reads E ρ (.int 1) 1 := by exact_mod_cast Reads.lit (E := E) (env := ρ) 1
   have hj' : Reads E ρ halfWeight (j : ℝ) := hj ▸ (parameter env u "m" (by decide)).quotient two two_ne_zero
   have hl' : Reads E ρ (shift p) (l : ℝ) := hl ▸ (parameter env u "p" (by decide)).plus (one.quotient two two_ne_zero)
   have hc' := parameter (E := E) env u "c" (by decide)
-  have hd' := parameter (E := E) env u "d" (by decide)
-  have hdq := hd'.var_power "q" (parameter env u "q" (by decide)) hd
-  let A := -env "b" / (2 * env "c")
-  let B := sqrt (4 * env "a" * env "c" - env "b" ^ 2) / (2 * env "c")
+  let A := -linearCoeff literal env / (2 * env "c")
+  let B := sqrt (4 * env "a" * env "c" - linearCoeff literal env ^ 2) / (2 * env "c")
   have den := mul_ne_zero two_ne_zero hc.ne'
-  have ha : Reads E ρ al A := (parameter env u "b" (by decide)).minus.quotient (two.times hc') den
-  have hΔ' : Reads E ρ discriminant (4 * env "a" * env "c" - env "b" ^ 2) :=
-    ((four.times (parameter env u "a" (by decide))).times hc').subtr (parameter env u "b" (by decide)).square
-  have hb : Reads E ρ be B := (hΔ'.radical (sub_nonneg.2 hΔ.le)).quotient (two.times hc') den
+  have ha : Reads E ρ (alFor literal) A := by
+    cases literal
+    · exact (parameter env u "b" (by decide)).minus.quotient (two.times hc') den
+    · simpa [A, alFor, linearCoeff] using (Reads.lit (E := E) (env := ρ) 0)
+  have hΔ' := read_discriminant_for (E := E) env u literal
+  have hb : Reads E ρ (beFor literal) B := (hΔ'.radical (sub_nonneg.2 hΔ.le)).quotient (two.times hc') den
   have hbase := (hc'.times hu).times ((hu.subtr ha).square.plus hb.square)
   have heq : env "c" * u * ((u - A) ^ 2 + B ^ 2) = u * T := by
     dsimp only [A, B, T, CubicNormalization.quad]
     rw [div_pow (sqrt _), Real.sq_sqrt (sub_nonneg.2 hΔ.le)]
-    change _ = u * (env "a" + env "b" * u + env "c" * u ^ 2)
+    change _ = u * (env "a" + linearCoeff literal env * u + env "c" * u ^ 2)
     field_simp [hc.ne']
     ring
-  have hrad : Reads E ρ (root (mul (mul c x) branch)) (|t| * sqrt T) := by
-    have hbase' : Reads E ρ (mul (mul c x) branch) (u * T) := heq ▸ hbase
+  have hrad : Reads E ρ (root (mul (mul c x) (branchFor literal))) (|t| * sqrt T) := by
+    have hbase' : Reads E ρ (mul (mul c x) (branchFor literal)) (u * T) := heq ▸ hbase
     simpa only [u, Real.sqrt_mul (sq_nonneg t), Real.sqrt_sq_eq_abs] using
       hbase'.radical (mul_nonneg (sq_nonneg t) hT.le)
-  exact (((((parameter (E := E) env u "f" (by decide)).square.int_power hj' (pow_ne_zero _ hf)).times
-    (hu.int_power hj' hu')).times hdq).times ((read_quad env u hu).int_power hl' hT.ne')).quotient
+  have hW := ((parameter (E := E) env u "f" (by decide)).square.int_power hj' (pow_ne_zero _ hf)).times
+    (hu.int_power hj' hu')
+  have hCW : Reads E ρ (constantWeight literal (mul (.pow (sq f) halfWeight) (.pow x halfWeight)))
+      ((env "f" ^ 2) ^ j * u ^ j * constantValue literal env) := by
+    cases literal
+    · exact hW.times ((parameter (E := E) env u "d" (by decide)).var_power "q"
+        (parameter env u "q" (by decide)) hd)
+    · simpa [constantWeight, constantValue, f, halfWeight, div, mul] using hW
+  exact (hCW.times ((read_quad_for env u literal hu).int_power hl' hT.ne')).quotient
       (two.times hrad) (mul_ne_zero two_ne_zero (mul_ne_zero (abs_ne_zero.2 ht) (Real.sqrt_pos.2 hT).ne'))
 
-theorem rule_holds_real : CalculusRule.HoldsForAllExponentsWithHeads [] rule .real := by
+theorem rule_for_holds_real (literal : Bool) : CalculusRule.HoldsForAllExponentsWithHeads [] (ruleFor literal) .real := by
   refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
   let L := InterpretationLaws.realWithHeads E
   refine L.substitution_holds_near_point fun env hc t hF => ?_
-  simp only [rule, discriminant, a, b, c, e, m, p, halfWeight, shift, WrittenConic.sq, add, sub, mul, div] at hc
-  read_rule at hc
-  rw [realWithHeads_lt, neg_one_mul, ← sub_eq_add_neg, sub_pos] at hc
-  obtain ⟨he, hΔ, ⟨j, hj₀⟩, ⟨l, hl₀⟩⟩ := hc
+  have hc' : (literal = false → env "e" = 0) ∧ linearCoeff literal env ^ 2 < 4 * env "a" * env "c" ∧
+      (∃ j : ℤ, env "m" * 2⁻¹ = j) ∧ (∃ l : ℤ, env "p" + 1 * 2⁻¹ = l) := by
+    cases literal <;>
+      simp only [ruleFor, discriminantFor, discriminant, Bool.false_eq_true, ite_false, ite_true,
+        List.cons_append, List.nil_append, a, b, c, e, m, p, halfWeight, shift, WrittenConic.sq, add, sub, mul, div] at hc <;> read_rule at hc
+    · rw [realWithHeads_lt, neg_one_mul, ← sub_eq_add_neg, sub_pos] at hc
+      exact ⟨fun _ => hc.1, hc.2⟩
+    · rw [realWithHeads_lt] at hc
+      exact ⟨by simp, by simpa [linearCoeff] using hc⟩
+  obtain ⟨he, hΔ, ⟨j, hj₀⟩, ⟨l, hl₀⟩⟩ := hc'
   have hj : env "m" / 2 = j := by simpa only [div_eq_mul_inv] using hj₀
   have hl : env "p" + 1 / 2 = l := by simpa only [div_eq_mul_inv, one_mul] using hl₀
-  let T := fun t : ℝ => CubicNormalization.quad (env "a") (env "b") (env "c") (t ^ 2)
-  have data (v : ℝ) (h : TermIsDefined (realField E) (realPowers E) (Function.update env "x" v) (integrand x q)) :
-      v ≠ 0 ∧ env "f" ≠ 0 ∧ 0 < T v ∧ (realPowers E).powDefined (env "d") (env "q") := by
-    obtain ⟨⟨hf, hd⟩, hT⟩ := (source_reading false E env v).1.mp h
+  let T := fun t : ℝ => CubicNormalization.quad (env "a") (linearCoeff literal env) (env "c") (t ^ 2)
+  have data (v : ℝ) (h : TermIsDefined (realField E) (realPowers E) (Function.update env "x" v) (bodyFor literal)) :
+      v ≠ 0 ∧ env "f" ≠ 0 ∧ 0 < T v ∧ constantDefined literal E env := by
+    obtain ⟨⟨hf, hd⟩, hT⟩ := (body_read literal E env v he).1.mp h
     have hn := mul_ne_zero_iff.mp (L.pow.ne_zero _ _ hf)
-    exact ⟨hn.2, hn.1, source_positive E hT hl, by simpa [CubicNormalization.linear, he] using hd⟩
+    exact ⟨hn.2, hn.1, source_positive E hT hl, hd⟩
   obtain ⟨ht, hf, hT, hd⟩ := data t hF.self_of_nhds
   have hc₀ := CubicNormalization.leading_pos hΔ hT
   let y := fun v : ℝ => v ^ 2
   have hy : HasStrictDerivAt y (2 * t) t := by simpa [y] using (hasStrictDerivAt_id t).fun_pow 2
-  have hnear : ∀ᶠ w in 𝓝 (y t), TermIsDefined (realField E) (realPowers E) (Function.update env "x" w) residual := by
+  have hnear : ∀ᶠ w in 𝓝 (y t), TermIsDefined (realField E) (realPowers E) (Function.update env "x" w) (residualFor literal) := by
     rw [← hy.map_nhds_eq (mul_ne_zero two_ne_zero ht)]
     exact hF.mono fun v hv => let ⟨ht', hf', _, hd'⟩ := data v hv
-      (residual_read E env v hΔ hc₀ hj hl ht' hf' hd').1
+      (residual_read literal E env v hΔ hc₀ hj hl ht' hf' hd').1
   refine ⟨y, 2 * t, t / |t|, hy.hasDerivAt, ?_, ?_, hnear, ?_, ?_⟩
   · exact Filter.Eventually.of_forall fun _ => ⟨trivial, fun h => False.elim (by omega)⟩
   · intro v
-    simp only [rule, WrittenConic.sq, x, exprValue, Function.update_self, zpow_ofNat, y]
-  · change exprValue (realField E) (realPowers E) (Function.update env "x" t) (integrand x q) =
-      (t / |t|) * (exprValue (realField E) (realPowers E) (Function.update env "x" (t ^ 2)) residual * (2 * t))
-    rw [(show exprValue _ _ _ (integrand x q) = _ from (source_reading false E env t).2), (residual_read E env t hΔ hc₀ hj hl ht hf hd).2]
+    simp only [ruleFor, WrittenConic.sq, x, exprValue, Function.update_self, zpow_ofNat, y]
+  · change exprValue (realField E) (realPowers E) (Function.update env "x" t) (bodyFor literal) =
+      (t / |t|) * (exprValue (realField E) (realPowers E) (Function.update env "x" (t ^ 2)) (residualFor literal) * (2 * t))
+    rw [(body_read literal E env t he).2, (residual_read literal E env t hΔ hc₀ hj hl ht hf hd).2]
     have hm : env "m" = ((2 * j : ℤ) : ℝ) := by push_cast; linarith [(div_eq_iff two_ne_zero).1 hj]
     have hhalf : T t ^ env "p" = T t ^ l / sqrt (T t) := by
       apply (eq_div_iff (Real.sqrt_pos.2 hT).ne').2
       rw [Real.sqrt_eq_rpow, ← Real.rpow_add hT, hl, Real.rpow_intCast]
-    change (env "f" * t) ^ env "m" * CubicNormalization.linear (env "d") (env "e") (t ^ 2) ^ env "q" *
+    change (env "f" * t) ^ env "m" * constantValue literal env *
       T t ^ env "p" = _
-    simp only [hm, Real.rpow_intCast, zpow_mul, zpow_ofNat, mul_pow, mul_zpow, CubicNormalization.linear,
-      he, zero_mul, add_zero, hhalf]
+    simp only [hm, Real.rpow_intCast, zpow_mul, zpow_ofNat, mul_pow, mul_zpow, hhalf]
     field_simp [ht, abs_ne_zero.2 ht, (Real.sqrt_pos.2 hT).ne']
-    simp only [sq_abs, show CubicNormalization.quad (env "a") (env "b") (env "c") (t ^ 2) = T t from rfl]
+    simp only [sq_abs, show CubicNormalization.quad (env "a") (linearCoeff literal env) (env "c") (t ^ 2) = T t from rfl]
     field_simp [(Real.sqrt_pos.2 hT).ne']
   · filter_upwards [phase_near_real ht] with v hv Z
     change TermIsDefined (realField E) (realPowers E) (Function.update (fun s => if s ∈ ["I1"] then Z s (y v) else env s) "x" v)
@@ -753,6 +805,10 @@ theorem rule_holds_real : CalculusRule.HoldsForAllExponentsWithHeads [] rule .re
     change (True ∧ |v| ≠ 0) ∧ v * |v|⁻¹ * Z "I1" (y v) = _
     rw [← div_eq_mul_inv, hv.2]
     exact ⟨⟨trivial, abs_ne_zero.2 hv.1⟩, rfl⟩
+
+theorem rule_holds_real : CalculusRule.HoldsForAllExponentsWithHeads [] rule .real := rule_for_holds_real false
+
+theorem literal_rule_holds_real : CalculusRule.HoldsForAllExponentsWithHeads [] literalRule .real := rule_for_holds_real true
 
 end ConstantBinomial
 

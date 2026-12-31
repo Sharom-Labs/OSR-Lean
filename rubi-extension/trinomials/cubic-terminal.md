@@ -288,6 +288,22 @@ zero, or the quadratic branch, respectively. These are not squares of
 rational functions because they have a simple zero or pole. The shared
 cubic reducer requires a rational numerator.
 
+If `e=0`, ordinary constant extraction leaves `(f*x)^m*(a+c*x^4)^p`.
+`ConstantBinomialLiteralReal` matches that remaining integrand without
+requiring a vanished summand. It exposes a cubic with branch at zero
+and whole quadratic `u²+a/c`, with no nonbranch factors. For work 38350
+specialized to `D=2`, `a=c=f=1`, remove the constant `Sqrt[2]`;
+the residual after `u=x²` is `(1+u²)/(2*u*Sqrt[u*(u²+1)])`.
+The sign multiplier is again `x/Abs[x]`. If `d=0` instead and `e=2`,
+`ZeroInterceptLiteralReal` leaves `Sqrt[1+u²]/(u*Sqrt[2])` with the same
+sign multiplier. Both substitutions are checked on both half-axes.
+
+For the constant rule, `a=-1,c=1,x=2` has a regular source but the
+height is not real. Odd `m` or `p+1/2` nonintegral can leave an extra
+radical in the numerator, so neither can be admitted to rational
+Hermite dispatch. The zero-intercept guards are the same as in
+[the general conic chart](conic.md#zero-intercept-in-a-real-half-order).
+
 ### Example: a pole at the whole quadratic branch
 
 For work problem 37902 take `D=1+x²` and `T=1+x⁴`. Then
