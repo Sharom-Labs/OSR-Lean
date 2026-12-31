@@ -61,7 +61,7 @@ result:     With[{Set[A, Coeff[Px, x, 0]], Set[B, Coeff[Px, x, 1]], Set[C, Coeff
 - Rule: `integration.rubi01_02_02_08Rule016PolynomialTimesLinearPowerOverSqrtQuarticBinomialReduction`. Current proof: `OSR.Rubi.rubi01_02_02_08Rule016PolynomialTimesLinearPowerOverSqrtQuarticBinomialReduction_holds_real`.
 - Review: `LeQ[Expon[Px, x], 3]`; `NeQ[Add[q, 1], 0]`; `NeQ[Add[Multiply[c, Power[d, 4]], Multiply[a, Power[e, 4]]], 0]`.
 - Done: Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.
-- Closest exact range: 1.2.1.4 #17, `OSR.Rubi.rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReduction_holds_real` in `OSR.Rubi.Chapter01.Section01_02_01_04.ProofsRules001To031` (similarity 0.74).
+- Closest exact range: 1.1.2.9 #43, `OSR.Rubi.rubi01_01_02_09Rule043LinearPowerTimesLinearTimesQuadraticBinomialPowerReduction_holds_real` in `OSR.Rubi.Chapter01.Section01_01_02_09.ProofsRules026To050OfQuadraticBinomialPowerAndLinearPowerByReduction` (similarity 0.73).
 
 ```
 pattern:    Int[Multiply[Px_, Power[Add[d_, Multiply[e., x_]], q_], Power[Sqrt[Add[a_, Multiply[c., Power[x_, 4]]]], -1]], x_symbol]
@@ -74,7 +74,7 @@ result:     With[{Set[A, Coeff[Px, x, 0]], Set[B, Coeff[Px, x, 1]], Set[C, Coeff
 - Rule: `integration.rubi01_02_02_08Rule016PolynomialTimesLinearPowerOverSqrtQuarticBinomialReduction`. Current proof: `OSR.Rubi.rubi01_02_02_08Rule016PolynomialTimesLinearPowerOverSqrtQuarticBinomialReduction_holds_complex`.
 - Review: `LeQ[Expon[Px, x], 3]`; `NeQ[Add[q, 1], 0]`; `NeQ[Add[Multiply[c, Power[d, 4]], Multiply[a, Power[e, 4]]], 0]`.
 - Done: Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.
-- Closest exact range: 1.2.1.4 #17, `OSR.Rubi.rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReduction_holds_complex` in `OSR.Rubi.Chapter01.Section01_02_01_04.ProofsRules001To031` (similarity 0.74).
+- Closest exact range: 1.1.2.9 #43, `OSR.Rubi.rubi01_01_02_09Rule043LinearPowerTimesLinearTimesQuadraticBinomialPowerReduction_holds_complex` in `OSR.Rubi.Chapter01.Section01_01_02_09.ProofsRules026To050OfQuadraticBinomialPowerAndLinearPowerByReduction` (similarity 0.73).
 
 ```
 pattern:    Int[Multiply[Px_, Power[Add[d_, Multiply[e., x_]], q_], Power[Sqrt[Add[a_, Multiply[c., Power[x_, 4]]]], -1]], x_symbol]

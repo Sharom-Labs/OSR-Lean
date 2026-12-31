@@ -9,7 +9,7 @@ Worked examples: [prove a rule](https://github.com/Sharom-Labs/OSR-Lean/blob/mai
 - Rule: `integration.rubi05_01_03Rule022QuadraticBinomialPowerTimesPowerOfLinearInArccosReduction`. Current proof: `OSR.Rubi.rubi05_01_03Rule022QuadraticBinomialPowerTimesPowerOfLinearInArccosReduction_holds_real`.
 - Review: `EqQ[Add[Multiply[Power[c, 2], d], e], 0]`; `NeQ[Add[n, 1], 0]`; `NeQ[b, 0]`; `NeQ[c, 0]`.
 - Done: Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.
-- Closest exact range: 1.2.1.4 #14, `OSR.Rubi.rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReduction_holds_real` in `OSR.Rubi.Chapter01.Section01_02_01_04.ProofsRule014QuadraticBinomialPowerTimesQuadraticPowerReduction` (similarity 0.77).
+- Closest exact range: 1.2.1.4 #13, `OSR.Rubi.rubi01_02_01_04Rule013QuadraticPowerTimesQuadraticBinomialPowerReduction_holds_real` in `OSR.Rubi.Chapter01.Section01_02_01_04.ProofsRules001To031` (similarity 0.76).
 
 ```
 pattern:    Int[Multiply[Power[Add[d_, Multiply[e., Power[x_, 2]]], p.], Power[Add[a., Multiply[b., Acos[Multiply[c., x_]]]], n_]], x_symbol]
@@ -22,7 +22,7 @@ result:     Add[Multiply[-1, Sqrt[Add[1, Multiply[-1, Power[c, 2], Power[x, 2]]]
 - Rule: `integration.rubi05_01_03Rule022QuadraticBinomialPowerTimesPowerOfLinearInArccosReduction`. Current proof: `OSR.Rubi.rubi05_01_03Rule022QuadraticBinomialPowerTimesPowerOfLinearInArccosReduction_holds_complex`.
 - Review: `EqQ[Add[Multiply[Power[c, 2], d], e], 0]`; `NeQ[Add[n, 1], 0]`; `NeQ[b, 0]`; `NeQ[c, 0]`.
 - Done: Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.
-- Closest exact range: 1.2.1.4 #14, `OSR.Rubi.rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReduction_holds_complex` in `OSR.Rubi.Chapter01.Section01_02_01_04.ProofsRule014QuadraticBinomialPowerTimesQuadraticPowerReduction` (similarity 0.77).
+- Closest exact range: 1.2.1.4 #13, `OSR.Rubi.rubi01_02_01_04Rule013QuadraticPowerTimesQuadraticBinomialPowerReduction_holds_complex` in `OSR.Rubi.Chapter01.Section01_02_01_04.ProofsRules001To031` (similarity 0.76).
 
 ```
 pattern:    Int[Multiply[Power[Add[d_, Multiply[e., Power[x_, 2]]], p.], Power[Add[a., Multiply[b., Acos[Multiply[c., x_]]]], n_]], x_symbol]
@@ -35,7 +35,7 @@ result:     Add[Multiply[-1, Sqrt[Add[1, Multiply[-1, Power[c, 2], Power[x, 2]]]
 - Rule: `integration.rubi05_01_03Rule021QuadraticBinomialPowerTimesPowerOfLinearInArcsinReduction`. Current proof: `OSR.Rubi.rubi05_01_03Rule021QuadraticBinomialPowerTimesPowerOfLinearInArcsinReduction_holds_real`.
 - Review: `EqQ[Add[Multiply[Power[c, 2], d], e], 0]`; `NeQ[Add[n, 1], 0]`; `NeQ[b, 0]`; `NeQ[c, 0]`.
 - Done: Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.
-- Closest exact range: 1.2.1.4 #14, `OSR.Rubi.rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReduction_holds_real` in `OSR.Rubi.Chapter01.Section01_02_01_04.ProofsRule014QuadraticBinomialPowerTimesQuadraticPowerReduction` (similarity 0.76).
+- Closest exact range: 1.2.1.4 #13, `OSR.Rubi.rubi01_02_01_04Rule013QuadraticPowerTimesQuadraticBinomialPowerReduction_holds_real` in `OSR.Rubi.Chapter01.Section01_02_01_04.ProofsRules001To031` (similarity 0.74).
 
 ```
 pattern:    Int[Multiply[Power[Add[d_, Multiply[e., Power[x_, 2]]], p.], Power[Add[a., Multiply[b., Asin[Multiply[c., x_]]]], n_]], x_symbol]
@@ -48,7 +48,7 @@ result:     Add[Multiply[Sqrt[Add[1, Multiply[-1, Power[c, 2], Power[x, 2]]]], P
 - Rule: `integration.rubi05_01_03Rule021QuadraticBinomialPowerTimesPowerOfLinearInArcsinReduction`. Current proof: `OSR.Rubi.rubi05_01_03Rule021QuadraticBinomialPowerTimesPowerOfLinearInArcsinReduction_holds_complex`.
 - Review: `EqQ[Add[Multiply[Power[c, 2], d], e], 0]`; `NeQ[Add[n, 1], 0]`; `NeQ[b, 0]`; `NeQ[c, 0]`.
 - Done: Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.
-- Closest exact range: 1.2.1.4 #14, `OSR.Rubi.rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReduction_holds_complex` in `OSR.Rubi.Chapter01.Section01_02_01_04.ProofsRule014QuadraticBinomialPowerTimesQuadraticPowerReduction` (similarity 0.76).
+- Closest exact range: 1.2.1.4 #13, `OSR.Rubi.rubi01_02_01_04Rule013QuadraticPowerTimesQuadraticBinomialPowerReduction_holds_complex` in `OSR.Rubi.Chapter01.Section01_02_01_04.ProofsRules001To031` (similarity 0.74).
 
 ```
 pattern:    Int[Multiply[Power[Add[d_, Multiply[e., Power[x_, 2]]], p.], Power[Add[a., Multiply[b., Asin[Multiply[c., x_]]]], n_]], x_symbol]

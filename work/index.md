@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `aedc86b3`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `783449fa`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 [Good first proofs and condition reviews](good-first-proofs.md)
 
@@ -24,8 +24,8 @@ Generated from the status at `aedc86b3`. One row per unit of work (a `Proofs<k>`
 | [Chapter01.Section01_01_02_04.ProofsQuotientByRoot](units/Chapter01.Section01_01_02_04.ProofsQuotientByRoot.md) | 1.1.2.4 (e x)^m (a+b x^2)^p (c+d x^2)^q | 0 | 2 | 1 / 1 / 0 | open |
 | [Chapter01.Section01_01_02_04.ProofsSymbolicExponents](units/Chapter01.Section01_01_02_04.ProofsSymbolicExponents.md) | 1.1.2.4 (e x)^m (a+b x^2)^p (c+d x^2)^q | 0 | 3 | 1 / 1 / 1 | open |
 | [Chapter01.Section01_01_02_06.ProofsLocallyConstantFactor](units/Chapter01.Section01_01_02_06.ProofsLocallyConstantFactor.md) | 1.1.2.6 (g x)^m (a+b x^2)^p (c+d x^2)^q (e+f x^2)^r | 0 | 1 | 0 / 1 / 0 | open |
-| [Chapter01.Section01_01_02_07.ProofsFactoredQuadratic](units/Chapter01.Section01_01_02_07.ProofsFactoredQuadratic.md) | 1.1.2.7 (c+d x)^n (a+b x^2)^p | 0 | 1 | 0 / 1 / 0 | open |
-| [Chapter01.Section01_01_02_07.ProofsReciprocalQuadratic](units/Chapter01.Section01_01_02_07.ProofsReciprocalQuadratic.md) | 1.1.2.7 (c+d x)^n (a+b x^2)^p | 0 | 1 | 0 / 1 / 0 | open |
+| [Chapter01.Section01_01_02_07.ProofsFactoredQuadratic](units/Chapter01.Section01_01_02_07.ProofsFactoredQuadratic.md) | 1.1.2.7 (c+d x)^n (a+b x^2)^p | 0 | 1 | 0 / 0 / 1 | open |
+| [Chapter01.Section01_01_02_07.ProofsReciprocalQuadratic](units/Chapter01.Section01_01_02_07.ProofsReciprocalQuadratic.md) | 1.1.2.7 (c+d x)^n (a+b x^2)^p | 0 | 1 | 0 / 0 / 1 | open |
 | [Chapter01.Section01_01_02_08.ProofsReductions](units/Chapter01.Section01_01_02_08.ProofsReductions.md) | 1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p | 0 | 6 | 4 / 2 / 0 | open |
 | [Chapter01.Section01_01_02_08.ProofsSquareRootSubstitution](units/Chapter01.Section01_01_02_08.ProofsSquareRootSubstitution.md) | 1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p | 0 | 4 | 0 / 4 / 0 | open |
 | [Chapter01.Section01_01_02_09.ProofsSquareRootSubstitution](units/Chapter01.Section01_01_02_09.ProofsSquareRootSubstitution.md) | 1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p | 0 | 2 | 0 / 2 / 0 | open |

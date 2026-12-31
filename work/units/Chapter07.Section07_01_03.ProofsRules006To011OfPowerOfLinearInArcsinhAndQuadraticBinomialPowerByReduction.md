@@ -48,7 +48,7 @@ result:     Add[Multiply[-1, x, Power[Add[d, Multiply[e, Power[x, 2]]], Add[p, 1
 - Rule: `integration.rubi07_01_03Rule011QuadraticBinomialPowerTimesPowerOfLinearInArcsinhReduction`. Current proof: `OSR.Rubi.rubi07_01_03Rule011QuadraticBinomialPowerTimesPowerOfLinearInArcsinhReduction_holds_complex`.
 - Review: `EqQ[e, Multiply[Power[c, 2], d]]`; `NeQ[Add[n, 1], 0]`; `NeQ[b, 0]`; `NeQ[c, 0]`.
 - Done: Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.
-- Closest exact range: 1.2.1.4 #14, `OSR.Rubi.rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReduction_holds_complex` in `OSR.Rubi.Chapter01.Section01_02_01_04.ProofsRule014QuadraticBinomialPowerTimesQuadraticPowerReduction` (similarity 0.76).
+- Closest exact range: 1.2.1.4 #13, `OSR.Rubi.rubi01_02_01_04Rule013QuadraticPowerTimesQuadraticBinomialPowerReduction_holds_complex` in `OSR.Rubi.Chapter01.Section01_02_01_04.ProofsRules001To031` (similarity 0.75).
 
 ```
 pattern:    Int[Multiply[Power[Add[d_, Multiply[e., Power[x_, 2]]], p.], Power[Add[a., Multiply[b., Asinh[Multiply[c., x_]]]], n_]], x_symbol]

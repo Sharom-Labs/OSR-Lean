@@ -9,7 +9,7 @@ Worked examples: [prove a rule](https://github.com/Sharom-Labs/OSR-Lean/blob/mai
 - Rule: `integration.rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewriting`. Current proof: `OSR.Rubi.rubi01_02_03_02Rule036XPowerTimesTrinomialPowerRewriting_holds_complex`.
 - Review: `EqQ[n2, Multiply[2, n]]`; `Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]`; `NeQ[a, 0]`; `NeQ[c, 0]`; `NeQ[n, 0]`.
 - Done: Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.
-- Closest exact range: 1.2.1.4 #14, `OSR.Rubi.rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReduction_holds_complex` in `OSR.Rubi.Chapter01.Section01_02_01_04.ProofsRule014QuadraticBinomialPowerTimesQuadraticPowerReduction` (similarity 0.63).
+- Closest exact range: 1.1.2.9 #39, `OSR.Rubi.rubi01_01_02_09Rule039TwoLinearsTimesQuadraticBinomialPowerReduction_holds_complex` in `OSR.Rubi.Chapter01.Section01_01_02_09.ProofsRules026To050OfQuadraticBinomialPowerAndLinearPowerByReduction` (similarity 0.63).
 
 ```
 pattern:    Int[Multiply[Power[Multiply[d., x_], m.], Power[Add[a_, Multiply[b., Power[x_, n_]], Multiply[c., Power[x_, n2.]]], p_]], x_symbol]
