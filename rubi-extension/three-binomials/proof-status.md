@@ -922,3 +922,16 @@ allows cancellation of apparent poles: `x²(1+x²)/√(4x²)` extends as
 omitted: `x/√(4x²)` has two different one-sided derivative targets, so no
 choice of constants makes the corresponding primitives differentiable
 at zero.
+
+### Complex signed endpoint kernels in a fixed chart
+
+`LegendreComplex.lean` now proves the first-, second-, and third-kind
+residual derivatives after the fixed pullback `u=w²`, with amplitude
+`ArcSin[w]`. The derivatives have denominator
+`√(1−w²)√(1−k w²)` and are valid also at `w=0`. Summation leaves out
+zero pole coefficients before evaluating Π or requiring its domain.
+The endpoint fixture checks an exact Hermite subtraction at `u=1` and
+then differentiates the algebraic boundary plus all three elliptic
+terms at zero and at two nonreal points. The Lean result here is for
+the normalized elliptic residual; it does not yet pull back the general
+Hermite boundary at zero, choose a new chart, or re-center a chart.
