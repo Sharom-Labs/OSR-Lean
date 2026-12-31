@@ -94,6 +94,9 @@ In M's reciprocal match use `Log(1/u)=−Log u` only off the nonpositive real ax
 Numerical check for review: `nice -n 15 python3 rubi-extension/logarithms/check_formulas.py` with mpmath 1.3.0. The script checks centered derivatives at 65 decimal digits, along both coordinate directions at complex chart points, and along the real axis only for real and boundary-value cases. It passed 1,231 comparisons in under one minute, including reciprocal dilogarithm and exponential charts, both signs of the quadratic, recurrence resonance, a regular zero of the monomial, and a real double zero with constant log.
 
 
-### Execution status
+### Verification scope
 
-Wolfram Engine execution is paused pending approval. No archived Wolfram run for this logarithm bundle was identified; the 79/79 work result in the exponential-family plan applies to a separate bundle. The logarithm Python checks verify derivative samples and agreement with the written rule declarations. They do not execute Rubi. The [overlap screen](released-overlaps.md) checks the earlier release selectors for the identified top-level overlaps; it is not an end-to-end comparison. The kept-aside pass remains pending.
+The [verification notes](verification.md) separate statement agreement,
+local derivative witnesses, and released-rule trace checks. The
+[overlap screen](released-overlaps.md) checks earlier release selectors
+for the identified overlaps; it does not compare full antiderivatives.
