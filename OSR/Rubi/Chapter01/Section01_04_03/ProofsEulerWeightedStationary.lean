@@ -6,7 +6,11 @@ import OSR.Toolkit.ConstantPrimitive
 import OSR.Toolkit.EulerWeightedParts
 import OSR.Toolkit.PiecewiseLinear
 import OSR.Toolkit.LocallyConstantFactor
+import OSR.Toolkit.PrincipalListedCuts
+
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.FractionalPower.WithExt
+
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
@@ -262,5 +266,180 @@ theorem rubi01_04_03Rule021EulerWeightedStationaryRepeatedLog_holds_complex :
     have hz : (2 : ℤ)*j+1 = 0 := by exact_mod_cast hh
     omega
   exact ⟨Complex.slitPlane_ne_zero hp, Complex.hasDerivAt_log hp⟩
+
+abbrev ewsAffine := foldA (ew "g") (foldM (ew "h") (ew "x"))
+abbrev ewsReciprocalConditions := ewsConditions ++ [eulerZero "i", .ne (ew "h") (.int 0), .eq (ew "m") (.int (-1))]
+
+/-- A stationary Euler factor scales the real logarithmic primitive of the affine reciprocal. -/
+def rubi01_04_03Rule021EulerWeightedStationaryAffineLog : CalculusRule := { written with
+  id := "integration.rubi01_04_03Rule021EulerWeightedStationaryAffineLog"
+  shape := .antideriv
+  conditions := ewsReciprocalConditions
+  result := foldD (foldM (.pow eulerFoldY (ew "n")) (.app1 .ln (.app1 .abs ewsAffine))) (ew "h")
+  integrals := []
+  substs := [] }
+
+private theorem ewsAffine_reciprocal_deriv {𝕜 : Type} [NontriviallyNormedField 𝕜]
+    {Y Log : 𝕜 → 𝕜} {g h t : 𝕜} (hh : h ≠ 0) (hy : HasDerivAt Y 0 t)
+    (hl : HasDerivAt (fun x => Log (g+h*x)) ((g+h*t)⁻¹*h) t) :
+    HasDerivAt (fun x => Y x*Log (g+h*x)/h) ((g+h*t)⁻¹*Y t) t := by
+  apply ((hy.fun_mul hl).div_const h).congr_deriv
+  field_simp [hh]
+  ring
+
+local notation "realReciprocal" => rubi01_04_03Rule021EulerWeightedStationaryAffineLog
+
+theorem rubi01_04_03Rule021EulerWeightedStationaryAffineLog_holds_real :
+    (realReciprocal).HoldsForAllExponents .real := by
+  let I := FieldInterpretation.real
+  let P := PowerExtension.real
+  have K := PowerDerivativeLaws.real
+  intro env hc t hF
+  have hxvar : (written).x = "x" := rfl
+  have hxvar' : (realReciprocal).x = "x" := rfl
+  simp only [hxvar'] at hF ⊢
+  let a := env "a"; let b := env "b"; let c := env "c"
+  let d := env "d"; let e := env "e"; let f := env "f"
+  let g := env "g"; let h := env "h"; let n := env "n"
+  let A (x : ℝ) := g+h*x
+  let Q (x : ℝ) := a+b*x+c*x^2
+  let Y (x : ℝ) := P.pow (d+e*x+f*Real.sqrt (Q x)) n
+  have hz (s : String) (hs : ConditionHoldsWithPowers I P env (eulerZero s)) : env s = 0 := by
+    simpa [evalWithPowers] using hs.2.2
+  obtain ⟨he,hs⟩ := weighted_stationary_parameters hz (fun _ _ h => h)
+    (fun k hk => hc k (List.mem_append_left _ hk))
+  have hi := hz _ (hc (eulerZero "i") (by simp [rubi01_04_03Rule021EulerWeightedStationaryAffineLog, ewsReciprocalConditions, ewsConditions]))
+  have hh : h ≠ 0 := by
+    simpa [evalWithPowers, h] using (hc (.ne (ew "h") (.int 0))
+      (by simp [rubi01_04_03Rule021EulerWeightedStationaryAffineLog, ewsReciprocalConditions, ewsConditions])).2.2
+  have hm : env "m" = -1 := by
+    simpa [evalWithPowers] using (hc (.eq (ew "m") (.int (-1)))
+      (by simp [rubi01_04_03Rule021EulerWeightedStationaryAffineLog, ewsReciprocalConditions, ewsConditions])).2.2
+  have hconst (x : ℝ) : Y x = Y t := by
+    rcases hs with hf | ⟨hb,hc⟩ <;> simp [Y,Q,e,he,f,b,c, *]
+  have dY : HasDerivAt Y 0 t := (hasDerivAt_const t (Y t)).congr_of_eventuallyEq (.of_forall hconst)
+  have hA (x : ℝ) (hx : DefinedWithPowers I P (Function.update env "x" x) (written).body) : A x ≠ 0 := by
+    apply K.ne_zero _ (-1)
+    simpa [rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitutionAsPrinted,
+      rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitution,
+      evalWithPowers, DefinedWithPowers, Function.update, A,g,h,hi,hm] using hx.1.2.2.resolve_left (by simp [Expr.closed])
+  have da : HasDerivAt A h t := by simpa [A] using ((hasDerivAt_id' t).const_mul h).const_add g
+  have dlog := (Real.hasDerivAt_log (hA t hF.self_of_nhds)).comp t da
+  have hd := ewsAffine_reciprocal_deriv hh dY dlog
+  refine ⟨hF.mono (fun x hx => ?_), (hd.congr_deriv ?_).congr_of_eventuallyEq (.of_forall fun x => ?_)⟩
+  · have hy := hx.2
+    have hn := hA x hx
+    have hpos := abs_pos.mpr hn
+    simp [rubi01_04_03Rule021EulerWeightedStationaryAffineLog, evalWithPowers, DefinedWithPowers,
+      Function.update, FieldInterpretation.real, hxvar, A,h,hh] at hy hpos ⊢
+    have htwo : (∃ j : ℤ, intValue? (2 : ℝ) = some j ∧ (j < 0 → x ≠ 0)) :=
+      ⟨2, (intValue?_eq_some_iff _ _).2 (by norm_num), by omega⟩
+    exact ⟨⟨⟨.inl htwo, hy.1⟩, hy.2⟩, hpos⟩
+  · simp [rubi01_04_03Rule021EulerWeightedStationaryAffineLog,
+      rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitutionAsPrinted,
+      rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitution,
+      evalWithPowers, Function.update, FieldInterpretation.real, I,P,A,Y,Q,a,b,c,d,e,f,g,h,n,hi,hm,K.pow_neg_one,K.pow_two]
+  · simp [rubi01_04_03Rule021EulerWeightedStationaryAffineLog, evalWithPowers, Function.update,
+      FieldInterpretation.real, I,P,A,Y,Q,a,b,c,d,e,f,g,h,n, hxvar, K.pow_two, Real.log_abs]
+
+abbrev ewsSigned (negate : Bool) : Expr := if negate then .app1 .neg ewsAffine else ewsAffine
+
+/-- Either logarithm sign is usable wherever its argument avoids the principal cut. -/
+def eulerWeightedAffineComplexLog (negate : Bool) : CalculusRule := { realReciprocal with
+  id := if negate then "integration.rubi01_04_03Rule021EulerWeightedStationaryAffineNegativeLog"
+    else "integration.rubi01_04_03Rule021EulerWeightedStationaryAffinePositiveLog"
+  result := foldD (foldM (.pow eulerFoldY (ew "n")) (.app1 .ln (ewsSigned negate))) (ew "h")
+  offCutComplex := [ewsSigned negate] }
+
+private theorem ewsAffineComplex_parameters (E : HeadInterpretation ℂ) (env : String → ℂ)
+    (hc : ∀ k ∈ ewsReciprocalConditions,
+      ConditionHoldsWithPrincipalValues (FieldInterpretation.complex.withHeadInterpretation E)
+        (PowerExtension.complexWithHeads E) .complex env k) :
+    (env "e" = 0 ∧ (env "f" = 0 ∨ env "b" = 0 ∧ env "c" = 0)) ∧
+      env "i" = 0 ∧ env "h" ≠ 0 ∧ env "m" = -1 := by
+  have hz (s : String) (hs : ConditionHoldsWithPrincipalValues (FieldInterpretation.complex.withHeadInterpretation E)
+      (PowerExtension.complexWithHeads E) .complex env (eulerZero s)) : env s = 0 := by
+    simpa [evalWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation] using hs.2.2
+  have hs := weighted_stationary_parameters hz (fun _ _ h => h) (fun k hk => hc k (List.mem_append_left _ hk))
+  have hi := hz _ (hc (eulerZero "i") (by simp [ewsReciprocalConditions, ewsConditions]))
+  have hh := (hc (.ne (ew "h") (.int 0)) (by simp [ewsReciprocalConditions, ewsConditions])).2.2
+  have hm := (hc (.eq (ew "m") (.int (-1))) (by simp [ewsReciprocalConditions, ewsConditions])).2.2
+  simp [evalWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation] at hh hm
+  exact ⟨hs,hi,hh,hm⟩
+
+private theorem euler_weighted_affine_log_complex (negate : Bool) :
+    (eulerWeightedAffineComplexLog negate).HoldsForAllExponentsWithHeads [] .complex := by
+  refine principal_antiderivative_on_varying_cuts ⟨rfl,rfl,rfl,rfl⟩ (by simp [AllHeadsHaveMeaning]) ?_ ?_ ?_
+  · intro k hk
+    obtain rfl := List.mem_singleton.mp hk
+    cases negate <;> rfl
+  · intro E env hc t _ k hk
+    obtain rfl := List.mem_singleton.mp hk
+    obtain ⟨-, -, hh, -⟩ := ewsAffineComplex_parameters E env hc
+    have ha := ((HasNonzeroDerivativeNear.var t).const_mul hh).const_add (env "g")
+    cases negate
+    · exact ⟨.of_forall (fun _ => by trivial), ha⟩
+    · refine ⟨.of_forall (fun _ => by trivial), ?_⟩
+      simpa [ewsSigned, evalWithPowers, Function.update, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation]
+        using ha.const_mul (show (-1 : ℂ) ≠ 0 by norm_num)
+  · intro E env hc t hF hcuts
+    let I := FieldInterpretation.complex.withHeadInterpretation E
+    let P := PowerExtension.complexWithHeads E
+    let K := PowerDerivativeLaws.complexWithHeads E
+    let a := env "a"; let b := env "b"; let c := env "c"
+    let d := env "d"; let e := env "e"; let f := env "f"
+    let g := env "g"; let h := env "h"; let n := env "n"
+    let A (x : ℂ) := g+h*x
+    let Q (x : ℂ) := a+b*x+c*x^2
+    let Y (x : ℂ) := P.pow (d+e*x+f*ComplexFunctions.sqrt (Q x)) n
+    let s : ℂ := if negate then -1 else 1
+    have hs0 : s ≠ 0 := by cases negate <;> simp [s]
+    have hwriteX : (eulerWeightedAffineComplexLog negate).x = "x" := rfl
+    obtain ⟨⟨he,hs⟩,hi,hh,hm⟩ := ewsAffineComplex_parameters E env hc
+    have hconst (x : ℂ) : Y x = Y t := by
+      rcases hs with hf | ⟨hb,hc⟩ <;> simp [Y,Q,e,he,f,b,c, *]
+    have dY : HasDerivAt Y 0 t := (hasDerivAt_const t (Y t)).congr_of_eventuallyEq (.of_forall hconst)
+    have hcut : ∀ᶠ x in 𝓝 t, s*A x ∈ Complex.slitPlane := by
+      filter_upwards [hcuts] with x hx
+      have hy := (hx (ewsSigned negate) (by simp [eulerWeightedAffineComplexLog])).2
+      cases negate <;> simpa [ewsSigned, evalWithPowers, Function.update, FieldInterpretation.complex,
+        FieldInterpretation.withHeadInterpretation, A,s,g,h] using hy
+    have da : HasDerivAt A h t := by simpa [A] using ((hasDerivAt_id' t).const_mul h).const_add g
+    have dlog : HasDerivAt (fun x => Complex.log (s*A x)) ((A t)⁻¹*h) t := by
+      apply ((Complex.hasDerivAt_log hcut.self_of_nhds).comp t (da.const_mul s)).congr_deriv
+      have hn : A t ≠ 0 := right_ne_zero_of_mul (Complex.slitPlane_ne_zero hcut.self_of_nhds)
+      rw [mul_inv]
+      field_simp [hs0,hn]
+    have hderiv := ewsAffine_reciprocal_deriv (Log := fun z => Complex.log (s*z)) (g := g) hh dY dlog
+    refine ⟨?_, (hderiv.congr_deriv ?_).congr_of_eventuallyEq (.of_forall fun x => ?_)⟩
+    · filter_upwards [hF,hcut] with x hx hc'
+      have hy := hx.2
+      have hn := Complex.slitPlane_ne_zero hc'
+      have htwo : ∃ j : ℤ, (2 : ℂ) = ↑j ∧ (j < 0 → x ≠ 0) := ⟨2, by norm_num, by omega⟩
+      cases negate <;> simp [eulerWeightedAffineComplexLog, ewsSigned, HasValueOffCuts, evalWithPowers,
+        Function.update, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
+        hwriteX, s,A,g,h,hh, Expr.variesWith, Expr.varList, Expr.closed, intValue?_eq_some_iff] at hy hn ⊢ <;> exact ⟨⟨⟨.inl htwo, hy.1⟩, hy.2⟩, hn⟩
+    · simp [eulerWeightedAffineComplexLog, rubi01_04_03Rule021EulerWeightedStationaryAffineLog,
+        rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitutionAsPrinted,
+        rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitution,
+        evalWithPowers, Function.update, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
+        I,P,A,Y,Q,a,b,c,d,e,f,g,h,n,hi,hm,K.pow_neg_one,K.pow_two]
+    · cases negate <;> simp [eulerWeightedAffineComplexLog, rubi01_04_03Rule021EulerWeightedStationaryAffineLog,
+        ewsSigned, evalWithPowers, Function.update, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
+        I,P,A,Y,Q,a,b,c,d,e,f,g,h,n,s,K.pow_two]
+
+def rubi01_04_03Rule021EulerWeightedStationaryAffinePositiveLog : CalculusRule := eulerWeightedAffineComplexLog false
+def rubi01_04_03Rule021EulerWeightedStationaryAffineNegativeLog : CalculusRule := eulerWeightedAffineComplexLog true
+
+def rubi01_04_03Rule021EulerWeightedStationaryAffinePositiveLog.heads : List HeadSemantics := []
+def rubi01_04_03Rule021EulerWeightedStationaryAffineNegativeLog.heads : List HeadSemantics := []
+
+theorem rubi01_04_03Rule021EulerWeightedStationaryAffinePositiveLog_holds_complex :
+    rubi01_04_03Rule021EulerWeightedStationaryAffinePositiveLog.HoldsForAllExponentsWithHeads
+      rubi01_04_03Rule021EulerWeightedStationaryAffinePositiveLog.heads .complex := euler_weighted_affine_log_complex false
+
+theorem rubi01_04_03Rule021EulerWeightedStationaryAffineNegativeLog_holds_complex :
+    rubi01_04_03Rule021EulerWeightedStationaryAffineNegativeLog.HoldsForAllExponentsWithHeads
+      rubi01_04_03Rule021EulerWeightedStationaryAffineNegativeLog.heads .complex := euler_weighted_affine_log_complex true
 
 end OSR.Rubi
