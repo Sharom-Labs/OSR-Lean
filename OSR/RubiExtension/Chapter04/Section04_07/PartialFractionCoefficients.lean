@@ -1,12 +1,9 @@
 module
 
-public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Algebra.Field.Defs
-import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
+import OSR.Toolkit.MathlibImports
 
 @[expose] public section
 

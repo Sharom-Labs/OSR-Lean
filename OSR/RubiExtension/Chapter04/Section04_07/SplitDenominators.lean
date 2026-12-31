@@ -1,9 +1,9 @@
 module
 
-public import OSR.RubiExtension.Chapter04.Section04_07.AnglePairs
-public import OSR.RubiExtension.Chapter04.Section04_07.PartialFractionCoefficients
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Complex.Basic
+public import OSR.RubiExtension.Chapter04.Section04_07.AnglePairs
+public import OSR.RubiExtension.Chapter04.Section04_07.PartialFractionCoefficients
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 
