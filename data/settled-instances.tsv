@@ -786,3 +786,4 @@ integration.rubi01_04_03Rule016PowerOfBinomialInSumOfXAndSqrtQuadraticSubstituti
 integration.rubi01_04_03Rule016PowerOfBinomialInSumOfXAndSqrtQuadraticSubstitutionByFoldParts	real	instance	Take a=b=d=0, c=e=f=g=h=n=p=1, x=1. The inner base at x=1 is 2 and the outer base is 3; the inner base at the fold is zero.
 integration.rubi01_04_03Rule016PowerOfBinomialInSumOfXAndSqrtQuadraticSubstitutionAsPrintedNondegenerate	real	instance	Take a=b=c=d=e=f=g=h=n=p=1 and x=1. The discriminant is -3 and the written radicand is 3.
 integration.rubi01_04_03Rule016PowerOfBinomialInSumOfXAndSqrtQuadraticSubstitutionAsPrintedNondegenerate	complex	instance	Take a=b=c=d=e=f=g=h=n=p=1 and x=1. The discriminant is -3 and the written radicand is 3.
+integration.rubi01_04_03Rule016PowerOfBinomialInSumOfXAndSqrtQuadraticSubstitutionByFoldPartsOffComplexCut	complex	instance	Take a=c=f=g=n=p=1, b=h=2, d=3, e=-1, x=1. The radicand is 4 and both nested bases are positive.
