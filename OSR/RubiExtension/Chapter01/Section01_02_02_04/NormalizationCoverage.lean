@@ -1,8 +1,8 @@
 module
 
 public import OSR.RubiExtension.Chapter01.Section01_02_02_03.ConicRules
-public import OSR.RubiExtension.Chapter01.Section01_02_02_04.SignedSimplePoleRule
 public import OSR.RubiExtension.Chapter01.Section01_02_02_04.Factor
+public import OSR.RubiExtension.Chapter01.Section01_02_02_04.SignedSimplePoleRule
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.RealPowers
 import OSR.Toolkit.SubstitutionDomain

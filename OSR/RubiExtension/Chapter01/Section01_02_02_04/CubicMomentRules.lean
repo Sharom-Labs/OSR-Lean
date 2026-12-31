@@ -1,7 +1,6 @@
 module
 
 public import OSR.RubiExtension.Chapter01.Section01_02_02_04.CubicReductionRule
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 import OSR.Toolkit.ReciprocalPowers
 import OSR.Toolkit.SubstitutionDomain
 

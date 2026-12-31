@@ -4,7 +4,6 @@ public import OSR.RubiExtension.Chapter01.Section01_02_02_04.ConicRules
 public import OSR.RubiExtension.Chapter01.Section01_02_02_04.CubicNormalization
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 import OSR.Toolkit.RealPowers
-import OSR.Toolkit.ReciprocalPowers
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section

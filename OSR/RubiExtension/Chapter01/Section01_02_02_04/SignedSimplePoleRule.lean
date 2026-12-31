@@ -1,7 +1,6 @@
 module
 
-public import OSR.RubiExtension.Chapter01.Section01_02_02_04.CubicMomentRules
-public import OSR.RubiExtension.Chapter01.Section01_02_02_03.ConicRules
+public import OSR.RubiExtension.Chapter01.Section01_02_02_04.CubicReductionRule
 public import OSR.RubiExtension.Chapter01.Section01_02_02_04.CubicTerminals
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 import OSR.Toolkit.RealPowers
