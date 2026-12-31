@@ -4,6 +4,8 @@ public import OSR.RubiExtension.Chapter01.Section01_02_02_03.ConicRules
 public import OSR.RubiExtension.Chapter01.Section01_02_02_04.CubicReductionRule
 public import OSR.RubiExtension.Chapter01.Section01_02_02_04.Factor
 public import OSR.Toolkit.VariantCoverage
+import OSR.Toolkit.IntegerLiterals
+
 import OSR.Toolkit.RealPowers
 import OSR.Toolkit.SubstitutionDomain
 
@@ -47,6 +49,70 @@ theorem split_biquadratic_normalizes_real (E : HeadInterpretation ℝ)
   rcases lt_or_gt_of_ne hc with hn | hp
   · exact ⟨false, hn, fun b hb => by cases b <;> simp_all [not_lt_of_gt hn]⟩
   · exact ⟨true, hp, fun b hb => by cases b <;> simp_all [not_lt_of_gt hp]⟩
+
+/-- A split nonliteral quartic can use the ordinary signed factors when the
+leading coefficient is negative or the upper intercept is nonnegative. At
+integral order the sign chart is unnecessary. Otherwise the absolute-value
+factor rule covers the remaining regular real source points. -/
+theorem split_quartic_normalizes_real (E : HeadInterpretation ℝ)
+    (G : Expr) (names : List String) (integerSuffix sectionId : String) (env : String → ℝ) (t : ℝ)
+    (hc : env "c" ≠ 0) (hΔ : 0 ≤ env "b" ^ 2 - 4 * env "a" * env "c")
+    (h : ∀ᶠ v in 𝓝 t, (CoverageReading.real E).defined
+      (Written.realFor G names sectionId) (Function.update env "x" v)
+      (Written.mul G (Written.pwr Written.quartic))) :
+    let J := Written.integerFor integerSuffix G names sectionId
+    let P := Written.positiveRealFor G names sectionId
+    let N := Written.negativeRealFor G names sectionId
+    let A := Written.realFor G names sectionId
+    (∃ j : ℤ, env "p" = j) ∧ (CoverageReading.real E).AppliesAt J env t ∨
+      0 < env "c" ∧ 0 ≤ env "b" + Real.sqrt (env "b" ^ 2 - 4 * env "a" * env "c") ∧
+        (CoverageReading.real E).AppliesAt P env t ∨
+      env "c" < 0 ∧ (CoverageReading.real E).AppliesAt N env t ∨
+      0 < env "c" ∧ env "b" + Real.sqrt (env "b" ^ 2 - 4 * env "a" * env "c") < 0 ∧
+        (¬ ∃ j : ℤ, env "p" = j) ∧ (CoverageReading.real E).AppliesAt A env t := by
+  intro J P N A
+  let I := FieldInterpretation.real.withHeadInterpretation E
+  let L := InterpretationLaws.realWithHeads E
+  have sqdom : (∃ n, I.toInt? 2 = some n ∧ (n < 0 → ¬env "b" = 0)) ∨
+      (PowerExtension.realWithHeads E).powDefined (env "b") 2 :=
+    .inl ⟨2, (I.toInt?_eq _ _).2 (by norm_num), by omega⟩
+  have disc := (lt_or_eq_of_le hΔ).imp_right Eq.symm
+  by_cases hj : ∃ j : ℤ, env "p" = j
+  · obtain ⟨j, hj⟩ := hj
+    refine .inl ⟨⟨j, hj⟩, ?_, h⟩
+    simp only [J, Written.integerFor, Written.written, Written.discr, Written.c, Written.a, Written.b,
+      Written.sq, Written.mul, Written.add, Written.neg, CoverageReading.real, List.mem_cons,
+      List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq, ConditionHoldsWithPowers,
+      conditionHoldsWithPowers_pred]
+    read_rule
+    rw [realWithHeads_lt, neg_one_mul, ← sub_eq_add_neg, L.pow.pow_two]
+    exact ⟨hc, ⟨sqdom, disc⟩, j, (I.toInt?_eq _ _).2 hj⟩
+  rcases lt_or_gt_of_ne hc with hn | hp
+  · refine .inr (.inr (.inl ⟨hn, ?_, h⟩))
+    simp only [N, Written.negativeRealFor, Written.written, Written.discr, Written.c, Written.a,
+      Written.b, Written.sq, Written.mul, Written.add, Written.neg, CoverageReading.real,
+      List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq, ConditionHoldsWithPowers,
+      conditionHoldsWithPowers_pred]
+    read_rule
+    rw [realWithHeads_lt, neg_one_mul, ← sub_eq_add_neg, L.pow.pow_two]
+    exact ⟨hn, sqdom, disc⟩
+  by_cases hh : 0 ≤ env "b" + Real.sqrt (env "b" ^ 2 - 4 * env "a" * env "c")
+  · refine .inr (.inl ⟨hp, hh, ?_, h⟩)
+    simp only [P, Written.positiveRealFor, Written.written, Written.discr, Written.c, Written.a,
+      Written.b, Written.sq, Written.mul, Written.add, Written.neg, Written.root, CoverageReading.real,
+      List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq, ConditionHoldsWithPowers,
+      conditionHoldsWithPowers_pred]
+    read_rule
+    rw [realWithHeads_lt, neg_one_mul, ← sub_eq_add_neg, L.pow.pow_two]
+    exact ⟨hp, ⟨sqdom, OSR.Toolkit.intValue_real_two, hΔ⟩, (lt_or_eq_of_le hh).imp_right Eq.symm⟩
+  · refine .inr (.inr (.inr ⟨hp, lt_of_not_ge hh, hj, ?_, h⟩))
+    simp only [A, Written.realFor, Written.written, Written.discr, Written.c, Written.a, Written.b,
+      Written.sq, Written.mul, Written.add, Written.neg, CoverageReading.real, List.mem_cons,
+      List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq, ConditionHoldsWithPowers,
+      conditionHoldsWithPowers_pred]
+    read_rule
+    rw [realWithHeads_lt, neg_one_mul, ← sub_eq_add_neg, L.pow.pow_two]
+    exact ⟨hc, sqdom, disc⟩
 
 /-- The choices for a real quartic with two half orders and an even weight.
 These choices select the first normalization, not the terminal for its residual. -/

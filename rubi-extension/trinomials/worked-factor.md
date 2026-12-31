@@ -266,3 +266,12 @@ keeps the same integer powers, without absolute values or a phase quotient.
   the quartic is positive but its ordinary factors are negative.
 - Without `FreeQ` the varying positive `c` above also makes the multiplier
   vary at `p=-2`, so the pulled-out factor gives a spurious derivative term.
+
+`split_quartic_normalizes_real` checks the selector on the whole regular
+real source domain when the discriminant is nonnegative and the quartic
+coefficient is nonzero. Integral orders can use ordinary factors. For
+other orders the negative-leading chart or the positive-leading chart
+with nonnegative upper intercept also uses ordinary factors. The
+remaining case uses the absolute-value fallback. This is coverage of
+the factorization step, not a claim that the receiving rules integrate
+every absolute-value residual.
