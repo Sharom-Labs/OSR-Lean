@@ -2,6 +2,7 @@ module
 
 public import OSR.FractionalPower.Toolkit
 import OSR.Toolkit.ClippedAffineBranches
+import OSR.FractionalPower.QuadraticToolkit
 
 @[expose] public section
 
@@ -157,5 +158,45 @@ theorem hasDerivAt_euler_affine_root_pullback {S J B : 𝕜 → 𝕜} {b t v : �
     HasDerivAt (fun x => (2/b)*J (S x)) (B (S t)*v) t := by
   apply ((hJ.comp t hS).const_mul (2/b)).congr_deriv
   field_simp [hb, hS0]
+
+omit [CharZero 𝕜] in
+/-- Lower the weight order when the quadratic has nonzero leading coefficient
+and the order is not resonant. The assumed derivative of the second factor
+is zero; its expression and branch do not change in the residual. -/
+theorem hasDerivAt_euler_stationary_lower {Y : 𝕜 → 𝕜} {g h i m t : 𝕜}
+    (K : PowerDerivativeLaws I P) (hd : 2*i*(2*m+1) ≠ 0)
+    (hW : P.powDefined (g+h*t+i*t^2) m) (hY : HasDerivAt Y 0 t) :
+    HasDerivAt (fun x => (h+2*i*x)*(P.pow (g+h*x+i*x^2) m*Y x)/(2*i*(2*m+1)))
+      (P.pow (g+h*t+i*t^2) m * Y t - m*(4*i*g-h^2)/(2*i*(2*m+1)) *
+        (P.pow (g+h*t+i*t^2) (m-1)*Y t)) t := by
+  have dW := K.hasDerivAt_comp_div (f := fun x => g+h*x+i*x^2) hW (hasDerivAt_trinomial g h i t)
+  have dH : HasDerivAt (fun x => h+2*i*x) (2*i) t := by
+    simpa using ((hasDerivAt_id' t).const_mul (2*i)).const_add h
+  apply ((dH.fun_mul (dW.fun_mul hY)).div_const _).congr_deriv
+  rw [K.pow_sub_one m (K.ne_zero _ _ hW)]
+  generalize heq : 2*i*(2*m+1) = denom at hd ⊢
+  field_simp [K.ne_zero _ _ hW, hd]
+  subst denom
+  ring
+
+omit [CharZero 𝕜] in
+/-- Raise the weight order when the weight discriminant is nonzero and the
+exponent can be raised. This also handles a nonconstant affine weight. -/
+theorem hasDerivAt_euler_stationary_raise {Y : 𝕜 → 𝕜} {g h i m t : 𝕜}
+    (K : PowerDerivativeLaws I P) (hd : (m+1)*(4*i*g-h^2) ≠ 0)
+    (hW : P.powDefined (g+h*t+i*t^2) m) (hY : HasDerivAt Y 0 t) :
+    HasDerivAt (fun x => -(h+2*i*x)*(P.pow (g+h*x+i*x^2) (m+1)*Y x)/((m+1)*(4*i*g-h^2)))
+      (P.pow (g+h*t+i*t^2) m * Y t - (2*i*(2*m+3))/((m+1)*(4*i*g-h^2)) *
+        (P.pow (g+h*t+i*t^2) (m+1)*Y t)) t := by
+  have dW := K.hasDerivAt_comp_div (f := fun x => g+h*x+i*x^2) (K.defined_add_one hW) (hasDerivAt_trinomial g h i t)
+  have dH : HasDerivAt (fun x => h+2*i*x) (2*i) t := by
+    simpa using ((hasDerivAt_id' t).const_mul (2*i)).const_add h
+  apply ((dH.neg.fun_mul (dW.fun_mul hY)).div_const _).congr_deriv
+  simp only [K.pow_add_one m (K.ne_zero _ _ hW)]
+  simp only [Pi.neg_apply]
+  generalize heq : (m+1)*(4*i*g-h^2) = denom at hd ⊢
+  field_simp [K.ne_zero _ _ hW, hd]
+  subst denom
+  ring
 
 end OSR.Toolkit
