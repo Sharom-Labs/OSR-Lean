@@ -59,3 +59,23 @@ bodies, S1 on 142, polynomial S on 87, and S+ on 100 (overlapping counts).
 S+ follows S1 when the latter has an exact inner-power coordinate; in
 particular these positive lattice hits do not outrank the release's
 integer-inner-power continuations on 25317–25328 or 25335–25337.
+
+## Signed quadratic coordinate
+
+Q keeps `y=x/Sqrt[u+r]`, including the sign of `x` across the regular
+origin. The two square equations give `u=r+b y²`, `x=y Sqrt[u+r]`, and
+`dy/dx=Sqrt[u+r]/(2u)`. These identities are local to the written root
+charts. The two quadratics in the residual belong to released §1.1.2.5
+and §1.1.2.6; the integer numerator is expanded once as needed. Conic,
+monomial-pole and weighted-binomial reductions can be used only when
+their own exponents and chart tests apply. QA is the Appell continuation
+when that route does not finish; it is not a new elliptic terminal.
+The normalized powers stay in the quotient, including when a constant
+scale has a complex phase. No projected complex result is used for the
+real negative-intercept gap. Points on the Appell cuts remain outside QA.
+
+Neither Q nor QA has a literal overlap in the 325 solved sources or eight
+linearity children. In particular the nearby odd orders give an integral
+lattice order instead of an even monomial in the signed chart. Reading
+the Euler and quadratic-product selectors checks why the new path must
+not replace those continuations.

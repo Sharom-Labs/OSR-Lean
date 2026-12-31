@@ -68,6 +68,37 @@ def conditional_form(rule):
             {dom: (NS+'polynomial_lattice_holds_'+dom, f': PolynomialLatticeStatement PowerExtension.{dom}')
              for dom in ('real', 'complex')},
             {NS + 'PolynomialLatticeStatement': DEFINITIONS['PolynomialLatticeStatement']})
+    if flavor in ('SignedConic', 'SignedConicAppell'):
+        appell = flavor == 'SignedConicAppell'
+        conditions = ('Equal[r^2,a]', slit('a+b*x^2'), slit('u+r'), regular('c+d*u', 'p'),
+                      '(GreaterEqual[m,0] || Unequal[x,0])')
+        names = ('conicU', 'conicY', flavor+'Statement')
+        coefficient = 'NeQ[b,0]'
+        stem = 'signed_conic'
+        base = 'r=Sqrt[a],u=Sqrt[a+b*x^2]'
+        if appell:
+            base += ',hh=(m-1)/2'
+            coefficient = 'NeQ[b*a*(c+d*Sqrt[a]),0]'
+            value = ('2*(h^hh*v^p/((1-z1)^hh*(1-z2)^p))*'
+                     '(r*(y^(m+1)/(m+1)*AppellF1[(m+1)/2,-hh,-p,(m+3)/2,z1,z2])+'
+                     'b*(y^(m+3)/(m+3)*AppellF1[(m+3)/2,-hh,-p,(m+5)/2,z1,z2]))')
+            result = bind('y=x/Sqrt[u+r],v0=c+d*r', bind(
+                'z1=-(b/(2*r))*y^2,z2=-(d*b/v0)*y^2,v=v0+d*b*y^2,h=2*r+b*y^2',
+                conditional(value, *conditions, slit('1-z1'), slit('1-z2'))))
+            names += ('conicAppellChild', 'squareAppellMoment', 'conicWeight')
+            stem += '_appell'
+            suffixes = (' realAppellF1 (· < 1)', ' appellF1 (fun z => 1-z ∈ Complex.slitPlane)')
+        else:
+            value = '2*Subst[Int[x^m*(r+b*x^2)*(2*r+b*x^2)^((m-1)/2)*(c+d*r+d*b*x^2)^p,x],x,y]'
+            result = bind('y=x/Sqrt[u+r]', conditional(value, *conditions))
+            names += ('conicWeight',)
+            suffixes = ('', '')
+        return ConditionalForm(
+            'Int[x_^m_.*(c_+d_.*Sqrt[a_+b_.*x_^2])^p_,x]', bind(base, result),
+            'FreeQ[{a,b,c,d,m,p},x] && ' + coefficient + ' && IntegerQ[m/2]',
+            {dom: (NS+stem+'_holds_'+dom, f': {flavor}Statement PowerExtension.{dom}{suffix}')
+             for dom, suffix in zip(('real', 'complex'), suffixes, strict=True)},
+            {NS+k: DEFINITIONS[k] for k in names})
     if flavor not in ('InnerPower', 'Lattice'):
         return None
     inner = flavor == 'InnerPower'
@@ -164,4 +195,42 @@ DEFINITIONS = {
     C * (w^(i+1) / ((i+1 : ℕ) : K) * F (-p) (((i+1 : ℕ) : K) / q) (((i+1 : ℕ) : K) / q + 1) z)''',
     'positiveArgument': '''(P : PowerExtension I) (a b q w : K) : K :=
   -(b/a)*P.pow w q''',
+    'conicU': '''(I : FieldInterpretation K) (A B x : K) : K := I.root (A+B*x^2) 2''',
+    'conicY': '''(I : FieldInterpretation K) (A B r x : K) : K :=
+  x / I.root (conicU I A B x+r) 2''',
+    'conicWeight': '''(P : PowerExtension I) (B C D r p : K) (m : ℤ) (y : K) : K :=
+  y^m * (r+B*y^2) * P.pow (2*r+B*y^2) (((m : K)-1)/2) * P.pow (C+D*r+D*B*y^2) p''',
+    'SignedConicStatement': '''(P : PowerExtension I) : Prop :=
+  ∀ (A B C D r p t : K) (m : ℤ) (G : K → K),
+    B ≠ 0 → r^2 = A → Even m →
+    I.rootDefined (A+B*t^2) 2 → A+B*t^2 ≠ 0 →
+    let u := conicU I A B t
+    I.rootDefined (u+r) 2 → u+r ≠ 0 → P.powDefined (C+D*u) p →
+    (0 ≤ m ∨ t ≠ 0) →
+    HasDerivAt G (conicWeight P B C D r p m (conicY I A B r t)) (conicY I A B r t) →
+    HasDerivAt (fun x => 2 * G (conicY I A B r x)) (t^m * P.pow (C+D*u) p) t''',
+    'squareAppellMoment': '''(F : K → K → K → K → K → K)
+    (j : ℤ) (p q y z₁ z₂ : K) : K :=
+  let J := (j : K)+1
+  y^(j+1) / J * F (J/2) (-p) (-q) z₁ z₂''',
+    'conicAppellChild': '''(P : PowerExtension I) (F : K → K → K → K → K → K)
+    (B C D r p : K) (m : ℤ) (y : K) : K :=
+  let E := ((m : K)-1)/2
+  let H := 2*r+B*y^2
+  let V := C+D*r+D*B*y^2
+  let z₁ := -(B/(2*r))*y^2
+  let z₂ := -(D*B/(C+D*r))*y^2
+  let J := P.pow H E * P.pow V p / (P.pow (1-z₁) E * P.pow (1-z₂) p)
+  J * (r*squareAppellMoment F m E p y z₁ z₂ + B*squareAppellMoment F (m+2) E p y z₁ z₂)''',
+    'SignedConicAppellStatement': '''(P : PowerExtension I) (F : K → K → K → K → K → K)
+    (Off : K → Prop) : Prop :=
+  ∀ (A B C D r p t : K) (m : ℤ),
+    B ≠ 0 → r^2 = A → r ≠ 0 → C+D*r ≠ 0 → Even m →
+    I.rootDefined (A+B*t^2) 2 → A+B*t^2 ≠ 0 →
+    let u := conicU I A B t
+    let y := conicY I A B r t
+    I.rootDefined (u+r) 2 → u+r ≠ 0 → P.powDefined (C+D*u) p →
+    (0 ≤ m ∨ t ≠ 0) → Off (-(B/(2*r))*y^2) → Off (-(D*B/(C+D*r))*y^2) →
+    HasDerivAt (fun x => 2 * conicAppellChild P F B C D r p m (conicY I A B r x))
+      (t^m * P.pow (C+D*u) p) t''',
 }
