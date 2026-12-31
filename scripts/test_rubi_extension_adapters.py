@@ -132,7 +132,7 @@ Int[E^(a_.+b_.*x_)*(g_.*Cosh[a_.+b_.*x_]+f_.*Sinh[a_.+b_.*x_])^n_, x_Symbol] :=
 '''
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            p = root / 'rubi-extension/02_03.m'
+            p = root / 'rubi-extension/2.3.m'
             p.parent.mkdir()
             p.write_text(source)
             check_rubi(next(read_rules(root)))
@@ -148,7 +148,7 @@ Int[E^(a_.+b_.*x_)*(g_.*Cosh[a_.+b_.*x_]+f_.*Sinh[a_.+b_.*x_])^n_, x_Symbol] :=
 
     def test_lean_kernel_must_match_even_under_the_same_name(self):
         rule = WrittenRule('integration.rubiExtension06_07NormalizeLinearSinh',
-                           Path('rubi-extension/06_07.m'),
+                           Path('rubi-extension/6.7.m'),
                            pattern('Int[F_^ex_*(f_.*Cosh[d_.+e_.*x_])^p_*g_.*Sinh[d_.+e_.*x_],x_Symbol]'),
                            term('g/2*(Int[Exp[ex*Log[F]+(d+e*x)]*(f*Cosh[d+e*x])^p,x]'
                                 '-Int[Exp[ex*Log[F]-(d+e*x)]*(f*Cosh[d+e*x])^p,x])'),
