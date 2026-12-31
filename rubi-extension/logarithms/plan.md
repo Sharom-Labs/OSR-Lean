@@ -96,4 +96,4 @@ Numerical check for review: `nice -n 15 python3 rubi-extension/logarithms/check_
 
 ### Execution status
 
-Wolfram Engine execution is paused pending approval. No archived Wolfram run for this logarithm bundle was identified; the 79/79 work result in the exponential-family plan applies to a separate bundle. The logarithm Python checks verify derivative samples and agreement with the written rule declarations. They do not execute Rubi or certify release precedence. The already-solved comparison and the kept-aside pass therefore remain unverified.
+Wolfram Engine execution is paused pending approval. No archived Wolfram run for this logarithm bundle was identified; the 79/79 work result in the exponential-family plan applies to a separate bundle. The logarithm Python checks verify derivative samples and agreement with the written rule declarations. They do not execute Rubi. The [overlap screen](released-overlaps.md) checks the earlier release selectors for the identified top-level overlaps; it is not an end-to-end comparison. The kept-aside pass remains pending.

@@ -1,7 +1,8 @@
 # C: the inverse cube-root logarithm square
 
-Rule numbers below refer to the 4.17.3.0 release table. For 52334,
-§3.4 rule 6 matches monomial order `2`, base exponent `−1/3`, and
+Rule numbers below give the 4.17.3.0 release table first, with the
+converted table in parentheses when they differ. For 52334,
+§3.4 rule 9 (6) matches monomial order `2`, base exponent `−1/3`, and
 log order `2`. Its logarithm power selector accepts order `2`
 even though `(2+1)/(-1/3)=-9` is negative. It gives `-3 Subst[Int[y^(-10)*L^2,y],y,x^(-1/3)]`,
 where `Q=d+e*y`, `L=a+b*Log[c*Q^p]`, and `p` is the power denoted
@@ -14,14 +15,16 @@ by `−3`. It does not split the original log.
 
 `check_mobius_cube_work.py PATH_TO_WORK_JSON` checks the first substitution
 and the parts rule against both rule tables, including the generated
-exponents. It also checks the extension selector on the final simple-pole
-shape, for positive and negative slope ratios and an absent intercept. The
-intervening partial fraction expansion is documented below rather than
-executed by this literal matcher.
+exponents. It traces the generated weights through the two released
+`ExpandIntegrand` sites, verifying the partial-fraction coefficients by
+clearing denominators. It checks both pole paths at representative
+positive and negative slope ratios, and that an absent intercept cannot
+enter the extension. This is a trace of the indicated rules, not a
+replay of general Rubi dispatch.
 
 ## Released steps for the rational weights
 
-The residual matches §3.3 rule 57: `RFx=y^(-9)/Q` and log exponent
+The residual matches §3.3 rule 30 (57): `RFx=y^(-9)/Q` and log exponent
 `1`. Its `ExpandIntegrand` dispatches the following literal children,
 with constant multipliers and addition handled by released linearity:
 
@@ -37,11 +40,11 @@ The released §3.1.2 rule 1 gives `I_0=L^2/(2*b*p*e)`.
 
 For `m=−9,…,−2`, §3.3 rule 7 matches `J_m` and gives
 `(y^(m+1)*L−b*p*e*R_(m+1))/(m+1)`, where `R_j=Int[y^j/Q,y]`.
-At `j=−8,…,−2`, §1.1.1.2 rule 13 takes `Q` as its mandatory
+At `j=−8,…,−2`, §1.1.1.2 rule 22 (13) takes `Q` as its mandatory
 first affine factor, with order `−1`, and `y` as its optional-constant
 second affine factor, with order `j`. `ExpandIntegrand` gives powers
 of `y`, a simple pole at zero and a simple pole at `Q=0`. At `j=−1`,
-§1.1.1.2 rule 3 splits the two simple poles. The terminal power and
+§1.1.1.2 rule 15 (3) splits the two simple poles. The terminal power and
 affine reciprocal rules of §1.1.1.1 give, for `j=−k`,
 
 ```
@@ -53,8 +56,9 @@ R_(-k) = Sum[(-e)^j*y^(j-k+1)/(d^(j+1)*(j-k+1)), {j,0,k-2}]
 
 The release already has a path for `J_−1`: §3.3 rule 6 produces
 `L*Log[z]−b*p*e*Int[Log[z]/Q,y]` with `z=-e*y/d`. The child matches
-§3.3 rule 5 with log intercept `0`, then §3.3 rule 3 after substituting
-`Q`; this gives `L*Log[z]+b*p*PolyLog[2,Q/d]`. This route is left
+§3.1.3 rule 5 (2) directly: its log scale is `−e/d`, hence its
+selector `e + (−e/d)*d == 0` holds. The result is
+`L*Log[z]+b*p*PolyLog[2,Q/d]`. This route is left
 alone when the direct chart of the released result is available.
 
 When `e/d>0` and `y>0`, the released `Log[z]` has negative argument
