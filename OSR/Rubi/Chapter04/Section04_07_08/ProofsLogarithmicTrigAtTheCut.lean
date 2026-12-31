@@ -1,9 +1,10 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_08.StatedRules001To052
+public import OSR.Toolkit.VariantCoverage
 import OSR.Rubi.Chapter04.Section04_07_08.ProofsRules001To002WithPowersOfCosOrSinOfLinearInLogOfXInClosedForm
 import OSR.Rubi.Chapter04.Section04_07_08.ProofsRules003To004WithPowersOfCosOrSinOfLinearInLogOfXByReduction
+import OSR.Toolkit.JumpNoAntiderivative
 import OSR.Toolkit.LogarithmCutValues
 
 @[expose] public section
@@ -140,5 +141,131 @@ theorem rubi04_07_08Rule002CosOfLinearInLogOfXPowerClosedForm_not_holds_complex 
   convert hc using 1
   funext w
   norm_num [rubi04_07_08Rule002CosOfLinearInLogOfXPowerClosedForm, pow_one_complex, pow_two_complex, pow_neg_one_complex, evalWithPowers, FieldInterpretation.complex]
+
+private def logTrigCutEnvironment (isCos : Bool) (s : String) : ℂ :=
+  if s = "a" then (if isCos then -(Real.pi : ℂ) / 2 else 0)
+  else if s = "p" then 3 else if s = "b" ∨ s = "c" ∨ s = "d" ∨ s = "n" then 1 else 0
+
+private theorem sin_log_ne_zero_of_re_neg {v : ℂ} (hv : v.re < 0) :
+    Complex.sin (Complex.log v) ≠ 0 := by
+  intro h
+  obtain ⟨k, hk⟩ := Complex.sin_eq_zero_iff.1 h
+  apply log_im_ne_zero_of_re_neg hv
+  rw [hk]
+  norm_cast
+
+private theorem sin_log_odd_power_no_antiderivative (p : ℕ) (hp : Odd p) :
+    ¬∃ F : ℂ → ℂ, ∀ᶠ v in 𝓝 (-1 : ℂ), HasDerivAt F (Complex.sin (Complex.log v) ^ p) v := by
+  apply no_antiderivative_of_not_continuousAt
+  apply not_continuousAt_comp_log_of_jump (fun _ l => Complex.sin l ^ p) (by fun_prop)
+  intro h
+  rw [Complex.sin_neg, hp.neg_pow] at h
+  exact (pow_ne_zero p Section04_07_08.sin_real_pi_mul_I_ne_zero) (by linear_combination h / 2)
+
+private theorem pow_three_complex (a : ℂ) : a ^ (3 : ℂ) = a ^ (3 : ℕ) := by
+  simpa only [Nat.cast_ofNat] using Complex.cpow_natCast a 3
+
+private theorem cos_shift_as_sin (w : ℂ) : Complex.cos (-(Real.pi : ℂ) / 2 + w) = Complex.sin w := by
+  simpa only [sub_eq_add_neg, neg_div, add_comm] using Complex.cos_sub_pi_div_two w
+
+/-- The written source itself can have a logarithmic jump on a neighborhood of values. -/
+theorem rubi04_07_08Rule001SinOfLinearInLogOfXPowerClosedForm_no_local_antiderivative_complex :
+    ∃ (E : HeadInterpretation ℂ) (env : String → ℂ) (t : ℂ), E.Admits HeadSemantics.complex [] ∧
+      (CoverageReading.complex E).SourceAt rubi04_07_08Rule001SinOfLinearInLogOfXPowerClosedForm env t ∧
+      ¬∃ F : ℂ → ℂ, ∀ᶠ v in 𝓝 t, HasDerivAt F
+        (evalWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
+          (Function.update env "x" v) rubi04_07_08Rule001SinOfLinearInLogOfXPowerClosedForm.body) v := by
+  let E := FieldInterpretation.complex.ext
+  let r := rubi04_07_08Rule001SinOfLinearInLogOfXPowerClosedForm
+  refine ⟨E, logTrigCutEnvironment false, -1, by simp [HeadInterpretation.Admits], ⟨?_, ?_⟩, ?_⟩
+  · norm_num [r, rubi04_07_08Rule001SinOfLinearInLogOfXPowerClosedForm, CoverageReading.complex, ConditionHoldsWithPrincipalValues,
+      HasValueOffCuts, evalWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
+      PowerExtension.complexWithHeads, logTrigCutEnvironment, Complex.cpow_two, intValue?_eq_some_iff]
+  · filter_upwards [eventually_ne_nhds (by norm_num : (-1 : ℂ) ≠ 0)] with v hv
+    norm_num [r, rubi04_07_08Rule001SinOfLinearInLogOfXPowerClosedForm, CoverageReading.complex, HasValueOffCuts, evalWithPowers,
+      FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads,
+      PrincipalDomain.complex, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles,
+      Expr.variesWith, Expr.varList, Expr.closed, Function.update, logTrigCutEnvironment, Complex.cpow_one, hv]
+    exact Or.inr ⟨1, by norm_num⟩
+  · simpa [r, rubi04_07_08Rule001SinOfLinearInLogOfXPowerClosedForm, evalWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
+      PowerExtension.complexWithHeads, Function.update, logTrigCutEnvironment, Complex.cpow_one,
+      pow_three_complex, cos_shift_as_sin] using sin_log_odd_power_no_antiderivative 1 (by decide)
+
+/-- The written source itself can have a logarithmic jump on a neighborhood of values. -/
+theorem rubi04_07_08Rule002CosOfLinearInLogOfXPowerClosedForm_no_local_antiderivative_complex :
+    ∃ (E : HeadInterpretation ℂ) (env : String → ℂ) (t : ℂ), E.Admits HeadSemantics.complex [] ∧
+      (CoverageReading.complex E).SourceAt rubi04_07_08Rule002CosOfLinearInLogOfXPowerClosedForm env t ∧
+      ¬∃ F : ℂ → ℂ, ∀ᶠ v in 𝓝 t, HasDerivAt F
+        (evalWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
+          (Function.update env "x" v) rubi04_07_08Rule002CosOfLinearInLogOfXPowerClosedForm.body) v := by
+  let E := FieldInterpretation.complex.ext
+  let r := rubi04_07_08Rule002CosOfLinearInLogOfXPowerClosedForm
+  refine ⟨E, logTrigCutEnvironment true, -1, by simp [HeadInterpretation.Admits], ⟨?_, ?_⟩, ?_⟩
+  · norm_num [r, rubi04_07_08Rule002CosOfLinearInLogOfXPowerClosedForm, CoverageReading.complex, ConditionHoldsWithPrincipalValues,
+      HasValueOffCuts, evalWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
+      PowerExtension.complexWithHeads, logTrigCutEnvironment, Complex.cpow_two, intValue?_eq_some_iff]
+  · filter_upwards [eventually_ne_nhds (by norm_num : (-1 : ℂ) ≠ 0)] with v hv
+    norm_num [r, rubi04_07_08Rule002CosOfLinearInLogOfXPowerClosedForm, CoverageReading.complex, HasValueOffCuts, evalWithPowers,
+      FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads,
+      PrincipalDomain.complex, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles,
+      Expr.variesWith, Expr.varList, Expr.closed, Function.update, logTrigCutEnvironment, Complex.cpow_one, hv]
+    exact Or.inr ⟨1, by norm_num⟩
+  · simpa [r, rubi04_07_08Rule002CosOfLinearInLogOfXPowerClosedForm, evalWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
+      PowerExtension.complexWithHeads, Function.update, logTrigCutEnvironment, Complex.cpow_one,
+      pow_three_complex, cos_shift_as_sin] using sin_log_odd_power_no_antiderivative 1 (by decide)
+
+/-- The written source itself can have a logarithmic jump on a neighborhood of values. -/
+theorem rubi04_07_08Rule003PowerOfSinOfLinearInLogOfXPowerReduction_no_local_antiderivative_complex :
+    ∃ (E : HeadInterpretation ℂ) (env : String → ℂ) (t : ℂ), E.Admits HeadSemantics.complex [] ∧
+      (CoverageReading.complex E).SourceAt rubi04_07_08Rule003PowerOfSinOfLinearInLogOfXPowerReduction env t ∧
+      ¬∃ F : ℂ → ℂ, ∀ᶠ v in 𝓝 t, HasDerivAt F
+        (evalWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
+          (Function.update env "x" v) rubi04_07_08Rule003PowerOfSinOfLinearInLogOfXPowerReduction.body) v := by
+  let E := FieldInterpretation.complex.ext
+  let r := rubi04_07_08Rule003PowerOfSinOfLinearInLogOfXPowerReduction
+  refine ⟨E, logTrigCutEnvironment false, -1, by simp [HeadInterpretation.Admits], ⟨?_, ?_⟩, ?_⟩
+  · norm_num [r, rubi04_07_08Rule003PowerOfSinOfLinearInLogOfXPowerReduction, CoverageReading.complex, ConditionHoldsWithPrincipalValues,
+      HasValueOffCuts, evalWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
+      PowerExtension.complexWithHeads, logTrigCutEnvironment, Complex.cpow_two, intValue?_eq_some_iff]
+  · have hn : ∀ᶠ v : ℂ in 𝓝 (-1), v.re < 0 :=
+      Complex.continuous_re.continuousAt.eventually (Iio_mem_nhds (by norm_num))
+    filter_upwards [hn, eventually_ne_nhds (by norm_num : (-1 : ℂ) ≠ 0)] with v hneg hv
+    norm_num [r, rubi04_07_08Rule003PowerOfSinOfLinearInLogOfXPowerReduction, CoverageReading.complex, HasValueOffCuts, evalWithPowers,
+      FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads,
+      PrincipalDomain.complex, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles,
+      Expr.variesWith, Expr.varList, Expr.closed, Function.update, logTrigCutEnvironment, Complex.cpow_one, hv]
+    have hs := sin_log_ne_zero_of_re_neg hneg
+    exact ⟨Or.inr ⟨1, by norm_num⟩, Or.inr ⟨hs, 3, by norm_num⟩⟩
+  · simpa [r, rubi04_07_08Rule003PowerOfSinOfLinearInLogOfXPowerReduction, evalWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
+      PowerExtension.complexWithHeads, Function.update, logTrigCutEnvironment, Complex.cpow_one,
+      pow_three_complex, cos_shift_as_sin] using sin_log_odd_power_no_antiderivative 3 (by decide)
+
+/-- The written source itself can have a logarithmic jump on a neighborhood of values. -/
+theorem rubi04_07_08Rule004PowerOfCosOfLinearInLogOfXPowerReduction_no_local_antiderivative_complex :
+    ∃ (E : HeadInterpretation ℂ) (env : String → ℂ) (t : ℂ), E.Admits HeadSemantics.complex [] ∧
+      (CoverageReading.complex E).SourceAt rubi04_07_08Rule004PowerOfCosOfLinearInLogOfXPowerReduction env t ∧
+      ¬∃ F : ℂ → ℂ, ∀ᶠ v in 𝓝 t, HasDerivAt F
+        (evalWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
+          (Function.update env "x" v) rubi04_07_08Rule004PowerOfCosOfLinearInLogOfXPowerReduction.body) v := by
+  let E := FieldInterpretation.complex.ext
+  let r := rubi04_07_08Rule004PowerOfCosOfLinearInLogOfXPowerReduction
+  refine ⟨E, logTrigCutEnvironment true, -1, by simp [HeadInterpretation.Admits], ⟨?_, ?_⟩, ?_⟩
+  · norm_num [r, rubi04_07_08Rule004PowerOfCosOfLinearInLogOfXPowerReduction, CoverageReading.complex, ConditionHoldsWithPrincipalValues,
+      HasValueOffCuts, evalWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
+      PowerExtension.complexWithHeads, logTrigCutEnvironment, Complex.cpow_two, intValue?_eq_some_iff]
+  · have hn : ∀ᶠ v : ℂ in 𝓝 (-1), v.re < 0 :=
+      Complex.continuous_re.continuousAt.eventually (Iio_mem_nhds (by norm_num))
+    filter_upwards [hn, eventually_ne_nhds (by norm_num : (-1 : ℂ) ≠ 0)] with v hneg hv
+    norm_num [r, rubi04_07_08Rule004PowerOfCosOfLinearInLogOfXPowerReduction, CoverageReading.complex, HasValueOffCuts, evalWithPowers,
+      FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads,
+      PrincipalDomain.complex, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles,
+      Expr.variesWith, Expr.varList, Expr.closed, Function.update, logTrigCutEnvironment, Complex.cpow_one, hv]
+    have hs := sin_log_ne_zero_of_re_neg hneg
+    simp only [cos_shift_as_sin]
+    exact ⟨Or.inr ⟨1, by norm_num⟩, Or.inr ⟨hs, 3, by norm_num⟩⟩
+  · simpa [r, rubi04_07_08Rule004PowerOfCosOfLinearInLogOfXPowerReduction, evalWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
+      PowerExtension.complexWithHeads, Function.update, logTrigCutEnvironment, Complex.cpow_one,
+      pow_three_complex, cos_shift_as_sin] using sin_log_odd_power_no_antiderivative 3 (by decide)
+
 
 end OSR.Rubi

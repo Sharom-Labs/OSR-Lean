@@ -2,6 +2,7 @@ module
 
 public import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.HalfPower
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 
@@ -206,16 +207,30 @@ theorem elliptic_terminal_pullback (L : InterpretationLaws I P) {F : K → K}
   exact ((eq_div_iff (mul_ne_zero dr tr)).mpr (weighted_elliptic L x _ _ w m j k hDp hTp)).symm
 
 
+private theorem linear_root_derivative (L : InterpretationLaws I P) {d e x : K}
+    (h : I.rootDefined (linear d e (x ^ 2)) 2) (h0 : linear d e (x ^ 2) ≠ 0) :
+    HasDerivAt (fun z => I.root (linear d e (z ^ 2)) 2) (e * x / I.root (linear d e (x ^ 2)) 2) x := by
+  have ht : HasDerivAt (fun z : K => z ^ 2) (2 * x) x := by
+    convert (hasDerivAt_id x).mul (hasDerivAt_id x) using 1
+    · funext z; exact pow_two z
+    · simp only [id, one_mul, mul_one, two_mul]
+  have hlin : HasDerivAt (fun z => linear d e (z ^ 2)) (e * (2 * x)) x :=
+    (ht.const_mul e).const_add d
+  refine (L.hasDerivAt_root_comp hlin h h0).1.congr_deriv ?_
+  have hr := L.root_ne_zero h h0
+  have hs := L.root_sq _ h
+  field_simp
+  rw [hs]
+
 /-- A cubic terminal expressed in the signed local parameter at its branch
 root pulls back also at `x = 0`. This form never divides by the cubic sheet. -/
 theorem elliptic_center_terminal_pullback (L : InterpretationLaws I P) {F : K → K}
     {a b c d e x : K} (w : K → K) (m j k : ℤ) (hd : d ≠ 0)
+    (_hx : x ≠ 0 ∨ 0 ≤ m)
     (hD : I.rootDefined (linear d e (x ^ 2)) 2)
     (hT : I.rootDefined (quadratic a b c (x ^ 2)) 2)
     (hDp : P.powDefined (linear d e (x ^ 2)) (2⁻¹ + ((j - 1 : ℤ) : K)))
     (hTp : P.powDefined (quadratic a b c (x ^ 2)) (2⁻¹ + ((k - 1 : ℤ) : K)))
-    (hroot : HasDerivAt (fun z => I.root (linear d e (z ^ 2)) 2)
-      (e * x / I.root (linear d e (x ^ 2)) 2) x)
     (hF : let D := linear d e (x ^ 2)
           let T := quadratic a b c (x ^ 2)
           let z := conicParameter (fun v => I.root (linear d e (v ^ 2)) 2) x
@@ -224,7 +239,9 @@ theorem elliptic_center_terminal_pullback (L : InterpretationLaws I P) {F : K �
     HasDerivAt (fun z => F (conicParameter (fun v => I.root (linear d e (v ^ 2)) 2) z))
       (x ^ (2 * m) * w (x ^ 2) * P.pow (linear d e (x ^ 2)) (2⁻¹ + ((j - 1 : ℤ) : K)) *
         P.pow (quadratic a b c (x ^ 2)) (2⁻¹ + ((k - 1 : ℤ) : K))) x := by
-  have dr := L.root_ne_zero hD (L.pow.ne_zero _ _ hDp)
+  have h0 := L.pow.ne_zero _ _ hDp
+  have dr := L.root_ne_zero hD h0
+  have hroot := linear_root_derivative L hD h0
   have tr := L.root_ne_zero hT (L.pow.ne_zero _ _ hTp)
   refine (pullback_conic_center (r := fun z => I.root (linear d e (z ^ 2)) 2) hd dr (L.root_sq _ hD) hroot hF).congr_deriv ?_
   rw [div_div, mul_comm (I.root (quadratic a b c (x ^ 2)) 2)]
@@ -234,10 +251,9 @@ theorem elliptic_center_terminal_pullback (L : InterpretationLaws I P) {F : K �
 signed center. The quartic factor has integral order and no root here. -/
 theorem conic_terminal_pullback (L : InterpretationLaws I P) {F : K → K}
     {a b c d e x : K} (w : K → K) (m j : ℤ) (hd : d ≠ 0)
+    (_hx : x ≠ 0 ∨ 0 ≤ m) (_hT : quadratic a b c (x ^ 2) ≠ 0)
     (hD : I.rootDefined (linear d e (x ^ 2)) 2)
     (hDp : P.powDefined (linear d e (x ^ 2)) (2⁻¹ + ((j - 1 : ℤ) : K)))
-    (hroot : HasDerivAt (fun z => I.root (linear d e (z ^ 2)) 2)
-      (e * x / I.root (linear d e (x ^ 2)) 2) x)
     (hF : let D := linear d e (x ^ 2)
           let T := quadratic a b c (x ^ 2)
           let z := conicParameter (fun v => I.root (linear d e (v ^ 2)) 2) x
@@ -245,7 +261,9 @@ theorem conic_terminal_pullback (L : InterpretationLaws I P) {F : K → K}
     HasDerivAt (fun z => F (conicParameter (fun v => I.root (linear d e (v ^ 2)) 2) z))
       (x ^ (2 * m) * w (x ^ 2) * P.pow (linear d e (x ^ 2)) (2⁻¹ + ((j - 1 : ℤ) : K)) /
         quadratic a b c (x ^ 2) ^ 2) x := by
-  have dr := L.root_ne_zero hD (L.pow.ne_zero _ _ hDp)
+  have h0 := L.pow.ne_zero _ _ hDp
+  have dr := L.root_ne_zero hD h0
+  have hroot := linear_root_derivative L hD h0
   refine (pullback_conic_center (r := fun z => I.root (linear d e (z ^ 2)) 2) hd dr (L.root_sq _ hD) hroot hF).congr_deriv ?_
   exact ((eq_div_iff dr).mpr (weighted_conic L x _ _ w m j hDp)).symm
 

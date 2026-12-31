@@ -1,10 +1,11 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_06.StatedRules002To006
+public import OSR.Toolkit.VariantCoverage
 import OSR.FractionalPower.RealCounterexample
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter08.Section08_06.ProofsRules002To006OfXAndIncompleteGammaInClosedForm
+import OSR.Toolkit.ResultOnlyCoverage
 import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section
@@ -20,25 +21,32 @@ private theorem half_not_integer (k : ℤ) : (1 / 2 : ℝ) ≠ (k : ℝ) := by
   have : (2 : ℤ) * k = 1 := by exact_mod_cast hk
   omega
 
+private def logAbsSample002 : String → ℝ := fun _ => -1
+
+private theorem logAbsSample002_source (E : HeadInterpretation ℝ)
+    (hE : E.Admits HeadSemantics.real rubi08_06Rule002IncompleteGammaOverXClosedForm.heads) :
+    (CoverageReading.real E).SourceAt rubi08_06Rule002IncompleteGammaOverXClosedForm logAbsSample002 (-1) := by
+  have hh := hE Heads.incompleteGamma (.head _) _ rfl
+  simp only [HeadInterpretation.GivesMeaning, Heads.incompleteGamma] at hh
+  refine ⟨?_, ?_⟩
+  · real_defined [CoverageReading.real, rubi08_06Rule002IncompleteGammaOverXClosedForm, logAbsSample002, FieldInterpretation.real,
+      FieldInterpretation.withHeadInterpretation, intValue?_eq_some_iff, half_not_integer]
+  · filter_upwards [gt_mem_nhds (show (-1 : ℝ) < 0 by norm_num)] with u hu
+    have he : E.headDefined ⟨"rubi1", "Gamma"⟩ [0, -u] := (hh [0, -u]).2.2 (Or.inl (by linarith))
+    real_defined [CoverageReading.real, rubi08_06Rule002IncompleteGammaOverXClosedForm, logAbsSample002, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation,
+      PowerExtension.realWithHeads, DefinedArgumentsWithPowers, evalArgumentsWithPowers, Expr.args, he, hu, hu.ne,
+      show 0 < -u by linarith]
+
 /-- At `b=x=-1`, the source argument is positive but the result calls `log(-1)`. -/
 theorem rubi08_06Rule002IncompleteGammaOverXClosedForm_not_holds_real :
     ¬ rubi08_06Rule002IncompleteGammaOverXClosedForm.HoldsForAllExponentsWithHeads rubi08_06Rule002IncompleteGammaOverXClosedForm.heads .real := by
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
-  have hh := hE Heads.incompleteGamma (.head _) _ rfl
-  simp only [HeadInterpretation.GivesMeaning, Heads.incompleteGamma] at hh
-  let sample : String → ℝ := fun _ => -1
+  have hs := logAbsSample002_source E hE
   have hold := h.2 E hE
   change rubi08_06Rule002IncompleteGammaOverXClosedForm.HoldsOnDomain _ _ _ _ rubi08_06Rule002IncompleteGammaOverXClosedForm.body at hold
-  refine not_holdsOnDomain_of_closed_form_undefined (r := rubi08_06Rule002IncompleteGammaOverXClosedForm) rfl sample (-1) ?_ ?_ ?_ hold
-  · real_defined [rubi08_06Rule002IncompleteGammaOverXClosedForm, sample, FieldInterpretation.real,
-      FieldInterpretation.withHeadInterpretation, intValue?_eq_some_iff, half_not_integer]
-  · filter_upwards [gt_mem_nhds (show (-1 : ℝ) < 0 by norm_num)] with u hu
-    have he : E.headDefined ⟨"rubi1", "Gamma"⟩ [0, -u] := (hh [0, -u]).2.2 (Or.inl (by linarith))
-    real_defined [rubi08_06Rule002IncompleteGammaOverXClosedForm, sample, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation,
-      PowerExtension.realWithHeads, DefinedArgumentsWithPowers, evalArgumentsWithPowers, Expr.args, he, hu, hu.ne,
-      show 0 < -u by linarith]
-  · real_defined [rubi08_06Rule002IncompleteGammaOverXClosedForm, sample, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation]
+  refine not_holdsOnDomain_of_closed_form_undefined (r := rubi08_06Rule002IncompleteGammaOverXClosedForm) rfl logAbsSample002 (-1) hs.1 hs.2 ?_ hold
+  · real_defined [CoverageReading.real, rubi08_06Rule002IncompleteGammaOverXClosedForm, logAbsSample002, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation]
 
 /-- Use the real logarithm of `|x|`, leaving the source and other result terms intact. -/
 def rubi08_06Rule002IncompleteGammaOverXClosedFormWithLogAbs : CalculusRule :=
@@ -48,25 +56,32 @@ def rubi08_06Rule002IncompleteGammaOverXClosedFormWithLogAbs : CalculusRule :=
 
 noncomputable def rubi08_06Rule002IncompleteGammaOverXClosedFormWithLogAbs.heads : List HeadSemantics := rubi08_06Rule002IncompleteGammaOverXClosedForm.heads
 
+private def logAbsSample006 : String → ℝ := fun s => if s = "n" then 1/2 else -1
+
+private theorem logAbsSample006_source (E : HeadInterpretation ℝ)
+    (hE : E.Admits HeadSemantics.real rubi08_06Rule006IncompleteGammaOverXClosedForm.heads) :
+    (CoverageReading.real E).SourceAt rubi08_06Rule006IncompleteGammaOverXClosedForm logAbsSample006 (-1) := by
+  have hh := hE Heads.incompleteGamma (.tail _ (.head _)) _ rfl
+  simp only [HeadInterpretation.GivesMeaning, Heads.incompleteGamma] at hh
+  refine ⟨?_, ?_⟩
+  · real_defined [CoverageReading.real, rubi08_06Rule006IncompleteGammaOverXClosedForm, logAbsSample006, FieldInterpretation.real,
+      FieldInterpretation.withHeadInterpretation, intValue?_eq_some_iff, half_not_integer]
+  · filter_upwards [gt_mem_nhds (show (-1 : ℝ) < 0 by norm_num)] with u hu
+    have he : E.headDefined ⟨"rubi1", "Gamma"⟩ [(1/2), -u] := (hh [(1/2), -u]).2.2 (Or.inl (by linarith))
+    real_defined [CoverageReading.real, rubi08_06Rule006IncompleteGammaOverXClosedForm, logAbsSample006, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation,
+      PowerExtension.realWithHeads, DefinedArgumentsWithPowers, evalArgumentsWithPowers, Expr.args, he, hu, hu.ne,
+      show 0 < -u by linarith]
+
 /-- At `n=1/2` and `b=x=-1`, the source argument is positive but the result calls `log(-1)`. -/
 theorem rubi08_06Rule006IncompleteGammaOverXClosedForm_not_holds_real :
     ¬ rubi08_06Rule006IncompleteGammaOverXClosedForm.HoldsForAllExponentsWithHeads rubi08_06Rule006IncompleteGammaOverXClosedForm.heads .real := by
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
-  have hh := hE Heads.incompleteGamma (.tail _ (.head _)) _ rfl
-  simp only [HeadInterpretation.GivesMeaning, Heads.incompleteGamma] at hh
-  let sample : String → ℝ := fun s => if s = "n" then 1/2 else -1
+  have hs := logAbsSample006_source E hE
   have hold := h.2 E hE
   change rubi08_06Rule006IncompleteGammaOverXClosedForm.HoldsOnDomain _ _ _ _ rubi08_06Rule006IncompleteGammaOverXClosedForm.body at hold
-  refine not_holdsOnDomain_of_closed_form_undefined (r := rubi08_06Rule006IncompleteGammaOverXClosedForm) rfl sample (-1) ?_ ?_ ?_ hold
-  · real_defined [rubi08_06Rule006IncompleteGammaOverXClosedForm, sample, FieldInterpretation.real,
-      FieldInterpretation.withHeadInterpretation, intValue?_eq_some_iff, half_not_integer]
-  · filter_upwards [gt_mem_nhds (show (-1 : ℝ) < 0 by norm_num)] with u hu
-    have he : E.headDefined ⟨"rubi1", "Gamma"⟩ [(1/2), -u] := (hh [(1/2), -u]).2.2 (Or.inl (by linarith))
-    real_defined [rubi08_06Rule006IncompleteGammaOverXClosedForm, sample, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation,
-      PowerExtension.realWithHeads, DefinedArgumentsWithPowers, evalArgumentsWithPowers, Expr.args, he, hu, hu.ne,
-      show 0 < -u by linarith]
-  · real_defined [rubi08_06Rule006IncompleteGammaOverXClosedForm, sample, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation]
+  refine not_holdsOnDomain_of_closed_form_undefined (r := rubi08_06Rule006IncompleteGammaOverXClosedForm) rfl logAbsSample006 (-1) hs.1 hs.2 ?_ hold
+  · real_defined [CoverageReading.real, rubi08_06Rule006IncompleteGammaOverXClosedForm, logAbsSample006, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation]
 
 /-- Use the real logarithm of `|x|`, leaving the source and other result terms intact. -/
 def rubi08_06Rule006IncompleteGammaOverXClosedFormWithLogAbs : CalculusRule :=
@@ -208,5 +223,21 @@ theorem rubi08_06Rule006IncompleteGammaOverXClosedFormWithLogAbs_holds_real :
     · filter_upwards [hpos] with x hx
       simp [rubi08_06Rule006IncompleteGammaOverXClosedFormWithLogAbs, rubi08_06Rule006IncompleteGammaOverXClosedForm, rubi08_06Rule006IncompleteGammaOverXClosedFormNondegenerate, evalWithPowers, FieldInterpretation.real,
         FieldInterpretation.withHeadInterpretation, abs_of_pos hx]
+
+/-- The absolute-log result covers every written source point, not just the positive half-line. -/
+theorem rubi08_06Rule002IncompleteGammaOverXClosedForm_covered_by_variants_real :
+    rubi08_06Rule002IncompleteGammaOverXClosedForm.CoveredByVariants
+      rubi08_06Rule002IncompleteGammaOverXClosedForm.heads [rubi08_06Rule002IncompleteGammaOverXClosedFormWithLogAbs] .real := by
+  apply CalculusRule.covered_by_result_replacement_real _ _ rfl rfl
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ rubi08_06Rule002IncompleteGammaOverXClosedFormWithLogAbs_holds_real.1
+  exact ⟨E, logAbsSample002, -1, hE, logAbsSample002_source E hE⟩
+
+/-- The absolute-log result covers every written source point, not just the positive half-line. -/
+theorem rubi08_06Rule006IncompleteGammaOverXClosedForm_covered_by_variants_real :
+    rubi08_06Rule006IncompleteGammaOverXClosedForm.CoveredByVariants
+      rubi08_06Rule006IncompleteGammaOverXClosedForm.heads [rubi08_06Rule006IncompleteGammaOverXClosedFormWithLogAbs] .real := by
+  apply CalculusRule.covered_by_result_replacement_real _ _ rfl rfl
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ rubi08_06Rule006IncompleteGammaOverXClosedFormWithLogAbs_holds_real.1
+  exact ⟨E, logAbsSample006, -1, hE, logAbsSample006_source E hE⟩
 
 end OSR.Rubi
