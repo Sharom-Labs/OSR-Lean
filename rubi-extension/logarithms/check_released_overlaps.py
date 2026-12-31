@@ -69,6 +69,11 @@ def selector(tree, env):
         return all(isinstance(v := value(a, env), (int, Fraction)) and int(v) == v for a in args)
     if head == 'RationalQ':
         return all(isinstance(value(a, env), (int, Fraction)) for a in args)
+    if head == 'GtQ':
+        lhs, rhs = (value(a, env) for a in args)
+        if isinstance(lhs, (int, Fraction)) and isinstance(rhs, (int, Fraction)):
+            return lhs > rhs
+        return None
     if head == 'LeQ':
         lhs, rhs = (eval_term(a, env) for a in args)
         if isinstance(lhs, (int, Fraction)) and isinstance(rhs, (int, Fraction)):
@@ -78,11 +83,11 @@ def selector(tree, env):
     return result if isinstance(result, bool) else None
 
 
-def released_precedence(file, numbers):
+def released_precedence(file, section, numbers):
     rules = {}
     with (shared.ROOT / 'data' / file).open() as stream:
         for row in csv.DictReader(stream, delimiter='\t'):
-            if '/3.4 ' not in row['section'] or row['rule'] not in numbers:
+            if f'/{section} ' not in row['section'] or row['rule'] not in numbers:
                 continue
             body, binder = row['pattern'].removesuffix(']').rsplit(', ', 1)
             assert body.startswith('Int[') and binder == 'x_symbol'
@@ -150,6 +155,12 @@ EXPECTED_AFFINE = {
     **dict.fromkeys((52021, 52022, 52026, 52027), '18'),
 }
 
+AFFINE_DIRECT = 'integration.rubiExtension03_04AffineLogAtZeroDirectChart'
+AFFINE_POLES = set(range(51343, 51356)) - {51347, 51353}
+QUADRATIC_POLES = {f'integration.rubiExtension03_04SimplePoleChart{a}{b}{sign}'
+                   for a in 'DR' for b in 'DR' for sign in ('Minus', 'Plus')}
+QUADRATIC_POLE_IDS = {51843, 52025, 52066}
+
 # Nearby release cases singled out by the compatibility plan. Some do not
 # occur in this corpus; check every one that is present and report the scope.
 RELEASE_NEIGHBORS = (set(range(52329, 52334)) | set(range(52335, 52339)) |
@@ -160,13 +171,23 @@ RELEASE_NEIGHBORS = (set(range(52329, 52334)) | set(range(52335, 52339)) |
 def verify_screen(ids, counts, hits, earlier, undecided, errors, child_hits,
                   child_undecided, child_unplaced):
     assert len(ids) == counts['rows'] == counts['parsed'] == 3114, counts
-    assert not (errors or undecided or child_undecided or child_unplaced)
-    assert hits == {key: {AFFINE_PARTS} for key in EXPECTED_AFFINE}, hits
-    assert earlier == EXPECTED_AFFINE, earlier
+    assert not (errors or child_undecided or child_unplaced)
+    assert undecided == (dict.fromkeys(AFFINE_POLES, {'integration.rubiExtension03_04AffineLogAtZero'}) |
+                         dict.fromkeys(QUADRATIC_POLE_IDS, {
+                             'integration.rubiExtension03_04SimplePoleConjugateRoots',
+                             'integration.rubiExtension03_04SimplePoleRealRoots'})), undecided
+    assert len(hits) == len(earlier) == len(EXPECTED_AFFINE) + len(AFFINE_POLES) + len(QUADRATIC_POLE_IDS)
+    assert {k: hits[k] for k in EXPECTED_AFFINE} == dict.fromkeys(EXPECTED_AFFINE, {AFFINE_PARTS}), hits
+    assert {k: earlier[k] for k in EXPECTED_AFFINE} == EXPECTED_AFFINE, earlier
+    assert all(hits[k] == {AFFINE_DIRECT} and earlier[k].startswith('3.3/') for k in AFFINE_POLES), earlier
+    assert all(hits[k] == QUADRATIC_POLES and earlier[k] == '3.4/17' for k in QUADRATIC_POLE_IDS), earlier
+    print('Earlier pole selectors:', {k: earlier[k] for k in sorted(AFFINE_POLES | QUADRATIC_POLE_IDS)})
     assert not child_hits, child_hits
     with (shared.ROOT / 'data' / 'rubi-extension.tsv').open() as stream:
         ledger = {r['id']: r for r in csv.DictReader(stream, delimiter='\t')}
     assert 'After released 3.4 rules 9, 10 and 18' in ledger[AFFINE_PARTS]['placement']
+    assert all('§3.3 rules 3–6' in ledger[k]['placement'] for k in {AFFINE_DIRECT, 'integration.rubiExtension03_04AffineLogAtZero'})
+    assert all('§3.4 rule 17' in ledger[k]['placement'] for k in QUADRATIC_POLES | undecided[51843])
     neighbors = ids & RELEASE_NEIGHBORS
     assert neighbors and not (neighbors & (hits.keys() | child_hits.keys()))
     print(f'{len(neighbors)}/{len(RELEASE_NEIGHBORS)} specified release neighbors present and disjoint in the screen')
@@ -182,9 +203,15 @@ def main():
         if rule.name.startswith('rubiExtension03_'):
             body = normal(freeze(rule.pattern[1]))
             rules.append((rule.id, use_heads(body), body, freeze(rule.guards)))
-    raw = released_precedence('rubi-release-rules.tsv', ('9', '10', '18'))
-    converted = released_precedence('rubi-rules.tsv', ('6', '7', '14'))
+    raw = released_precedence('rubi-release-rules.tsv', '3.4', ('9', '10', '18'))
+    converted = released_precedence('rubi-rules.tsv', '3.4', ('6', '7', '14'))
     raw_ids = {'9': '6', '10': '7', '18': '14'}
+    pole_tables = {
+        section: [released_precedence(file, section, numbers) for file, numbers in
+                  zip(('rubi-release-rules.tsv', 'rubi-rules.tsv'), variants)]
+        for section, variants in {'3.3': (('3','4','5','6'), ('3','4','5','6')),
+                                  '3.4': (('17',), ('13',))}.items()
+    }
     counts = Counter()
     ids = set()
     earlier = {}
@@ -208,6 +235,13 @@ def main():
                     assert first is not None, (key, rule_id)
                     assert raw_ids[first] == first_released(body, converted, raw_ids.values()), key
                     earlier[key] = first
+                elif rule_id == AFFINE_DIRECT or rule_id in QUADRATIC_POLES:
+                    section = '3.3' if rule_id == AFFINE_DIRECT else '3.4'
+                    r1, r2 = pole_tables[section]
+                    n1 = first_released(body, r1, sorted(r1))
+                    n2 = first_released(body, r2, sorted(r2))
+                    assert n1 and n2 == ('13' if n1 == '17' else n1), (key, rule_id, n1, n2)
+                    earlier[key] = f'{section}/{n1}'
             elif applicable is not False:
                 undecided.setdefault(key, set()).add(rule_id)
         for child in linearity_descendants(body):
@@ -230,7 +264,7 @@ def main():
         print(f'{len(group)} inputs: {label}')
         for key, names in sorted(group.items()):
             print(f'  {key}: {", ".join(sorted(names))}')
-    print('Earlier §3.4 selectors for affine parts:', dict(sorted(Counter(earlier.values()).items())))
+    print('Earlier §3.4 selectors for affine parts:', dict(sorted(Counter(earlier[k] for k in EXPECTED_AFFINE).items())))
     print(f'{len(errors)} parse failures')
     for key, error in sorted(errors.items()):
         print(f'  {key}: {error}')

@@ -13,7 +13,7 @@ All 3,114 inputs parsed. Sum splitting and removal of free factors give
 selector. These children overapproximate those passed to `Int` by
 `IntSum` and `IntTerm`, which can solve affine powers directly.
 
-The 13 top-level matches are for
+Thirteen top-level matches are for
 `AffinePowerLogParts`. They must stay with these earlier released routes
 in the 4.17.3.0 raw release table. The screen checks the first matching
 selector among these three in both that table and the converted table
@@ -25,9 +25,14 @@ and four match rule 18:
 | 51838–51840, 51844–51849 | Rule 9 when `(m+1)/2` is an integer and its other selectors hold; rule 10 otherwise. The monomial scale is 1, the log order is 1, and the inner binomial order is 2. |
 | 52021–52022, 52026–52027 | Rule 18: affine weight order `3, 2, −2, −3`, respectively; the inner binomial has rational order 2. |
 
-The screen now fails on any change in the selected earlier row for these
-13 ids, any unplaced or undecided match in the screened fragment, or a
-missing placement for affine parts in the ledger. Of the 37 release
+Fourteen more inputs overlap a conditional pole chart. Affine inputs
+51343–51346, 51348–51352 and 51354–51355 keep their earlier §3.3
+selectors (one rule 3, six rule 4, four rule 6). The quadratic inputs
+51843, 52025 and 52066 keep §3.4 rule 17 (converted rule 13). On these
+same inputs the older ordered slope or root sign selectors may be
+undecidable in the restricted matcher; priority does not depend on
+resolving those signs. The screen fails on any unexpected match or
+missing precedence entry. Of the 37 release
 neighbors named in the compatibility plan, 33 are present; none of those
 33 overlaps in this fragment.
 
