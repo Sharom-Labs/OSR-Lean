@@ -745,3 +745,34 @@ integration.rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReductionByDirectSlope	re
 integration.rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReductionAtZeroQuadratic	real	instance	Take a=b=c=e=0, d=3, f=x=1.
 integration.rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReductionByDirectSlope	real	instance	Take a=c=e=f=1, b=2, d=3, x=1. Take g=m=1.
 integration.rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReductionAtZeroQuadratic	real	instance	Take a=b=c=e=0, d=3, f=x=1. Take g=m=1.
+integration.rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReductionByComplexDirectSlope	complex	instance	Take a=c=e=f=x=1, b=0, d=3.
+integration.rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReductionByComplexRepeatedRoot	complex	instance	Take a=c=e=f=x=1, b=2, d=3.
+integration.rubi03_05Rule016LogOfSumOfXAndSqrtQuadraticReductionAtStationaryArgument	complex	instance	Take a=x=1, b=c=e=f=0, d=-3.
+integration.rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReductionByComplexDirectSlope	complex	instance	Take a=c=e=f=x=1, b=0, d=3. Take g=m=1.
+integration.rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReductionByComplexRepeatedRoot	complex	instance	Take a=c=e=f=x=1, b=2, d=3. Take g=m=1.
+integration.rubi03_05Rule018XPowerTimesLogOfSumOfXAndSqrtQuadraticReductionAtStationaryArgument	complex	instance	Take a=x=1, b=c=e=f=0, d=-3. Take g=m=1.
+integration.rubi05_01_06Rule010SqrtOfLinearInArccosOfQuadraticBinomialClosedFormByReflectingAngle	real	instance	Take a=4, b=-1, d=-1, x=1.
+integration.rubi05_01_06Rule011SqrtOfLinearInArccosOfQuadraticBinomialClosedFormByReflectingAngle	real	instance	Take a=4, b=-1, d=1, x=1.
+integration.rubi05_01_06Rule018OneOverSqrtOfLinearInArccosOfQuadraticBinomialClosedFormByReflectingAngle	real	instance	Take a=4, b=-1, d=-1, x=1.
+integration.rubi05_01_06Rule019OneOverSqrtOfLinearInArccosOfQuadraticBinomialClosedFormByReflectingAngle	real	instance	Take a=4, b=-1, d=1, x=1.
+integration.rubi05_01_06Rule021OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedFormByReflectingAngle	real	instance	Take a=4, b=-1, d=-1, x=1.
+integration.rubi05_01_06Rule022OneOverThreeHalvesPowerOfLinearInArccosOfQuadraticBinomialClosedFormByReflectingAngle	real	instance	Take a=4, b=-1, d=1, x=1.
+integration.rubi07_02_06Rule005SqrtOfLinearInArccoshOfQuadraticBinomialClosedFormWithNegativeRealScale	real	instance	Take a=4, b=-1, d=3, x=1.
+integration.rubi07_02_06Rule006SqrtOfLinearInArccoshOfQuadraticBinomialClosedFormWithNegativeRealScale	real	instance	Take a=4, b=-1, d=3, x=1.
+integration.rubi07_02_06Rule010OneOverSqrtOfLinearInArccoshOfQuadraticBinomialClosedFormWithNegativeRealScale	real	instance	Take a=4, b=-1, d=3, x=1.
+integration.rubi07_02_06Rule011OneOverSqrtOfLinearInArccoshOfQuadraticBinomialClosedFormWithNegativeRealScale	real	instance	Take a=4, b=-1, d=3, x=1.
+integration.rubi07_02_06Rule012OneOverThreeHalvesPowerOfLinearInArccoshOfQuadraticBinomialClosedFormWithNegativeRealScale	real	instance	Take a=4, b=-1, d=3, x=1.
+integration.rubi07_02_06Rule013OneOverThreeHalvesPowerOfLinearInArccoshOfQuadraticBinomialClosedFormWithNegativeRealScale	real	instance	Take a=4, b=-1, d=3, x=1.
+integration.rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewritingOnDefinedFlattenedPower	real	instance	Take w=F=d=c=v0=v1=1, e=0, k=2, m=1/4. The written affine base is identically one.
+integration.rubi02_03Rule067TwoExpsTimesPowerOfLinearInExpClosedFormOnFirstLogPhase	complex	instance	At x=0 take F=2, G=H=1, c=f=r=0, p=-1, and all other parameters one. The source value is the nonzero power 2^-1.
+integration.rubi02_03Rule067TwoExpsTimesPowerOfLinearInExpClosedFormOnExteriorLogPhase	complex	instance	At x=0 take G=2, F=H=1, c=f=r=0, p=-1, and all other parameters one. The source value is the nonzero power 2^-1.
+integration.rubi02_03Rule067TwoExpsTimesPowerOfLinearInExpClosedFormAtStationaryValue	complex	instance	At x=0 take F=G=H=1, c=f=r=0, p=-1, and all other parameters one. The source value is the nonzero power 2^-1.
+integration.rubi02_03Rule068TwoExpsTimesPowerOfLinearInExpClosedFormOnFirstLogPhase	complex	instance	At x=0 take F=2, G=H=1, c=f=r=0, p=1/2, and all other parameters one. The source value is the nonzero power 2^1/2.
+integration.rubi02_03Rule068TwoExpsTimesPowerOfLinearInExpClosedFormOnExteriorLogPhase	complex	instance	At x=0 take G=2, F=H=1, c=f=r=0, p=1/2, and all other parameters one. The source value is the nonzero power 2^1/2.
+integration.rubi02_03Rule068TwoExpsTimesPowerOfLinearInExpClosedFormAtStationaryValue	complex	instance	At x=0 take F=G=H=1, c=f=r=0, p=1/2, and all other parameters one. The source value is the nonzero power 2^1/2.
+integration.rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewritingOnPrincipalFactors	complex	instance	Take a=i, b=e=1−i, c=0, d=2i, n=p=1, u=1 and x=1. The source and its two principal factors are defined and nonzero.
+integration.rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewritingOnPrincipalFactors	complex	instance	Take a=i, b=e=1−i, c=0, d=−2i, n=p=1, u=1 and x=1. The source and its two principal factors are defined and nonzero.
+integration.rubi04_01_12Rule026CosOfXPowerOverXClosedFormWithAbsoluteArgument	real	instance	Take d=−1, n=2 and x=1. The source is regular and the real CosIntegral has absolute argument 1.
+integration.rubi04_05_02_02Rule003CscTimesSqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAtConstantPhase	real	instance	Take a=−1, b=c=d=1, e=π/6, f=0, and x=0. The two radicands are 3 and 1; the source is regular.
+integration.rubi04_05_02_02Rule003CscTimesSqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormHalfAngleForm	real	instance	Take a=−1, b=c=d=1, e=π/6, f=1, and x=0. The two radicands are 3 and 1; the source is regular.
+integration.rubi07_03_06Rule086FunctionTimesQuadraticPowerTimesExpOfArccothOfLinearRewritingOnPrincipalFactors	complex	instance	Take a=b=d=n=p=x=1, c=0, e=1/2 and u=1. The original quadratic base is 3/2 and the two principal power bases are 3/2 and 1/2.
