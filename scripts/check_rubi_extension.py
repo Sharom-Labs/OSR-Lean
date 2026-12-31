@@ -7,8 +7,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-from functools import cache
-import importlib.util
 from dataclasses import dataclass
 from pathlib import Path
 import re
@@ -20,6 +18,10 @@ import rubi_extension_exponentials as exponentials
 import rubi_extension_harmonics as harmonics
 import rubi_extension_lambert as lambert
 import rubi_extension_reciprocal as reciprocal
+from rubi_extension_forms import ANGLES, DEFAULT
+import rubi_extension_logarithms as logarithms
+import rubi_extension_three_binomials as three_binomials
+import rubi_extension_trinomials as trinomials
 from rubi_restated import term
 from rubi_shapes import rewrite
 from rubi_state.lean_terms import ff, lean_cond, lean_expr, lean_str
@@ -30,6 +32,8 @@ ROOT = Path(__file__).resolve().parents[1]
 FIELDS = 'id rubi_file placement gap lean_real lean_complex measure tests upstream_status'.split()
 KEY = r'integration\.rubiExtension\w+'
 TYPED_RULES = {schema.ID: schema for schema in (harmonics, reciprocal)}
+FORMS = {section: family.FORM for family in (logarithms, three_binomials, trinomials)
+         for section in family.SECTIONS} | dict.fromkeys(('4.7.m', '6.7.m'), ANGLES)
 MODULES = {
     '04_07': 'OSR/RubiExtension/Chapter04/Section04_07/Statements.lean',
     '06_07': 'OSR/RubiExtension/Chapter06/Section06_07/Statements.lean',
@@ -227,16 +231,6 @@ def check_definitions(index, definitions):
             raise ValueError(f'{name}: differs from the typed Rubi translation')
 
 
-@cache
-def logarithm_reader(root):
-    """Use the logarithm family's statement generator, not its theorem bodies."""
-    path = root / 'rubi-extension/logarithms/check_translation.py'
-    spec = importlib.util.spec_from_file_location('extension_logarithms', path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module.expected_signature
-
-
 def calculus_statement(prop, binders, domain, name):
     if not binders:
         standard = re.fullmatch(r'([\w.]+)\.(Holds|HoldsForAllExponents|HoldsForIntegerExponentsWithHeads|HoldsOffAllCutsWithHeads|HoldsForAllExponentsWithHeads)\s+(.*?)\.' + domain, prop, re.S)
@@ -248,34 +242,18 @@ def calculus_statement(prop, binders, domain, name):
     raise ValueError(f'{name}: expected an unconditional {domain} CalculusRule proposition')
 
 
-def trinomials(rule):
-    return rule.path.name in ('1.2.2.3.m', '1.2.2.4.m')
-
-
-def check_chart_cuts(rule, fields, result):
-    # The original quotient retains the two written factors' principal
-    # phases. In these three complex statements their bases carry the cuts.
-    want = ()
-    if trinomials(rule) and rule.name.endswith('FactorComplex'):
-        divisors = [t[1] for t in canonical(result)[2:]
-                    if isinstance(t, tuple) and t[0] == '.pow' and t[2] == -1]
-        if len(divisors) != 1 or divisors[0][:2] != ('.app2', '.mul') or len(divisors[0]) != 4:
-            raise ValueError(f'{rule.id}: expected a quotient with two powered factors')
-        left, right = divisors[0][2:]
-        if left[0] != '.pow' or right[0] != '.pow':
-            raise ValueError(f'{rule.id}: expected two powered factors in the chart quotient')
-        want = (left[1], right[1])
+def check_chart_cuts(rule, fields, want):
     actual = fields.get('offCutComplex', ())
     if sorted(map(repr, map(canonical, actual))) != sorted(map(repr, want)) or fields.get('offCutReal', ()):
         raise ValueError(f'{rule.id}: extra, missing or mismatched chart cuts')
 
 
-def check_fields(index, rule, data, domain, base, heads, namespace):
-    applied = base.startswith('(') and trinomials(rule)
+def check_fields(index, rule, data, domain, base, heads, namespace, form):
+    applied = base.startswith('(') and form.applied
     if base not in index and not applied:
         raise ValueError(f'{rule.id}: no rule declaration {base}')
     expected = {'id': lean_str(rule.id), **translated_fields(data)}
-    if rule.path.name.startswith(('1.1.2.', '1.2.2.')):
+    if form.constructor_fields:
         reader = Reader(index, namespace)
         fields = reader.read(base)
         if not isinstance(fields, dict):
@@ -291,7 +269,7 @@ def check_fields(index, rule, data, domain, base, heads, namespace):
                 equal = canonical(actual) == canonical(wanted)
             if not equal:
                 raise ValueError(f'{rule.id}: {base}.{key} differs from the Rubi translation (expected {val})')
-        check_chart_cuts(rule, fields, reader.read(expected['result']))
+        check_chart_cuts(rule, fields, form.complex_cuts(rule, reader.read(expected['result'])))
         if fields.get('excluded', ()) != ():
             raise ValueError(f'{base}: extra excluded points are not in the Rubi rule')
     else:
@@ -320,16 +298,7 @@ def check_fields(index, rule, data, domain, base, heads, namespace):
         return sorted(next((f'{ns}.{t}' for ns in (*opens, 'OSR') if f'{ns}.{t}' in known), t)
                       for t in values)
     actual = [t.strip() for t in rhs[1][1:-1].split(',') if t.strip()] if rhs else None
-    wanted_heads = set(data['heads'])
-    # The real cubic terminals share exactly one Legendre head bundle per
-    # branch family; some members use only the first-kind head.
-    if trinomials(rule) and domain == 'real' and wanted_heads == {'rubi1#EllipticF'}:
-        shared = {
-            'OSR.RubiExtension.Trinomials.CubicTerminals.momentHeads': ('CubicFirst', 'rubi1#EllipticE'),
-            'OSR.RubiExtension.Trinomials.CubicTerminals.poleHeads': ('CubicPoleMinusOne|CubicPolePlusOne', 'rubi1#EllipticPi'),
-        }.get(heads)
-        if shared and re.fullmatch('rubiExtension01_02_02_04(?:' + shared[0] + ')', rule.name):
-            wanted_heads.add(shared[1])
+    wanted_heads = form.shared_heads(rule, domain, heads, set(data['heads']))
     if actual is None or normalized(actual) != normalized(HEADS[h][0] for h in wanted_heads):
         raise ValueError(f'{base}: translated head meanings differ')
 
@@ -401,6 +370,7 @@ def check_statement(index, rule, data, row, root=ROOT):
     if rule.path.name == lambert.FILE:
         check_lambert(index, rule, row)
         return
+    form = FORMS.get(rule.path.name, DEFAULT)
     typed = TYPED_RULES.get(rule.id)
     schema = match_schema(rule) if data is None and not typed else None
     if typed:
@@ -424,19 +394,19 @@ def check_statement(index, rule, data, row, root=ROOT):
                 raise ValueError(f'{name}: expected {expected}')
             continue
         namespace, _ = source.context(decl.at)
-        if rule.path.name in ('3.4.m', '3.5.m', '3.6.m'):
-            expected = logarithm_reader(root)(rule.id, data, domain)
-            if namespace != 'OSR.RubiExtension.Logarithms' or expected is None or (decl.short, compact(sig)) != (expected[0], compact(expected[1])):
-                raise ValueError(f'{name}: differs from the translated logarithm statement')
-            base = f'{namespace}.{rule.name}'
-            heads = base + '.heads'
+        if form.typed:
+            expected = form.typed(root, rule, data, domain)
+            if expected is None or (namespace, decl.short, compact(sig)) != (
+                    expected.namespace, expected.theorem, compact(expected.signature)):
+                raise ValueError(f'{name}: differs from the translated family statement')
+            base, heads = expected.rule, expected.heads
         else:
             base, holds, heads = calculus_statement(prop, binders, domain, name)
-            if trinomials(rule) and holds != 'HoldsForAllExponentsWithHeads':
+            if form.holds and holds != form.holds:
                 raise ValueError(f'{name}: expected the all-exponent chart statement')
             if not base.startswith('('):
                 base = next((n for n in (base, f'{namespace}.{base}') if n in index), f'{namespace}.{base}')
-        check_fields(index, rule, data, domain, base, heads.strip(), namespace)
+        check_fields(index, rule, data, domain, base, heads.strip(), namespace, form)
 
 
 def ledger(root):
@@ -480,7 +450,7 @@ def check(root, write=False):
             TYPED_RULES[r.id].check_rubi(r)
             data = None
         else:
-            data = None if match_schema(r) else translate_rule(r, pattern_domain=r.path.name not in ('4.7.m', '6.7.m', '1.1.2.5.m', '1.1.2.6.m', '1.2.2.3.m', '1.2.2.4.m'))
+            data = None if match_schema(r) else translate_rule(r, pattern_domain=FORMS.get(r.path.name, DEFAULT).pattern_domain)
         entries.append((priority, r, data))
     if not seen or seen != rows.keys():
         raise ValueError(f'ledger IDs with no rule: {sorted(rows.keys() - seen)}')
