@@ -85,6 +85,16 @@ The resulting real derivative is tested on `-1<x<1`. This does not
 claim that the assembled release chooses this expansion or tries the
 fallbacks in the isolated order.
 
+The unit-weight replay also composes the actual J factor downvalue
+with the receiving `UnweightedQuadraticConic` downvalue, reads the
+resulting `ExpandIntegrand` argument, and computes and checks the split
+on that argument before running the same released terminals. It verifies
+the derivative of the returned expression, including J’s outside factor.
+Run the test with `RUBI_RECEIVER_ROOT` set to a checkout containing the
+receiving rules if they are not present in the current checkout. This is
+an end-to-end replay of that route, not an assertion that the complete
+Rubi dispatcher takes it.
+
 ## Conditions and chart checks
 
 - Without `c!=0`, take `a=1`, `b=c=0`, `p=1`, and unit weight. The source

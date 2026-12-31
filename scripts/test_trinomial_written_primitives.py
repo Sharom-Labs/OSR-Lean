@@ -3,6 +3,7 @@ from collections import Counter
 import csv
 from fractions import Fraction
 from math import isqrt
+import os
 from pathlib import Path
 import re
 import unittest
@@ -297,6 +298,9 @@ class ReleasedRationalTerminal(unittest.TestCase):
         self.assertEqual(trace, {key: 1})
         _, (_, residual, binder), _, value = pullback
         self.assertEqual(binder, 'x')
+        self.check_euler_primitive(source, residual, value, 1, expected_rules)
+
+    def check_euler_primitive(self, source, residual, value, scale, expected_rules):
         split = rational_split(residual)
         centered = center_euler_fractions(split)
         rebuilt = sum(rational_expression(body).subs(Z, Z+offset) for offset, body in centered.items())
@@ -308,12 +312,37 @@ class ReleasedRationalTerminal(unittest.TestCase):
 
         def primitive(x):
             z = numeric(value, {'x': x})
-            return sum(numeric(part, {'x': z+offset}) for offset, part in parts.items())
+            return numeric(scale, {'x': x}) * sum(numeric(part, {'x': z+offset}) for offset, part in parts.items())
 
         with mp.workdps(60):
             for x in map(mp.mpf, ('-0.8', '-0.3', '0', '0.3', '0.8')):
                 got, want = mp.diff(primitive, x), numeric(source, {'x': x})
                 self.assertLessEqual(abs(got-want), mp.mpf('1e-44') * max(1, abs(want)))
+
+    def test_work_38135_from_literal_factor_through_three_binomials(self):
+        default_root = RELEASE.parents[1]
+        receiver_root = Path(os.environ.get('RUBI_RECEIVER_ROOT', default_root)).resolve()
+        if receiver_root == default_root and not (receiver_root / 'rubi-extension/1.1.2.5.m').exists():
+            self.skipTest('receiving rules not in this checkout; set RUBI_RECEIVER_ROOT')
+        receiver = next(r for r in read_rules(receiver_root) if r.id.endswith('02UnweightedQuadraticConic'))
+        entry = next(r for r in read_rules() if r.id.endswith('03FactorIntegerReal'))
+        source = eval_term(freeze(term('(1+x^2)^(-1/2)*(1-x^4)^(-2)')), {})
+        trace = Counter()
+        def exact_sqrt(arg):
+            if isinstance(arg, tuple):
+                return ('Sqrt', arg)
+            self.assertIn(arg, (1, 4))
+            return isqrt(int(arg))
+
+        solver = Downvalues([entry, receiver], trace, utilities={
+            'GeQ': lambda a, b: a >= b, 'Sqrt': exact_sqrt,
+        })
+        _, scale, (_, (_, expansion, inner), outer, value) = solver.solve(source, self.fail)
+        self.assertEqual(trace, {entry.id: 1, receiver.id: 1})
+        self.assertEqual((inner, outer), ('x', 'x'))
+        head, residual, binder = expansion
+        self.assertEqual((head, binder), ('ExpandIntegrand', 'x'))
+        self.check_euler_primitive(source, residual, value, scale, {0: 4, 1: 1, 2: 1, 3: 1})
 
     def test_work_38135_from_literal_conic_to_released_real_terminals(self):
         self.check_conic_work('-1/2', {0: 4, 1: 1, 2: 1, 3: 1})
