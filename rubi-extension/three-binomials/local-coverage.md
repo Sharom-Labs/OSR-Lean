@@ -217,3 +217,24 @@ does not prove that all cancellations at vanishing source bases, nor
 all parameter configurations outside the released Rubi rule patterns,
 are covered by dispatch. In particular it cannot be cited as a single
 family-wide Rubi coverage theorem.
+
+## Integral zero-intercept factor at a removable origin
+
+`IntegralZeroInterceptEndpoint.lean` collects an integral factor
+`(f*x²)^r` with the source monomial before testing the origin. For an
+original nonzero binomial with negative exponent this requires `f≠0`;
+there is no sign or slit test on `f`. The exponent of `x` becomes
+`m+2r`. The separate real and complex endpoint proofs differentiate the
+collected source on a whole neighborhood, and prove equality with the
+old expression off zero. In the even case they reuse the signed cubic
+endpoint for distinct nonconstant radicals. In the odd case,
+`TwoRadicalOddEndpoint.lean` uses a fixed conic secant on the product of
+the two original square-root sheets; one of the factors may be constant.
+No Rubi downvalue or special-function head is added.
+
+For `m=2`, `r=−1`, and remaining factors `1+x²` and `1+2x²` at orders
+`−1/2`, the canceled derivative at zero is `1/f`, not zero. The test
+checks the `EllipticF[ArcTan[x],−1]/f` formula in both fields. For `m=3`
+it checks the corresponding elementary log primitive. For `m=0` the
+same parameters yield a genuine order-two pole, so the collected
+nonnegative-order test cannot be discarded.

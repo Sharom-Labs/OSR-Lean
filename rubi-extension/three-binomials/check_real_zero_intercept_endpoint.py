@@ -39,3 +39,26 @@ for d, bare in ((4, lambda x: (x-mp.atan(x))/2),
         expected = x*abs(x)/y
         assert abs(mp.diff(lambda u: mp.sign(u)*bare(u), x)-expected) < mp.mpf('1e-55')
 print('Signed odd source at zero: proportional and constant cases checked')
+
+# An integral zero-intercept factor can remove a displayed pole. Here
+# x²/(f*x²) is 1/f away from zero, with the same limiting value at zero.
+# The even endpoint primitive has a nonzero derivative there.
+for f, points in ((mp.mpf(-2), [mp.mpf('-0.2'), mp.mpf(0), mp.mpf('0.3')]),
+                  (mp.mpc(2, 1), [mp.mpc('-0.2', '0.1'), mp.mpc(0), mp.mpc('0.3', '-0.1')])):
+    for t in points:
+        den = mp.sqrt(1+t*t)*mp.sqrt(1+2*t*t)
+        expected = 1/(f*den)
+        if t:
+            assert abs(expected-t*t/(den*(f*t*t))) < mp.mpf('1e-55')
+        assert abs(mp.diff(lambda x: mp.ellipf(mp.atan(x), -1)/f, t)-expected) < mp.mpf('1e-55')
+        # The odd source has one extra x, so its terminal is elementary.
+        def conic(x):
+            return mp.log(mp.sqrt(2)*mp.sqrt(1+x*x)+mp.sqrt(1+2*x*x))/(mp.sqrt(2)*f)
+
+        assert abs(mp.diff(conic, t)-t*expected) < mp.mpf('1e-55')
+
+# With order r=-1 but no compensating x², the origin is a genuine pole.
+for n in (2, 4, 8):
+    t = mp.mpf(10)**(-n)
+    assert 1/(2*t*t*mp.sqrt(1+t*t)*mp.sqrt(1+2*t*t)) > 1/(3*t*t)
+print('Integral zero-intercept cancellation: nonzero endpoint derivative on the real and complex charts')
