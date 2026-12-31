@@ -74,14 +74,16 @@ checks the complete real primitive of this instance, including the Euler
 pullback. An isolated downvalue match confirms both transitions from the literal
 source to the corresponding factor rule and then to the receiving
 Euler rule, for the unit-weight and `x^10` specializations. It stops
-at `ExpandIntegrand`. For the unit-weight example, a separate test
-checks the rational split exactly and replays the released centered
+at `ExpandIntegrand`. For the unit-weight example, a separate test matches
+the literal single-conic fallback and computes the partial fractions
+of its residual, which is the same scaled rational function. It checks
+the split exactly and replays the released centered
 quadratic rules after that split. Rules 9 and 10 of §1.1.2.1 handle
 orders one through four at `S` without splitting it; rule 13 and
 §1.1.2.2 rule 2 close the two translated real-root quadratics.
 The resulting real derivative is tested on `-1<x<1`. This does not
-claim that the assembled release selects the supplied partial fractions
-or that it tries the fallbacks in the isolated order.
+claim that the assembled release chooses this expansion or tries the
+fallbacks in the isolated order.
 
 ## Conditions and chart checks
 

@@ -137,10 +137,10 @@ For `A=2,B=3`, `test_trinomial_written_primitives.py` reads the released
 square substitution and closes the displayed partial fractions with
 released §1.1.1.1 #15–16, §1.1.2.1 #9–10, and §1.1.2.2 #1–2. In
 particular #9 lowers the squared pole while keeping `1+u²` whole, and
-#10 returns its arctangent. The test certifies the supplied split with
-exact rational arithmetic and differentiates the resulting expression
-on both real intervals. The split is supplied, not a replay of the
-released partial-fraction utility or of overall rule priority.
+#10 returns its arctangent. The test computes partial fractions over the rationals, checks the split
+by exact cancellation, and differentiates the result on both real
+intervals. This is a test implementation of the rational expansion, not
+a replay of Rubi’s expansion strategy or overall rule priority.
 
 ## Unweighted single conic: work problem 37791
 
@@ -173,11 +173,10 @@ Each quadratic splits into two real simple roots; the shared rational
 simple- and double-pole terminals give the primitive of this expansion.
 `RationalHandoff.lean` checks the resulting pullback on every regular
 real interval. A separate test matches the literal finite-chart rule,
-checks that rational split exactly, then runs released §1.1.2.1 rules
+computes and checks the rational split exactly, then runs released §1.1.2.1 rules
 9 and 13 and §1.1.2.2 rule 2 on the centered terms. It differentiates
 the resulting real primitive on `-1<x<1`; on that interval both translated
-`ArcTanh` arguments stay in `(-1,1)`. The test supplies the partial fractions
-and does not claim that the full released matcher selects the prefix. To see the infinity charts apply at the same work
+`ArcTanh` arguments stay in `(-1,1)`. The replay does not claim that the full released matcher selects the prefix. To see the infinity charts apply at the same work
 orders, take `a=2,c=-1,d=-1,e=1,x=2` for the real chart, and
 `a=2,c=-1,d=1,e=-1,x=0` for the complex chart; in the latter `Sqrt[e]=i`
 is constant. These are rule witnesses, not priority claims about

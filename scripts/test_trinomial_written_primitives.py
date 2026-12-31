@@ -8,6 +8,7 @@ import re
 import unittest
 
 import mpmath as mp
+import sympy as sp
 
 from check_rubi_extension import WrittenRule, read_rules, term
 from rubi_extension_match import Downvalues, eval_term, freeze, match
@@ -224,6 +225,49 @@ class SharedFactorHandoff(unittest.TestCase):
                         self.assertLessEqual(abs(got-want), mp.mpf('1e-44') * max(1, abs(want)))
 
 
+Z = sp.Symbol('x')
+
+
+def rational_expression(tree):
+    """Read only the exact rational residual language used in these replays."""
+    if isinstance(tree, (int, Fraction)):
+        return sp.Rational(tree.numerator, tree.denominator)
+    if tree == 'x':
+        return Z
+    head, *args = tree
+    values = map(rational_expression, args)
+    return {'Add': sp.Add, 'Multiply': sp.Mul, 'Power': sp.Pow}[head](*values)
+
+
+def rational_split(body):
+    # In this replay, use exact partial fractions over Q for the rational
+    # part of ExpandIntegrand. This does not model Rubi's choice to expand.
+    source = rational_expression(body)
+    split = sp.apart(source, Z)
+    if sp.cancel(source - split) != 0:
+        raise ValueError('partial fractions changed the residual')
+    return split
+
+
+def read_rational(expr):
+    return eval_term(freeze(term(str(expr).replace('**', '^'))), {})
+
+
+def center_euler_fractions(split):
+    """Center the two translated quadratics; keep the third factor whole."""
+    bases = {1: 2 - Z**2, -1: 2 - Z**2, 0: 1 + Z**2}
+    centered = {offset: [] for offset in bases}
+    for piece in sp.Add.make_args(split):
+        num, den = sp.fraction(piece)
+        unit, factors = sp.factor_list(den, Z)
+        [(factor, order)] = factors
+        offset = {Z**2 + 2*Z - 1: 1, Z**2 - 2*Z - 1: -1, Z**2 + 1: 0}[factor]
+        num = sp.Poly(num.subs(Z, Z-offset) * (-1 if offset else 1)**order / unit, Z)
+        for (degree,), coeff in num.terms():
+            centered[offset].append(read_rational(coeff * Z**degree / bases[offset]**order))
+    return {offset: eval_term(('Add', *pieces), {}) for offset, pieces in centered.items() if pieces}
+
+
 class ReleasedRationalTerminal(unittest.TestCase):
     def euler_terminals(self):
         rules = [release_rule(section, number) for section, number in (
@@ -244,79 +288,38 @@ class ReleasedRationalTerminal(unittest.TestCase):
         })
         return rules, trace, solver, no_residual
 
-    def test_work_38135_euler_residual_reaches_released_real_terminals(self):
-        # Supply the exact partial fractions of the Euler residual in z,
-        # not an implementation of the general rational solver.
-        parse = lambda text: eval_term(freeze(term(text)), {})
-        plus = parse('(x-1)/(4*(2-x^2)^2)+1/(2*(2-x^2))')
-        minus = parse('(-x-1)/(4*(2-x^2)^2)+1/(2*(2-x^2))')
-        whole = parse('-1/(1+x^2)+4/(1+x^2)^2-6/(1+x^2)^3+4/(1+x^2)^4')
-        # The common denominator is P^2 of degree 16 and the cleared
-        # numerators have degree at most 14. Use 15 exact regular samples.
-        for z in map(Fraction, range(-7, 8)):
-            d = 1-z*z
-            p = d**4-16*z**4
-            self.assertNotEqual(p, 0)
-            self.assertEqual(eval_term(plus, {'x': z+1}) + eval_term(minus, {'x': z-1})
-                             + eval_term(whole, {'x': z}), 2*d**7/p**2)
-
-        rules, trace, solver, no_residual = self.euler_terminals()
-        # Rubi extracts the polynomial numerator sum before the monomial
-        # rule. Expose the two summands without splitting either quadratic.
-        right = solver.solve(parse('x/(4*(2-x^2)^2)-1/(4*(2-x^2)^2)+1/(2*(2-x^2))'), no_residual)
-        left = solver.solve(parse('-x/(4*(2-x^2)^2)-1/(4*(2-x^2)^2)+1/(2*(2-x^2))'), no_residual)
-        center = solver.solve(whole, no_residual)
-        self.assertEqual(trace, {rules[0].id: 4, **{r.id: 1 for r in rules[1:]}})
-
-        def primitive(x):
-            z = x/(mp.sqrt(1+x*x)+1)
-            return (numeric(right, {'x': z+1}) + numeric(left, {'x': z-1})
-                    + numeric(center, {'x': z}))
-
-        with mp.workdps(60):
-            # On this interval both translated Atanh arguments lie in (-1,1).
-            for x in map(mp.mpf, ('-0.8', '-0.3', '0', '0.3', '0.8')):
-                got = mp.diff(primitive, x)
-                want = 1/(mp.sqrt(1+x*x)*(1-x**4)**2)
-                self.assertLessEqual(abs(got-want), mp.mpf('1e-44') * max(1, abs(want)))
-
-    def test_work_37791_from_literal_conic_to_released_terminals(self):
+    def check_conic_work(self, q, expected_rules):
         key = 'integration.rubiExtension01_02_02_03ConicLiteralFiniteReal'
         rule = next(r for r in read_rules() if r.id == key)
-        parse = lambda text: eval_term(freeze(term(text)), {})
-        source = parse('(1+x^2)^(5/2)*(1-x^4)^(-2)')
+        source = eval_term(freeze(term(f'(1+x^2)^({q})*(1-x^4)^(-2)')), {})
         trace = Counter()
         pullback = Downvalues([rule], trace, utilities={'Sqrt': lambda a: 1 if a == 1 else ('Sqrt', a)}).solve(source, self.fail)
         self.assertEqual(trace, {key: 1})
         _, (_, residual, binder), _, value = pullback
         self.assertEqual(binder, 'x')
-        split = parse('2*x/(x^2+2*x-1)^2-2*x/(x^2-2*x-1)^2-1/(x^2+2*x-1)-1/(x^2-2*x-1)')
-        # The reduced order q+1/2 is integral even when represented by Fraction.
-        def integer_atoms(node):
-            if isinstance(node, tuple):
-                return tuple(map(integer_atoms, node))
-            return int(node) if isinstance(node, Fraction) and node.denominator == 1 else node
-
-        residual = integer_atoms(residual)
-        # The residual is 2*(1-z²)*(1+z²)² / ((z²+2z-1)*(z²-2z-1))².
-        # The degree after clearing that denominator is at most six.
-        for z in map(Fraction, ('-3', '-2', '-1/2', '0', '1/2', '2', '3')):
-            self.assertEqual(eval_term(residual, {'x': z}), eval_term(split, {'x': z}))
+        split = rational_split(residual)
+        centered = center_euler_fractions(split)
+        rebuilt = sum(rational_expression(body).subs(Z, Z+offset) for offset, body in centered.items())
+        self.assertEqual(sp.cancel(split - rebuilt), 0)
 
         rules, trace, solver, no_residual = self.euler_terminals()
-        # Center the two quadratics separately, preserving the numerator.
-        plus = solver.solve(parse('2*x/(2-x^2)^2-2/(2-x^2)^2+1/(2-x^2)'), no_residual)
-        minus = solver.solve(parse('-2*x/(2-x^2)^2-2/(2-x^2)^2+1/(2-x^2)'), no_residual)
-        self.assertEqual(trace, {r.id: 1 for r in (rules[0], rules[1], rules[3])})
+        parts = {offset: solver.solve(body, no_residual) for offset, body in centered.items()}
+        self.assertEqual(trace, {rules[i].id: count for i, count in expected_rules.items()})
 
         def primitive(x):
             z = numeric(value, {'x': x})
-            return numeric(plus, {'x': z+1}) + numeric(minus, {'x': z-1})
+            return sum(numeric(part, {'x': z+offset}) for offset, part in parts.items())
 
         with mp.workdps(60):
             for x in map(mp.mpf, ('-0.8', '-0.3', '0', '0.3', '0.8')):
                 got, want = mp.diff(primitive, x), numeric(source, {'x': x})
                 self.assertLessEqual(abs(got-want), mp.mpf('1e-44') * max(1, abs(want)))
+
+    def test_work_38135_from_literal_conic_to_released_real_terminals(self):
+        self.check_conic_work('-1/2', {0: 4, 1: 1, 2: 1, 3: 1})
+
+    def test_work_37791_from_literal_conic_to_released_terminals(self):
+        self.check_conic_work('5/2', {0: 1, 1: 1, 3: 1})
 
     def test_literal_infinity_conic_charts_keep_their_rational_residual(self):
         for suffix, d, e, point in (('Real', -1, 1, '2'), ('Complex', 1, -1, '0')):
@@ -334,8 +337,8 @@ class ReleasedRationalTerminal(unittest.TestCase):
                 self.assertLessEqual(abs(got-want), mp.mpf('1e-44') * max(1, abs(want)))
 
     def test_work_38659_specialization_reaches_released_elementary_results(self):
-        # Match the released substitution before supplying a partial-fraction
-        # certificate for the resulting rational integral. No new downvalue.
+        # Match the released substitution before expanding the rational
+        # residual. This does not install a new downvalue.
         source = freeze(term('(2+3*x^2)/(x^3*(1+x^4)^2)'))
         square = release_rule('1.2.2.4', 10)
         bindings = [env for env in match(freeze(square.pattern[1]), eval_term(source, {}), {'x': 'x'})
@@ -343,11 +346,14 @@ class ReleasedRationalTerminal(unittest.TestCase):
         self.assertEqual(len(bindings), 1)
         pullback = eval_term(freeze(square.result), bindings[0])
         self.assertEqual(pullback, eval_term(freeze(term('Subst[Int[(2+3*x)/(x^2*(1+x^2)^2),x],x,x^2]/2')), {}))
-        fraction = freeze(term('2/x^2+3/x-2/(1+x^2)-3*x/(1+x^2)-2/(1+x^2)^2-3*x/(1+x^2)^2'))
-        # Clearing x²(1+x²)² leaves degree at most five. Six distinct
-        # regular rational evaluations certify the supplied split exactly.
-        for x in map(Fraction, (-3, -2, -1, 1, 2, 3)):
-            self.assertEqual(eval_term(fraction, {'x': x}), (2+3*x)/(x*x*(1+x*x)**2))
+        _, _, (_, (_, body, _), _, _) = pullback
+        pieces = []
+        for piece in sp.Add.make_args(rational_split(body)):
+            num, den = sp.fraction(piece)
+            pieces.extend(read_rational(coeff * Z**degree / den)
+                          for (degree,), coeff in sp.Poly(num, Z).terms())
+        fraction = eval_term(('Add', *pieces), {})
+        self.assertEqual(sp.cancel(rational_expression(fraction) - rational_expression(body)), 0)
 
         rules = [release_rule(section, number) for section, number in (
             ('1.1.2.1', 9), ('1.1.2.1', 10), ('1.1.2.2', 1), ('1.1.2.2', 2),
