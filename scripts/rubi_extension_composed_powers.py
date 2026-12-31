@@ -99,6 +99,31 @@ def conditional_form(rule):
             {dom: (NS+stem+'_holds_'+dom, f': {flavor}Statement PowerExtension.{dom}{suffix}')
              for dom, suffix in zip(('real', 'complex'), suffixes, strict=True)},
             {NS+k: DEFINITIONS[k] for k in names})
+    if flavor in ('SignedConicUnweighted', 'SignedConicAppellUnweighted'):
+        appell = flavor == 'SignedConicAppellUnweighted'
+        conditions = ('Equal[r^2,a]', slit('a+b*x^2'), slit('u+r'), regular('c+d*u', 'p'))
+        names = ('conicU', 'conicY', flavor+'Statement')
+        selectors = 'FreeQ[{a,b,c,d,p},x]'
+        if appell:
+            selectors += ' && NeQ[a*(c+d*Sqrt[a]),0]'
+            value = ('2*(v^p*Sqrt[1-z1]/(Sqrt[h]*(1-z2)^p))*'
+                     '(r*(y*AppellF1[1/2,1/2,-p,3/2,z1,z2])+b*(y^3/3*AppellF1[3/2,1/2,-p,5/2,z1,z2]))')
+            result = bind('y=x/Sqrt[u+r],v0=c+d*r', bind(
+                'z1=-(b/(2*r))*y^2,z2=-(d*b/v0)*y^2,v=v0+d*b*y^2,h=2*r+b*y^2',
+                conditional(value, *conditions, slit('1-z1'), slit('1-z2'))))
+            names += ('conicAppellUnweighted',)
+            suffixes = (' realAppellF1 (· < 1)', ' appellF1 (fun z => 1-z ∈ Complex.slitPlane)')
+        else:
+            value = '2*Subst[Int[(r+b*x^2)*(c+d*r+d*b*x^2)^p/Sqrt[2*r+b*x^2],x],x,y]'
+            result = bind('y=x/Sqrt[u+r]', conditional(value, *conditions))
+            names += ('conicUnweighted',)
+            suffixes = ('', '')
+        stem = 'signed_conic_appell_unweighted' if appell else 'signed_conic_unweighted'
+        return ConditionalForm(
+            'Int[(c_+d_.*Sqrt[a_+b_.*x_^2])^p_,x]', bind('r=Sqrt[a],u=Sqrt[a+b*x^2]', result), selectors,
+            {dom: (NS+stem+'_holds_'+dom, f': {flavor}Statement PowerExtension.{dom}{suffix}')
+             for dom, suffix in zip(('real', 'complex'), suffixes, strict=True)},
+            {NS+k: DEFINITIONS[k] for k in names})
     if flavor in ('ReciprocalSquare', 'ReciprocalSquareSplit'):
         split = flavor == 'ReciprocalSquareSplit'
         conditions = (regular('x', 'n'), 'Unequal[w,0]', 'Unequal[1-c*v,0]')
@@ -267,6 +292,32 @@ DEFINITIONS = {
     (0 ≤ m ∨ t ≠ 0) → Off (-(B/(2*r))*y^2) → Off (-(D*B/(C+D*r))*y^2) →
     HasDerivAt (fun x => 2 * conicAppellChild P F B C D r p m (conicY I A B r x))
       (t^m * P.pow (C+D*u) p) t''',
+    'conicUnweighted': '''(P : PowerExtension I) (B C D r p y : K) : K :=
+  (r+B*y^2) * P.pow (C+D*r+D*B*y^2) p / I.root (2*r+B*y^2) 2''',
+    'SignedConicUnweightedStatement': '''(P : PowerExtension I) : Prop :=
+  ∀ (A B C D r p t : K) (G : K → K),
+    r^2 = A → I.rootDefined (A+B*t^2) 2 → A+B*t^2 ≠ 0 →
+    let u := conicU I A B t
+    I.rootDefined (u+r) 2 → u+r ≠ 0 → P.powDefined (C+D*u) p →
+    HasDerivAt G (conicUnweighted P B C D r p (conicY I A B r t)) (conicY I A B r t) →
+    HasDerivAt (fun x => 2 * G (conicY I A B r x)) (P.pow (C+D*u) p) t''',
+    'conicAppellUnweighted': '''(P : PowerExtension I) (F : K → K → K → K → K → K)
+    (B C D r p y : K) : K :=
+  let z₁ := -(B/(2*r))*y^2
+  let z₂ := -(D*B/(C+D*r))*y^2
+  P.pow (C+D*r+D*B*y^2) p * I.root (1-z₁) 2 / (I.root (2*r+B*y^2) 2 * P.pow (1-z₂) p) *
+    (r*(y * F (1/2) (1/2) (-p) z₁ z₂) + B*(y^3/3 * F (3/2) (1/2) (-p) z₁ z₂))''',
+    'SignedConicAppellUnweightedStatement': '''(P : PowerExtension I) (F : K → K → K → K → K → K)
+    (Off : K → Prop) : Prop :=
+  ∀ (A B C D r p t : K),
+    r^2 = A → r ≠ 0 → C+D*r ≠ 0 →
+    I.rootDefined (A+B*t^2) 2 → A+B*t^2 ≠ 0 →
+    let u := conicU I A B t
+    let y := conicY I A B r t
+    I.rootDefined (u+r) 2 → u+r ≠ 0 → P.powDefined (C+D*u) p →
+    Off (-(B/(2*r))*y^2) → Off (-(D*B/(C+D*r))*y^2) →
+    HasDerivAt (fun x => 2 * conicAppellUnweighted P F B C D r p (conicY I A B r x))
+      (P.pow (C+D*u) p) t''',
     'reciprocalCoordinate': '''(P : PowerExtension I) (c d n x : K) : K :=
   (innerBase P c d n x)⁻¹''',
     'reciprocalSquareBase': '''(a b v : K) : K := a+b*v^2''',
