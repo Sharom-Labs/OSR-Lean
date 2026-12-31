@@ -15,8 +15,9 @@ Abbasi's database or its stored solutions into this repository.
   repository-relative `.m` path. `placement` locates the rule among the
   **released** patterns; `gap` says what it adds; `measure` explains why it
   ends; `tests` points to family evidence. `lean_real` and `lean_complex` are
-  fully qualified theorem names. Where there is no real theorem, leave that
-  cell empty and append `; no real: <reason>` to `gap`. Use `not offered`,
+  fully qualified theorem names. At least one theorem is required. Where there is no
+  theorem for a domain, leave its cell empty and append `; no real: <reason>`
+  or `; no complex: <reason>` to `gap`, respectively. Use `not offered`,
   `offered <link>` or `merged` for `upstream_status`.
 - For ordinary rules, use an explicit `CalculusRule` declaration (translated
   body, result, holes/substitutions and conditions) and state each theorem as

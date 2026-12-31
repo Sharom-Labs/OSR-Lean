@@ -7,12 +7,16 @@ from __future__ import annotations
 
 import argparse
 import csv
+from functools import cache
+import importlib.util
 from dataclasses import dataclass
 from pathlib import Path
 import re
 
 from names.lean_source import Source, conclusion, signature, signature_end
+from rubi_extension_lean_fields import Reader, canonical
 from rubi_extension_angles import conclusion as angle_conclusion, lean_definitions, match_schema
+import rubi_extension_exponentials as exponentials
 import rubi_extension_harmonics as harmonics
 import rubi_extension_reciprocal as reciprocal
 from rubi_restated import term
@@ -69,6 +73,28 @@ def clauses(guard):
     return ['List', *(guard[1:] if guard[0] == 'And' else [guard])]
 
 
+def nested_condition(rhs):
+    """Read Rubi's `With[{…}, value /; guard]` without dropping the guard."""
+    if '/;' not in rhs:
+        return rhs
+    depth = 0
+    split = None
+    text = rhs.strip()
+    if text.startswith('With[{') and text.endswith(']'):
+        for i, c in enumerate(text):
+            if c in '([{':
+                depth += 1
+            elif c in ')]}':
+                depth -= 1
+            elif c == ',' and depth == 1:
+                split = i
+                break
+    if split is None:
+        raise ValueError('unsupported nested condition (expected one inside With)')
+    value, guard = text[split+1:-1].split('/;')
+    return f'{text[:split]}, Condition[{value}, {guard}]]'
+
+
 def read_rules(root=ROOT):
     for file in sorted((root / 'rubi-extension').rglob('*.m')):
         src = file.read_text()
@@ -82,7 +108,8 @@ def read_rules(root=ROOT):
         for key, block in zip(parts[1::2], parts[2::2], strict=True):
             try:
                 lhs, tail = re.sub(r'\(\*.*?\*\)', '', block, flags=re.S).split(':=')
-                rhs, guards = tail.split('/;')
+                rhs, guards = tail.rsplit('/;', 1)
+                rhs = nested_condition(rhs)
                 # The release table uses short aliases for inverse functions.
                 rhs = re.sub(r'\bArc(Sinh?|Cosh?|Tanh?|Coth?|Sech?|Csch?)\[',
                              lambda m: 'A' + m[1].lower() + '[', rhs.strip())
@@ -199,10 +226,159 @@ def check_definitions(index, definitions):
             raise ValueError(f'{name}: differs from the typed Rubi translation')
 
 
-def check_statement(index, rule, data, row):
-    translated = translated_fields(data) if data is not None else None
+@cache
+def logarithm_reader(root):
+    """Use the logarithm family's statement generator, not its theorem bodies."""
+    path = root / 'rubi-extension/logarithms/check_translation.py'
+    spec = importlib.util.spec_from_file_location('extension_logarithms', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.expected_signature
+
+
+def calculus_statement(prop, binders, domain, name):
+    if not binders:
+        standard = re.fullmatch(r'([\w.]+)\.(Holds|HoldsForAllExponents|HoldsForIntegerExponentsWithHeads|HoldsOffAllCutsWithHeads|HoldsForAllExponentsWithHeads)\s+(.*?)\.' + domain, prop, re.S)
+        if standard and not standard[1].endswith("CalculusRule"):
+            return standard.groups()
+        prefix = re.fullmatch(r'(?:OSR\.Calculus\.)?CalculusRule\.HoldsForAllExponentsWithHeads\s+(\[\]|[\w.]+)\s+([\w.]+|\([\w.]+ \.[a-z]+\))\s+\.' + domain, prop)
+        if prefix:
+            return prefix[2], 'HoldsForAllExponentsWithHeads', prefix[1]
+    raise ValueError(f'{name}: expected an unconditional {domain} CalculusRule proposition')
+
+
+def trinomials(rule):
+    return rule.path.name in ('1.2.2.3.m', '1.2.2.4.m')
+
+
+def check_chart_cuts(rule, fields, result):
+    # The original quotient retains the two written factors' principal
+    # phases. In these three complex statements their bases carry the cuts.
+    want = ()
+    if trinomials(rule) and rule.name.endswith('FactorComplex'):
+        divisors = [t[1] for t in canonical(result)[2:]
+                    if isinstance(t, tuple) and t[0] == '.pow' and t[2] == -1]
+        if len(divisors) != 1 or divisors[0][:2] != ('.app2', '.mul') or len(divisors[0]) != 4:
+            raise ValueError(f'{rule.id}: expected a quotient with two powered factors')
+        left, right = divisors[0][2:]
+        if left[0] != '.pow' or right[0] != '.pow':
+            raise ValueError(f'{rule.id}: expected two powered factors in the chart quotient')
+        want = (left[1], right[1])
+    actual = fields.get('offCutComplex', ())
+    if sorted(map(repr, map(canonical, actual))) != sorted(map(repr, want)) or fields.get('offCutReal', ()):
+        raise ValueError(f'{rule.id}: extra, missing or mismatched chart cuts')
+
+
+def check_fields(index, rule, data, domain, base, heads, namespace):
+    applied = base.startswith('(') and trinomials(rule)
+    if base not in index and not applied:
+        raise ValueError(f'{rule.id}: no rule declaration {base}')
+    expected = {'id': lean_str(rule.id), **translated_fields(data)}
+    if rule.path.name.startswith(('1.1.2.', '1.2.2.')):
+        reader = Reader(index, namespace)
+        fields = reader.read(base)
+        if not isinstance(fields, dict):
+            raise ValueError(f'{base}: expected a rule-data record')
+        for key, val in expected.items():
+            kind = 'conditionList' if key == 'conditions' else None
+            actual = fields.get(key, () if key in ('substs', 'integrals') else None)
+            wanted = reader.read(val, kind)
+            if key in ('conditions', 'independent') and isinstance(actual, tuple):
+                # Lists encode a conjunction and a set of constants, respectively.
+                equal = sorted(map(repr, map(canonical, actual))) == sorted(map(repr, map(canonical, wanted)))
+            else:
+                equal = canonical(actual) == canonical(wanted)
+            if not equal:
+                raise ValueError(f'{rule.id}: {base}.{key} differs from the Rubi translation (expected {val})')
+        check_chart_cuts(rule, fields, reader.read(expected['result']))
+        if fields.get('excluded', ()) != ():
+            raise ValueError(f'{base}: extra excluded points are not in the Rubi rule')
+    else:
+        fields = fields_of(*index[base])
+        for key, val in expected.items():
+            if compact(fields.get(key, '[]' if key == 'substs' else '')) != compact(val):
+                raise ValueError(f'{rule.id}: {base}.{key} differs from the Rubi translation (expected {val})')
+        if fields.get('excluded', '[]') != '[]':
+            raise ValueError(f'{base}: extra excluded points are not in the Rubi rule')
+    if any(domain not in HEADS[h][2] for h in data['heads']):
+        raise ValueError(f'{base}: a translated head has no {domain} semantics')
+    if heads in ('', '[]') and not data['heads']:
+        return
+    if heads in (base + '.heads', base.rsplit('.', 1)[-1] + '.heads'):
+        heads = base + '.heads'
+    elif heads not in index:
+        scope = base.rsplit('.', 1)[0]
+        heads = f'{scope}.{heads}'
+    if heads not in index:
+        raise ValueError(f'{base}: missing translated head semantics ({heads})')
+    head_source, head_decl = index[heads]
+    rhs = re.match(r':=\s*(\[[^\]]*\])\s*$', without_lean_comments(head_source.text[signature_end(head_source, head_decl):head_decl.end]))
+    def normalized(values):
+        _, opens = head_source.context(head_decl.at)
+        known = {value[0] for value in HEADS.values()}
+        return sorted(next((f'{ns}.{t}' for ns in (*opens, 'OSR') if f'{ns}.{t}' in known), t)
+                      for t in values)
+    actual = [t.strip() for t in rhs[1][1:-1].split(',') if t.strip()] if rhs else None
+    wanted_heads = set(data['heads'])
+    # The real cubic terminals share exactly one Legendre head bundle per
+    # branch family; some members use only the first-kind head.
+    if trinomials(rule) and domain == 'real' and wanted_heads == {'rubi1#EllipticF'}:
+        shared = {
+            'OSR.RubiExtension.Trinomials.CubicTerminals.momentHeads': ('CubicFirst', 'rubi1#EllipticE'),
+            'OSR.RubiExtension.Trinomials.CubicTerminals.poleHeads': ('CubicPoleMinusOne|CubicPolePlusOne', 'rubi1#EllipticPi'),
+        }.get(heads)
+        if shared and re.fullmatch('rubiExtension01_02_02_04(?:' + shared[0] + ')', rule.name):
+            wanted_heads.add(shared[1])
+    if actual is None or normalized(actual) != normalized(HEADS[h][0] for h in wanted_heads):
+        raise ValueError(f'{base}: translated head meanings differ')
+
+
+def exponential_signature(source, decl):
+    # These statements contain `let … := …` at bracket depth zero.
+    start = decl.at + len(decl.short)
+    if match := re.search(r':=\s*by\b', source.code[start:decl.end]):
+        return without_lean_comments(source.text[start:start+match.start()]).strip()
+    return without_lean_comments(signature(source, decl))
+
+
+def check_exponential(index, rule, row):
+    kernel = exponentials.check_rubi(rule)
+    dependencies = {
+        'matched_hyperbolic_sum_antiderivative': ('sumArgument', 'sumWrittenPrimitive'),
+        'signed_sum_rate_one': ('sumArgument',),
+        'stated_sum': ('statedSumRule', rule.name),
+    }
+    defs = [exponentials.NS + n for n in dependencies.get(kernel, ())]
+    if kernel == 'stated_sum':
+        defs += [exponentials.NS + n for n in (rule.name + '.heads',
+                 'hyperbolicSumHeads' if rule.path.stem == '06_07' else 'trigSumHeads')]
+        defs += ['OSR.Calculus.CalculusRule.' + n for n in
+                 ('HoldsAntiderivativeOnWrittenDomain', 'HoldsAntiderivativeOnWrittenDomainWithHeads')]
+    for name in defs:
+        if name not in index:
+            raise ValueError(f'{rule.id}: missing exponential definition {name}')
+        source, decl = index[name]
+        actual = without_lean_comments(source.text[decl.at+len(decl.short):decl.end])
+        if decl.kind != 'def' or compact(actual) != compact(exponentials.DEFINITIONS[name]):
+            raise ValueError(f'{rule.id}: exponential definition differs: {name}')
+    for domain in ('real', 'complex'):
+        name = row['lean_' + domain]
+        if not name:
+            continue
+        want = exponentials.theorem(rule, kernel, domain)
+        if name != want or name not in index:
+            raise ValueError(f'{rule.id}: expected the {domain} exponential kernel {want}, not {name}')
+        source, decl = index[name]
+        if decl.kind != 'theorem' or compact(exponential_signature(source, decl)) != compact(exponentials.SIGNATURES[name]):
+            raise ValueError(f'{rule.id}: exponential kernel statement differs: {name}')
+
+
+def check_statement(index, rule, data, row, root=ROOT):
+    if rule.path.name in exponentials.FILES:
+        check_exponential(index, rule, row)
+        return
     typed = TYPED_RULES.get(rule.id)
-    schema = match_schema(rule) if translated is None and not typed else None
+    schema = match_schema(rule) if data is None and not typed else None
     if typed:
         if row['lean_real']:
             raise ValueError(f'{rule.id}: typed statement is complex-only')
@@ -211,41 +387,32 @@ def check_statement(index, rule, data, row):
         check_definitions(index, lean_definitions(schema[1]))
     for domain in ('real', 'complex'):
         name = row['lean_' + domain]
-        if domain == 'real' and not name:
+        if not name:
             continue
         if name not in index or index[name][1].kind != 'theorem':
             raise ValueError(f'{rule.id}: no theorem {name!r}')
         source, decl = index[name]
-        binders, prop = conclusion(without_lean_comments(signature(source, decl)))
-        if translated is None:
+        sig = without_lean_comments(signature(source, decl))
+        binders, prop = conclusion(sig)
+        if data is None:
             expected = typed.PROPOSITION if typed else angle_conclusion(*schema, domain)
             if binders or compact(prop) != compact(expected):
                 raise ValueError(f'{name}: expected {expected}')
             continue
-        m = re.fullmatch(r'([\w.]+)\.(Holds|HoldsForAllExponents|HoldsForIntegerExponentsWithHeads|HoldsOffAllCutsWithHeads)\s+(.*?)\.' + domain, prop, re.S)
-        if binders or not m:
-            raise ValueError(f'{name}: expected an unconditional {domain} CalculusRule proposition')
-        base, holds, arg = m.groups()
         namespace, _ = source.context(decl.at)
-        base = next((n for n in (base, f'{namespace}.{base}') if n in index), base)
-        if base not in index:
-            raise ValueError(f'{name}: no rule declaration {base}')
-        fields = fields_of(*index[base])
-        for key, expected in {'id': lean_str(rule.id), **translated}.items():
-            if compact(fields.get(key, '[]' if key == 'substs' else '')) != compact(expected):
-                raise ValueError(f'{rule.id}: {base}.{key} differs from the Rubi translation (expected {expected})')
-        if fields.get('excluded', '[]') != '[]':
-            raise ValueError(f'{base}: extra excluded points are not in the Rubi rule')
-        if holds in ('Holds', 'HoldsForAllExponents'):
-            if data['heads'] or arg:
-                raise ValueError(f'{name}: missing translated head semantics')
+        if rule.path.name in ('3.4.m', '3.5.m', '3.6.m'):
+            expected = logarithm_reader(root)(rule.id, data, domain)
+            if namespace != 'OSR.RubiExtension.Logarithms' or expected is None or (decl.short, compact(sig)) != (expected[0], compact(expected[1])):
+                raise ValueError(f'{name}: differs from the translated logarithm statement')
+            base = f'{namespace}.{rule.name}'
+            heads = base + '.heads'
         else:
-            if arg.strip() not in {base + '.heads', base.rsplit('.', 1)[-1] + '.heads'} or base + '.heads' not in index:
-                raise ValueError(f'{name}: expected {base}.heads')
-            head_source, head_decl = index[base + '.heads']
-            rhs = re.match(r':=\s*(\[[^\]]*\])', head_source.text[signature_end(head_source, head_decl):])
-            if not rhs or compact(rhs[1]) != compact(bracket(HEADS[h][0] for h in data['heads'])):
-                raise ValueError(f'{base}: translated head meanings differ')
+            base, holds, heads = calculus_statement(prop, binders, domain, name)
+            if trinomials(rule) and holds != 'HoldsForAllExponentsWithHeads':
+                raise ValueError(f'{name}: expected the all-exponent chart statement')
+            if not base.startswith('('):
+                base = next((n for n in (base, f'{namespace}.{base}') if n in index), f'{namespace}.{base}')
+        check_fields(index, rule, data, domain, base, heads.strip(), namespace)
 
 
 def ledger(root):
@@ -256,12 +423,15 @@ def ledger(root):
         rows = {}
         for row in reader:
             key = row['id']
-            if None in row or any(not row[k] for k in FIELDS if k != 'lean_real'):
+            if None in row or any(row[k] is None for k in FIELDS) or any(not row[k].strip() for k in FIELDS if not k.startswith('lean_')):
                 raise ValueError(f'{key}: incomplete ledger row')
             if not re.fullmatch(KEY, key) or key in rows:
                 raise ValueError(f'{key}: malformed or duplicate ledger ID')
-            if not row['lean_real'] and not re.search(r'; no real: \S', row['gap']):
-                raise ValueError(f'{key}: explain the absent real theorem in gap, after "; no real: "')
+            if not (row['lean_real'].strip() or row['lean_complex'].strip()):
+                raise ValueError(f'{key}: at least one Lean theorem is required')
+            for domain in ('real', 'complex'):
+                if not row['lean_' + domain] and not re.search(r'; no ' + domain + r':[ \t]*[^\s;]', row['gap']):
+                    raise ValueError(f'{key}: explain the absent {domain} theorem in gap, after "; no {domain}: "')
             if not re.fullmatch(r'not offered|offered \S+|merged', row['upstream_status']):
                 raise ValueError(f'{key}: unknown upstream status')
             rows[key] = row
@@ -280,21 +450,23 @@ def check(root, write=False):
         seen.add(r.id)
         # Optional blanks select syntax; the two-angle identities are valid on
         # their mathematical domain even when Mathematica simplifies a factor.
-        if r.id in TYPED_RULES:
+        if r.path.name in exponentials.FILES:
+            data = None
+        elif r.id in TYPED_RULES:
             TYPED_RULES[r.id].check_rubi(r)
             data = None
         else:
-            data = None if match_schema(r) else translate_rule(r, pattern_domain=r.path.name not in ('4.7.m', '6.7.m'))
+            data = None if match_schema(r) else translate_rule(r, pattern_domain=r.path.name not in ('4.7.m', '6.7.m', '1.1.2.5.m', '1.1.2.6.m', '1.2.2.3.m', '1.2.2.4.m'))
         entries.append((priority, r, data))
     if not seen or seen != rows.keys():
         raise ValueError(f'ledger IDs with no rule: {sorted(rows.keys() - seen)}')
     for section, module in MODULES.items():
-        own = [e for e in entries if e[2] is not None and e[1].name.startswith(f'rubiExtension{section}')]
+        own = [e for e in entries if e[2] is not None and e[1].path.name == {'04_07': '4.7.m', '06_07': '6.7.m'}[section]]
         if write and own:
             (root / module).write_text(render(own))
     index = declarations(root)
     for _, r, data in entries:
-        check_statement(index, r, data, rows[r.id])
+        check_statement(index, r, data, rows[r.id], root)
     print(f'{len(entries)} Rubi extension rules: ledger and Lean statements agree')
 
 
