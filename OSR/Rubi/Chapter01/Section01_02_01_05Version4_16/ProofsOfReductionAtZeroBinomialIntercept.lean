@@ -107,62 +107,97 @@ theorem rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPow
   .of_off_all_cuts (by decide) <| HomogeneousQuadraticReduction.holds_of_laws PowerDerivativeLaws.complex
 
 
+
 open WrittenQuadraticBinomialCoverage
 
-theorem rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsPrinted_covered_by_variants_real :
-    rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsPrinted.CoveredByVariants [] [rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReduction, rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAtZeroBinomialIntercept] .real := by
+/-- Retain only the edition's literal selectors, not the nonzero matching coefficients. -/
+def rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten : CalculusRule :=
+  { rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsPrinted with
+    id := rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReduction.id ++ "AsWritten"
+    conditions := rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsPrinted.conditions.take 4 }
+
+/-- With zero quadratic slope the first power is a constant multiplier. -/
+def rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAtConstantBinomial : CalculusRule :=
+  { stationary rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten with id := rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReduction.id ++ "AtConstantBinomial" }
+
+theorem rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAtConstantBinomial_holds_real :
+    rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAtConstantBinomial.HoldsForAllExponents .real :=
+  stationary_holds InterpretationLaws.real
+
+theorem rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAtConstantBinomial_holds_complex :
+    rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAtConstantBinomial.HoldsForAllExponents .complex :=
+  .of_off_all_cuts (by decide) (stationary_holds InterpretationLaws.complex)
+
+theorem rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten_not_holds_real :
+    ¬ rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten.HoldsForAllExponents .real := by
+  intro hw
+  apply rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsPrinted_not_holds_real
+  intro env hc
+  exact hw env (fun test ht => hc test (List.mem_of_mem_take ht))
+
+theorem rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten_covered_by_variants_real :
+    rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten.CoveredByVariants [] [rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReduction, rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAtZeroBinomialIntercept, rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAtConstantBinomial] .real := by
   refine ⟨by simp, ?_, ?_, ?_⟩
   · simp only [List.mem_cons, List.mem_nil_iff, or_false]
-    rintro _ (rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
+    rintro _ (rfl | rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
   · let env : String → ℝ := fun s => if s = "a" then 0 else if s = "p" then -2 else if s = "q" then (1 / 2) else 1
     refine ⟨.none, env, 1, by simp [HeadInterpretation.Admits], ?_, ?_⟩
     · intro z hz
-      simp only [rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsPrinted, List.mem_cons, List.mem_nil_iff, or_false] at hz
-      rcases hz with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      simp only [rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten, rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsPrinted, List.take, List.mem_cons, List.mem_nil_iff, or_false] at hz
+      rcases hz with rfl | rfl | rfl | rfl <;>
         real_defined [CoverageReading.real, ConditionHoldsWithPowers, FieldInterpretation.real, PowerExtension.realWithHeads, PowerExtension.real, FieldInterpretation.withHeadInterpretation,
           intValue?_eq_some_iff, env] <;> exact half_not_int
     · filter_upwards [base_0_real, base_1_real] with t h0 h1
       real_defined [CoverageReading.real, ConditionHoldsWithPowers, FieldInterpretation.real, PowerExtension.realWithHeads, PowerExtension.real, FieldInterpretation.withHeadInterpretation,
+        rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten,
         rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsPrinted,
         rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReduction, env, Function.update, h0, h0.ne', h1, h1.ne']
   · intro E _
-    refine coversAt_real E (by simp [rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsPrinted, belowPole, HomogeneousQuadraticReduction.p]) ?_ rfl ?_
+    refine coversAt_real E (by simp [rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten, rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsPrinted, belowPole, HomogeneousQuadraticReduction.p]) ?_ rfl rfl ?_
     · intro z hz
       simp only [rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReduction, List.mem_cons, List.mem_nil_iff, or_false] at hz
       rcases hz with rfl | rfl | rfl
+      · exact Or.inr (Or.inr (Or.inl rfl))
       · exact Or.inr (Or.inl rfl)
       · exact Or.inl rfl
-      · exact Or.inr (Or.inr (Or.inr (by simp [rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsPrinted])))
     · intro env t h variant hv
       simp only [List.mem_cons, List.mem_nil_iff, or_false] at hv
-      rcases hv with rfl | rfl <;> exact h.2
+      rcases hv with rfl | rfl | rfl <;> exact h.2
 
-theorem rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsPrinted_covered_by_variants_complex :
-    rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsPrinted.CoveredByVariants [] [rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReduction, rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAtZeroBinomialIntercept] .complex := by
+theorem rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten_not_holds_complex :
+    ¬ rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten.HoldsForAllExponents .complex := by
+  intro hw
+  apply rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsPrinted_not_holds_complex
+  intro env hc
+  exact hw env (fun test ht => hc test (List.mem_of_mem_take ht))
+
+theorem rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten_covered_by_variants_complex :
+    rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten.CoveredByVariants [] [rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReduction, rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAtZeroBinomialIntercept, rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAtConstantBinomial] .complex := by
   refine ⟨by simp, ?_, ?_, ?_⟩
   · simp only [List.mem_cons, List.mem_nil_iff, or_false]
-    rintro _ (rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
+    rintro _ (rfl | rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
   · let env : String → ℂ := fun s => if s = "a" then 0 else if s = "p" then -2 else if s = "q" then (1 / 2) else 1
     refine ⟨.none, env, 1, by simp [HeadInterpretation.Admits], ?_, ?_⟩
     · intro z hz
-      simp only [rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsPrinted, List.mem_cons, List.mem_nil_iff, or_false] at hz
-      rcases hz with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      simp only [rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten, rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsPrinted, List.take, List.mem_cons, List.mem_nil_iff, or_false] at hz
+      rcases hz with rfl | rfl | rfl | rfl <;>
         complex_defined [CoverageReading.complex, FieldInterpretation.complex, PowerExtension.complexWithHeads, PowerExtension.complex, FieldInterpretation.withHeadInterpretation,
           intValue?_eq_some_iff, env] <;> exact half_not_int
     · filter_upwards [base_0_complex, base_1_complex] with t h0 h1
       complex_defined [CoverageReading.complex, FieldInterpretation.complex, PowerExtension.complexWithHeads, PowerExtension.complex, FieldInterpretation.withHeadInterpretation,
+        rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten,
         rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsPrinted,
         rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReduction, env, Function.update, h0, Complex.slitPlane_ne_zero h0, h1, Complex.slitPlane_ne_zero h1]
   · intro E _
-    refine coversAt_complex E (by simp [rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsPrinted, belowPole, HomogeneousQuadraticReduction.p]) ?_ rfl ?_
+    refine coversAt_complex E (by simp [rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten, rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsPrinted, belowPole, HomogeneousQuadraticReduction.p]) ?_ rfl rfl ?_
     · intro z hz
       simp only [rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReduction, List.mem_cons, List.mem_nil_iff, or_false] at hz
       rcases hz with rfl | rfl | rfl
+      · exact Or.inr (Or.inr (Or.inl rfl))
       · exact Or.inr (Or.inl rfl)
       · exact Or.inl rfl
-      · exact Or.inr (Or.inr (Or.inr (by simp [rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsPrinted])))
     · intro env t h variant hv
       simp only [List.mem_cons, List.mem_nil_iff, or_false] at hv
-      rcases hv with rfl | rfl <;> exact h.2
+      rcases hv with rfl | rfl | rfl <;> exact h.2
 
 end OSR.Rubi

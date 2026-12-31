@@ -7510,6 +7510,8 @@
 =d2fa101fa8	corrected: Pull the original constant power out of the unchanged integrand.
 =851179f32c	corrected: Raise the order at the unchanged quadratic base using the shared polynomial factor.
 =7dc2d01609	corrected: Use the constant term of the derivative of x times the original quadratic power times the quartic square root.
+=61e3269466	corrected: Move the first binomial power outside the integral when its quadratic coefficient is zero.
+=dd9e05b57e	written: Use the edition’s mathematical selectors without requiring the coefficients that occur optionally in the pattern to be nonzero.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -27532,3 +27534,9 @@ integration.rubi01_02_03_03Rule056TwoBinomialPowersRewritingByNestedRationalBase
 integration.rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReductionByLowerEndpoint	corrected: Isolate the lowest monomial by differentiating x times the weight times the raised original trinomial power, divided by x^q. The original trinomial remains the base of both powers.
 integration.rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReductionByUpperEndpoint	corrected: Isolate the highest monomial by differentiating x times the weight times the raised original trinomial power, divided by x^r. The original trinomial remains the base of both powers.
 integration.rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionKeepingTheAffineScale	corrected: Leave u1/v1 inside the affine power in the residual and move out only the reciprocal Jacobian. Keep the source exponents unchanged.
+integration.rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten	=dd9e05b57e
+integration.rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReductionAtConstantBinomial	=61e3269466
+integration.rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten	=dd9e05b57e
+integration.rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReductionAtConstantBinomial	=61e3269466
+integration.rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten	=dd9e05b57e
+integration.rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAtConstantBinomial	=61e3269466
