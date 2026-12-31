@@ -1,11 +1,10 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules003To114AndVersion4_16Rules079To080
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules015To099
 public import OSR.Toolkit.VariantCoverage
-import OSR.Toolkit.RealRule
 import OSR.FractionalPower.RealCounterexample
+import OSR.Toolkit.RealRule
 import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section

@@ -1,8 +1,8 @@
 module
 
 public import OSR.Toolkit.HomogeneousQuadraticReduction
-public import OSR.Toolkit.VariantCoverage
 public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.VariantCoverage
 
 @[expose] public section
 

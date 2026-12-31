@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_05Version4_16.StatedVersion4_16Rule007
 public import OSR.Toolkit.WrittenQuadraticBinomialCoverage
 import OSR.FractionalPower.PrincipalValues.Transfer

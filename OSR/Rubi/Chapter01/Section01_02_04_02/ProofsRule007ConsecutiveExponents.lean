@@ -1,13 +1,10 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_04_02.StatedRules001To021
-public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.VariantCoverage
 public import OSR.Toolkit.WeightedTrinomialExponentCharts
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
-import OSR.FractionalPower.PrincipalValues.Laws
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter01.Section01_02_04_02.ProofsRules001To021OfXPowerAndPowerOfXPowerSumByReduction -- shake: keep (proof discovery)
 

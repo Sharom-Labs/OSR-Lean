@@ -2,7 +2,6 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_02_03_04.ProofsOfWeightedReductionsUnderIrrationalOrderSelectors
 public import OSR.Toolkit.VariantCoverage
-public import OSR.Toolkit.LinearCombination
 import Mathlib.NumberTheory.Real.Irrational
 import Mathlib.Tactic.TypeStar
 import OSR.FractionalPower.PrincipalValues.Transfer
