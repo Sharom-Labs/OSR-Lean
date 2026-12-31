@@ -149,6 +149,14 @@ private theorem complex_signed_boundary_regular {B : ℂ → ℂ} {k w c : ℂ}
     change c/S w = (c/(w*S w)*(2*w))/2
     field_simp [hw,hS]
 
+/-- The algebraic boundary and the three residuals in the signed chart. -/
+noncomputable def complexSignedLegendrePrimitive {ι : Type*} (s : Finset ι) (ρ r : ι → ℂ)
+    (k : ℂ) (B : ℂ → ℂ) (a b w : ℂ) : ℂ :=
+  B (w^2)*w*ComplexFunctions.sqrt (1-w^2)*ComplexFunctions.sqrt (1-k*w^2)/2 +
+    a*complexEllipticF (ComplexFunctions.arcsin w) k +
+    b*((complexEllipticF (ComplexFunctions.arcsin w) k - complexEllipticE (ComplexFunctions.arcsin w) k)/k) +
+    ∑ i ∈ s, if r i = 0 then 0 else (-r i/ρ i)*complexEllipticPi (ρ i)⁻¹ (ComplexFunctions.arcsin w) k
+
 /-- A single Hermite primitive differentiates throughout a neighborhood of
 the regular endpoint of the signed square pullback. The cuts are avoided
 near zero because their transformed arguments equal one there. No input
@@ -159,12 +167,7 @@ theorem complex_legendre_hermite_near_zero {ι : Type*} (s : Finset ι) (ρ : ι
     ∃ (B : ℂ → ℂ) (a b : ℂ) (r : ι → ℂ), RationalGerm 0 B ∧
       (∀ i ∈ s, r i ≠ 0 → ρ i*(1-ρ i)*(1-k*ρ i) ≠ 0) ∧
       ∀ᶠ w in 𝓝 (0 : ℂ),
-      HasDerivAt (fun w => B (w^2)*w*ComplexFunctions.sqrt (1-w^2)*ComplexFunctions.sqrt (1-k*w^2)/2 +
-        a*complexEllipticF (ComplexFunctions.arcsin w) k +
-        b*((complexEllipticF (ComplexFunctions.arcsin w) k -
-          complexEllipticE (ComplexFunctions.arcsin w) k)/k) +
-        ∑ i ∈ s, if r i = 0 then 0 else
-          (-r i/ρ i)*complexEllipticPi (ρ i)⁻¹ (ComplexFunctions.arcsin w) k)
+      HasDerivAt (complexSignedLegendrePrimitive s ρ r k B a b)
         (N.eval (w^2)/(∏ i ∈ s, (w^2-ρ i)^n i)/
           (ComplexFunctions.sqrt (1-w^2)*ComplexFunctions.sqrt (1-k*w^2))) w := by
   obtain ⟨B,a,b,r,hr,hd⟩ := legendre_split_hermite_uniform hk₀ hk₁ hinj n N
@@ -186,14 +189,11 @@ theorem complex_legendre_hermite_near_zero {ι : Type*} (s : Finset ι) (ρ : ι
     hS₂.hasDerivAt).div_const 2
   have hRes := complex_legendre_signed_residual (a := a) (b := b) (w := (0 : ℂ)) s ρ r
     (by simp) (by simp) hk₀ (fun i hi _ => ⟨hρ i hi,by simp⟩)
-  have atZero : HasDerivAt (fun w => B (w^2)*w*ComplexFunctions.sqrt (1-w^2)*ComplexFunctions.sqrt (1-k*w^2)/2 +
-      a*complexEllipticF (ComplexFunctions.arcsin w) k +
-      b*((complexEllipticF (ComplexFunctions.arcsin w) k - complexEllipticE (ComplexFunctions.arcsin w) k)/k) +
-      ∑ i ∈ s, if r i = 0 then 0 else (-r i/ρ i)*complexEllipticPi (ρ i)⁻¹ (ComplexFunctions.arcsin w) k)
+  have atZero : HasDerivAt (complexSignedLegendrePrimitive s ρ r k B a b)
       (N.eval 0/(∏ i ∈ s, (0-ρ i)^n i)) 0 := by
     convert hboundary.fun_add hRes using 1
     · funext w
-      simp only [id_eq]
+      simp only [id_eq,complexSignedLegendrePrimitive]
       ring
     · simp [id_eq, OSR.Toolkit.complex_sqrt_one] at hcoef ⊢
       linear_combination -hcoef
@@ -220,6 +220,7 @@ theorem complex_legendre_hermite_near_zero {ι : Type*} (s : Finset ι) (ρ : ι
     (fun i hi _ => ⟨hρ i hi,hpw i hi⟩)
   convert hbd.fun_add hR using 1
   · funext w
+    unfold complexSignedLegendrePrimitive
     ring
   · rw [← add_div]
     congr 1

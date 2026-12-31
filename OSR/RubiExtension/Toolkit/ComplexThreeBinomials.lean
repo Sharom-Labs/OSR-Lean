@@ -1,11 +1,13 @@
 module
 
 public import OSR.RubiExtension.Toolkit.ComplexSplitQuarticIntegral
+public import OSR.RubiExtension.Toolkit.ComplexLegendreEndpoint
 import OSR.RubiExtension.Toolkit.SquareNormalization
 import OSR.RubiExtension.Toolkit.RealBinomialNormalization
 import OSR.RubiExtension.Toolkit.CollectedCubicIntegral
 import OSR.SymbolicDerivative.ComplexInverseFunctions
 import OSR.Toolkit.ComplexSquareRoots
+import OSR.Toolkit.Hypergeometric3F2Calc
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FieldSimp
@@ -23,7 +25,7 @@ In both cases the given order of the binomial roots fixes the chart.
 -/
 namespace OSR.RubiExtension.Toolkit
 
-open Filter Topology OSR.FractionalPower
+open Filter Topology Polynomial OSR.FractionalPower
 open scoped BigOperators Classical
 
 private theorem complex_binomial_half_order {z : ℂ} (hz : z ≠ 0) (p : ℤ) :
@@ -461,5 +463,161 @@ theorem complex_two_radical_even_primitive {x : ℂ} (hx : x ≠ 0)
   change x^(2*j)*(U (x^2)^(p+1)*V (x^2)^(q+1)*W (x^2)^r)/y (x^2) = _
   simp only [div_eq_mul_inv,mul_inv,y,U,V,W]
   ring
+
+private theorem complex_binomial_root_near_one {a : ℂ} (ha : a ∈ Complex.slitPlane) :
+    ∀ᶠ u in 𝓝 (1 : ℂ), ComplexFunctions.sqrt (a*u) = ComplexFunctions.sqrt a*ComplexFunctions.sqrt u := by
+  let A (u : ℂ) := ComplexFunctions.sqrt (a*u)
+  let G (u : ℂ) := ComplexFunctions.sqrt u
+  have hA : ContinuousAt A 1 := by
+    exact (OSR.SymbolicDerivative.FnC.hasStrictDerivAt_sqrt_comp
+      ((hasStrictDerivAt_id 1).const_mul a) (by simpa using ha)).hasDerivAt.continuousAt
+  have hG : ContinuousAt G 1 :=
+    (OSR.SymbolicDerivative.FnC.hasStrictDerivAt_sqrt_comp (hasStrictDerivAt_id 1)
+      Complex.one_mem_slitPlane).hasDerivAt.continuousAt
+  have hG₀ : G 1 ≠ 0 := by simp [G,OSR.Toolkit.complex_sqrt_one]
+  have he : ∀ᶠ u in 𝓝 (1 : ℂ), (A u/G u)^2 = a := by
+    filter_upwards [continuousAt_id.eventually_ne one_ne_zero] with u hu
+    rw [div_pow,OSR.SymbolicDerivative.FnC.sqrt_sq,OSR.SymbolicDerivative.FnC.sqrt_sq]
+    exact mul_div_cancel_right₀ _ hu
+  filter_upwards [OSR.Toolkit.eventually_eq_of_sq (hA.div hG hG₀) he (Complex.slitPlane_ne_zero ha),
+    hG.eventually_ne hG₀] with u hu hn
+  change A u = ComplexFunctions.sqrt a*G u
+  apply (div_eq_iff hn).mp
+  simpa [A,G,OSR.Toolkit.complex_sqrt_one] using hu
+
+/-- Two half-order binomials with a nonnegative even weight at the
+original origin. The third binomial is integral and may be constant or
+meet either branch. The fixed signed amplitude is `x/Sqrt[-a/b]`. -/
+theorem complex_two_radical_even_near_zero (a b c d e f : ℂ) (j : ℕ) (p q r : ℤ)
+    (ha : a ∈ Complex.slitPlane) (hc : c ∈ Complex.slitPlane)
+    (hb : b ≠ 0) (hd : d ≠ 0) (hgap : a*d ≠ b*c) (he : r < 0 → e ≠ 0) :
+    let τ := -a/b
+    let k := τ/(-c/d)
+    let s := ComplexFunctions.sqrt τ
+    let ρ : Fin 4 → ℂ := ![0, 1, k⁻¹, if f = 0 then 0 else -e/(f*τ)]
+    let E : Fin 4 → ℤ := ![(j : ℤ),p+1,q+1,if f = 0 then 0 else r]
+    let T := (Finset.univ.image ρ).filter fun v => (∑ i : Fin 4 with ρ i = v, E i) < 0
+    ∃ (B : ℂ → ℂ) (c₀ c₁ : ℂ) (R : ℂ → ℂ), RationalGerm 0 B ∧
+      ∀ᶠ x in 𝓝 (0 : ℂ), HasDerivAt (fun t =>
+        (s/(ComplexFunctions.sqrt a*ComplexFunctions.sqrt c))*
+          complexSignedLegendrePrimitive T id R k B c₀ c₁ (t/s))
+        (x^(2*j)*(a+b*x^2)^((1/2 : ℂ)+(p : ℂ))*(c+d*x^2)^((1/2 : ℂ)+(q : ℂ))*(e+f*x^2)^r) x := by
+  intro τ k s ρ E T
+  have ha₀ := Complex.slitPlane_ne_zero ha
+  have hc₀ := Complex.slitPlane_ne_zero hc
+  have hτ : τ ≠ 0 := div_ne_zero (neg_ne_zero.mpr ha₀) hb
+  have hξ : -c/d ≠ 0 := div_ne_zero (neg_ne_zero.mpr hc₀) hd
+  have hk : k ≠ 0 := div_ne_zero hτ hξ
+  have hk₁ : k ≠ 1 := by
+    intro h
+    have hh : -a/b = -c/d := (div_eq_one_iff_eq hξ).mp h
+    have hh' := (div_eq_div_iff hb hd).mp hh
+    apply hgap
+    linear_combination -hh'
+  have hs₂ : s^2 = τ := OSR.SymbolicDerivative.FnC.sqrt_sq _
+  have hs : s ≠ 0 := pow_ne_zero_iff two_ne_zero |>.mp (hs₂ ▸ hτ)
+  let g := τ^j*(b*τ)^(p+1)*(d*τ)^(q+1)*(if f = 0 then e else (f*τ))^r
+  let M (v : ℂ) := ∑ i : Fin 4 with ρ i = v, E i
+  let n (v : ℂ) := (-(M v)).toNat
+  let N : Polynomial ℂ := C g * ∏ v ∈ Finset.univ.image ρ, (X-C v)^(M v).toNat
+  have hreg₀ (i : Fin 4) : E i < 0 → (0 : ℂ) ≠ ρ i := by
+    fin_cases i
+    · exact fun hi => ((Int.natCast_nonneg j).not_gt hi).elim
+    · exact fun _ => zero_ne_one
+    · exact fun _ => Ne.symm (inv_ne_zero hk)
+    · by_cases hf : f = 0
+      · simp [ρ,E,hf]
+      · intro h
+        have hn : r < 0 := by simpa [E,hf] using h
+        simpa [ρ,hf] using (Ne.symm (div_ne_zero (neg_ne_zero.mpr (he hn)) (mul_ne_zero hf hτ)))
+  have hsplit₀ := split_collected_zpow_polynomial Finset.univ ρ E g 0 (fun i _ => hreg₀ i)
+  obtain ⟨B,c₀,c₁,R,hB,_,hF⟩ := complex_legendre_hermite_near_zero T id hk hk₁
+    (fun _ _ _ _ h => h) (fun v hv => Ne.symm (hsplit₀.1 v hv)) n N
+  let w (t : ℂ) := t/s
+  have dw (t : ℂ) : HasDerivAt w s⁻¹ t := by simpa [w,id_eq] using (hasDerivAt_id t).div_const s
+  have hw : Tendsto w (𝓝 0) (𝓝 0) := by
+    simpa only [show w 0 = 0 by simp [w]] using (dw 0).continuousAt.tendsto
+  have hu : Tendsto (fun t => w t^2) (𝓝 0) (𝓝 0) := by
+    have hsq : Tendsto (fun u : ℂ => u^2) (𝓝 0) (𝓝 0) := by
+      have hc' : ContinuousAt (fun u : ℂ => u^2) 0 := continuousAt_id.pow 2
+      simpa only [zero_pow two_ne_zero] using hc'.tendsto
+    exact hsq.comp hw
+  have hreg : ∀ᶠ u in 𝓝 (0 : ℂ), ∀ i : Fin 4, E i < 0 → u ≠ ρ i := by
+    refine eventually_all.mpr fun i => ?_
+    by_cases hi : E i < 0
+    · exact (continuousAt_id.eventually_ne (hreg₀ i hi)).mono fun _ hn _ => hn
+    · exact .of_forall fun _ h => (hi h).elim
+  have ht (t : ℂ) : τ*w t^2 = t^2 := by
+    rw [← hs₂]
+    dsimp [w]
+    field_simp [hs]
+  have hU (t : ℂ) : a+b*t^2 = b*τ*(w t^2-1) := by
+    rw [← ht t]
+    have hba : b*τ = -a := by dsimp [τ]; field_simp [hb]
+    linear_combination hba
+  have hV (t : ℂ) : c+d*t^2 = d*τ*(w t^2-k⁻¹) := by
+    rw [← ht t]
+    have hdc : d*τ*k⁻¹ = -c := by dsimp [k]; field_simp [hτ,hd]
+    linear_combination hdc
+  have hkf : d*τ = -c*k := by dsimp [k]; field_simp [hd,hc₀]
+  have hUn (t : ℂ) : a+b*t^2 = a*(1-w t^2) := by
+    rw [hU]
+    have hba : b*τ = -a := by dsimp [τ]; field_simp [hb]
+    rw [hba]
+    ring
+  have hVn (t : ℂ) : c+d*t^2 = c*(1-k*w t^2) := by
+    rw [hV]
+    rw [hkf]
+    field_simp [hk]
+    ring
+  have ha' : Tendsto (fun t => 1-w t^2) (𝓝 0) (𝓝 1) := by simpa using tendsto_const_nhds.sub hu
+  have hc' : Tendsto (fun t => 1-k*w t^2) (𝓝 0) (𝓝 1) := by
+    simpa using tendsto_const_nhds.sub (tendsto_const_nhds.mul hu : Tendsto (fun t => k*w t^2) (𝓝 0) (𝓝 (k*0)))
+  have hUa : ∀ᶠ t in 𝓝 (0 : ℂ), a+b*t^2 ≠ 0 := by
+    have hcon : ContinuousAt (fun t : ℂ => a+b*t^2) 0 := by fun_prop
+    exact hcon.eventually_ne (by simpa using ha₀)
+  have hVc : ∀ᶠ t in 𝓝 (0 : ℂ), c+d*t^2 ≠ 0 := by
+    have hcon : ContinuousAt (fun t : ℂ => c+d*t^2) 0 := by fun_prop
+    exact hcon.eventually_ne (by simpa using hc₀)
+  refine ⟨B,c₀,c₁,R,hB,?_⟩
+  filter_upwards [hw.eventually hF,hu.eventually hreg,ha'.eventually (complex_binomial_root_near_one ha),
+    hc'.eventually (complex_binomial_root_near_one hc),hUa,hVc] with t hF' hreg' hA hC htU htV
+  have hsplit := (split_collected_zpow_polynomial Finset.univ ρ E g (w t^2) (fun i _ => hreg' i)).2
+  change N.eval (w t^2)/(∏ i ∈ T, (w t^2-i)^n i) = _ at hsplit
+  have hr : g*(∏ i, (w t^2-ρ i)^E i) =
+      t^(2*j)*((a+b*t^2)^(p+1)*(c+d*t^2)^(q+1)*(e+f*t^2)^r) := by
+    rw [Fin.prod_univ_succ,Fin.prod_univ_succ,Fin.prod_univ_succ,Fin.prod_univ_one]
+    let u := w t^2
+    have hm : τ^j*u^(j : ℤ) = t^(2*j) := by
+      rw [zpow_natCast, ← mul_pow, ht, ← pow_mul]
+    have hthird : (if f = 0 then e else f*τ)^r*(u-ρ 3)^E 3 = (e+f*t^2)^r := by
+      by_cases hf : f = 0
+      · simp [hf,E]
+      · have hh : e+f*t^2 = (f*τ)*(u-(-e/(f*τ))) := by
+          rw [← ht t]
+          dsimp [u]
+          field_simp [hf,hτ]
+          ring
+        rw [hh,mul_zpow]
+        simp [ρ,E,hf]
+    change g*((u-0)^(j : ℤ)*((u-1)^(p+1)*((u-k⁻¹)^(q+1)*(u-ρ 3)^E 3))) = _
+    rw [sub_zero]
+    rw [hU t,hV t,mul_zpow (b*τ),mul_zpow (d*τ),← hm,← hthird]
+    dsimp only [u]
+    unfold g
+    ring
+  refine ((hF'.comp t (dw t)).const_mul (s/(ComplexFunctions.sqrt a*ComplexFunctions.sqrt c))).congr_deriv ?_
+  change (s/(ComplexFunctions.sqrt a*ComplexFunctions.sqrt c))*
+    ((N.eval (w t^2)/(∏ i ∈ T, (w t^2-i)^n i)/
+      (ComplexFunctions.sqrt (1-w t^2)*ComplexFunctions.sqrt (1-k*w t^2)))*s⁻¹) = _
+  have hA' : ComplexFunctions.sqrt (a+b*t^2) =
+      ComplexFunctions.sqrt a*ComplexFunctions.sqrt (1-w t^2) := by rw [hUn t]; exact hA
+  have hC' : ComplexFunctions.sqrt (c+d*t^2) =
+      ComplexFunctions.sqrt c*ComplexFunctions.sqrt (1-k*w t^2) := by rw [hVn t]; exact hC
+  rw [hsplit,hr,complex_binomial_half_order htU p,complex_binomial_half_order htV q,hA',hC']
+  simp only [div_eq_mul_inv,mul_inv]
+  symm
+  calc _ = (s*s⁻¹)*_ := by rw [mul_inv_cancel₀ hs,one_mul]
+       _ = _ := by ring
 
 end OSR.RubiExtension.Toolkit

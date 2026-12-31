@@ -943,3 +943,14 @@ nonzero points obey the Hermite derivative identity after the square
 pullback. This completes the normalized endpoint primitive for every
 rational coefficient regular in that chart. It does
 not select a chart, re-center, or add a Rubi downvalue.
+
+`ComplexThreeBinomials.lean` now pulls this fixed-chart primitive back to the
+original variable for two half-order binomials with distinct nonzero roots
+in `x²` and a nonnegative even monomial weight. Both half-order intercepts
+must be on the slit plane. The remaining binomial has integral order; it
+may be constant or share a root with either radical, and for negative order
+its intercept must be nonzero. The proof collects coincident factors before
+Hermite reduction, fixes the two square-root multipliers at `x = 0`, and
+uses the signed amplitude `ArcSin[x/Sqrt[-a/b]]` throughout a neighborhood
+of zero. It neither asserts that direct evaluation covers removable poles
+of the input nor adds a Rubi downvalue.
