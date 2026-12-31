@@ -1,8 +1,7 @@
 module
 
 public import OSR.RubiExtension.Chapter01.Section01_02_02_07.SignedWeight
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Algebra.Polynomial.Eval.Defs
+import Mathlib.Tactic.Lemma
 
 @[expose] public section
 
