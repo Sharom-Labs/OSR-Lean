@@ -28,27 +28,29 @@ theorem hermite_remove_branch_orders_rational_uniform {G S : Polynomial K}
     (hG : G.Monic) (hP : Squarefree (G*S))
     (n : ℕ) (N : Polynomial K) :
     ∃ (A : K → K) (R : Polynomial K),
-      ∀ {Y : K → K} {x : K}, G.eval x ≠ 0 → Y x ≠ 0 → Y x ^ 2 = (G*S).eval x →
+      ∀ {x : K}, G.eval x ≠ 0 → RationalGerm x A ∧ ∀ {Y : K → K}, Y x ≠ 0 → Y x ^ 2 = (G*S).eval x →
         HasDerivAt Y ((G*S).derivative.eval x / (2*Y x)) x →
-        RationalGerm x A ∧ HasDerivAt (fun t => A t * Y t) (N.eval x/G.eval x^n/Y x - R.eval x/Y x) x := by
+        HasDerivAt (fun t => A t * Y t) (N.eval x/G.eval x^n/Y x - R.eval x/Y x) x := by
   induction n generalizing N with
   | zero =>
     refine ⟨fun _ => 0, N, ?_⟩
-    intro Y x hg hy hs hdy
+    intro x hg
     refine ⟨RationalGerm.constant 0, ?_⟩
+    intro Y hy hs hdy
     simpa using hasDerivAt_const x (0 : K)
   | succ n ih =>
     obtain ⟨H,W,-,hW⟩ := hermite_branch_certificate (N := N) n hG hP
     let V := W-S*H.derivative - Polynomial.C (2:K)⁻¹*S.derivative*H
     obtain ⟨B,R,hBR⟩ := ih V
     refine ⟨fun t => H.eval t / G.eval t ^ (n+1) + B t, R, ?_⟩
-    intro Y x hg hy hs hdy
+    intro x hg
+    obtain ⟨hBr,hB⟩ := hBR hg
+    refine ⟨(RationalGerm.poleTerm H G hg (n+1)).add hBr, ?_⟩
+    intro Y hy hs hdy
     have hV : V.eval x = W.eval x-S.eval x*H.derivative.eval x-S.derivative.eval x*H.eval x/2 := by
       simp [V, div_eq_mul_inv]; ring
-    obtain ⟨hBr,hB⟩ := hBR hg hy hs hdy
     have hstep := hermite_branch_step n hg hy hs hdy hW
-    refine ⟨(RationalGerm.poleTerm H G hg (n+1)).add hBr, ?_⟩
-    convert hstep.fun_add hB using 1
+    convert hstep.fun_add (hB hy hs hdy) using 1
     · funext; ring
     · rw [hV]; ring
 
@@ -60,7 +62,7 @@ theorem hermite_remove_branch_orders_rational {Y : K → K} {G S : Polynomial K}
     ∃ (A : K → K) (R : Polynomial K),
       RationalGerm x A ∧ HasDerivAt (fun t => A t * Y t) (N.eval x/G.eval x^n/Y x - R.eval x/Y x) x := by
   obtain ⟨A,R,h⟩ := hermite_remove_branch_orders_rational_uniform hG hP n N
-  exact ⟨A,R,h hg hy hs hdy⟩
+  exact ⟨A,R,(h hg).1,(h hg).2 hy hs hdy⟩
 
 /-- The nonbranch recurrence stops at a simple pole; any polynomial part of
 that last coefficient can be separated by ordinary polynomial division. -/
@@ -68,27 +70,29 @@ theorem hermite_remove_nonbranch_orders_rational_uniform {P G : Polynomial K}
     (hG : G.Monic) (hSq : Squarefree G) (hP : IsCoprime P G)
     (n : ℕ) (N : Polynomial K) :
     ∃ (A : K → K) (R : Polynomial K),
-      ∀ {Y : K → K} {x : K}, G.eval x ≠ 0 → Y x ≠ 0 → Y x ^ 2 = P.eval x →
+      ∀ {x : K}, G.eval x ≠ 0 → RationalGerm x A ∧ ∀ {Y : K → K}, Y x ≠ 0 → Y x ^ 2 = P.eval x →
         HasDerivAt Y (P.derivative.eval x / (2*Y x)) x →
-        RationalGerm x A ∧ HasDerivAt (fun t => A t * Y t) (N.eval x/G.eval x^(n+1)/Y x - R.eval x/G.eval x/Y x) x := by
+        HasDerivAt (fun t => A t * Y t) (N.eval x/G.eval x^(n+1)/Y x - R.eval x/G.eval x/Y x) x := by
   induction n generalizing N with
   | zero =>
     refine ⟨fun _ => 0, N, ?_⟩
-    intro Y x hg hy hs hdy
+    intro x hg
     refine ⟨RationalGerm.constant 0, ?_⟩
+    intro Y hy hs hdy
     simpa using hasDerivAt_const x (0 : K)
   | succ n ih =>
     obtain ⟨H,W,-,hW⟩ := hermite_nonbranch_certificate (N := N) (n+1) (Nat.succ_ne_zero n) hG hSq hP
     let V := W-P*H.derivative - Polynomial.C (2:K)⁻¹*P.derivative*H
     obtain ⟨B,R,hBR⟩ := ih V
     refine ⟨fun t => H.eval t / G.eval t ^ (n+1) + B t, R, ?_⟩
-    intro Y x hg hy hs hdy
+    intro x hg
+    obtain ⟨hBr,hB⟩ := hBR hg
+    refine ⟨(RationalGerm.poleTerm H G hg (n+1)).add hBr, ?_⟩
+    intro Y hy hs hdy
     have hV : V.eval x = W.eval x-P.eval x*H.derivative.eval x-P.derivative.eval x*H.eval x/2 := by
       simp [V, div_eq_mul_inv]; ring
-    obtain ⟨hBr,hB⟩ := hBR hg hy hs hdy
     have hstep := hermite_nonbranch_step (n+1) hg hy hs hdy hW
-    refine ⟨(RationalGerm.poleTerm H G hg (n+1)).add hBr, ?_⟩
-    convert hstep.fun_add hB using 1
+    convert hstep.fun_add (hB hy hs hdy) using 1
     · funext; ring
     · rw [hV]; ring
 
@@ -100,7 +104,7 @@ theorem hermite_remove_nonbranch_orders_rational {Y : K → K} {P G : Polynomial
     ∃ (A : K → K) (R : Polynomial K),
       RationalGerm x A ∧ HasDerivAt (fun t => A t * Y t) (N.eval x/G.eval x^(n+1)/Y x - R.eval x/G.eval x/Y x) x := by
   obtain ⟨A,R,h⟩ := hermite_remove_nonbranch_orders_rational_uniform hG hSq hP n N
-  exact ⟨A,R,h hg hy hs hdy⟩
+  exact ⟨A,R,(h hg).1,(h hg).2 hy hs hdy⟩
 
 /-- The branch recurrence with its algebraic boundary left implicit. -/
 theorem hermite_remove_branch_orders {Y : K → K} {G S : Polynomial K} {x : K}

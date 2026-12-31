@@ -279,7 +279,8 @@ theorem real_split_cubic_hermite_primitive_uniform {ι : Type*} {s : Finset ι} 
     congr 1
     dsimp [q₁,q₂]
     ring
-  obtain ⟨hDg,hH⟩ := h (fun i hi => hg x i ▸ sub_ne_zero.mpr (hx i hi)) hY hS hD
+  obtain ⟨hDg,hH⟩ := h (fun i hi => hg x i ▸ sub_ne_zero.mpr (hx i hi))
+  specialize hH hY hS hD
   have he : (∑ i ∈ s, ∑ j : Fin (n i), (R i j).eval x/(G i).eval x) =
       ∑ i ∈ poles, W i/(x-ρ i) := by
     rw [Finset.sum_filter]

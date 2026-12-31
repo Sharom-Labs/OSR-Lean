@@ -932,6 +932,11 @@ residual derivatives after the fixed pullback `u=w²`, with amplitude
 zero pole coefficients before evaluating Π or requiring its domain.
 The endpoint fixture checks an exact Hermite subtraction at `u=1` and
 then differentiates the algebraic boundary plus all three elliptic
-terms at zero and at two nonreal points. The Lean result here is for
-the normalized elliptic residual; it does not yet pull back the general
-Hermite boundary at zero, choose a new chart, or re-center a chart.
+terms at zero and at two nonreal points. `ComplexLegendreEndpoint.lean` now includes the general algebraic
+boundary at zero as well. The uniform Hermite proof shows that `B` is a
+regular rational germ wherever its input denominator factors are
+nonzero, without assuming that the sheet is nonzero there. The identity
+for the boundary extends to `u=0`, giving derivative `B(0)/2` for
+`B(w²) w √(1−w²)√(1−kw²)/2`. This completes the normalized endpoint
+primitive for every rational coefficient regular in that chart. It does
+not select a chart, re-center, or add a Rubi downvalue.

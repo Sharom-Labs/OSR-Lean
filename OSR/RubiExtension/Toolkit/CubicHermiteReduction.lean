@@ -73,8 +73,8 @@ private theorem hermite_partial_term_uniform {P G N : Polynomial K}
     (hP : Squarefree P) (hG : G.Monic)
     (hf : G ∣ P ∨ Squarefree G ∧ IsCoprime P G) (n : ℕ) :
     ∃ (B : K → K) (Q R : Polynomial K), R.degree < G.degree ∧ (G ∣ P → R = 0) ∧
-      ∀ {Y : K → K} {x : K}, G.eval x ≠ 0 → Y x ≠ 0 → Y x ^ 2 = P.eval x →
-        HasDerivAt Y (P.derivative.eval x/(2*Y x)) x → RationalGerm x B ∧
+      ∀ {x : K}, G.eval x ≠ 0 → RationalGerm x B ∧ ∀ {Y : K → K}, Y x ≠ 0 → Y x ^ 2 = P.eval x →
+        HasDerivAt Y (P.derivative.eval x/(2*Y x)) x →
         HasDerivAt (fun t => B t * Y t)
           ((N.eval x / G.eval x ^ (n+1) - (Q.eval x + R.eval x/G.eval x))/Y x) x := by
   by_cases hd : G ∣ P
@@ -82,17 +82,23 @@ private theorem hermite_partial_term_uniform {P G N : Polynomial K}
     obtain ⟨B,Q,hB⟩ := hermite_remove_branch_orders_rational_uniform hG hP (n+1) N
     have hdeg := degree_modByMonic_lt (0 : Polynomial K) hG
     refine ⟨B,Q,0,by simpa using hdeg,fun _ => rfl, ?_⟩
-    intro Y x hx hY hs hy
-    obtain ⟨hBr,hBd⟩ := hB hx hY hs hy
-    exact ⟨hBr, hBd.congr_deriv (by simp [sub_div])⟩
+    intro x hx
+    obtain ⟨hBr,hBd'⟩ := hB hx
+    refine ⟨hBr,?_⟩
+    intro Y hY hs hy
+    have hBd := hBd' hY hs hy
+    exact hBd.congr_deriv (by simp [sub_div])
   · obtain ⟨hSq,hcop⟩ := hf.resolve_left hd
     obtain ⟨B,S,hB⟩ := hermite_remove_nonbranch_orders_rational_uniform hG hSq hcop n N
     refine ⟨B,S /ₘ G,S %ₘ G, degree_modByMonic_lt S hG,fun h => absurd h hd, ?_⟩
-    intro Y x hx hY hs hy
-    obtain ⟨hBr,hBd⟩ := hB hx hY hs hy
+    intro x hx
+    obtain ⟨hBr,hBd'⟩ := hB hx
+    refine ⟨hBr,?_⟩
+    intro Y hY hs hy
+    have hBd := hBd' hY hs hy
     obtain he := congrArg (eval x) (modByMonic_add_div S G)
     simp only [eval_add, eval_mul] at he
-    refine ⟨hBr, hBd.congr_deriv ?_⟩
+    refine hBd.congr_deriv ?_
     rw [← he, add_div, mul_div_cancel_left₀ _ hx]
     ring
 
@@ -106,8 +112,8 @@ theorem hermite_reduce_rational_finite_uniform {ι : Type*} {s : Finset ι} {G :
     (n : ι → ℕ) (N : Polynomial K) :
     ∃ (B : K → K) (Q : Polynomial K) (R : (i : ι) → Fin (n i) → Polynomial K),
       (∀ i ∈ s, ∀ j, (R i j).degree < (G i).degree ∧ (G i ∣ P → R i j = 0)) ∧
-      ∀ {Y : K → K} {x : K}, (∀ i ∈ s, (G i).eval x ≠ 0) → Y x ≠ 0 → Y x ^ 2 = P.eval x →
-        HasDerivAt Y (P.derivative.eval x/(2*Y x)) x → RationalGerm x B ∧
+      ∀ {x : K}, (∀ i ∈ s, (G i).eval x ≠ 0) → RationalGerm x B ∧ ∀ {Y : K → K}, Y x ≠ 0 → Y x ^ 2 = P.eval x →
+        HasDerivAt Y (P.derivative.eval x/(2*Y x)) x →
       HasDerivAt (fun t => B t * Y t)
         ((N.eval x / (∏ i ∈ s, (G i).eval x ^ n i) -
           (Q.eval x + ∑ i ∈ s, ∑ j : Fin (n i), (R i j).eval x/(G i).eval x))/Y x) x := by
@@ -115,8 +121,8 @@ theorem hermite_reduce_rational_finite_uniform {ι : Type*} {s : Finset ι} {G :
   obtain ⟨Q₀,T,-,he⟩ := evaluated_partial_fractions_uniform hG hcop n N
   have step (i : ι) (j : Fin (n i)) : ∃ (B : K → K) (Q R : Polynomial K), i ∈ s →
       R.degree < (G i).degree ∧ (G i ∣ P → R = 0) ∧
-      ∀ {Y : K → K} {x : K}, (G i).eval x ≠ 0 → Y x ≠ 0 → Y x ^ 2 = P.eval x →
-        HasDerivAt Y (P.derivative.eval x/(2*Y x)) x → RationalGerm x B ∧
+      ∀ {x : K}, (G i).eval x ≠ 0 → RationalGerm x B ∧ ∀ {Y : K → K}, Y x ≠ 0 → Y x ^ 2 = P.eval x →
+        HasDerivAt Y (P.derivative.eval x/(2*Y x)) x →
         HasDerivAt (fun t => B t * Y t)
           (((T i j).eval x / (G i).eval x ^ (j.val+1) - (Q.eval x + R.eval x/(G i).eval x))/Y x) x := by
     by_cases hi : i ∈ s
@@ -126,11 +132,12 @@ theorem hermite_reduce_rational_finite_uniform {ι : Type*} {s : Finset ι} {G :
   choose B Q R h using step
   refine ⟨fun t => ∑ i ∈ s, ∑ j, B i j t, Q₀ + ∑ i ∈ s, ∑ j, Q i j, R,
     fun i hi j => ⟨(h i j hi).1,(h i j hi).2.1⟩, ?_⟩
-  intro Y x hx hY hs hy
-  refine ⟨
-    RationalGerm.sum fun i hi => RationalGerm.sum (s := Finset.univ) fun j _ => ((h i j hi).2.2 (hx i hi) hY hs hy).1, ?_⟩
+  intro x hx
+  refine ⟨RationalGerm.sum fun i hi => RationalGerm.sum (s := Finset.univ) fun j _ =>
+    ((h i j hi).2.2 (hx i hi)).1, ?_⟩
+  intro Y hY hs hy
   have hd := HasDerivAt.fun_sum (u := s) fun i hi =>
-    HasDerivAt.fun_sum (u := Finset.univ) fun j _ => ((h i j hi).2.2 (hx i hi) hY hs hy).2
+    HasDerivAt.fun_sum (u := Finset.univ) fun j _ => ((h i j hi).2.2 (hx i hi)).2 hY hs hy
   convert hd using 1
   · funext t
     simp only [Finset.sum_mul]
@@ -152,7 +159,7 @@ theorem hermite_reduce_rational_finite {ι : Type*} {s : Finset ι} {G : ι → 
         ((N.eval x / (∏ i ∈ s, (G i).eval x ^ n i) -
           (Q.eval x + ∑ i ∈ s, ∑ j : Fin (n i), (R i j).eval x/(G i).eval x))/Y x) x := by
   obtain ⟨B,Q,R,hR,h⟩ := hermite_reduce_rational_finite_uniform hP hG hcop hf n N
-  exact ⟨B,Q,R,hR,h hx hY hs hy⟩
+  exact ⟨B,Q,R,hR,(h hx).1,(h hx).2 hY hs hy⟩
 
 /-- The squarefree cubic reduction leaves an affine polynomial and only
 proper simple nonbranch poles. If the factors are linear, the proper
@@ -166,9 +173,9 @@ theorem hermite_reduce_cubic_rational_uniform {ι : Type*} {s : Finset ι} {G : 
     Squarefree P → (∀ i ∈ s, G i ∣ P ∨ Squarefree (G i) ∧ IsCoprime P (G i)) →
     ∃ (B : K → K) (a b : K) (R : (i : ι) → Fin (n i) → Polynomial K),
       (∀ i ∈ s, ∀ j, (R i j).degree < (G i).degree ∧ (G i ∣ P → R i j = 0)) ∧
-      ∀ {Y : K → K} {x : K}, (∀ i ∈ s, (G i).eval x ≠ 0) → Y x ≠ 0 →
+      ∀ {x : K}, (∀ i ∈ s, (G i).eval x ≠ 0) → RationalGerm x B ∧ ∀ {Y : K → K}, Y x ≠ 0 →
         Y x ^ 2 = q₀+q₁*x+q₂*x^2+q₃*x^3 →
-        HasDerivAt Y ((q₁+2*q₂*x+3*q₃*x^2)/(2*Y x)) x → RationalGerm x B ∧
+        HasDerivAt Y ((q₁+2*q₂*x+3*q₃*x^2)/(2*Y x)) x →
       HasDerivAt (fun t => B t * Y t)
         ((N.eval x / (∏ i ∈ s, (G i).eval x ^ n i) -
           (a+b*x+∑ i ∈ s, ∑ j : Fin (n i), (R i j).eval x/(G i).eval x))/Y x) x := by
@@ -176,16 +183,19 @@ theorem hermite_reduce_cubic_rational_uniform {ι : Type*} {s : Finset ι} {G : 
   obtain ⟨B,Q,R,hR,hB⟩ := hermite_reduce_rational_finite_uniform hP hG hcop hf n N
   obtain ⟨D,a,b,hD⟩ := hermite_reduce_polynomial_rational_uniform h3 Q
   refine ⟨fun t => B t+D t,a,b,R,hR,?_⟩
-  intro Y x hx hY hs hy
+  intro x hx
+  obtain ⟨hBr,hBd'⟩ := hB hx
+  obtain ⟨hDr,hDd'⟩ := hD x
+  refine ⟨hBr.add hDr, ?_⟩
+  intro Y hY hs hy
   have hs' : Y x ^ 2 = P.eval x := by simpa [P] using hs
   have hy' : HasDerivAt Y (P.derivative.eval x/(2*Y x)) x := by
     refine hy.congr_deriv ?_
     congr 1
     simp [P,derivative_mul,derivative_X_pow]
     ring
-  obtain ⟨hBr,hBd⟩ := hB hx hY hs' hy'
-  obtain ⟨hDr,hDd⟩ := hD hY hs hy
-  refine ⟨hBr.add hDr, ?_⟩
+  have hBd := hBd' hY hs' hy'
+  have hDd := hDd' hY hs hy
   convert hBd.fun_add hDd using 1
   · funext; ring
   · ring
@@ -207,6 +217,6 @@ theorem hermite_reduce_cubic_rational {ι : Type*} {s : Finset ι} {G : ι → P
           (a+b*x+∑ i ∈ s, ∑ j : Fin (n i), (R i j).eval x/(G i).eval x))/Y x) x := by
   intro P hP hf
   obtain ⟨B,a,b,R,hR,h⟩ := hermite_reduce_cubic_rational_uniform h3 hG hcop n N hP hf
-  exact ⟨B,a,b,R,hR,h hx hY hs hy⟩
+  exact ⟨B,a,b,R,hR,(h hx).1,(h hx).2 hY hs hy⟩
 
 end OSR.RubiExtension.Toolkit
