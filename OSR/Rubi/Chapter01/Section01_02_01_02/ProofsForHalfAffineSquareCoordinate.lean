@@ -98,7 +98,8 @@ private theorem affine_inverse {d e u : ℝ} (he : e ≠ 0) (h : 0 < d+e*u) :
   rw [Real.sq_sqrt h.le]
   field_simp; ring
 
-private theorem squareChart_holds (r : CalculusRule) (full : Bool)
+/-- The square coordinate uses positivity already required by the half-order affine power. -/
+theorem half_affine_square_chart_holds (r : CalculusRule) (full : Bool)
     (hx : r.x = "x") (hs : r.shape = .antiderivSubst) (hb : r.body = source full) :
     (squareChart r full).HoldsForAllExponents .real := by
   apply CalculusRule.HoldsForAllExponents.of_off_all_cuts_real
@@ -198,7 +199,7 @@ def rubi01_02_01_02Version4_16Rule091LinearPowerOverSqrtQuadraticSubstitutionByA
 def rubi01_02_01_02Version4_16Rule091LinearPowerOverSqrtQuadraticSubstitutionWithConstantWeight : CalculusRule := stationaryChart rubi01_02_01_02Version4_16Rule091LinearPowerOverSqrtQuadraticSubstitution true
 
 theorem rubi01_02_01_02Version4_16Rule091LinearPowerOverSqrtQuadraticSubstitutionByAffineSquareRoot_holds_real : rubi01_02_01_02Version4_16Rule091LinearPowerOverSqrtQuadraticSubstitutionByAffineSquareRoot.HoldsForAllExponents .real :=
-  squareChart_holds rubi01_02_01_02Version4_16Rule091LinearPowerOverSqrtQuadraticSubstitution true rfl rfl rfl
+  half_affine_square_chart_holds rubi01_02_01_02Version4_16Rule091LinearPowerOverSqrtQuadraticSubstitution true rfl rfl rfl
 
 theorem rubi01_02_01_02Version4_16Rule091LinearPowerOverSqrtQuadraticSubstitutionWithConstantWeight_holds_real : rubi01_02_01_02Version4_16Rule091LinearPowerOverSqrtQuadraticSubstitutionWithConstantWeight.HoldsForAllExponents .real :=
   stationaryChart_holds rubi01_02_01_02Version4_16Rule091LinearPowerOverSqrtQuadraticSubstitution true rfl rfl
@@ -257,7 +258,7 @@ def rubi01_02_01_02Version4_16Rule092LinearPowerOverSqrtQuadraticBinomialSubstit
 def rubi01_02_01_02Version4_16Rule092LinearPowerOverSqrtQuadraticBinomialSubstitutionWithConstantWeight : CalculusRule := stationaryChart rubi01_02_01_02Version4_16Rule092LinearPowerOverSqrtQuadraticBinomialSubstitution false
 
 theorem rubi01_02_01_02Version4_16Rule092LinearPowerOverSqrtQuadraticBinomialSubstitutionByAffineSquareRoot_holds_real : rubi01_02_01_02Version4_16Rule092LinearPowerOverSqrtQuadraticBinomialSubstitutionByAffineSquareRoot.HoldsForAllExponents .real :=
-  squareChart_holds rubi01_02_01_02Version4_16Rule092LinearPowerOverSqrtQuadraticBinomialSubstitution false rfl rfl rfl
+  half_affine_square_chart_holds rubi01_02_01_02Version4_16Rule092LinearPowerOverSqrtQuadraticBinomialSubstitution false rfl rfl rfl
 
 theorem rubi01_02_01_02Version4_16Rule092LinearPowerOverSqrtQuadraticBinomialSubstitutionWithConstantWeight_holds_real : rubi01_02_01_02Version4_16Rule092LinearPowerOverSqrtQuadraticBinomialSubstitutionWithConstantWeight.HoldsForAllExponents .real :=
   stationaryChart_holds rubi01_02_01_02Version4_16Rule092LinearPowerOverSqrtQuadraticBinomialSubstitution false rfl rfl

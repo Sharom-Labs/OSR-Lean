@@ -85,19 +85,36 @@ theorem affine_magnitude_reduction_holds (L : InterpretationLaws I P) (S : Affin
     ⟨⟨hw, ⟨⟨S.absDefined _, S.absDefined _⟩, h0⟩⟩, hr⟩, (fun _ => ⟨⟨S.absDefined _, S.absDefined _⟩, hd⟩),
     by rw [zero_add, he]⟩
 
+/-- The magnitude scale for any named pair of affine coefficients. -/
+abbrev coefficientMagnitude (a b : String) := add (magnitude (v a)) (magnitude (v b))
+
+/-- Normalize only the affine power, leaving the second factor unchanged. -/
+theorem weighted_named_affine_magnitude_reduction_holds (L : InterpretationLaws I P) (S : AffineMagnitudeLaws I P)
+    (a b : String) (W V : Expr) (hax : a ≠ "x") (hbx : b ≠ "x") (hai : a ≠ "I1") (hbi : b ≠ "I1") :
+    ReductionHoldsForAllExponents I P "x" [] (mul (.pow (add (v a) (mul (v b) W)) (v "m")) V)
+      (mul (.pow (coefficientMagnitude a b) (v "m")) (v "I1"))
+      [("I1", mul (.pow (mul (add (v a) (mul (v b) W)) (inv (coefficientMagnitude a b))) (v "m")) V)] := by
+  refine L.one_integral_reduction_holds fun env _ t hF => ?_
+  have ht := hF.self_of_nhds
+  simp only [coefficientMagnitude, magnitude, mul, add, inv, v] at ht ⊢
+  read_rule at ht ⊢
+  simp only [Function.update_of_ne hax, Function.update_of_ne hbx, hai, hbi, ite_false] at ht ⊢
+  obtain ⟨⟨hw, hp⟩, hv⟩ := ht
+  obtain ⟨h0, hd, hr, he⟩ := affine_magnitude_values L S hp
+  exact ⟨fun _ => 0, fun _ => P.pow (I.fn .abs (env a) + I.fn .abs (env b)) (env "m"), 0,
+    fun _ _ => by simp, hasDerivAt_const _ _, hasDerivAt_const _ _,
+    ⟨⟨⟨hw, ⟨⟨S.absDefined _, S.absDefined _⟩, h0⟩⟩, hr⟩, hv⟩,
+    (fun _ => ⟨⟨S.absDefined _, S.absDefined _⟩, hd⟩), by rw [zero_add, ← mul_assoc, he]⟩
+
 /-- An independent weight is not normalized or split. -/
 theorem weighted_affine_magnitude_reduction_holds (L : InterpretationLaws I P) (S : AffineMagnitudeLaws I P) (W V : Expr) :
     ReductionHoldsForAllExponents I P "x" [] (mul (.pow (add (v "a") (mul (v "b") W)) (v "m")) V)
-      (mul (.pow affineMagnitudeScale (v "m")) (v "I1")) [("I1", mul (normalizedAffinePower W (v "m")) V)] := by
-  refine L.one_integral_reduction_holds fun env _ t hF => ?_
-  have ht := hF.self_of_nhds
-  simp only [normalizedAffinePower, affineMagnitudeScale, magnitude, mul, add, inv, v] at ht ⊢
-  read_rule at ht ⊢
-  obtain ⟨⟨hw, hp⟩, hv⟩ := ht
-  obtain ⟨h0, hd, hr, he⟩ := affine_magnitude_values L S hp
-  exact ⟨fun _ => 0, fun _ => P.pow (I.fn .abs (env "a") + I.fn .abs (env "b")) (env "m"), 0,
-    fun _ _ => by simp, hasDerivAt_const _ _, hasDerivAt_const _ _,
-    ⟨⟨⟨hw, ⟨⟨S.absDefined _, S.absDefined _⟩, h0⟩⟩, hr⟩, hv⟩,
-    ⟨⟨S.absDefined _, S.absDefined _⟩, hd⟩, by rw [zero_add, ← mul_assoc, he]⟩
+      (mul (.pow affineMagnitudeScale (v "m")) (v "I1")) [("I1", mul (normalizedAffinePower W (v "m")) V)] :=
+  weighted_named_affine_magnitude_reduction_holds L S "a" "b" W V (by decide) (by decide) (by decide) (by decide)
+
+/-- Real coefficient magnitudes are unaffected by the interpretation of the other heads. -/
+theorem AffineMagnitudeLaws.realWithHeads (E : HeadInterpretation ℝ) :
+    AffineMagnitudeLaws (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) :=
+  ⟨real.absDefined, real.positive, PositiveFactor.realWithHeads E⟩
 
 end OSR.Toolkit
