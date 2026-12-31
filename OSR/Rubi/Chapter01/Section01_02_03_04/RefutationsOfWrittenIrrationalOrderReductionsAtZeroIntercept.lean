@@ -148,13 +148,13 @@ abbrev splittingIntegrals (tri : Bool) :=
 def splitting (tri : Bool) : CalculusRule :=
   { asPrinted tri with
     id := (original tri).id ++ "ByAffineWeightSplitting"
-    conditions := []
     result := splittingResult
     integrals := splittingIntegrals tri }
 
 private theorem split_holds {K : Type} [NontriviallyNormedField K]
     {I : FieldInterpretation K} {P : PowerExtension I} (L : InterpretationLaws I P) (tri : Bool) :
-    ReductionHoldsForAllExponents I P "x" [] (m (m monomialWeight affineWeight) (tailPower tri))
+    ReductionHoldsForAllExponents I P "x" (asPrinted tri).conditions
+      (m (m monomialWeight affineWeight) (tailPower tri))
       splittingResult (splittingIntegrals tri) := by
   refine L.reductionHolds_of_linear_combination rfl fun env _ t ht => ?_
   obtain ⟨⟨hW, ⟨_, _, hX⟩⟩, hQ⟩ := ht
@@ -205,7 +205,7 @@ theorem splitting_covers_real (tri : Bool) : (asPrinted tri).CoveredByVariants [
     rintro _ rfl
     exact ⟨rfl, rfl, rfl⟩
   · intro E _ env t h
-    refine ⟨splitting tri, by simp, by simp [splitting], ?_⟩
+    refine ⟨splitting tri, by simp, h.1, ?_⟩
     cases tri <;> exact h.2
 
 theorem splitting_covers_complex (tri : Bool) : (asPrinted tri).CoveredByVariants [] [splitting tri] .complex := by
@@ -214,7 +214,7 @@ theorem splitting_covers_complex (tri : Bool) : (asPrinted tri).CoveredByVariant
     rintro _ rfl
     exact ⟨rfl, rfl, rfl⟩
   · intro E _ env t h
-    refine ⟨splitting tri, by simp, by simp [splitting], ?_⟩
+    refine ⟨splitting tri, by simp, h.1, ?_⟩
     cases tri <;> exact h.2
 
 end OSR.Rubi.WrittenIrrationalOrderReductionsAtZeroIntercept
@@ -261,7 +261,9 @@ theorem rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPr
 def rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionByAffineWeightSplitting : CalculusRule :=
   { splitting true with
     legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m:91"
-    conditions := rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsPrinted.conditions }
+    conditions := rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsPrinted.conditions
+    result := splittingResult
+    integrals := splittingIntegrals true }
 
 theorem rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionByAffineWeightSplitting_holds_real :
     rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionByAffineWeightSplitting.HoldsForAllExponents .real :=
@@ -283,7 +285,9 @@ theorem rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsP
 def rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionByAffineWeightSplitting : CalculusRule :=
   { splitting false with
     legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m:92"
-    conditions := rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPrinted.conditions }
+    conditions := rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPrinted.conditions
+    result := splittingResult
+    integrals := splittingIntegrals false }
 
 theorem rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionByAffineWeightSplitting_holds_real :
     rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionByAffineWeightSplitting.HoldsForAllExponents .real :=

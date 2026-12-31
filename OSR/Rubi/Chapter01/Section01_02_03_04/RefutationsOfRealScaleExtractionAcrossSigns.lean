@@ -309,7 +309,7 @@ theorem rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstit
   · simp only [List.mem_singleton]
     rintro _ rfl
     exact ⟨rfl, rfl, rfl⟩
-  · exact ⟨.none, sampleOppositeAffines, 1, by simp [HeadInterpretation.Admits],
+  · exact ⟨.none, sampleOppositeAffines, 1, by simp [HeadInterpretation.Admits, rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAsPrinted.heads],
       opposite_affines_conditions, opposite_affines_body⟩
   · intro E _ env x h
     refine ⟨rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionKeepingTheAffineScale, by simp, ?_, h.2⟩

@@ -148,7 +148,7 @@ theorem rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPri
   · simp only [List.mem_singleton]
     rintro _ rfl
     exact ⟨rfl, rfl, rfl⟩
-  · refine ⟨.none, sample "d", 1, by simp [HeadInterpretation.Admits], sample_real⟩
+  · refine ⟨.none, sample "d", 1, by simp [HeadInterpretation.Admits, rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted.heads], sample_real⟩
   · intro E _ env x h
     exact ⟨rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionByBinomialOrderSplitting, by simp, h.1, h.2⟩
 
@@ -158,7 +158,7 @@ theorem rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPri
   · simp only [List.mem_singleton]
     rintro _ rfl
     exact ⟨rfl, rfl, rfl⟩
-  · refine ⟨.none, sample "d", 1, by simp [HeadInterpretation.Admits], sample_complex⟩
+  · refine ⟨.none, sample "d", 1, by simp [HeadInterpretation.Admits, rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted.heads], sample_complex⟩
   · intro E _ env x h
     exact ⟨rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionByBinomialOrderSplitting, by simp, h.1, h.2⟩
 

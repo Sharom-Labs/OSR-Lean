@@ -272,7 +272,7 @@ theorem rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction_covered_by_va
   refine ⟨by simp, ?_, ?_, fun E _ => coversAt_real E⟩
   · simp only [List.mem_cons, List.mem_nil_iff, or_false]
     rintro _ (rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
-  · refine ⟨.none, rule007Sample, 2, by simp [HeadInterpretation.Admits], ?_, ?_⟩
+  · refine ⟨.none, rule007Sample, 2, by simp [HeadInterpretation.Admits, rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction.heads], ?_, ?_⟩
     · exact rule007_sample_conditions_real
     · exact rule007_sample_body_real
 
@@ -281,7 +281,7 @@ theorem rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction_covered_by_va
   refine ⟨by simp, ?_, ?_, fun E _ => coversAt_complex E⟩
   · simp only [List.mem_cons, List.mem_nil_iff, or_false]
     rintro _ (rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
-  · refine ⟨.none, rule007Sample, 2, by simp [HeadInterpretation.Admits], ?_, ?_⟩
+  · refine ⟨.none, rule007Sample, 2, by simp [HeadInterpretation.Admits, rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction.heads], ?_, ?_⟩
     · intro test ht
       exact conditionHoldsWithPrincipalValues_of_conditionHoldsWithPowers PrincipalValueLaws.complex
         (List.all_eq_true.1 (by decide : rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction.conditions.all Condition.hasNoConstantBases = true) test ht)

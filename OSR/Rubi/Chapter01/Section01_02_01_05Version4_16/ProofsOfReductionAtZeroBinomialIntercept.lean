@@ -146,7 +146,7 @@ theorem rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPow
   · simp only [List.mem_cons, List.mem_nil_iff, or_false]
     rintro _ (rfl | rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
   · let env : String → ℝ := fun s => if s = "a" then 0 else if s = "p" then -2 else if s = "q" then (1 / 2) else 1
-    refine ⟨.none, env, 1, by simp [HeadInterpretation.Admits], ?_, ?_⟩
+    refine ⟨.none, env, 1, by simp [HeadInterpretation.Admits, rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten.heads], ?_, ?_⟩
     · intro z hz
       simp only [rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten, rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsPrinted, List.take, List.mem_cons, List.mem_nil_iff, or_false] at hz
       rcases hz with rfl | rfl | rfl | rfl <;>
@@ -186,7 +186,7 @@ theorem rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPow
   · simp only [List.mem_cons, List.mem_nil_iff, or_false]
     rintro _ (rfl | rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
   · let env : String → ℂ := fun s => if s = "a" then 0 else if s = "p" then -2 else if s = "q" then (1 / 2) else 1
-    refine ⟨.none, env, 1, by simp [HeadInterpretation.Admits], ?_, ?_⟩
+    refine ⟨.none, env, 1, by simp [HeadInterpretation.Admits, rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten.heads], ?_, ?_⟩
     · intro z hz
       simp only [rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten, rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsPrinted, List.take, List.mem_cons, List.mem_nil_iff, or_false] at hz
       rcases hz with rfl | rfl | rfl | rfl <;>
