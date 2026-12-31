@@ -308,7 +308,7 @@ def scan(d, real, groups, count, digits, deadline, out=None):
         out.missing[f'unsupported rule shape {d["shape"]}'] += 1
         return out
     for s in examples(d, real, count):
-        if time.monotonic() >= deadline:
+        if time.process_time() >= deadline:
             out.missing['time budget exhausted'] += 1
             break
         try:
