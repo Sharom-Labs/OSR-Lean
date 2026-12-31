@@ -212,6 +212,14 @@ class AloneOrTogether(unittest.TestCase):
         self.assertEqual(self.header("OSR.User", "OSR.Other"), [PLAIN("OSR.Small")])
         self.assertEqual(self.header("OSR.User"), [PLAIN("OSR.Small")])
 
+    def test_only_files_that_have_nothing_to_do_with_each_other_go_together(self):
+        after = {"OSR.Low": {"OSR.Big", "OSR.Both"}, "OSR.Small": {"OSR.Both"}, "OSR.Big": {"OSR.Both"}}
+        root = Path("/project")
+        with mock.patch.multiple(self.f, ROOT=root, dependents=lambda m: after.get(m, set())), \
+                mock.patch.object(self.f.check_file, "imports_of", lambda f: []):
+            groups = self.f.apart([root / f"OSR/{n}.lean" for n in ("Low", "Small", "Other")])
+        self.assertEqual([[f.stem for f in fs] for fs in groups], [["Low", "Other"], ["Small"]])
+
     def test_the_whole_library_only_if_there_is_a_choice(self):
         self.f.survey({"OSR.Other": self.f.built("OSR.Other")}, {"OSR.Other": self.TEXTS["OSR.Other"]})
         self.assertEqual(len(self.asked), 1)

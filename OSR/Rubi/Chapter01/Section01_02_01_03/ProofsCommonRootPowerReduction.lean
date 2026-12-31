@@ -2,8 +2,8 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules025To042WithPowersOfLinearAndQuadratic
+public import OSR.Toolkit.LinearCombination
 import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.SubstitutionDomain
 
@@ -53,7 +53,8 @@ def rewrite : CalculusRule := { rubi01_02_01_03Rule033XPowerTimesLinearPowerTime
   result := result
   integrals := [("I1", residual)] }
 
-private theorem factor_value {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
+/-- Factoring a shared affine root lowers the quadratic power to an inverse square root. -/
+theorem common_root_reciprocal_value {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
     {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
     {u v q p : 𝕜} {m : ℤ} (h : q = u*v) (hu : u ≠ 0) (hv : v ≠ 0)
     (hp : P.powDefined q p) (he : (m : 𝕜) + p = -3*2⁻¹) :
@@ -118,7 +119,7 @@ private theorem rewrite_holds {𝕜 : Type} [NontriviallyNormedField 𝕜] [Char
     field_simp
     linear_combination ha
   have hT : T ≠ 0 := fun h => hQ (by rw [hprod, h, mul_zero])
-  obtain ⟨hr, hval⟩ := factor_value L hprod hU hT hq hp
+  obtain ⟨hr, hval⟩ := common_root_reciprocal_value L hprod hU hT hq hp
   have hR := L.root_ne_zero hr hQ
   have hR2 := L.root_sq Q hr
   have horder : -1 * (j : 𝕜) + -1 = ((-j-1 : ℤ) : 𝕜) := by push_cast; ring
@@ -179,7 +180,7 @@ private theorem zero_rewrite_holds {𝕜 : Type} [NontriviallyNormedField 𝕜] 
   have hQ : Q ≠ 0 := L.pow.ne_zero _ _ hq
   have hprod : Q = U*T := by dsimp [Q, U, T]; field_simp
   have hT : T ≠ 0 := fun h => hQ (by rw [hprod, h, mul_zero])
-  obtain ⟨hr, hval⟩ := factor_value L hprod hU hT hq hp
+  obtain ⟨hr, hval⟩ := common_root_reciprocal_value L hprod hU hT hq hp
   rw [show -1 * (j : 𝕜) + -1 = ((-j-1 : ℤ) : 𝕜) by push_cast; ring]
   refine ⟨⟨⟨hn, he2, L.pow.int_defined _ _ hT⟩, hr, mul_ne_zero hU (L.root_ne_zero hr hQ)⟩, ?_⟩
   change True ∧ P.pow x n * P.pow T _ * (U * I.root Q 2)⁻¹ = P.pow x n * P.pow U j * P.pow Q p

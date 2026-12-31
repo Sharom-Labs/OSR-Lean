@@ -4,8 +4,9 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_07.StatedRules001To032
 public import OSR.Toolkit.LinearCombinationNear
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Rubi.Chapter01.Section01_02_01_07.ProofsWrittenWeightedCofactors -- shake: keep (export discovers the original refutations and coverage here)
 import OSR.Toolkit.PolynomialCoefficients
-import OSR.Toolkit.PolynomialReduction
+import OSR.Toolkit.PolynomialReduction -- shake: keep (Lean needs it here; no declaration says why)
 import OSR.Toolkit.ShiftedPowerProducts
 import OSR.Toolkit.SubstitutionRule
 

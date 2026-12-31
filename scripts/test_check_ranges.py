@@ -44,7 +44,7 @@ class TestRanges(unittest.TestCase):
                 g, real = frozenset([index]), domain == 'real'
                 self.assertTrue(exact_by_definedness(d, g, real))
                 with time_budget(5):
-                    result = scan(d, real, {g}, 130, 120, time.monotonic() + 2)
+                    result = scan(d, real, {g}, 130, 120, time.process_time() + 2)
                 self.assertGreater(result.counts['inside matches'], 0, result.reason())
                 self.assertIsNone(result.inside_failure)
                 self.assertNotIn(g, result.outside)

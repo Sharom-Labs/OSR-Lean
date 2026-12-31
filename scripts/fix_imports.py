@@ -9,14 +9,18 @@
 
 For each file:
 
-1. Lean compiles the file with the header it has.  If that fails, because the file is a draft with
-   imports missing, Lean compiles it with the whole library in view.
+1. Loial builds the file with the header it has.  If that fails, because the file is a draft with
+   imports missing, Loial builds it with the whole library in view.
 2. scripts/imports/Facts.lean reads from the compiled file what it uses of other modules: declarations,
    syntax, tactics, simp lemmas, names in the text, and names in macros.  This takes about a second.
 3. scripts/imports/graph.py picks the fewest imports that bring these modules.  An import is `public` only
    if a statement or an exposed definition needs it; one that only proofs need is a plain `import`.  More
    than five modules of Mathlib become the one import OSR.Toolkit.MathlibImports.
-4. Lean compiles the file with exactly the new header.  If that fails, the old text is put back.
+4. `loial check` runs the file with exactly the new header, the text of every proof included.  If that fails, the
+   old text is put back.
+
+The headers are tried in the files themselves: while this runs, a file can have another header for a moment.  Files that
+have nothing to do with each other go through these steps together, so Loial is asked once for all of them.
 
 If other modules get something they use through an import of the file, that import stays.  An import that
 the script cannot see the need for stays if its line ends with the comment `-- shake: keep`, and a file
@@ -35,11 +39,12 @@ import hashlib
 import json
 import os
 import re
-import shutil
+import signal
 import subprocess
 import sys
 import time
 from collections import defaultdict
+from collections.abc import Generator
 from pathlib import Path
 from typing import NamedTuple
 
@@ -53,7 +58,7 @@ from imports.graph import Import
 
 WORK = ROOT / ".lake" / "fix-imports"
 FACTS = ROOT / "scripts" / "imports" / "Facts.lean"
-DRAFT = "OSRDraft"  # compiled by `everything`: it imports all that a draft may use
+DRAFT = "OSR.Generated.Draft"  # built by `everything`: it imports all that a draft may use
 STATED = re.compile(r"OSR/Rubi/Chapter\d+/Section\w+/Stated\w*\.lean")  # scripts/state_rubi_rules.py writes their headers
 MATHLIB = Import("Mathlib", True)
 MANY = 100  # files that `--check` reads for the sake of one header; each takes some hundredths of a second
@@ -65,15 +70,17 @@ class Refused(Exception):
     """Why a header can't be written; the file keeps its text."""
 
 
+class Waits(Refused):
+    """It uses files that don't build yet; another header of theirs can change that."""
+
+
 class Compiled(NamedTuple):
     """The files that Lean writes for a module."""
     olean: Path
     ilean: Path
-    elsewhere: bool = False  # not on LEAN_PATH
 
     def request(self, module: str) -> list:
-        o, ir = str(self.olean), self.olean.with_suffix(".ir")
-        return [module, [str(self.ilean), [[o, o + ".server", o + ".private"], [f"{ir}.sig", str(ir)]] if self.elsewhere else []]]
+        return [module, [str(self.ilean), []]]
 
 
 def built(module: str) -> Compiled:
@@ -109,7 +116,8 @@ def reader() -> tuple[list[str], str]:
         for old in WORK.glob("facts-*"):
             old.unlink()
         new = WORK / f"facts-{version}.{os.getpid()}"
-        for command in ([*launcher(), "lean", f"--root={FACTS.parent}", "-c", f"{new}.c", str(FACTS)],
+        # Loial makes no programs, so this one command goes to Lean itself, once for each version of the script.
+        for command in ([*builder.admission(), "lean", f"--root={FACTS.parent}", "-c", f"{new}.c", str(FACTS)],
                         ["leanc", "-O2", "-o", str(new), f"{new}.c"]):
             if subprocess.run(command, cwd=ROOT, stdout=subprocess.DEVNULL).returncode != 0:
                 return ["lean", "--run", str(FACTS)], libdir
@@ -147,7 +155,7 @@ class Remembered:
         self.number = {n: k for k, n in enumerate(self.names)}
 
     def get(self, module: str, files: Compiled) -> tuple[set[tuple[str, str]], set[str], int] | None:
-        found = None if files.elsewhere else self.modules.get(module)
+        found = self.modules.get(module)
         if not found or found[0] != check_file.stamp(files.olean):
             return None
         kinds = (*g.KINDS, g.ANY)
@@ -188,9 +196,8 @@ def facts(modules: dict[str, Compiled], texts: dict[str, str], load: list[str] =
             words = set(re.findall(r"[\w'?!]+", g.COMMENT.sub("", texts[m])))
             known[m] = ({(x, kind) for x, kind, _, _ in r["needs"]} | {(x, kind) for x, kind, w in r["doubtful"] if words & set(w)} | {(x, g.ANY) for x, _ in r["mentions"]},
                         {x for x, _ in r["indirect"] if g.ours(x)}, r["declares"])
-            if not modules[m].elsewhere:
-                memory.put(m, modules[m], *known[m])
-    if any("needsOf" in r and not modules[r["needsOf"]].elsewhere for r in answer):
+            memory.put(m, modules[m], *known[m])
+    if any("needsOf" in r for r in answer):
         memory.save()
     return Facts(g.Graph(listed), {m: g.Uses(frozenset(needs), frozenset(indirect), opens[m])
                                    for m, (needs, indirect, _) in known.items()},
@@ -209,16 +216,29 @@ def source_imports() -> dict[str, list[str]]:
     return {m: check_file.imports_of(p) for m, p in sources().items()}
 
 
+@functools.cache
+def users() -> dict[str, set[str]]:
+    return check_mine.users_of(source_imports())
+
+
 def dependents(module: str) -> set[str]:
-    return check_mine.dependents(source_imports(), module)
+    return check_mine.dependents(source_imports(), module, users())
+
+
+def forget_sources() -> None:
+    for f in (sources, source_imports, users, declared):
+        f.cache_clear()
+
+
+SCRATCH = "OSRTest.Generated.Scratch_"
 
 
 def module_of(file: Path) -> str:
-    """The module of a file of the library, or a name for a scratch file."""
+    """The module of a file of the library, or that of the copy that `Trial` makes of a scratch file."""
     rel = file.relative_to(ROOT) if file.is_relative_to(ROOT) else None
     if rel and rel.parts[0] in ("OSR", "OSRTest"):
         return ".".join(rel.with_suffix("").parts)
-    return "Scratch." + re.sub(r"\W", "_", file.stem)
+    return SCRATCH + re.sub(r"\W", "_", file.stem)
 
 
 def visible(module: str) -> list[str]:
@@ -229,69 +249,51 @@ def visible(module: str) -> list[str]:
 
 
 def everything(module: str) -> list[Import]:
-    """All that is `visible`, through one compiled list if that is possible.  Of Mathlib, this has what the
+    """All that is `visible`, through one built list if that is possible.  Of Mathlib, this has what the
     library uses: with all of it in view, instances come from unexpected places, which the file would
     then have to import."""
     mods = visible(module)
     if set(mods) != set(visible("")):
         return [Import(m, True) for m in mods]
-    text = "module\n\n" + "".join(f"public import {m}\n" for m in mods)
-    source, target = WORK / f"{DRAFT}.lean", BUILD / f"{DRAFT}.olean"
-    if not (target.exists() and source.exists() and source.read_text() == text):
-        source.parent.mkdir(parents=True, exist_ok=True)
-        source.write_text(text)
-        done = lean(DRAFT, source, target)
-        if done.errors:
-            target.unlink(missing_ok=True)
-            raise Refused("the library as a whole does not load:\n" + done.shown())
-    return [Import(DRAFT, True)]
+    source = ROOT / builder.file_of(DRAFT)
+    source.parent.mkdir(parents=True, exist_ok=True)
+    broken: set[str] = set()
+    while True:  # without the files that somebody is working on, and what imports them
+        source.write_text("module\n\n" + "".join(f"public import {m}\n" for m in mods if m not in broken))
+        failed = builder.compile_files([source])
+        if not failed[source].errors:
+            return [Import(DRAFT, True)]
+        more = {m for x in failed[source].rejected for m in {x} | dependents(x)} & set(mods) - broken
+        if not more:
+            raise Refused("the library as a whole does not load:\n" + shown_errors(failed[source].errors))
+        broken |= more
 
 
 # --------------------------------------------------------------------------------------------- compiling
 
-class Done(NamedTuple):
-    errors: list[tuple[int, str]]  # (line, text)
-    files: Compiled
-
-    def shown(self, limit: int = 5) -> str:
-        more = f"\n  and {len(self.errors) - limit} more errors" if len(self.errors) > limit else ""
-        return "\n".join(f"  line {n}: {text}" for n, text in self.errors[:limit]) + more
+Errors = list[tuple[int, str]]  # (line, text)
 
 
-def launcher() -> list[str]:
-    """Wait until the machine has room for one more Lean process, if `one-lean` is there to say so.  Like
-    `just check-file`, this checks single files, so it takes none of the slots for builds."""
-    return [found, "--admit-only"] if (found := shutil.which("one-lean")) else []
+def shown_errors(errors: Errors, limit: int = 5) -> str:
+    more = f"\n  and {len(errors) - limit} more errors" if len(errors) > limit else ""
+    return "\n".join(f"  line {n}: {text}" for n, text in errors[:limit]) + more
 
 
-def lean(module: str, source: Path, olean: Path) -> Done:
-    """Compile one file as Lake does: with its module name and options, by its header."""
-    setup = olean.with_suffix(".setup.json")
-    olean.parent.mkdir(parents=True, exist_ok=True)
-    setup.write_text(json.dumps({"name": module, "isModule": True, "importArts": {}, "dynlibs": [], "plugins": [],
-                                 "options": {}}))
-    for old in olean.parent.glob(f"{olean.stem}.*lean*"):
-        if old != source:
-            old.unlink()
-    out = subprocess.run([*launcher(), "lean", "--json", *check_file.options(), "-Dlinter.unusedSimpArgs=false",
-                          f"--setup={setup}", "-o", str(olean), "-i", str(olean.with_suffix(".ilean")),
-                          "-c", str(olean.with_suffix(".c")), str(source)],
-                         cwd=ROOT, env=lean_env(), stdout=subprocess.PIPE, text=True)  # one-lean says on stderr why it waits
-    errors = []
-    for line in out.stdout.splitlines():
-        if line.startswith("{") and (m := json.loads(line)).get("severity") == "error":
-            errors.append((m["pos"]["line"], m["data"]))
-    if out.returncode != 0 and not errors:
-        errors.append((0, out.stdout.strip()[-1500:] or f"lean stopped with exit code {out.returncode}"))
-    return Done(errors, Compiled(olean, olean.with_suffix(".ilean"), True))
+class Build(NamedTuple):
+    """Asks for the errors of `loial build` with this text.  Afterwards the compiled file belongs to it.  It replays
+    recorded proofs, so it doesn't say that their texts work with this header."""
+    text: str
 
 
-def compile_text(module: str, text: str, place: str) -> Done:
-    base = WORK / place / Path(*module.split("."))
-    base.parent.mkdir(parents=True, exist_ok=True)
-    source = base.with_suffix(".source.lean")
-    source.write_text(text, encoding="utf-8")
-    return lean(module, source, base.with_suffix(".olean"))
+class Check(NamedTuple):
+    """Asks for the errors of `loial check` with this text, which runs every text that the header could change."""
+    text: str
+
+
+class Survey(NamedTuple):
+    """Asks for the `Facts` about the compiled file, whose text this is."""
+    text: str
+    more: tuple[Import, ...] = ()
 
 
 def stamps() -> dict[str, list[int]]:
@@ -302,22 +304,25 @@ def stamps() -> dict[str, list[int]]:
         return {}
 
 
-def build(modules: list[str], why: str) -> None:
-    """Build modules (scripts/builder.py)."""
-    print(f"fix-imports: {why}", flush=True)
-    done = builder.build(modules, capture_output=True)
-    if done.returncode != 0:
-        raise Refused(f"{', '.join(modules)} must build first:\n" + (done.stdout + done.stderr).strip()[-1500:])
+def remember(modules: list[str]) -> None:
+    """Loial has just found these modules, and what they import, up to date."""
     mods = check_file.sources()
     up = set(modules).union(*(check_file.closure(mods[m], mods) for m in modules))
     check_file.STAMPS.write_text(json.dumps(stamps() | {str(mods[m]): check_file.stamp(mods[m]) for m in up}))
 
 
-def build_imports(file: Path) -> None:
-    """Build the modules that `file` imports if they are not compiled or older than their sources."""
-    mods = check_file.sources()
-    if old := check_file.stale(check_file.closure(file, mods), mods, stamps()):
-        build([i for i in check_file.imports_of(file) if i in mods], f"{len(old)} imported modules may be out of date")
+def build(modules: list[str], why: str) -> None:
+    """Build modules (scripts/builder.py)."""
+    print(f"fix-imports: {why}", flush=True)
+    done = builder.build(modules, capture_output=True)
+    if done.returncode != 0:
+        raise Waits(f"{', '.join(modules)} must build first:\n" + (done.stdout + done.stderr).strip()[-1500:])
+    remember(modules)
+
+
+def stamp_of(module: str) -> list[int] | None:
+    olean = built(module).olean
+    return check_file.stamp(olean) if olean.exists() else None
 
 
 def up_to_date(module: str) -> bool:
@@ -356,13 +361,13 @@ def nearest(name: str, load: list[str]) -> list[str]:
     return [f"{n} ({found[n]})" for c in close for n in sorted(by_last[c], key=len)[:2]]
 
 
-def explain(module: str, done: Done, load: list[str]) -> str:
+def explain(module: str, errors: Errors, load: list[str]) -> str:
     """Why a draft does not compile although the whole library is in view."""
     away, out, seen = dependents(module), [], set()
-    if twice := sorted({(n, line) for line, e in done.errors for n in re.findall(r"`([^`]+)` has already been declared", e)}):
+    if twice := sorted({(n, line) for line, e in errors for n in re.findall(r"`([^`]+)` has already been declared", e)}):
         return "it declares names that the library has already:\n" + "\n".join(
             f"  line {line}: {n}" + (f" ({declared()[n]})" if n in declared() else "") for n, line in twice[:8])
-    for line, text in done.errors:
+    for line, text in errors:
         names = UNKNOWN.findall(text)
         if AMBIGUOUS.search(text):
             candidates = {n: declared()[n] for n in re.findall(r"[\w.'?!₀-₉]+", text) if n in declared()}
@@ -381,32 +386,32 @@ def explain(module: str, done: Done, load: list[str]) -> str:
                            + (f"  Did you mean {', or '.join(near)}?" if near else ""))
     if out:
         return "it names something that the library doesn't have, or that is not clear:\n" + "\n".join(out[:8])
-    return "it does not compile, even with the whole library in view:\n" + done.shown()
+    return "it does not compile, even with the whole library in view:\n" + shown_errors(errors)
 
 
-def compile_draft(module: str, body: g.Header, text: str) -> Done:
-    """Compile a file with everything imported that it may use."""
+def compile_draft(module: str, body: g.Header, text: str) -> Generator:
+    """Build a file with everything imported that it may use; the text that builds."""
     have = everything(module)
     blank = "\n" * (text.count("\n") - body.after.count("\n"))
     for _ in range(4):
         # one line of imports, and blank lines, so that errors have the line numbers of the file
         text = "module " + " ".join(map(str, have)) + " " + blank + body.after
-        done = compile_text(module, text, "draft")
-        if not done.errors:
-            return done
+        errors = yield Build(text)
+        if not errors:
+            return text
         # a name that only a proofs module has is worth an import if it is clear which one
-        found = {m for _, e in done.errors for name in UNKNOWN.findall(e) for m in homes(name).values()}
+        found = {m for _, e in errors for name in UNKNOWN.findall(e) for m in homes(name).values()}
         found = {m for m in found - dependents(module) - {module} if not check_mine.RECORDS.fullmatch(m)}
         old = sorted(m for m in found if not up_to_date(m))
         if old:
-            build(old, f"it uses {', '.join(old)}; Lake builds that first")
+            build(old, f"it uses {', '.join(old)}; Loial builds that first")
         more = [Import(m, True) for m in sorted(found - {i.module for i in have})]
-        if not more and not old and any(UNKNOWN.search(e) for _, e in done.errors) and MATHLIB not in have:
+        if not more and not old and any(UNKNOWN.search(e) for _, e in errors) and MATHLIB not in have:
             more = [MATHLIB]
         if not more and not old:
             break
         have += more
-    raise Refused(explain(module, done, [i.module for i in have]))
+    raise Refused(explain(module, errors, [i.module for i in have]))
 
 
 # ---------------------------------------------------------------------------------------------- the header
@@ -471,9 +476,10 @@ class Result(NamedTuple):
     notes: list[str]
 
 
-def fix(module: str, file: Path, trust: bool = False) -> Result:
-    """The text of `file` with the right header.  Lean has compiled it, or, with `trust`, it had compiled the
-    file before and the header only got shorter."""
+def fix(module: str, file: Path, trust: bool = False, broken: bool = False) -> Generator:
+    """The `Result` for `file`: its text with the right header.  Loial has checked it, or, with `trust`, it had checked
+    the file before and the header only got shorter.  With `broken`, it is known not to compile as it is.  This asks for what it needs with `yield`, so that `together`
+    can ask Loial once for several files."""
     text = file.read_text(encoding="utf-8")
     h, notes = g.parse(text), []
     if h.keep_all:
@@ -481,16 +487,15 @@ def fix(module: str, file: Path, trust: bool = False) -> Result:
     if h.imports and not h.is_module:
         raise Refused("it has imports but does not begin with `module`; the library's files do")
     old = [i for i in h.imports if i.module not in (DRAFT, MATHLIB.module)]
-    done = None
-    if up_to_date(module):
-        done = Done([], built(module))
-    elif old and len(old) == len(h.imports) and all(not g.ours(i.module) or i.module in sources() for i in old):
-        build_imports(file)
-        done = compile_text(module, text, "now")
-    good = done is not None and not done.errors
+    good, compiled = not broken and up_to_date(module), text
+    if not good and not broken and old and len(old) == len(h.imports) and all(not g.ours(i.module) or i.module in sources() for i in old):
+        before = stamp_of(module)
+        if not (yield Build(text)):
+            # If Loial left the compiled file as it was, it belonged to this text already, whatever the dates said.
+            good = stamp_of(module) == before or not (yield Check(text))
     if not good:
-        done = compile_draft(module, h, text)
-    new = plan(module, old, survey({module: done.files}, {module: text}, old))
+        compiled = yield from compile_draft(module, h, text)
+    new = plan(module, old, (yield Survey(compiled, tuple(old))))
     tried = set()
     for _ in range(6):
         out = g.render(h, new.imports)
@@ -500,20 +505,19 @@ def fix(module: str, file: Path, trust: bool = False) -> Result:
             notes.append("not compiled with the new header; your next build does that")
             break
         tried.add(out)
-        done = compile_text(module, out, "new")
-        if done.errors:
-            first = done
+        if first := (yield Check(out)):
             for how, imports in rescues(list(h.imports) if good else [], new.imports)[:8]:
                 out = g.render(h, imports)
-                done = compile_text(module, out, "new")
-                if not done.errors:
+                if not (yield Check(out)):
                     notes.append(f"compiles only {how}")
                     new = new._replace(imports=sorted(imports, key=g.order))
                     break
             else:
                 raise Refused("Lean rejects the file with the imports that it seems to need ("
-                              + ", ".join(i.module for i in new.imports) + "):\n" + first.shown())
-        again = plan(module, new.imports, survey({module: done.files}, {module: out}))
+                              + ", ".join(i.module for i in new.imports) + "):\n" + shown_errors(first))
+        if errors := (yield Build(out)):
+            raise Refused("loial check accepts the file with its new header, but loial build does not:\n" + shown_errors(errors))
+        again = plan(module, new.imports, (yield Survey(out)))
         if g.render(h, again.imports) == out:
             break
         if g.render(h, again.imports) in tried:  # keep what compiles
@@ -525,6 +529,155 @@ def fix(module: str, file: Path, trust: bool = False) -> Result:
         if rules := [i.module for i in new.imports if g.RULE_MODULE.match(i.module)]:
             notes.append("shared, but it uses the rules of " + ", ".join(rules))
     return Result(len(h.imports), new.imports, out, notes)
+
+
+class Trial:
+    """The file in which Loial sees the texts that `fix` tries: the file itself, or a copy for a scratch file."""
+
+    def __init__(self, file: Path) -> None:
+        self.file, self.module = file, module_of(file)
+        self.place = ROOT / builder.file_of(self.module)
+        self.copied = self.module.startswith(SCRATCH)
+        self.original = self.now = file.read_text(encoding="utf-8")
+        if self.copied:
+            self.place.parent.mkdir(parents=True, exist_ok=True)
+            self.place.write_text(self.original, encoding="utf-8")
+
+    def write(self, text: str) -> None:
+        if self.place.read_text(encoding="utf-8") != self.now:
+            raise Refused("somebody else has changed it meanwhile; run just fix-imports again")
+        if text != self.now:
+            self.place.write_text(text, encoding="utf-8")
+            self.now = text
+
+    def finish(self, text: str) -> None:
+        """Leave the file with this text."""
+        if self.copied:
+            self.place.unlink(missing_ok=True)
+            for left in self.place_built():
+                left.unlink()
+            if text != self.original:
+                self.file.write_text(text, encoding="utf-8")
+        else:
+            self.write(text)
+
+    def place_built(self) -> list[Path]:
+        olean = built(self.module).olean
+        return [p for p in olean.parent.glob(f"{olean.stem}.*") if not p.name.endswith(".setup.json")] if olean.parent.exists() else []
+
+
+def together(files: list[Path], trust: bool = False, dry_run: bool = False, broken: set[Path] = frozenset()) -> dict[Path, Result | Refused]:
+    """Run `fix` for files that have nothing to do with each other, and leave them with their new headers."""
+    results: dict[Path, Result | Refused] = {}
+    trials = {f: Trial(f) for f in files}
+    steps = {f: fix(trials[f].module, f, trust, f in broken) for f in files}
+    asked: dict[Path, object] = {}
+
+    def go_on(f: Path, answer=None) -> None:
+        asked.pop(f, None)
+        try:
+            asked[f] = steps[f].send(answer)
+        except StopIteration as done:
+            results[f] = done.value
+        except Refused as e:
+            results[f] = e
+
+    def refuse(f: Path, e: Refused) -> None:
+        asked.pop(f, None)
+        steps[f].close()
+        results[f] = e
+
+    try:
+        for f in files:
+            go_on(f)
+        while asked:
+            # Checks and builds first: a survey then covers all files that have got that far.
+            kind = next(k for k in (Check, Build, Survey) if any(isinstance(q, k) for q in asked.values()))
+            now = {f: q for f, q in asked.items() if isinstance(q, kind)}
+            if kind is Survey:
+                try:
+                    facts_now = survey({trials[f].module: built(trials[f].module) for f in now},
+                                       {trials[f].module: q.text for f, q in now.items()}, [i for q in now.values() for i in q.more])
+                except Refused as e:
+                    for f in now:
+                        refuse(f, e)
+                    continue
+                for f in now:
+                    go_on(f, facts_now)
+                continue
+            for f, q in list(now.items()):
+                try:
+                    trials[f].write(q.text)
+                except Refused as e:
+                    del now[f]
+                    refuse(f, e)
+            places = {f: trials[f].place for f in now}
+            if kind is Check:
+                found = builder.checked([*places.values()]) if places else {}
+                errors = {f: [] if (a := found[p]).ok or a.gaps else a.lines or [(0, a.why)] for f, p in places.items()}
+            else:
+                found = builder.compile_files([*places.values()]) if places else {}
+                errors = {f: found[p].errors for f, p in places.items()}
+                if up := [trials[f].module for f in now if not errors[f] and not trials[f].copied]:
+                    remember(up)
+            for f in now:
+                go_on(f, errors[f])
+    finally:
+        for f, trial in trials.items():
+            r = results.get(f)
+            try:
+                trial.finish(r.text if isinstance(r, Result) and not dry_run else trial.original)
+            except Refused as e:
+                results[f] = e
+        forget_sources()
+    return results
+
+
+def right_already(files: list[Path], trust: bool = False) -> tuple[list[Path], set[Path]]:
+    """The files that need nothing, and those that have errors themselves.  The first they compile, their headers are what `fix` would write, and they import none of the
+    others that need something.  All together this takes about as long as one file alone."""
+    whole = {f: h for f in files if (h := g.parse(f.read_text(encoding="utf-8"))).is_module and not h.keep_all
+             and not module_of(f).startswith(SCRATCH)
+             and all(not g.ours(i.module) or i.module in sources() for i in h.imports)
+             and not {i.module for i in h.imports} & {DRAFT, MATHLIB.module}}
+    if not whole:
+        return [], set()
+    known = {f: up_to_date(module_of(f)) for f in whole}
+    before = {f: stamp_of(module_of(f)) for f in whole}
+    done = builder.compile_files([*whole])
+    good = [f for f in whole if not done[f].errors]
+    broken = {f for f in whole if module_of(f) in done[f].rejected}
+    if good:
+        remember([module_of(f) for f in good])
+    if not good:
+        return [], broken
+    texts = {module_of(f): f.read_text(encoding="utf-8") for f in good}
+    found = survey({m: built(m) for m in texts}, texts)
+    right = [f for f in good if g.render(whole[f], plan(module_of(f), list(whole[f].imports), found).imports) == texts[module_of(f)]]
+    # A build can replay a proof whose text doesn't work anymore.  `fix` checks the others with their new headers.
+    if new := [f for f in (good if trust else right) if not known[f] and stamp_of(module_of(f)) != before[f]]:
+        answers = builder.checked(new)
+        bad = {f for f in new if not (answers[f].ok or answers[f].gaps)}
+        broken |= bad
+        right = [f for f in right if f not in bad]
+    good = right
+    away = set().union(*(dependents(module_of(f)) for f in files if f not in good))
+    return [f for f in good if module_of(f) not in away], broken
+
+
+def apart(files: list[Path]) -> list[list[Path]]:
+    """The files in groups, one after the other.  Two files are in the same group only if neither imports the other,
+    also through others, and no third file imports both: what others get through a file decides about its imports."""
+    groups: list[tuple[list[Path], set[str]]] = []
+    for f in in_order(files):
+        mine = {module_of(f)} | dependents(module_of(f))
+        # not before a group that has something to do with it
+        at = next((n for n in range(len(groups), 0, -1) if groups[n - 1][1] & mine), 0)
+        if at == len(groups):
+            groups.append(([], set()))
+        groups[at][0].append(f)
+        groups[at][1].update(mine)
+    return [fs for fs, _ in groups]
 
 
 def check(files: list[Path]) -> list[Path]:
@@ -637,34 +790,45 @@ def main(argv: list[str]) -> int:
         for f in wrong:
             print(f"{shown(f)}: run just fix-imports")
         return 1 if wrong else 0
-    failed = []
-    todo = in_order(files)
-    while todo:
-        waiting = []
-        for f in todo:
-            module, start = module_of(f), time.time()
-            try:
-                if a.draft:
-                    h = g.parse(f.read_text(encoding="utf-8"))
-                    f.write_text(g.render(h, [*everything(module), MATHLIB]), encoding="utf-8")
-                    print(f"{shown(f)}: the whole library is in view; run just fix-imports when the proof is done")
-                    continue
-                r = fix(module, f, a.no_check)
-            except Refused as e:
-                waiting.append((f, e))
-                continue
-            old = f.read_text(encoding="utf-8")
-            if r.text != old and not a.dry_run:
-                f.write_text(r.text, encoding="utf-8")
-                sources.cache_clear(), source_imports.cache_clear(), check_mine.namespaces.cache_clear()
-            public = sum(i.public for i in r.imports)
-            print(f"{shown(f)}: " + (f"right already, {len(r.imports)} imports" if r.text == old else
-                                     f"{r.before} imports before, {len(r.imports)} now ({public} public)")
-                  + f", {time.time() - start:.0f} s" + "".join(f"\n  {n}" for n in r.notes), flush=True)
-        if len(waiting) == len(todo):  # none was fixed in this round: a file can wait for another one
-            failed = waiting
-            break
-        todo = [f for f, _ in waiting]
+    if builder.tool() == "lake":
+        raise SystemExit("fix-imports: it needs Loial (just setup-loial); unset OSR_BUILDER")
+    if a.draft:
+        for f in files:
+            h = g.parse(f.read_text(encoding="utf-8"))
+            f.write_text(g.render(h, [*(Import(m, True) for m in visible(module_of(f))), MATHLIB]), encoding="utf-8")
+            print(f"{shown(f)}: the whole library is in view; run just fix-imports when the proof is done")
+        return 0
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))  # so that `together` puts the texts back
+    failed: list[tuple[Path, Refused]] = []
+    todo, draft = files, ROOT / builder.file_of(DRAFT)
+    try:
+        fine, broken = right_already(files, a.no_check)
+        for f in fine:
+            print(f"{shown(f)}: right already, {len(g.parse(f.read_text(encoding='utf-8')).imports)} imports")
+        todo = [f for f in files if f not in fine]
+        while todo:
+            waiting: list[tuple[Path, Refused, frozenset[str]]] = []
+            fixed: set[str] = set()
+            for group in apart(todo):
+                before = {f: f.read_text(encoding="utf-8") for f in group}
+                start = time.time()
+                for f, r in together(group, a.no_check, a.dry_run, broken).items():
+                    if isinstance(r, Refused):
+                        waiting.append((f, r, frozenset(fixed)))  # the others were fixed after it
+                        continue
+                    fixed.add(module_of(f))
+                    public = sum(i.public for i in r.imports)
+                    print(f"{shown(f)}: " + (f"right already, {len(r.imports)} imports" if r.text == before[f] else
+                                             f"{r.before} imports before, {len(r.imports)} now ({public} public)")
+                          + "".join(f"\n  {n}" for n in r.notes), flush=True)
+                print(f"fix-imports: {len(group)} file{'s' * (len(group) > 1)}, {time.time() - start:.0f} s", flush=True)
+            # Once more only what a file with a new header can help: the answer to the others would be the same.
+            again = {f for f, r, before_it in waiting if (later := fixed - before_it)
+                     and (isinstance(r, Waits) or later & set(check_file.closure(f, sources())))}
+            failed += [(f, r) for f, r, _ in waiting if f not in again]
+            todo, broken = [f for f in todo if f in again], set()
+    finally:
+        draft.unlink(missing_ok=True)  # Loial still knows it if the same list is needed again
     for f, e in failed:
         print(f"{shown(f)}: not changed: {e}")
     return 1 if failed else 0
