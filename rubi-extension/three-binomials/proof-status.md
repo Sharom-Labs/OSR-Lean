@@ -812,3 +812,23 @@ or conic. The real and complex collision pullbacks in
 `LowDegreeIntegral.lean` no longer require the caller to supply the square
 factor or prove a bound on the reduced degree. They apply on the regular
 source sheet, not at a point where the sheet itself vanishes.
+
+### Coincident rational factors on a squarefree cubic
+
+A rational factor meeting a branch does not force conic reduction. The
+branch polynomial stays squarefree. `split_collected_zpow_polynomial`
+collects the signed orders at each distinct location before building the
+numerator and the pole list. It keeps the source nonvanishing tests for
+negative orders even when their net order cancels, while allowing zeros
+of factors that occur only in the numerator. The real and complex
+proofs in `CollectedCubicIntegral.lean` use that pole list with the
+existing cubic terminals.
+
+The original-variable even-weight two-radical theorems now require only
+the three branch roots to be distinct. Their third binomial may meet one
+of those roots. The real odd-weight three-radical theorem likewise lets
+the weight's root meet a branch. The real and complex even-weight tests
+check `U=1+x²`, `V=4+x²`, `W=2U` at orders `1/2,-1/2,-2`:
+the common coefficient location has net order `-1`, which reduces as a
+branch pole and contributes no `EllipticPi`. This adds no dispatch rule
+and does not change complex chart selection.

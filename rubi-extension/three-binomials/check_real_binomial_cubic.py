@@ -64,3 +64,24 @@ for x in map(mp.mpf, ('-0.4', '0', '0.4')):
     expected = mp.sqrt(1+x*x)*mp.sqrt(4+x*x)/(1+2*x*x)
     assert abs(mp.diff(joined_cubic, x)-expected) < mp.mpf('1e-55'), x
 print('Real binomial cubics: exact Hermite splits and twelve derivative checks passed')
+
+# An integer-order factor meets a branch, but the cubic stays squarefree.
+# U=1+t, V=4+t, W=2U with orders 1/2,-1/2,-2; the signed orders at
+# the common coefficient root add to -1. The residual needs no Pi.
+P = t*(t+1)*(t+4)
+D = 1/(6*(t+1))
+residual = sp.cancel(1/(4*(t+1))-(P*sp.diff(D, t)+sp.diff(P, t)*D/2))
+assert residual == -t/12-sp.Rational(1, 12)
+for x in map(mp.mpf, ('-1.3', '0.7')):
+    Y = x*mp.sqrt((1+x*x)*(4+x*x))
+    F = primitive(tuple(map(mp.mpf, (-4, -1, 0))), 1, x*x, Y,
+                  -mp.mpf(1)/12, -mp.mpf(1)/12, [])
+
+    def repeated_branch(z):
+        T = z*z
+        Z = mp.sign(x)*mp.sqrt(T*(1+T)*(4+T))
+        return (Z/(6*(1+T))+F(T))/2
+
+    expected = 1/(4*(1+x*x)**mp.mpf('1.5')*mp.sqrt(4+x*x))
+    assert abs(mp.diff(repeated_branch, x)-expected) < mp.mpf('1e-55'), x
+print('Coincident integer factor: exact branch-pole split and two derivative checks passed')

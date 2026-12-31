@@ -3,6 +3,7 @@ module
 public import OSR.RubiExtension.Toolkit.ComplexSplitQuarticIntegral
 import OSR.RubiExtension.Toolkit.SquareNormalization
 import OSR.RubiExtension.Toolkit.RealBinomialNormalization
+import OSR.RubiExtension.Toolkit.CollectedCubicIntegral
 import OSR.SymbolicDerivative.ComplexInverseFunctions
 import OSR.Toolkit.ComplexSquareRoots
 import Mathlib.Algebra.BigOperators.Fin
@@ -331,23 +332,24 @@ possible nonbranch pole, but its zero is allowed for nonnegative order. -/
 theorem complex_two_radical_even_primitive {x : ℂ} (hx : x ≠ 0)
     (a b c d e f : ℂ) (j p q r : ℤ) (hb : b ≠ 0) (hd : d ≠ 0) (hf : f ≠ 0)
     (hU : a+b*x^2 ∈ Complex.slitPlane) (hV : c+d*x^2 ∈ Complex.slitPlane)
-    (hW : r < 0 → e+f*x^2 ≠ 0) (hinj : Function.Injective ![(0 : ℂ), -a/b, -c/d, -e/f]) :
+    (hW : r < 0 → e+f*x^2 ≠ 0) (hinj : Function.Injective ![(0 : ℂ), -a/b, -c/d]) :
     let ρ : Fin 4 → ℂ := ![0, -a/b, -c/d, -e/f]
     let E : Fin 4 → ℤ := ![j,p+1,q+1,r]
-    let T := Finset.univ.filter fun i => (-(E i)).toNat ≠ 0
+    let M (v : ℂ) := ∑ i : Fin 4 with ρ i = v, E i
+    let T := (Finset.univ.image ρ).filter fun v => M v < 0
     let u := cubicLegendreCoordinate 0 (ρ 1) (x^2)
     let k := ρ 1/ρ 2
     let Y (t : ℂ) := x*ComplexFunctions.sqrt (t/x^2)*
       (ComplexFunctions.sqrt (a+b*t)*ComplexFunctions.sqrt (c+d*t))
     1-u ∈ Complex.slitPlane → 1-k*u ∈ Complex.slitPlane →
-    (r < 0 → 1-x^2/ρ 3 ∈ Complex.slitPlane) →
-    ∃ (D : ℂ → ℂ) (c₀ c₁ : ℂ) (R : Fin 4 → ℂ), RationalGerm u D ∧
+    (ρ 3 ∈ T → ρ 3 ≠ 0 → ρ 3 ≠ ρ 1 → ρ 3 ≠ ρ 2 → 1-x^2/ρ 3 ∈ Complex.slitPlane) →
+    ∃ (D : ℂ → ℂ) (c₀ c₁ : ℂ) (R : ℂ → ℂ), RationalGerm u D ∧
       HasDerivAt (fun t => (2 : ℂ)⁻¹*
-        complexSplitCubicPrimitive T ρ R 0 (ρ 1) (ρ 2) (b*d) (x^2) Y D c₀ c₁ (t^2))
+        complexSplitCubicPrimitive T id R 0 (ρ 1) (ρ 2) (b*d) (x^2) Y D c₀ c₁ (t^2))
         (x^(2*j)*(a+b*x^2)^((1/2 : ℂ)+(p : ℂ))*
           (c+d*x^2)^((1/2 : ℂ)+(q : ℂ))*(e+f*x^2)^r) x := by
   classical
-  intro ρ E T u k Y hu1 huk hp
+  intro ρ E M T u k Y hu1 huk hp
   let U (t : ℂ) := a+b*t
   let V (t : ℂ) := c+d*t
   let W (t : ℂ) := e+f*t
@@ -391,8 +393,7 @@ theorem complex_two_radical_even_primitive {x : ℂ} (hx : x ≠ 0)
     change (x*ComplexFunctions.sqrt (t/x^2)*y t)^2 = _
     simp only [y,mul_pow,OSR.SymbolicDerivative.FnC.sqrt_sq,he,hUf,hVf,sub_zero]
     ring
-  let n (i : Fin 4) := (-(E i)).toNat
-  have hreg (i : Fin 4) : i ∈ T → x^2 ≠ ρ i := by
+  have hreg (i : Fin 4) : E i < 0 → x^2 ≠ ρ i := by
     fin_cases i
     · exact fun _ => hx₂
     · intro _ he
@@ -403,65 +404,54 @@ theorem complex_two_radical_even_primitive {x : ℂ} (hx : x ≠ 0)
       exact Complex.slitPlane_ne_zero hV (show V (x^2) = 0 by rw [hVf,he,sub_self,mul_zero])
     · intro ht he
       change x^2 = ρ 3 at he
-      have hn := (Finset.mem_filter.mp ht).2
-      change (-r).toNat ≠ 0 at hn
-      exact hW (by omega) (show W (x^2) = 0 by rw [hWf,he,sub_self,mul_zero])
-  have h₁ : (0 : ℂ) ≠ ρ 1 := hinj.ne (show (0 : Fin 4) ≠ 1 by decide)
-  have h₂ : (0 : ℂ) ≠ ρ 2 := hinj.ne (show (0 : Fin 4) ≠ 2 by decide)
-  have h₃ : (0 : ℂ) ≠ ρ 3 := hinj.ne (show (0 : Fin 4) ≠ 3 by decide)
-  have h₁₂ : ρ 1 ≠ ρ 2 := hinj.ne (by decide)
+      exact hW ht (show W (x^2) = 0 by rw [hWf,he,sub_self,mul_zero])
+  have h₁ : (0 : ℂ) ≠ ρ 1 := hinj.ne (show (0 : Fin 3) ≠ 1 by decide)
+  have h₂ : (0 : ℂ) ≠ ρ 2 := hinj.ne (show (0 : Fin 3) ≠ 2 by decide)
+  have h₁₂ : ρ 1 ≠ ρ 2 := hinj.ne (show (1 : Fin 3) ≠ 2 by decide)
   let L := cubicLegendreCoordinate 0 (ρ 1)
   have hu : u ≠ 0 := by
     change (x^2-0)/(ρ 1-0) ≠ 0
     simpa only [sub_zero] using div_ne_zero hx₂ h₁.symm
-  have hPi (i : Fin 4) : i ∈ T →
-      L (ρ i)*(1-L (ρ i))*(1-k*L (ρ i)) ≠ 0 → 1-(L (ρ i))⁻¹*u ∈ Complex.slitPlane := by
-    fin_cases i
-    · intro _ hn
-      exfalso
-      apply hn
-      change L 0*(1-L 0)*(1-k*L 0) = 0
-      simp [L,cubicLegendreCoordinate]
-    · intro _ hn
-      exfalso
-      apply hn
-      change L (ρ 1)*(1-L (ρ 1))*(1-k*L (ρ 1)) = 0
+  have hPi (v : ℂ) : v ∈ T →
+      L v*(1-L v)*(1-k*L v) ≠ 0 → 1-(L v)⁻¹*u ∈ Complex.slitPlane := by
+    intro hv hn
+    have h0 : v ≠ 0 := by
+      rintro rfl
+      exact hn (by simp [L,cubicLegendreCoordinate])
+    have h1 : v ≠ ρ 1 := by
+      rintro rfl
       have he : L (ρ 1) = 1 := by simp [L,cubicLegendreCoordinate,h₁.symm]
-      rw [he,sub_self,mul_zero,zero_mul]
-    · intro _ hn
-      exfalso
-      apply hn
-      change L (ρ 2)*(1-L (ρ 2))*(1-k*L (ρ 2)) = 0
+      exact hn (by rw [he,sub_self,mul_zero,zero_mul])
+    have h2 : v ≠ ρ 2 := by
+      rintro rfl
       have he : k*L (ρ 2) = 1 := by
         change ρ 1/ρ 2*((ρ 2-0)/(ρ 1-0)) = 1
         simp only [sub_zero,div_mul_div_comm,mul_comm (ρ 1),div_self (mul_ne_zero h₂.symm h₁.symm)]
-      rw [he,sub_self,mul_zero]
-    · intro ht _
-      have hn := (Finset.mem_filter.mp ht).2
-      change (-r).toNat ≠ 0 at hn
-      change 1-(L (ρ 3))⁻¹*u ∈ Complex.slitPlane
-      have he : (L (ρ 3))⁻¹*u = x^2/ρ 3 := by
-        change ((ρ 3-0)/(ρ 1-0))⁻¹*((x^2-0)/(ρ 1-0)) = _
-        simp only [sub_zero,inv_div]
-        field_simp [h₁.symm,h₃.symm]
-      rw [he]
-      exact hp (by omega)
+      exact hn (by rw [he,sub_self,mul_zero])
+    obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp (Finset.mem_filter.mp hv).1
+    have hi : i = 3 := by
+      fin_cases i
+      · exact (h0 rfl).elim
+      · exact (h1 rfl).elim
+      · exact (h2 rfl).elim
+      · rfl
+    subst i
+    have he : (L (ρ 3))⁻¹*u = x^2/ρ 3 := by
+      change ((ρ 3-0)/(ρ 1-0))⁻¹*((x^2-0)/(ρ 1-0)) = _
+      simp only [sub_zero,inv_div]
+      field_simp [h₁.symm,h0]
+    rw [he]
+    exact hp hv h0 h1 h2
   let g := b^(p+1)*d^(q+1)*f^r
-  let N : Polynomial ℂ := Polynomial.C g * ∏ i : Fin 4, (Polynomial.X-Polynomial.C (ρ i))^(E i).toNat
-  have hr : N.eval (x^2)/(∏ i ∈ T, (x^2-ρ i)^n i) =
+  have hr : g*(∏ i, (x^2-ρ i)^E i) =
       (x^2)^j*(U (x^2)^(p+1)*V (x^2)^(q+1)*W (x^2)^r) := by
-    have he : (∏ i ∈ T, (x^2-ρ i)^n i) = ∏ i, (x^2-ρ i)^n i := by
-      rw [Finset.prod_filter]
-      apply Finset.prod_congr rfl
-      intro i _
-      by_cases h : n i = 0 <;> simp [h,n] at *
-    rw [he, split_zpow_polynomial ρ E g (x^2),Fin.prod_univ_succ,Fin.prod_univ_succ,Fin.prod_univ_succ,Fin.prod_univ_one]
+    rw [Fin.prod_univ_succ,Fin.prod_univ_succ,Fin.prod_univ_succ,Fin.prod_univ_one]
     change g*((x^2-0)^j*((x^2-ρ 1)^(p+1)*((x^2-ρ 2)^(q+1)*(x^2-ρ 3)^r))) = _
     rw [hUf,hVf,hWf]
     simp only [mul_zpow,sub_zero,g]
     ring
-  have chart := complex_split_cubic_hermite_primitive (s := T) (ρ := ρ)
-    h₁ h₂ h₁₂ (mul_ne_zero hb hd) hYd hSq hinj.injOn hreg n N
+  have chart := complex_collected_cubic_primitive Finset.univ ρ
+    h₁ h₂ h₁₂ (mul_ne_zero hb hd) hYd hSq E g (fun i _ => hreg i)
   simp only [sub_zero] at chart
   obtain ⟨D,c₀,c₁,R,hD,hF⟩ := chart hu hu1 huk hPi
   rw [hr,hY] at hF

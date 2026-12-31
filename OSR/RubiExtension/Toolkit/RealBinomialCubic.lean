@@ -2,6 +2,7 @@ module
 
 public import OSR.RubiExtension.Toolkit.RealSplitCubicIntegral
 import OSR.RubiExtension.Toolkit.RealBinomialNormalization
+import OSR.RubiExtension.Toolkit.CollectedCubicIntegral
 import OSR.RubiExtension.Toolkit.RealSquareEndpoint
 import OSR.RubiExtension.Toolkit.SquareNormalization
 import Mathlib.Algebra.BigOperators.Fin
@@ -63,18 +64,20 @@ nonnegative. The chart retains the original sign of `x`. -/
 theorem real_two_radical_even_primitive {x : ℝ} (hx : x ≠ 0)
     (a b c d e f : ℝ) (j p q r : ℤ) (hb : b ≠ 0) (hd : d ≠ 0) (hf : f ≠ 0)
     (hU : 0 < a+b*x^2) (hV : 0 < c+d*x^2) (hW : r < 0 → e+f*x^2 ≠ 0)
-    (hinj : Function.Injective ![0, -a/b, -c/d, -e/f]) :
+    (hinj : Function.Injective ![(0 : ℝ), -a/b, -c/d]) :
     let ρ : Fin 4 → ℝ := ![0, -a/b, -c/d, -e/f]
     let σ (i : Fin 3) := ρ i.castSucc
-    let n (i : Fin 4) := (-(![j,p+1,q+1,r] i : ℤ)).toNat
+    let E : Fin 4 → ℤ := ![j,p+1,q+1,r]
+    let M (v : ℝ) := ∑ i : Fin 4 with ρ i = v, E i
     let Y (t : ℝ) := (x/Real.sqrt (x^2))*Real.sqrt t*(Real.sqrt (a+b*t)*Real.sqrt (c+d*t))
     ∃ l m s : ℝ, l < m ∧ m < s ∧ (∀ t, (∏ i, (t-σ i)) = (t-l)*(t-m)*(t-s)) ∧
-      let poles := Finset.univ.filter fun i => n i ≠ 0 ∧ ρ i ≠ l ∧ ρ i ≠ m ∧ ρ i ≠ s
-      ∃ (D : ℝ → ℝ) (A B : ℝ) (C : Fin 4 → ℝ), RationalGerm (x^2) D ∧
+      let poles := (Finset.univ.image ρ).filter fun v => M v < 0 ∧ v ≠ l ∧ v ≠ m ∧ v ≠ s
+      ∃ (D : ℝ → ℝ) (A B : ℝ) (C : ℝ → ℝ), RationalGerm (x^2) D ∧
         HasDerivAt (fun t => (2 : ℝ)⁻¹ * (D (t^2)*Y (t^2) +
-          realSplitCubicPrimitive poles ρ C l m s (b*d) (x^2) (Y (x^2)) A B (t^2)))
+          realSplitCubicPrimitive poles id C l m s (b*d) (x^2) (Y (x^2)) A B (t^2)))
           (x^(2*j)*(a+b*x^2)^((1/2 : ℝ)+(p : ℝ))*(c+d*x^2)^((1/2 : ℝ)+(q : ℝ))*(e+f*x^2)^r) x := by
-  intro ρ σ n Y
+  intro ρ σ E M Y
+  let n (i : Fin 4) := (-(E i)).toNat
   let U (t : ℝ) := a+b*t
   let V (t : ℝ) := c+d*t
   let W (t : ℝ) := e+f*t
@@ -140,14 +143,14 @@ theorem real_two_radical_even_primitive {x : ℝ} (hx : x ≠ 0)
       change W (x^2) ≠ 0 at h
       rw [hWf,he,sub_self,mul_zero] at h
       exact h rfl
-  let E : Fin 4 → ℤ := ![j,p+1,q+1,r]
   let k := b^(p+1)*d^(q+1)*f^r
-  let N : Polynomial ℝ := Polynomial.C k * ∏ i : Fin 4, (Polynomial.X-Polynomial.C (ρ i))^(E i).toNat
+  have he : σ = ![(0 : ℝ), -a/b, -c/d] := by ext i; fin_cases i <;> rfl
+  have hσ : Function.Injective σ := by simpa only [he]
   obtain ⟨l,m,s,hlm,hms,hsort,D,A,B,C,hD,hF⟩ :=
-    real_binomial_ordered_cubic σ ρ (hinj.comp (Fin.castSucc_injective 3)) hinj hY₀ hYd hSq n N hreg
-  have hR : N.eval (x^2)/(∏ i, (x^2-ρ i)^n i) = (x^2)^j*(U (x^2)^(p+1)*V (x^2)^(q+1)*W (x^2)^r) := by
-    change _ / (∏ i, (x^2-ρ i)^(-(E i)).toNat) = _
-    rw [split_zpow_polynomial ρ E k (x^2),Fin.prod_univ_succ,Fin.prod_univ_succ,Fin.prod_univ_succ,Fin.prod_univ_one]
+    real_collected_cubic_primitive Finset.univ σ ρ hσ hY₀ hYd hSq E k
+      (fun i _ hi => hreg i (by dsimp only [n]; omega))
+  have hR : k*(∏ i, (x^2-ρ i)^E i) = (x^2)^j*(U (x^2)^(p+1)*V (x^2)^(q+1)*W (x^2)^r) := by
+    rw [Fin.prod_univ_succ,Fin.prod_univ_succ,Fin.prod_univ_succ,Fin.prod_univ_one]
     change k*((x^2-0)^j*((x^2-ρ 1)^(p+1)*((x^2-ρ 2)^(q+1)*(x^2-ρ 3)^r))) = _
     rw [hUf,hVf,hWf]
     simp only [mul_zpow,sub_zero,k]
@@ -283,18 +286,20 @@ at zero in the cubic coordinate. At `x=0` a nonnegative odd weight is
 allowed whenever the original radicals are regular. -/
 theorem real_three_radical_odd_primitive {x : ℝ} (a b : Fin 3 → ℝ) (j : ℤ) (p : Fin 3 → ℤ)
     (hb : ∀ i, b i ≠ 0) (hpos : ∀ i, 0 < a i+b i*x^2) (hj : j < 0 → x ≠ 0)
-    (hρ : Function.Injective (Fin.cases (0 : ℝ) fun i : Fin 3 => -(a i)/(b i))) :
+    (hρ : Function.Injective (fun i : Fin 3 => -(a i)/(b i))) :
     let ρ (i : Fin 4) := Fin.cases (0 : ℝ) (fun k : Fin 3 => -(a k)/(b k)) i
     let σ (i : Fin 3) := ρ i.succ
-    let n (i : Fin 4) := (-(Fin.cases j (fun k : Fin 3 => p k+1) i : ℤ)).toNat
+    let E (i : Fin 4) : ℤ := Fin.cases j (fun k : Fin 3 => p k+1) i
+    let M (v : ℝ) := ∑ i : Fin 4 with ρ i = v, E i
     let Y (t : ℝ) := ∏ i, Real.sqrt (a i+b i*t)
     ∃ l m s : ℝ, l < m ∧ m < s ∧ (∀ t, (∏ i, (t-σ i)) = (t-l)*(t-m)*(t-s)) ∧
-      let poles := Finset.univ.filter fun i => n i ≠ 0 ∧ ρ i ≠ l ∧ ρ i ≠ m ∧ ρ i ≠ s
-      ∃ (D : ℝ → ℝ) (A B : ℝ) (C : Fin 4 → ℝ), RationalGerm (x^2) D ∧
+      let poles := (Finset.univ.image ρ).filter fun v => M v < 0 ∧ v ≠ l ∧ v ≠ m ∧ v ≠ s
+      ∃ (D : ℝ → ℝ) (A B : ℝ) (C : ℝ → ℝ), RationalGerm (x^2) D ∧
         HasDerivAt (fun t => (2 : ℝ)⁻¹ * (D (t^2)*Y (t^2) +
-          realSplitCubicPrimitive poles ρ C l m s (∏ i, b i) (x^2) (Y (x^2)) A B (t^2)))
+          realSplitCubicPrimitive poles id C l m s (∏ i, b i) (x^2) (Y (x^2)) A B (t^2)))
           (x^(2*j+1)* ∏ i, (a i+b i*x^2)^((1/2 : ℝ)+(p i : ℝ))) x := by
-  intro ρ σ n Y
+  intro ρ σ E M Y
+  let n (i : Fin 4) := (-(E i)).toNat
   let f (i : Fin 3) (t : ℝ) := a i+b i*t
   have hfac (i : Fin 3) (t : ℝ) : f i t = b i*(t-ρ i.succ) := by
     change a i+b i*t = b i*(t- (-(a i)/(b i)))
@@ -335,14 +340,11 @@ theorem real_three_radical_odd_primitive {x : ℝ} (a b : Fin 3 → ℝ) (j : �
       have h := hp i
       rw [hfac,he,sub_self,mul_zero] at h
       exact (lt_irrefl 0) h
-  let E (i : Fin 4) : ℤ := Fin.cases j (fun k : Fin 3 => p k+1) i
   let k := ∏ i, b i^(p i+1)
-  let N : Polynomial ℝ := Polynomial.C k * ∏ i : Fin 4, (Polynomial.X-Polynomial.C (ρ i))^(E i).toNat
-  obtain ⟨l,m,s,hlm,hms,hsort,D,A,B,C,hD,hF⟩ := real_binomial_ordered_cubic σ ρ
-    (hρ.comp (Fin.succ_injective 3)) hρ hY hdY hSq n N hreg
-  have hR : N.eval (x^2)/(∏ i, (x^2-ρ i)^n i) = (x^2)^j*(∏ i, (f i (x^2))^(p i+1)) := by
-    change _ / (∏ i, (x^2-ρ i)^(-(E i)).toNat) = _
-    rw [split_zpow_polynomial ρ E k (x^2),Fin.prod_univ_succ]
+  obtain ⟨l,m,s,hlm,hms,hsort,D,A,B,C,hD,hF⟩ := real_collected_cubic_primitive
+    Finset.univ σ ρ hρ hY hdY hSq E k (fun i _ hi => hreg i (by dsimp only [n]; omega))
+  have hR : k*(∏ i, (x^2-ρ i)^E i) = (x^2)^j*(∏ i, (f i (x^2))^(p i+1)) := by
+    rw [Fin.prod_univ_succ]
     simp only [E,Fin.cases_zero,Fin.cases_succ,show ρ 0 = 0 from rfl,sub_zero]
     simp_rw [hfac,mul_zpow,Finset.prod_mul_distrib]
     dsimp [k]
