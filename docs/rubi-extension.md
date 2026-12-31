@@ -40,6 +40,13 @@ available, or the existing `HypergeometricPFQ` head. See the
 [family plan](../rubi-extension/lambert-w/plan.md) and
 [verification report](../rubi-extension/lambert-w/report.md).
 
+**Polylogarithms.** Rubi §8.8: integration by parts for the dilogarithm of a
+rational function, [proposed by Ben Ruijl](https://github.com/RuleBasedIntegration/Rubi/issues/63),
+and the same with an integer power of a linear weight. The theorems ask only that
+the argument is differentiable and off the cut; its zeros are included with the limit
+of `Log[1-u]/u`. Orders 3 and higher are left out, because by parts the remaining
+dilogarithm with a rational weight does not close in general.
+
 **Composed binomial powers.** §9.3 keeps the existing substitutions first.
 The fallback charts use the inner power or its base on an integer lattice,
 a signed conic coordinate for even weights at an inner square root, and
