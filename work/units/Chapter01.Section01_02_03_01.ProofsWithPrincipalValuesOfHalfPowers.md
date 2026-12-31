@@ -25,8 +25,8 @@ result:     With[{Set[q, Rt[Multiply[a, Power[c, -1]], 2]]}, With[{Set[r, Rt[Add
 - Review: `EqQ[n2, Multiply[2, n]]`; `Or[Not[IntegerQ[n]], IntegerQ[Multiply[n, Power[2, -1]]]]`; `NeQ[Rt[Multiply[a, Power[c, -1]], 2], 0]`; `NeQ[Rt[Add[Multiply[2, Rt[Multiply[a, Power[c, -1]], 2]], Multiply[Multiply[-1, b], Power[c, -1]]], 2], 0]`.
 - Done: Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.
 - Range note: The complex HalfPowerOffCut variant also covers odd n off the cut of x. The real PositiveArgument variant also covers odd n for x > 0.
-- Closest exact range: 1.2.2.2 #30, `OSR.Rubi.rubi01_02_02_02Rule030XPowerOverQuarticTrinomialExpansion_holds_complex` in `OSR.Rubi.Chapter01.Section01_02_02_02.ProofsWithPrincipalValues` (similarity 0.8).
-  Reason: For all other parameters the result has no value.
+- Closest exact range: 1.1.3.4 #51, `OSR.Rubi.rubi01_01_03_04Rule051XOverProductOfCubeRootOfCubicBinomialAndCubicBinomialSubstitution_holds_complex` in `OSR.Rubi.Chapter01.Section01_01_03_04.ProofsWithPrincipalValuesByRotation` (similarity 0.78).
+  Reason: For all other parameters the result has no value or is not an antiderivative of the integrand.
 
 ```
 pattern:    Int[Multiply[1, Power[Add[a_, Multiply[b., Power[x_, n_]], Multiply[c., Power[x_, n2_]]], -1]], x_symbol]

@@ -9,8 +9,7 @@ Worked examples: [prove a rule](https://github.com/Sharom-Labs/OSR-Lean/blob/mai
 - Rule: `integration.rubi01_02_02_02Rule043XPowerTimesQuarticTrinomialPowerRewriting`. Current proof: `OSR.Rubi.rubi01_02_02_02Rule043XPowerTimesQuarticTrinomialPowerRewriting_holds_complex`.
 - Review: `Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]`; `NeQ[a, 0]`; `NeQ[c, 0]`.
 - Done: Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.
-- Closest exact range: 1.2.2.2 #30, `OSR.Rubi.rubi01_02_02_02Rule030XPowerOverQuarticTrinomialExpansion_holds_complex` in `OSR.Rubi.Chapter01.Section01_02_02_02.ProofsWithPrincipalValues` (similarity 0.54).
-  Reason: For all other parameters the result has no value.
+- Closest exact range: 1.2.2.2 #29, `OSR.Rubi.rubi01_02_02_02Rule029XSquaredOverQuarticTrinomialExpansion_holds_complex` in `OSR.Rubi.Chapter01.Section01_02_02_02.ProofsWithPrincipalValues` (similarity 0.49).
 
 ```
 pattern:    Int[Multiply[Power[Multiply[d., x_], m_], Power[Add[a_, Multiply[b., Power[x_, 2]], Multiply[c., Power[x_, 4]]], p_]], x_symbol]
@@ -23,7 +22,7 @@ result:     Star[Multiply[Power[a, IntPart[p]], Power[Add[a, Multiply[b, Power[x
 - Rule: `integration.rubi01_02_02_02Version4_16Rule020XPowerTimesQuarticTrinomialPowerRewriting`. Current proof: `OSR.Rubi.rubi01_02_02_02Version4_16Rule020XPowerTimesQuarticTrinomialPowerRewriting_holds_complex`.
 - Review: `Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]`; `NeQ[a, 0]`; `NeQ[c, 0]`.
 - Done: Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.
-- Closest exact range: 1.2.2.2 #24, `OSR.Rubi.rubi01_02_02_02UnreleasedRule024XPowerOverQuarticTrinomialExpansion_holds_complex` in `OSR.Rubi.Chapter01.Section01_02_02_02.ProofsWithPrincipalValues` (similarity 0.53).
+- Closest exact range: 1.2.2.2 #29, `OSR.Rubi.rubi01_02_02_02Rule029XSquaredOverQuarticTrinomialExpansion_holds_complex` in `OSR.Rubi.Chapter01.Section01_02_02_02.ProofsWithPrincipalValues` (similarity 0.48).
 
 ```
 pattern:    Int[Multiply[Power[Multiply[d., x_], m.], Power[Add[a_, Multiply[b., Power[x_, 2]], Multiply[c., Power[x_, 4]]], p_]], x_symbol]
