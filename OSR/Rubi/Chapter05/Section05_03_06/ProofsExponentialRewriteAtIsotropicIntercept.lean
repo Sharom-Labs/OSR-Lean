@@ -51,7 +51,7 @@ def rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewrit
 
 def rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewritingAsPrinted.heads : List HeadSemantics := rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewriting.heads
 
-private theorem isotropicInterceptArctanAdmits :
+private theorem isotropic_intercept_arctan_admits :
     isotropicInterceptHeads.Admits HeadSemantics.complex rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewritingAsPrinted.heads := by
   simp [rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewritingAsPrinted.heads, rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewriting.heads, isotropicInterceptHeads, Heads.imaginaryUnit,
     HeadInterpretation.Admits, HeadInterpretation.GivesMeaning, HeadInterpretation.ofList, lookupMeaning]
@@ -81,7 +81,7 @@ private theorem isotropic_arctan_source :
 theorem rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewritingAsPrinted_not_holds_complex :
     ¬ rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewritingAsPrinted.HoldsForAllExponentsWithHeads rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewritingAsPrinted.heads .complex := by
   intro h
-  have hE := isotropicInterceptArctanAdmits
+  have hE := isotropic_intercept_arctan_admits
   have hr := (h.2 isotropicInterceptHeads hE).2.2
   change rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewritingAsPrinted.HoldsOnDomain _ _ _ _ rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewritingAsPrinted.body at hr
   refine not_holdsOnDomain_of_reduction_result_undefined (r := rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewritingAsPrinted) rfl ?_ (isotropicInterceptSample (2 * Complex.I)) 1 isotropic_arctan_source.1 isotropic_arctan_source.2 ?_ hr
@@ -103,7 +103,7 @@ def rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewrit
 
 def rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewritingAsPrinted.heads : List HeadSemantics := rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewriting.heads
 
-private theorem isotropicInterceptArccotAdmits :
+private theorem isotropic_intercept_arccot_admits :
     isotropicInterceptHeads.Admits HeadSemantics.complex rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewritingAsPrinted.heads := by
   simp [rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewritingAsPrinted.heads, rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewriting.heads, isotropicInterceptHeads, Heads.imaginaryUnit,
     HeadInterpretation.Admits, HeadInterpretation.GivesMeaning, HeadInterpretation.ofList, lookupMeaning]
@@ -137,7 +137,7 @@ private theorem isotropic_arccot_source :
 theorem rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewritingAsPrinted_not_holds_complex :
     ¬ rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewritingAsPrinted.HoldsForAllExponentsWithHeads rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewritingAsPrinted.heads .complex := by
   intro h
-  have hE := isotropicInterceptArccotAdmits
+  have hE := isotropic_intercept_arccot_admits
   have hr := (h.2 isotropicInterceptHeads hE).2.2
   change rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewritingAsPrinted.HoldsOnDomain _ _ _ _ rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewritingAsPrinted.body at hr
   refine not_holdsOnDomain_of_reduction_result_undefined (r := rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewritingAsPrinted) rfl ?_ (isotropicInterceptSample (-2 * Complex.I)) 1 isotropic_arccot_source.1 isotropic_arccot_source.2 ?_ hr
@@ -255,7 +255,7 @@ theorem rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRe
     rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewritingAsPrinted.CoveredByVariants rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewritingAsPrinted.heads
       [rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewritingOnPrincipalFactors] .complex := by
   refine ⟨by simp, by decide, ⟨isotropicInterceptHeads, isotropicInterceptSample (2 * Complex.I), 1,
-    isotropicInterceptArctanAdmits, isotropic_arctan_source⟩, ?_⟩
+    isotropic_intercept_arctan_admits, isotropic_arctan_source⟩, ?_⟩
   intro E _ env t h
   exact ⟨rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewritingOnPrincipalFactors, List.mem_singleton_self _, by simp [rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewritingOnPrincipalFactors, inverseAngleOnPrincipalFactors], h.2⟩
 
@@ -273,7 +273,7 @@ theorem rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRe
     rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewritingAsPrinted.CoveredByVariants rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewritingAsPrinted.heads
       [rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewritingOnPrincipalFactors] .complex := by
   refine ⟨by simp, by decide, ⟨isotropicInterceptHeads, isotropicInterceptSample (-2 * Complex.I), 1,
-    isotropicInterceptArccotAdmits, isotropic_arccot_source⟩, ?_⟩
+    isotropic_intercept_arccot_admits, isotropic_arccot_source⟩, ?_⟩
   intro E _ env t h
   exact ⟨rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewritingOnPrincipalFactors, List.mem_singleton_self _, by simp [rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewritingOnPrincipalFactors, inverseAngleOnPrincipalFactors], h.2⟩
 
