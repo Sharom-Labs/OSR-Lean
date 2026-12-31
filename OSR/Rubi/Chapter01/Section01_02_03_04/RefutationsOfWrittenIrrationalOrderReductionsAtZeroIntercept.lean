@@ -259,7 +259,9 @@ theorem rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPr
 
 /-- Expand the affine weight, without extracting a factor from the powered base. -/
 def rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionByAffineWeightSplitting : CalculusRule :=
-  splitting true
+  { splitting true with
+    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m:91"
+    conditions := rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsPrinted.conditions }
 
 theorem rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionByAffineWeightSplitting_holds_real :
     rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionByAffineWeightSplitting.HoldsForAllExponents .real :=
@@ -279,7 +281,9 @@ theorem rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsP
 
 /-- Expand the affine weight, without extracting a factor from the powered base. -/
 def rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionByAffineWeightSplitting : CalculusRule :=
-  splitting false
+  { splitting false with
+    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m:92"
+    conditions := rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPrinted.conditions }
 
 theorem rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionByAffineWeightSplitting_holds_real :
     rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionByAffineWeightSplitting.HoldsForAllExponents .real :=
