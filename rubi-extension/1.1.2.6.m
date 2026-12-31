@@ -178,6 +178,19 @@ Int[x_^m_*(a_.+b_.*x_^2)^p_.*(c_.+d_.*x_^2)^q_.*(e_.+f_.*x_^2)^r_.,x_Symbol] :=
                                    c0+c1*x^2+c2*x^4,x],x],x]]] /;
   FreeQ[{a,b,c,d,e,f,m,p,q,r},x] && GeQ[m,6] && NeQ[b*d*f,0] && NeQ[(m+1)+2*(p+q+r),0]
 
+(* Close the quartic moment when the ordered exterior chart applies. *)
+(* integration.rubiExtension01_01_02ThreeBinomialOrderedFourthMoment *)
+Int[x_^4*(a_.+b_.*x_^2)^(-1/2)*(c_.+d_.*x_^2)^(-1/2)*(e_.+f_.*x_^2)^(-1/2),x_Symbol] :=
+  With[{delta=a*f-b*e,theta=b*c-a*d,gamma=c*f-d*e,sgn=x/Sqrt[x^2],
+        sheet=Sqrt[a+b*x^2]*Sqrt[c+d*x^2]*Sqrt[e+f*x^2]},
+    With[{ell=theta/gamma,sc=Sqrt[(-e)*theta]},
+      With[{phi=ArcSin[Sqrt[ell]*Sqrt[e+f*x^2]/Sqrt[a+b*x^2]],k=a/(e*ell),n=b/(f*ell)},
+        With[{f0=sgn*EllipticF[phi,k]/sc,
+              p2=sgn*((delta/f)*EllipticPi[n,phi,k]-a*EllipticF[phi,k])/(b*sc),
+              e2=sgn*EllipticE[phi,k]/((delta/(-e))*sc)},
+          (b*(x*sheet/(a+b*x^2))-(b*c*e)*f0-(b*(c*f+d*e)+a*d*f)*p2-(delta*theta)*e2)/(2*b*d*f)]]]] /;
+  FreeQ[{a,b,c,d,e,f},x] && LtQ[e,0] && NeQ[b,0] && NeQ[d,0] && GtQ[a*f-b*e,0] && GtQ[b*c-a*d,0]
+
 (* No negative monomial residual is introduced at quartic weight. *)
 (* integration.rubiExtension01_01_02ThreeBinomialFourthMoment *)
 Int[x_^4*(a_.+b_.*x_^2)^(-1/2)*(c_.+d_.*x_^2)^(-1/2)*(e_.+f_.*x_^2)^(-1/2),x_Symbol] :=

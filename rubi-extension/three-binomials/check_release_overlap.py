@@ -125,3 +125,14 @@ numeric_subject = (*second_subject[:2],
 assert applicable(freeze(raise_pole.pattern[1]), freeze(raise_pole.guards), numeric_subject)
 assert rules.index(second) < rules.index(raise_pole)
 print('Ordered second-kind kernel: both §6 fallbacks match, terminal written first')
+
+# The ordered quartic terminal is a fallback ahead of the more general
+# quartic recurrence, which otherwise creates a different E residual.
+fourth_subject = ('Multiply', ('Power', 'x', 4),
+                  *(('Power', ('Add', a, x2), negative_half) for a in (-2, -1, -4)))
+fourth = next(r for r in rules if r.id.endswith('ThreeBinomialOrderedFourthMoment'))
+general_fourth = next(r for r in rules if r.id.endswith('02ThreeBinomialFourthMoment'))
+assert applicable(freeze(fourth.pattern[1]), freeze(fourth.guards), fourth_subject)
+assert applicable(freeze(general_fourth.pattern[1]), freeze(general_fourth.guards), fourth_subject)
+assert rules.index(fourth) < rules.index(general_fourth)
+print('Ordered quartic kernel: both §6 fallbacks match, terminal written first')

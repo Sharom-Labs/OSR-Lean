@@ -82,3 +82,45 @@ x = mp.mpf(4)
 assert abs(mp.diff(lambda z: second_kind(z, -5, z, -1, 1, -9, 1), x)
            -source(x, *varying_args)/radicands(x, *varying_args)[0]) > mp.mpf('1e-5')
 print('Ordered exterior second kind: both real components and zero denominator-radical slope checked')
+
+
+def fourth_moment(x, a, b, c, d, e, f):
+    factors = (a, b, c, d, e, f)
+    u, v, w = radicands(x, *factors)
+    y = mp.sqrt(u)*mp.sqrt(v)*mp.sqrt(w)
+    delta, theta = a*f-b*e, b*c-a*d
+    return (b*x*y/u - b*c*e*first_kind(x, *factors)
+            - (b*(c*f+d*e)+a*d*f)*primitive(x, *factors)
+            - delta*theta*second_kind(x, *factors))/(2*b*d*f)
+
+
+def fourth_guards(a, b, c, d, e, f):
+    return e < 0, b != 0, d != 0, a*f-b*e > 0, b*c-a*d > 0
+
+
+assert all(fourth_guards(*args))
+for x in map(mp.mpf, ('-3.1', '-2.2', '2.2', '3.1')):
+    assert abs(mp.diff(lambda z: fourth_moment(z, *args), x)-x*x*source(x, *args)) < mp.mpf('1e-55')
+
+# Each witness fails just one numerical condition on a regular real source.
+for skip, witness in enumerate(((1, 1, 2, 1, 0, 1), (1, 0, 5, -1, -1, 1),
+                                (1, 1, 2, 0, -1, 1), (-4, 1, -1, 1, -4, 1),
+                                (-2, 1, -2, 1, -4, 1))):
+    assert min(radicands(mp.mpf('2.1'), *witness)) > 0
+    assert [i for i, g in enumerate(fourth_guards(*witness)) if not g] == [skip]
+x = mp.mpf(4)
+assert abs(mp.diff(lambda z: fourth_moment(z, -5, z, -1, 1, -9, 1), x)
+           -x*x*source(x, *varying_args)) > mp.mpf('1e-5')
+print('Ordered exterior quartic moment: both real components and every guard checked')
+
+# Close the degree-six recurrence on the same specialization. This checks
+# the formula obtained from its three children, not dispatcher order.
+def sixth_moment(x):
+    u, v, w = radicands(x, *args)
+    y = mp.sqrt(u)*mp.sqrt(v)*mp.sqrt(w)
+    return (x*y + 8*first_kind(x, *args) - 28*primitive(x, *args) + 21*fourth_moment(x, *args))/4
+
+
+for x in map(mp.mpf, ('-3.1', '-2.2', '2.2', '3.1')):
+    assert abs(mp.diff(sixth_moment, x)-x**4*source(x, *args)) < mp.mpf('1e-55')
+print('Degree-six recurrence: all three children closed on the ordered specialization')

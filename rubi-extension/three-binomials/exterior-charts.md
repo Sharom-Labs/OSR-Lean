@@ -92,3 +92,29 @@ as above puts `x²` on the cut although all three source bases are positive.
 The written §1.1.2.6 terminal precedes the extension pole raiser, which
 also matches this kernel. Neither written fallback supersedes a released
 rule. The literal overlap check is not a downvalue replay.
+
+## Fourth moment without a new branch choice
+
+To keep the second-kind residual at `U`, differentiate `xY/U`, with
+`Y=√U√V√W`, before splitting the quartic monomial. Multiplication by `b`
+gives the numerator over `Y`
+
+```text
+2 b d f x⁴ + b c e + (b(cf+de)+adf) x² + D T x²/U.
+```
+
+Subtract the ordered first-kind, third-kind moment, and second-kind
+terminals for the last three terms and divide by `2bdf`. The resulting
+§1.1.2.6 fallback has no residuals and is written before the general
+quartic recurrence. That recurrence leaves `V/W`, which does not in
+general have the ordered second-kind pattern. The ordered quartic
+formula adds `d≠0` to the ordered pole conditions. Dropping `d≠0` allows
+`U=1+x²,V=2,W=x²−1` at `x=2.1`, where the source is regular but
+`2bdf=0`. The other guard witnesses in the exterior table apply here;
+`D=0` also zeros the second-kind scale. As before, `f>0` follows from
+`e<0` on the regular real source domain.
+
+For `U=x²−2,V=x²−1,W=x²−4`, this closes the degree-six recurrence:
+its children are the zeroth, second, and fourth moments, and the linear
+combination of their primitives is checked on both components. This
+is not evidence of release dispatcher precedence on that integrand.
