@@ -8,8 +8,8 @@ not a claim that the input is unsolvable by a released rule. The unweighted
 binomials directly, without a pattern for `x^0`. Do not install it ahead of a
 successful released dispatch; checking the final insertion point against the
 compatibility set remains a separate test. The translation check compares the
-explicit guard and does not assert that Mathematica binds every degenerate
-algebraic specialization to the optional patterns. In particular, §1.1.2.5 #27–32 can
+explicit guard and does not establish how the optional patterns bind degenerate algebraic
+specializations. In particular, §1.1.2.5 #27–32 can
 preempt it for some exponents.
 
 ## Step in the original variable

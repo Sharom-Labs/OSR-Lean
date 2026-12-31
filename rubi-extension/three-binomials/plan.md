@@ -78,12 +78,8 @@ The pole charts are complementary for real nonzero `ρ` and cover the complex pl
 
 Approval gate: no Lean statements or proofs, release rule implementation, or held-out checks before this plan is read.
 
-## Archived Rubi execution evidence
+## Release evidence
 
-Wolfram Engine execution is paused pending approval. The archived
-`check_rubi.wl` belongs to the exponentials extension, not to this family;
-its scope and results are documented in the exponentials plan. Its archived
-79/79 work completions do not measure three-binomial dispatch. For this
-family the available release evidence is the historical Rubi 4.17.3
-benchmark described above. The Python translator agreement and derivative
-checks do not run Rubi and do not establish a released-dispatch regression.
+The historical Rubi 4.17.3 benchmark establishes the starting gaps described
+above. Statement agreement and derivative checks do not establish a
+released-dispatch regression.
