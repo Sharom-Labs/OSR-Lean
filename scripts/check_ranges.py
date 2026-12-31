@@ -63,7 +63,7 @@ def rule_report(st, uid, rows, reviews, digits, samples, seconds, domains):
     ready = {}
     result = {}
     d = None
-    start = time.monotonic()
+    start = time.process_time()
     try:
         with time_budget(seconds):
             d = st.rule(uid)
