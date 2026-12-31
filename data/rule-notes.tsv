@@ -7475,6 +7475,9 @@
 =6a2c7c4280	corrected: Use a signed half-angle coordinate and keep the fold inside the residual. The substitution has a nonzero derivative at the fold and needs neither a positive cosine-integral argument nor a nonzero integration point.
 =204f64f12d	corrected: split the powered affine factor into two residuals without changing the radical weights or dividing by the affine determinants.
 =c6509e325f	strengthened: retain exactly the release selectors and remove the inferred nonzero slope tests.
+=59e327ee32	corrected: divide both auxiliary radicands by the moving positive source radicand instead of by their intercepts; the coordinate needs only a nonzero intercept.
+=6ecd8e3c91	corrected: use a linear scaling when the first radicand is a monomial, preserving the original radical weights.
+=691bbfb88c	strengthened: retain the printed formula under the release selectors alone.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -27409,3 +27412,13 @@ integration.rubi01_01_01_04Rule033LinearPowerOverThreeSqrtsOfLinearReductionOnWr
 integration.rubi01_01_01_04Rule033LinearPowerOverThreeSqrtsOfLinearReductionOnWrittenSelectorsByBinomialOrderSplitting	=204f64f12d
 integration.rubi01_01_01_04Rule039LinearPowerTimesSqrtLinearOverTwoSqrtsOfLinearReductionOnWrittenSelectors	=c6509e325f
 integration.rubi01_01_01_04Rule039LinearPowerTimesSqrtLinearOverTwoSqrtsOfLinearReductionOnWrittenSelectorsByBinomialOrderSplitting	=204f64f12d
+integration.rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitutionAsPrinted	=691bbfb88c
+integration.rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitutionWithMovingRadicalScale	=59e327ee32
+integration.rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionAsPrinted	=691bbfb88c
+integration.rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionWithMovingRadicalScale	=59e327ee32
+integration.rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitutionAsPrinted	=691bbfb88c
+integration.rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitutionWithMovingRadicalScale	=59e327ee32
+integration.rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitutionWithMonomialRadicalScale	=6ecd8e3c91
+integration.rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionWithMonomialRadicalScale	=6ecd8e3c91
+integration.rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionAtZeroRadicand	corrected: the source is identically zero on its original domain when the numerator radicand vanishes.
+integration.rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitutionWithMonomialRadicalScale	=6ecd8e3c91
