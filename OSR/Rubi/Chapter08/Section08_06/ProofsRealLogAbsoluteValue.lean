@@ -1,11 +1,11 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_06.StatedRules002To006
-public import OSR.Toolkit.ResultOnlyCoverage
+public import OSR.Toolkit.VariantCoverage
 import OSR.FractionalPower.RealCounterexample
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter08.Section08_06.ProofsRules002To006OfXAndIncompleteGammaInClosedForm
+import OSR.Toolkit.ResultOnlyCoverage
 import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section

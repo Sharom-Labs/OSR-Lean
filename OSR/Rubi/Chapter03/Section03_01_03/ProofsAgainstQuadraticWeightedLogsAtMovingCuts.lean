@@ -1,10 +1,10 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_01_03.StatedRules003To021
 public import OSR.Toolkit.VariantCoverage
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.LogarithmCutPrimitive
 import OSR.Toolkit.LogarithmCutValues
 
 @[expose] public section

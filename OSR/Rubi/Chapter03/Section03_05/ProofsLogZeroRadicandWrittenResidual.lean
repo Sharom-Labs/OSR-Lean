@@ -1,8 +1,7 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_05.ProofsLogOfDegenerateRadical
-public import OSR.Rubi.Chapter03.Section03_05.ProofsRules016To019ByReduction
+public import OSR.Rubi.Chapter03.Section03_05.ProofsRules016To019ByReduction -- shake: keep (the exporter checks the nonzero-chart proofs)
 public import OSR.Toolkit.VariantCoverage
 import OSR.FractionalPower.RealCounterexample
 import OSR.FractionalPower.WithExt

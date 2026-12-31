@@ -3,6 +3,7 @@ module
 public import OSR.Rubi.Chapter03.Section03_05.StatedRules001To043AndUnreleasedRule042
 public import OSR.Toolkit.VariantCoverage
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Toolkit.LogarithmCutPrimitive
 import OSR.Toolkit.LogarithmCutValues
 
 @[expose] public noncomputable section
