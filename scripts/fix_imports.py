@@ -766,6 +766,12 @@ def shown(file: Path) -> str:
     return str(file.relative_to(ROOT)) if file.is_relative_to(ROOT) else str(file)
 
 
+def end(*_) -> None:
+    """End so that `together` puts the texts back.  A second signal, as `timeout` sends it, must not interrupt that."""
+    signal.signal(signal.SIGTERM, signal.SIG_IGN)
+    sys.exit(143)
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0], epilog="See the text at the top of this script.")
     ap.add_argument("files", nargs="*", type=Path, help="Lean files; without any, those that changed since sharom/main")
@@ -798,7 +804,7 @@ def main(argv: list[str]) -> int:
             f.write_text(g.render(h, [*(Import(m, True) for m in visible(module_of(f))), MATHLIB]), encoding="utf-8")
             print(f"{shown(f)}: the whole library is in view; run just fix-imports when the proof is done")
         return 0
-    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))  # so that `together` puts the texts back
+    signal.signal(signal.SIGTERM, end)
     failed: list[tuple[Path, Refused]] = []
     todo, draft = files, ROOT / builder.file_of(DRAFT)
     try:
