@@ -72,3 +72,15 @@ This is a candidate, not another installed downvalue. In particular,
 placing a conditional result in a fallback list alone does not prove
 that a preceding released downvalue with an off-domain result will
 allow the fallback to run.
+
+`check_weighted_release_chart.py` reads rule 39 from the release table
+and the candidate above. It verifies the same held match
+`(2*x)^(1/2)/(1−x²)` for both probes. The released downvalue has no
+argument-domain selector and returns direct Gauss arguments `1/4` and
+`9/4`; the candidate returns `4` and `4/9`, and its written condition
+accepts only the latter. The test does not alter the released selector
+or treat an off-domain result as a failed pattern match. On the real
+line the two open components for this example are separated by a pole.
+Over the complexes, the residue obstruction above prevents upgrading
+pointwise chart selection to a single primitive holomorphic throughout
+the punctured disk.
