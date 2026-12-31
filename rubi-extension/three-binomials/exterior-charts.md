@@ -48,6 +48,34 @@ This chart does not extend to the general complex principal domain:
 guards, but `Sqrt[x²]` is on its cut. No real part or additional special
 function is required for the real proof.
 
+## The same moment without conditions on signs
+
+A symbolic coefficient passes no sign test, so none of the terminals
+above applies to it. The coordinate `y=x/√U` needs no signs:
+
+```text
+1−b y² = a/U,   dy/dx = a/(U√U),
+1−(bc−ad)y²/c = aV/(cU),   c/a+(d−bc/a)y² = V/U,
+```
+
+and the same for `W`. `ThreeBinomialPoleComplex` uses the radicands with
+intercept 1, `ThreeBinomialPoleReal` the plain quotients. In both, the
+factor in front of the new integral has a constant square, so it is
+constant near each point at which its roots don't jump. The new integrand
+has a simple pole and two radicals, for which released §§1.1.2.5–6 have
+rules with symbolic coefficients.
+
+Over ℝ the plain quotients are positive wherever the integrand is real,
+and `a≠0` is the only condition; the factor is 1 there. The normalized
+radicands are negative there if `ac<0` or `ae<0`. Over ℂ the statement of
+`ThreeBinomialPoleComplex` leaves out the points at which `aV/(cU)` or
+`aW/(eU)` is a negative real or 0, where a root in the result jumps. It
+needs `a≠0`, `c≠0`, and `e≠0`, and allows proportional factors: their
+normalized quotient is 1. A plain quotient can be a negative constant, so
+that the statement would leave out every point.
+`check_pole_without_signs.py` differentiates both, and also along real
+lines on which a normalized radicand is negative.
+
 ## First kind in the same ordered chart
 
 The derivative of `EllipticF[φ,k]` above gives a second terminal:
