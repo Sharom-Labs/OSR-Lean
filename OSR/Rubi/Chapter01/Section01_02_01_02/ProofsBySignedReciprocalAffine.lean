@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsOfWrittenNegativeDiscriminants
+public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRule063AndVersion4_16Rules099To100
 public import OSR.Toolkit.BalancedAffineReciprocal
 public import OSR.Toolkit.VariantCoverage
 import OSR.FractionalPower.RealCounterexample

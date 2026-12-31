@@ -1,7 +1,6 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_01_05.ProofsOfWrittenQuadraticQuotientSubstitutions
-public import OSR.Toolkit.VariantCoverage
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
