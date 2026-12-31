@@ -9,7 +9,7 @@ import re
 from rubi_restated import term
 from rubi_extension_exponential_statements import DEFINITIONS, SIGNATURES
 
-FILES = {'02_03.m', '04_07.m', '06_07.m'}
+SECTIONS = {'2.3.m': '02_03', '4.7.m': '04_07', '6.7.m': '06_07'}
 NS = 'OSR.RubiExtension.Exponentials.'
 V = 'd+e*x'
 VP = 'd_.+e_.*x_'
@@ -165,8 +165,10 @@ def linear_mode(hyper, odd):
 
 
 def schema(rule):
-    stem = rule.path.stem
-    name = rule.name.removeprefix(f'rubiExtension{stem}')
+    stem = SECTIONS.get(rule.path.name)
+    if not stem or not rule.name.startswith(prefix := f'rubiExtension{stem}'):
+        return None
+    name = rule.name.removeprefix(prefix)
     neg = name.endswith('NegativeMode')
     if stem == '02_03' and name in ('MatchedHyperbolicSumPositiveMode', 'MatchedHyperbolicSumNegativeMode'):
         return sum_modes(True, neg, matched=True)
@@ -179,11 +181,21 @@ def schema(rule):
         return product_modes(hyper, neg, match[1], match[2])
     if name.startswith('NormalizeLinear') and name[15:] in tuple(angular_orders(hyper))[:2]:
         return linear_mode(hyper, name[15:] == next(iter(angular_orders(hyper))))
+    route = {'NormalizeSinCscToReciprocal': ('Sin', 'Csc'),
+             'NormalizeCosSecToReciprocal': ('Cos', 'Sec')}
+    if stem == '04_07' and name in route:
+        primary, reciprocal = route[name]
+        pattern = f'(f_.*{primary}[{VP}])^p_*(g_.*{reciprocal}[{VP}])^q_'
+        source = f'(f*{primary}[{V}])^p*(g*{reciprocal}[{V}])^q'
+        result = (f'With[{{normalized={reciprocal}[{V}]^(q-p),rate={R}}},'
+                  f'(F^ex*{source}/(Exp[rate*x]*normalized))*Int[Exp[rate*x]*normalized,x]]')
+        guards = 'LinearQ[ex,x] && FreeQ[{F,d,e,f,g,p,q},x] && NeQ[F,0] && NeQ[e,0] && IGtQ[q-p,0]'
+        return rule_parts(pattern, result, guards), 'normalize_to_reciprocal_chart'
     reflected = name.endswith('Reflected')
     match = re.fullmatch(r'Normalize(Equal)?([A-Z][a-z]+)([A-Z][a-z]+)?', name.removesuffix('Reflected'))
     if match and all(h in angular_orders(hyper) for h in (match[2], match[3]) if h):
         return normalize(hyper, [h for h in (match[2], match[3]) if h], reflected, bool(match[1]))
-    raise ValueError(f'{rule.id}: no typed exponential schema')
+    return None
 
 
 def rubi_tree(t):
@@ -210,7 +222,10 @@ def rubi_tree(t):
 
 
 def check_rubi(rule):
-    expected, kernel = schema(rule)
+    match = schema(rule)
+    if match is None:
+        raise ValueError(f'{rule.id}: no typed exponential schema')
+    expected, kernel = match
     for label, actual, want in zip(('pattern', 'result', 'guards'), (rule.pattern, rule.result, rule.guards), expected, strict=True):
         if rubi_tree(actual) != rubi_tree(term(want)):
             raise ValueError(f'{rule.id}: {label} differs from the exponential schema (expected {want})')
@@ -218,7 +233,7 @@ def check_rubi(rule):
 
 
 def theorem(rule, kernel, domain):
-    hyper = rule.path.stem == '06_07'
+    hyper = rule.path.name == '6.7.m'
     if kernel in ('equal_angle','appell'):
         if domain == 'real' and not hyper:
             return None
