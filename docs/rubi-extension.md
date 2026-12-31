@@ -39,3 +39,10 @@ on two signed local charts. Its residuals use elementary moments where
 available, or the existing `HypergeometricPFQ` head. See the
 [family plan](../rubi-extension/lambert-w/plan.md) and
 [verification report](../rubi-extension/lambert-w/report.md).
+
+**Composed binomial powers.** §9.3 keeps the existing substitutions first.
+The fallback charts use the inner power or its base on an integer lattice,
+a signed conic coordinate for even weights at an inner square root, and
+Gauss or Appell terminals on their local argument domains. The
+[report](../rubi-extension/composed-powers/report.md) records the remaining
+gaps, including the artificial pole of the reciprocal-square split.

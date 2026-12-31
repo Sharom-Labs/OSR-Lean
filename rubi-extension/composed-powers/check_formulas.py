@@ -27,8 +27,13 @@ def power(z, p):
     return z ** p
 
 
+class DerivativeMismatch(AssertionError):
+    pass
+
+
 def compare(actual, expected, label):
-    assert abs(actual - expected) <= TOL * (1 + abs(expected)), (label, actual, expected)
+    if not abs(actual - expected) <= TOL * (1 + abs(expected)):
+        raise DerivativeMismatch(label, actual, expected)
 
 
 def check(label, F, f, x, complex_chart):
@@ -153,14 +158,15 @@ def source(a, b, c, d, e, n, m, p, q):
     return lambda x: power(e * x, m) * power(a + b * power(w_power(x, c, d, n), q), p)
 
 
-def aligned(path, k, n, q, p, points, use_complex, e=None, c=None, a=None, b=None):
+def aligned(path, k, n, q, p, points, use_complex, e=None, c=None, a=None, b=None, d=None):
     e = D('1.17') if e is None else e
     a = D('2.4') if a is None else a
     b = D('0.36') if b is None else b
     c = (D('0.68') if path == 'S2' else D('1.2')) if c is None else c
-    d = D('1.05') if path == 'S2' else D('0.36')
-    if k < 1 and path == 'S1' and q < 0 and c:
-        d = -d
+    if d is None:
+        d = D('1.05') if path == 'S2' else D('0.36')
+        if k < 1 and path == 'S1' and q < 0 and c:
+            d = -d
     m = k * n - 1
     constant = mp.isint(m) or (mp.im(e) == 0 and mp.re(e) > 0)
     W = lambda x: w_power(x, c, d, n)
@@ -192,7 +198,11 @@ def aligned(path, k, n, q, p, points, use_complex, e=None, c=None, a=None, b=Non
 
         def F(x, base):
             v, t = 1 / W(x), T(x)
-            pole_at = lambda h: pole(t, p, h, 1, 'direct' if off(T(base) / h) else 'reciprocal')
+            def pole_at(h):
+                if not h:
+                    return monomial_primitive(t, p - 1, use_complex)
+                return pole(t, p, h, 1, 'direct' if off(T(base) / h) else 'reciprocal')
+
             first = pole_at(a) / 2
             if not c:
                 return -E(x) * first / n
@@ -200,7 +210,7 @@ def aligned(path, k, n, q, p, points, use_complex, e=None, c=None, a=None, b=Non
             assert off(z1) and off(z2)
             middle = c * v * power(t, p) / power(1 - z1, p) * mp.appellf1(D('.5'), -p, 1, D('1.5'), z1, z2)
             h = a + b / c ** 2
-            last = -(pole_at(h) if h else monomial_primitive(t, p - 1, use_complex)) / 2
+            last = -pole_at(h) / 2
             return -E(x) * (first + middle + last) / n
 
     for x in points:
@@ -249,8 +259,8 @@ def quadratic(m, p, A, B, C, D1, points, use_complex, terminal=True):
             check('QA', F, f, x, use_complex)
 
 
-def linear(m, p, points, use_complex):
-    a, b, c, d = map(D, ('3.2', '.41', '1.8', '.34'))
+def linear(m, p, points, use_complex, constants=None):
+    a, b, c, d = map(D, ('3.2', '.41', '1.8', '.34')) if constants is None else constants
     T = lambda x: a + b / (c + d*x)
 
     def F(x):
@@ -359,6 +369,15 @@ def boundary_examples():
     c = D('.7')
     v = -1/c
     assert 1+c*v == 0 and 1-c*v == 2 and 2+v*v > 0
+    V = lambda x: 1/(c-2*c*x)
+    child = local_primitive(lambda w: power(2+w*w, p)/(w*(1-c*w)), v)
+    check('S2 artificial pole, unsplit', lambda x: -child(V(x)),
+          lambda x: power(2+V(x)**2, p)/x, D(1), False)
+    # Either L letter can be cut while the other and the source are regular.
+    for d, c, b, expected in ((2, -1, 3, (False, True)), (1, 1, -3, (True, False))):
+        a, b, c, d = map(D, (2, b, c, d))
+        assert a+b/(c+d) > 0
+        assert (off(-d/c), off(-a*d/(a*c+b))) == expected
     # Q can have a real source off the proposed chart or its Appell charts.
     assert -1+2*D(1)**2 > 0
     u = mp.sqrt(1 + D(2)**2)
