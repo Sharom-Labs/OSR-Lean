@@ -1,6 +1,7 @@
 module
 
 public import OSR.RubiExtension.Toolkit.RealBinomialNormalization
+public import OSR.RubiExtension.Toolkit.RealPrimitiveGluing
 public import OSR.SymbolicDerivative.ComplexInverseFunctions
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.Hypergeometric3F2Calc
@@ -59,6 +60,54 @@ theorem real_collect_half_monomial {b x : ℝ} (h : 0 < b*x^2) (j : ℤ) :
   rw [show (b*t^2)^((2 : ℝ)⁻¹+(j : ℝ)) = (b*t^2)^(j+1 : ℤ)/Real.sqrt (b*t^2) by
     simpa only [one_div] using real_half_order hpos j, ht]
   exact half_monomial_value hn hs
+
+/-- On each real half-line the monomial coefficient has a fixed sign. -/
+theorem real_half_monomial_sign {b t : ℝ} (hb : 0 < b) (ht : t ≠ 0) (j : ℤ) :
+    (b*t^2)^((2 : ℝ)⁻¹+(j : ℝ)) =
+      (if t < 0 then -(b^(j+1 : ℤ)/Real.sqrt b) else b^(j+1 : ℤ)/Real.sqrt b)*t^(2*j+1 : ℤ) := by
+  have hp : 0 < b*t^2 := mul_pos hb (sq_pos_of_ne_zero ht)
+  rw [show (b*t^2)^((2 : ℝ)⁻¹+(j : ℝ)) = (b*t^2)^(j+1 : ℤ)/Real.sqrt (b*t^2) by
+    simpa only [one_div] using real_half_order hp j, Real.sqrt_mul hb.le, Real.sqrt_sq_eq_abs]
+  have hroot := (Real.sqrt_pos.mpr hb).ne'
+  rcases lt_or_gt_of_ne ht with h | h
+  · rw [ite_eq_left h, abs_of_neg h, mul_neg]
+    rw [div_neg, half_monomial_value (j := j) ht hroot, neg_mul]
+  · rw [ite_eq_right h.not_gt, abs_of_pos h]
+    exact half_monomial_value ht hroot
+
+/-- Two original-variable primitives for the collected powers can be
+matched at zero when the original product is continuous there. Their
+limits are furnished by the derivative bound, not assumed of the charts. -/
+theorem real_half_monomial_join {b : ℝ} (hb : 0 < b) (j : ℤ)
+    {left right coefficient source : ℝ → ℝ}
+    (he : ∀ᶠ t in 𝓝[≠] (0 : ℝ), source t = (b*t^2)^((2 : ℝ)⁻¹+(j : ℝ))*coefficient t)
+    (hc : ContinuousAt source 0)
+    (hl : ∀ᶠ t in 𝓝[<] (0 : ℝ), HasDerivAt left
+      (-(b^(j+1 : ℤ)/Real.sqrt b)*t^(2*j+1 : ℤ)*coefficient t) t)
+    (hr : ∀ᶠ t in 𝓝[>] (0 : ℝ), HasDerivAt right
+      ((b^(j+1 : ℤ)/Real.sqrt b)*t^(2*j+1 : ℤ)*coefficient t) t) :
+    ∃ L R : ℝ, ∀ᶠ t in 𝓝 (0 : ℝ),
+      HasDerivAt (fun x => if x < 0 then left x - L else if 0 < x then right x - R else 0)
+        (source t) t := by
+  have dl : ∀ᶠ t in 𝓝[<] (0 : ℝ), HasDerivAt left (source t) t := by
+    filter_upwards [hl, he.filter_mono (nhdsLT_le_nhdsNE 0), self_mem_nhdsWithin] with t hd h ht
+    rw [h, real_half_monomial_sign hb (ne_of_lt ht), ite_eq_left (show t < 0 from ht)]
+    exact hd
+  have dr : ∀ᶠ t in 𝓝[>] (0 : ℝ), HasDerivAt right (source t) t := by
+    filter_upwards [hr, he.filter_mono (nhdsGT_le_nhdsNE 0), self_mem_nhdsWithin] with t hd h ht
+    rw [h, real_half_monomial_sign hb (ne_of_gt ht), ite_eq_right (not_lt_of_ge (le_of_lt ht))]
+    exact hd
+  obtain ⟨L,R,_,_,h⟩ := OSR.RubiExtension.RealPrimitiveGluing.exists_hasDerivAt_join dl dr hc
+  refine ⟨L,R,?_⟩
+  filter_upwards [eventually_nhdsWithin_iff.mp dl, eventually_nhdsWithin_iff.mp dr] with t hL hR
+  rcases lt_trichotomy t 0 with ht | rfl | ht
+  · apply ((hL ht).sub_const L).congr_of_eventuallyEq
+    filter_upwards [Iio_mem_nhds ht] with x hx
+    exact ite_eq_left hx
+  · exact h
+  · apply ((hR ht).sub_const R).congr_of_eventuallyEq
+    filter_upwards [Ioi_mem_nhds ht] with x hx
+    exact (ite_eq_right (not_lt_of_ge (le_of_lt hx))).trans (ite_eq_left hx)
 
 /-- Over the complexes the phase is fixed by the principal root of the
 original base, not by a principal root of the slope. -/

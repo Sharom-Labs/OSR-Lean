@@ -907,4 +907,14 @@ complexes the base can be off the cut even when the slope is on it
 (`b=−4`, `x₀=1+2i`); taking a principal power of the slope is not the
 normalization. The collision script checks both real signs and two
 complex phases, including the reciprocal monomial's logarithm. This
-covers the local collection step, not dispatch or gluing at `x₀=0`.
+covers local collection, not dispatch.
+
+`real_half_monomial_join` uses fixed coefficients of opposite signs on
+the two real half-lines and matches the one-sided integration constants
+whenever the original source extends continuously to zero. This also
+allows cancellation of apparent poles: `x²(1+x²)/√(4x²)` extends as
+`|x|(1+x²)/2`. Its joined primitive is the signed version of
+`x²/4+x⁴/8` and is differentiable at zero. Continuity cannot simply be
+omitted: `x/√(4x²)` has two different one-sided derivative targets, so no
+choice of constants makes the corresponding primitives differentiable
+at zero.

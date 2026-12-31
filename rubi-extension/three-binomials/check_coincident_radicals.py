@@ -101,3 +101,17 @@ for b, anchor in ((4, mp.mpf('0.6')), (4, mp.mpf('-0.6')),
         want = (b*anchor**2)**(mp.mpf('0.5')+j)
         assert abs(mp.diff(primitive, anchor, direction=direction)-want) < mp.mpf('1e-38')*(1+abs(want))
 print('Zero intercept: real sign and complex phase normalization checks passed')
+
+# x² cancels the zero-intercept pole, but the extended source retains |x|.
+# The one-sided primitives have unrelated additive constants before gluing.
+def joined(x):
+    if x == 0:
+        return mp.mpf(0)
+    p = x**2/4 + x**4/8
+    return (3-p)-3 if x < 0 else (7+p)-7
+
+
+for x in (mp.mpf('-0.6'), mp.mpf(0), mp.mpf('0.6')):
+    want = abs(x)*(1+x**2)/2
+    assert abs(mp.diff(joined, x)-want) < mp.mpf('1e-38')
+print('Zero intercept: joined primitive differentiates on both sides and at zero')
