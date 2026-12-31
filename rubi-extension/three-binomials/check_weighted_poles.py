@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Check the B5 weighted split and two one-pole primitives."""
+from functools import lru_cache
+
 import mpmath as mp
 import sympy as sp
 
@@ -139,3 +141,61 @@ def three_pole(x):
 check(three_pole, lambda x: (2*x)**mp.mpf('0.5')/((1+x*x)**2*(2+x*x)*(3+x*x)**2),
       [mp.mpf('0.4'), mp.mpc('0.4', '0.3')])
 print('B5: written three-pole recurrence, exact split and two terminal derivative checks passed')
+
+# Leave every coefficient and the scaled monomial symbolic in the three
+# work rows. Compute the recurrence coefficients separately from the
+# local Taylor coefficients at U=0 and V=0.
+
+A, B, a, b, c, d, g = sp.symbols('A B a b c d g', nonzero=True)
+D = sp.Symbol('D', nonzero=True)  # ad-bc, kept as one coefficient
+M, K = A*b-B*a, A*d-B*c
+
+
+@lru_cache(None)
+def symbolic_split(p, q):
+    if q == 0:
+        return {('U', p): M/b, ('U', p-1): B/b}
+    if p == 0:
+        return {('V', q): K/d, ('V', q-1): B/d}
+    left = symbolic_split(p-1, q)
+    right = symbolic_split(p, q-1)
+    return {key: sp.expand((d*left.get(key, 0)-b*right.get(key, 0))/D)
+            for key in left.keys() | right.keys()}
+
+
+def taylor_coeff(order, index, ratio, const):
+    terms = const*sp.binomial(order+index-1, index)*ratio**index
+    if index:
+        terms += B*sp.binomial(order+index-2, index-1)*ratio**(index-1)
+    return terms
+
+
+def compare_literal(name, bindings):
+    rule = rules[name]
+    children = {name: term(v, bindings) for name, v in rule['integrals']}
+    assert sp.cancel((term(rule['result'], bindings | children)-term(rule['body'], bindings))/(g*x)**m) == 0
+
+
+rules['SplitWeightedQuadraticNumerator'] = next(rubi(src) for name, src in written_rules()
+                                                if name == 'SplitWeightedQuadraticNumerator')
+for q in range(1, 4):
+    bindings = dict(x=x, m=m, g=g, a=a, b=b, c=c, d=d, e=A, f=B, p=-3, q=-q, r=1)
+    compare_literal('SplitWeightedQuadraticPoles', bindings)
+    compare_literal('SplitWeightedQuadraticNumerator', dict(x=x, m=m, g=g, A=A, B=B, a=a, b=b, p=-3))
+    compare_literal('SplitWeightedQuadraticNumerator', dict(x=x, m=m, g=g, A=A, B=B, a=c, b=d, p=-q))
+    s = symbolic_split(3, q)
+    for j in range(1, 4):
+        coeff = b**(q-1)*(-D)**(-q)*taylor_coeff(q, 3-j, d/D, M)
+        assert sp.expand(s.get(('U', j), 0)-coeff) == 0
+    for j in range(1, q+1):
+        coeff = d**2/D**3*taylor_coeff(3, q-j, -b/D, K)
+        assert sp.expand(s.get(('V', j), 0)-coeff) == 0
+    assert sp.expand(s.get(('U', 0), 0)+s.get(('V', 0), 0)) == 0
+    # Global identity after clearing poles. Change variables to U to
+    # enforce V=(dU-D)/b and N=(M+BU)/b without expanding D.
+    v = (d*u-D)/b
+    num = (M+B*u)/b
+    cleared = sum(coef*u**(3-(j if side == 'U' else 0))*v**(q-(j if side == 'V' else 0))
+                  for (side, j), coef in s.items())
+    assert sp.expand((cleared-num).subs(c, (a*d-D)/b)) == 0
+print('B5: exact recurrence and independent pole coefficients for all three unspecialized work rows passed')

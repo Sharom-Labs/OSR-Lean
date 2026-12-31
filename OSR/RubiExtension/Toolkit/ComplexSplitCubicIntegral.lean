@@ -58,7 +58,7 @@ noncomputable def complexSplitCubicPrimitive {ι : Type*} (s : Finset ι) (ρ r 
 source sheet is retained by a constant scaling, and all denominator roots
 are transported by the same affine coordinate. Only nonbranch poles
 need the third-kind cut condition. -/
-theorem complex_split_cubic_hermite_primitive {ι : Type*} {s : Finset ι} {ρ : ι → ℂ}
+theorem complex_split_cubic_hermite_primitive_with_residues {ι : Type*} {s : Finset ι} {ρ : ι → ℂ}
     {a b c q x : ℂ} {Y : ℂ → ℂ} (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
     (hq : q ≠ 0) (hy : DifferentiableAt ℂ Y x)
     (hs : (fun t => Y t^2) =ᶠ[𝓝 x] fun t => q*((t-a)*(t-b)*(t-c)))
@@ -71,6 +71,7 @@ theorem complex_split_cubic_hermite_primitive {ι : Type*} {s : Finset ι} {ρ :
     u ≠ 0 → 1-u ∈ Complex.slitPlane → 1-k*u ∈ Complex.slitPlane →
     (∀ i ∈ s, τ i*(1-τ i)*(1-k*τ i) ≠ 0 → 1-(τ i)⁻¹*u ∈ Complex.slitPlane) →
     ∃ (B : ℂ → ℂ) (A E : ℂ) (r : ι → ℂ), RationalGerm u B ∧
+      (∀ i ∈ s, r i ≠ 0 → τ i*(1-τ i)*(1-k*τ i) ≠ 0) ∧
       HasDerivAt (complexSplitCubicPrimitive s ρ r a b c q x Y B A E)
         (N.eval x / (∏ i ∈ s, (x-ρ i)^n i) / Y x) x := by
   classical
@@ -134,9 +135,9 @@ theorem complex_split_cubic_hermite_primitive {ι : Type*} {s : Finset ι} {ρ :
     change _ = (N.eval (a+d*u) / _) / _
     simp only [div_eq_mul_inv]
     ring
-  obtain ⟨B,A,E,r,hB,_,hF⟩ := complex_legendre_rational_terminal h0 h1 hk hk0 hk1
+  obtain ⟨B,A,E,r,hB,hr,hF⟩ := complex_legendre_rational_terminal h0 h1 hk hk0 hk1
     hZsq.eq_of_nhds hZd hτ hxu hp n M
-  refine ⟨B,A,E,r,hB,?_⟩
+  refine ⟨B,A,E,r,hB,hr,?_⟩
   rw [hm] at hF
   have h := (hF.comp x hU).const_mul (d/L)
   refine (h.congr_of_eventuallyEq (.of_forall fun t => ?_)).congr_deriv ?_
@@ -146,5 +147,37 @@ theorem complex_split_cubic_hermite_primitive {ι : Type*} {s : Finset ι} {ρ :
     rw [show V u = x from hVU x]
     have hY : Y x ≠ 0 := by intro he; exact hZ (by simp [Z, show V u = x from hVU x, he])
     field_simp [hd,hL,hY]
+
+/-- Fixed affine cubic primitive when the caller does not need the
+support of the third-kind residues. -/
+theorem complex_split_cubic_hermite_primitive {ι : Type*} {s : Finset ι} {ρ : ι → ℂ}
+    {a b c q x : ℂ} {Y : ℂ → ℂ} (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
+    (hq : q ≠ 0) (hy : DifferentiableAt ℂ Y x)
+    (hs : (fun t => Y t^2) =ᶠ[𝓝 x] fun t => q*((t-a)*(t-b)*(t-c)))
+    (hρ : Set.InjOn ρ ↑s) (hx : ∀ i ∈ s, x ≠ ρ i)
+    (n : ι → ℕ) (N : Polynomial ℂ) :
+    let U := cubicLegendreCoordinate a b
+    let u := U x
+    let k := (b-a)/(c-a)
+    let τ := fun i => U (ρ i)
+    u ≠ 0 → 1-u ∈ Complex.slitPlane → 1-k*u ∈ Complex.slitPlane →
+    (∀ i ∈ s, τ i*(1-τ i)*(1-k*τ i) ≠ 0 → 1-(τ i)⁻¹*u ∈ Complex.slitPlane) →
+    ∃ (B : ℂ → ℂ) (A E : ℂ) (r : ι → ℂ), RationalGerm u B ∧
+      HasDerivAt (complexSplitCubicPrimitive s ρ r a b c q x Y B A E)
+        (N.eval x / (∏ i ∈ s, (x-ρ i)^n i) / Y x) x := by
+  intro U u k τ h0 h1 hk hp
+  obtain ⟨B,A,E,r,hB,_,hF⟩ := complex_split_cubic_hermite_primitive_with_residues
+    hab hac hbc hq hy hs hρ hx n N h0 h1 hk hp
+  exact ⟨B,A,E,r,hB,hF⟩
+
+/-- No third-kind head remains if every listed residue is zero. -/
+theorem complex_split_cubic_primitive_eq_empty {ι : Type*} {s : Finset ι} {ρ r : ι → ℂ}
+    {a b c q x : ℂ} {Y B : ℂ → ℂ} {A E : ℂ} (h : ∀ i ∈ s, r i = 0) :
+    complexSplitCubicPrimitive s ρ r a b c q x Y B A E =
+      complexSplitCubicPrimitive (∅ : Finset Unit) (fun _ => 0) (fun _ => 0) a b c q x Y B A E := by
+  classical
+  funext t
+  simp only [complexSplitCubicPrimitive, Finset.sum_empty]
+  rw [Finset.sum_eq_zero (s := s) fun i hi => by simp [h i hi]]
 
 end OSR.RubiExtension.Toolkit

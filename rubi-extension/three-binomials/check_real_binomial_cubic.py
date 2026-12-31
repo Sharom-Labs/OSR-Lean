@@ -85,3 +85,21 @@ for x in map(mp.mpf, ('-1.3', '0.7')):
     expected = 1/(4*(1+x*x)**mp.mpf('1.5')*mp.sqrt(4+x*x))
     assert abs(mp.diff(repeated_branch, x)-expected) < mp.mpf('1e-55'), x
 print('Coincident integer factor: exact branch-pole split and two derivative checks passed')
+
+# A single anchored cubic primitive works through zero even when the
+# integer factor meets a branch. These are the U=0 collision above and
+# the zero-intercept numerator W=t, with the same underlying cubic.
+for constant, linear, boundary, source in (
+        (-mp.mpf(1)/12, -mp.mpf(1)/12, lambda t: 1/(6*(1+t)),
+         lambda x: 1/(4*(1+x*x)**mp.mpf('1.5')*mp.sqrt(4+x*x))),
+        (0, 1, lambda t: 0, lambda x: x*x/mp.sqrt((1+x*x)*(4+x*x)))):
+    F = primitive(tuple(map(mp.mpf, (-4, -1, 0))), 1, mp.mpf(1), mp.sqrt(10),
+                  constant, linear, [])
+
+    def joined(t):
+        v = t*t
+        return mp.sign(t)*(F(v)-F(0)+boundary(v)*mp.sqrt(v*(1+v)*(4+v)))/2
+
+    for x in map(mp.mpf, ('-0.4', '0', '0.4')):
+        assert abs(mp.diff(joined, x)-source(x)) < mp.mpf('1e-55'), x
+print('Endpoint with collected integer factor: six derivative checks passed')

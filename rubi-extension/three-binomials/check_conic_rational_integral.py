@@ -84,4 +84,35 @@ for t in (mp.mpc('0.7', '0.3'), mp.mpc('-1.1', '0.4')):
     direction = mp.mpc(2, 1)
     assert abs(mp.diff(primitive, v0, direction=direction)-rat(v0)) < mp.mpf('1e-55')
     assert abs(mp.diff(lambda w: primitive(coord(w)), t, direction=direction)-source(t)) < mp.mpf('1e-55')
-print('B4 secant conic: whole real quadratics, based complex logs, and eight derivative checks passed')
+    # The same logarithm anchors and secant work at a nearby point.
+    w = t+mp.mpc('0.013', '0.017')
+    assert abs(mp.diff(lambda x: primitive(coord(x)), w, direction=direction)-source(w)) < mp.mpf('1e-55')
+print('B4 secant conic: whole real quadratics and fixed based complex logs checked')
+
+
+# The regular extension of x²/(sqrt(x²)*sqrt(1+x²)*sqrt(4+x²))
+# is continuous at zero. Its conic primitive requires opposite signs.
+def joined(t):
+    return mp.sign(t)*mp.log((mp.sqrt(1+t*t)+mp.sqrt(4+t*t))/3)
+
+
+for t in map(mp.mpf, ('-0.2', '0', '0.2')):
+    expected = abs(t)/(mp.sqrt(1+t*t)*mp.sqrt(4+t*t))
+    assert abs(mp.diff(joined, t)-expected) < mp.mpf('1e-55')
+print('B4 signed conic at zero: derivative checked on both sides and at the join')
+
+# Even source weight 2 and zero-intercept order -1/2. The proportional
+# case leaves a rational coefficient; the constant-factor case a conic line.
+for d, base in ((4, lambda t: mp.log(1+t*t)/4),
+                (0, lambda t: (mp.sqrt(1+t*t)-1)/2)):
+    for t in map(mp.mpf, ('-0.2', '0', '0.2')):
+        actual = mp.diff(lambda w: mp.sign(w)*base(w), t)
+        expected = abs(t)/(mp.sqrt(1+t*t)*mp.sqrt(4+d*t*t))
+        assert abs(actual-expected) < mp.mpf('1e-55')
+
+# Dropping the nonnegative net-order test allows an unbounded source:
+# weight zero and order -1/2 give a factor 1/|x| instead of |x|.
+for n in (2, 4, 8):
+    t = mp.mpf(10)**(-n)
+    assert 1/(t*mp.sqrt(1+t*t)*mp.sqrt(4+t*t)) > 1/(3*t)
+print('B4 zero-intercept family: proportional and constant cases plus singular-order witness checked')

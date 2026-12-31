@@ -3,6 +3,7 @@ module
 public import OSR.RubiExtension.Toolkit.ComplexSplitCubicIntegral
 public import OSR.RubiExtension.Toolkit.RealSplitCubicIntegral
 import Mathlib.Tactic.TypeStar
+import OSR.RubiExtension.Toolkit.ComplexCubicChartSelection
 import OSR.RubiExtension.Toolkit.RealBinomialNormalization
 import OSR.RubiExtension.Toolkit.SquareNormalization
 
@@ -77,6 +78,30 @@ theorem complex_collected_cubic_primitive {ι : Type*} (S : Finset ι) (ρ : ι 
     hab hac hbc hq hy hSq (fun _ _ _ _ h => h) hP (fun v => (-(E v)).toNat) N hu h₁ hk hp
   change (N.eval x / ∏ v ∈ P, (x-v)^(-(E v)).toNat) = _ at hN
   refine ⟨B,A,C,r,hB,?_⟩
+  simpa only [id_eq,hN] using hF
+
+/-- The affine chart can be selected after collecting the orders. The
+compatibility test concerns only retained nonbranch poles. -/
+theorem complex_collected_cubic_joint_affine_primitive {ι : Type*} (S : Finset ι) (ρ : ι → ℂ)
+    {a b c q x : ℂ} {Y : ℂ → ℂ} (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
+    (hq : q ≠ 0) (hY : Y x ≠ 0) (hy : DifferentiableAt ℂ Y x)
+    (hSq : (fun t => Y t^2) =ᶠ[𝓝 x] fun t => q*((t-a)*(t-b)*(t-c)))
+    (e : ι → ℤ) (g : ℂ) (hreg : ∀ i ∈ S, e i < 0 → x ≠ ρ i) :
+    let E (v : ℂ) := ∑ i ∈ S with ρ i = v, e i
+    let P := (S.image ρ).filter fun v => E v < 0
+    (∃ A ∈ ({a,b,c} : Set ℂ), ∀ v ∈ P, v ≠ a → v ≠ b → v ≠ c →
+      (v-A)/(v-x) ∈ Complex.slitPlane) →
+    ∃ A B C : ℂ, (∀ t, (t-a)*(t-b)*(t-c) = (t-A)*(t-B)*(t-C)) ∧
+      ∃ (D : ℂ → ℂ) (F E : ℂ) (R : ℂ → ℂ), RationalGerm (cubicLegendreCoordinate A B x) D ∧
+        HasDerivAt (complexSplitCubicPrimitive P id R A B C q x Y D F E)
+          (g*(∏ i ∈ S, (x-ρ i)^e i)/Y x) x := by
+  intro E P hcut
+  let N := C g * ∏ v ∈ S.image ρ, (X-C v)^(E v).toNat
+  obtain ⟨hP,hN⟩ := split_collected_zpow_polynomial S ρ e g x hreg
+  obtain ⟨A,B,C,he,D,F,E',R,hD,hF⟩ := complex_split_cubic_joint_affine_primitive (s := P) (ρ := id)
+    hab hac hbc hq hY hy hSq (fun _ _ _ _ h => h) hP (fun v => (-(E v)).toNat) N hcut
+  change (N.eval x / ∏ v ∈ P, (x-v)^(-(E v)).toNat) = _ at hN
+  refine ⟨A,B,C,he,D,F,E',R,hD,?_⟩
   simpa only [id_eq,hN] using hF
 
 end OSR.RubiExtension.Toolkit

@@ -177,3 +177,31 @@ for factors in (((-4, 1), (9, -1), (1, 1)), ((-4, 1), (9, -1), (-2, 1))):
         ):
             assert abs(mp.diff(lambda z: formula(z, *mixed), x)-target) < mp.mpf('1e-55')
 print('Mixed intercept and slope signs: endpoint binding and all exterior terminal derivatives checked')
+
+
+def branch_pole(x, a, b, c, d, e, f):
+    factors = (a, b, c, d, e, f)
+    return (first_kind(x, *factors)-b*second_kind(x, *factors))/a
+
+
+def branch_pole_source(x, *factors):
+    u, v, w = radicands(x, *factors)
+    return 1/(u*mp.sqrt(u)*mp.sqrt(v)*mp.sqrt(w))
+
+
+def branch_guards(a, b, c, d, e, f):
+    return e < 0, a*f-b*e > 0, b*c-a*d > 0, a != 0
+
+
+for case in (args, flat):
+    assert all(branch_guards(*case))
+    for x in map(mp.mpf, ('-2.1', '2.1')):
+        assert abs(mp.diff(lambda z: branch_pole(z, *case), x)-branch_pole_source(x, *case)) < mp.mpf('1e-55')
+for skip, witness in enumerate(((1, 1, 2, 1, 0, 1), (-4, 1, -1, 1, -4, 1),
+                                (-2, 1, -2, 1, -4, 1), (0, 1, 1, 1, -1, 1))):
+    assert min(radicands(mp.mpf('2.1'), *witness)) > 0
+    assert [i for i, ok in enumerate(branch_guards(*witness)) if not ok] == [skip]
+x = mp.mpf(4)
+assert abs(mp.diff(lambda z: branch_pole(z, -5, z, -1, 1, -9, 1), x)
+           -branch_pole_source(x, *varying_args)) > mp.mpf('1e-5')
+print('Ordered exterior branch pole: both real components and every guard checked')

@@ -3,6 +3,7 @@ module
 public import OSR.RubiExtension.Toolkit.ComplexLegendreEndpoint
 public import OSR.RubiExtension.Toolkit.ComplexSplitCubicIntegral
 import OSR.RubiExtension.Toolkit.CollectedCubicIntegral
+import OSR.RubiExtension.Toolkit.ComplexCubicChartSelection
 import OSR.RubiExtension.Toolkit.ComplexSplitQuarticIntegral
 import OSR.RubiExtension.Toolkit.RealBinomialNormalization
 import OSR.RubiExtension.Toolkit.SquareNormalization
@@ -24,7 +25,7 @@ namespace OSR.RubiExtension.Toolkit
 open Filter Topology Polynomial OSR.FractionalPower
 open scoped BigOperators Classical
 
-private theorem complex_binomial_half_order {z : ℂ} (hz : z ≠ 0) (p : ℤ) :
+theorem complex_binomial_half_order {z : ℂ} (hz : z ≠ 0) (p : ℤ) :
     z^((1/2 : ℂ)+(p : ℂ)) = z^(p+1)/ComplexFunctions.sqrt z := by
   have hs := OSR.SymbolicDerivative.FnC.sqrt_sq z
   have hS : ComplexFunctions.sqrt z ≠ 0 := fun h => hz (by simpa [h] using hs.symm)
@@ -84,7 +85,7 @@ theorem complex_three_binomial_even_primitive {x : ℂ} (hx : x ≠ 0)
   have hY : Y (x^2) = x*y (x^2) := by
     change x*ComplexFunctions.sqrt (x^2/x^2)*y (x^2) = _
     rw [div_self hx₂, OSR.Toolkit.complex_sqrt_one, mul_one]
-  have hY₀ : Y (x^2) ≠ 0 := hY ▸ mul_ne_zero hx hy
+  have hY₀ : Y (x^2) ≠ 0 := by rw [hY]; exact mul_ne_zero hx hy
   have hdY : DifferentiableAt ℂ Y (x^2) := by
     have hdR (i : Fin 3) : DifferentiableAt ℂ (fun t => ComplexFunctions.sqrt (f i t)) (x^2) := by
       have hlin : HasStrictDerivAt (f i) (b i) (x^2) := by
@@ -193,42 +194,18 @@ theorem complex_three_binomial_even_primitive {x : ℂ} (hx : x ≠ 0)
     change x^(2*j)*(∏ i, (f i (x^2))^(p i+1))/y (x^2) = _
     simp only [← mul_div_assoc, hh, Finset.prod_div_distrib, y, f]
 
-/-- The odd-weight case gives an affine cubic. A monomial denominator at
-zero is kept only when the square-substituted order is negative. In
-particular, a regular point `x=0` does not need a reciprocal chart. -/
-theorem complex_three_binomial_odd_primitive {x : ℂ}
-    (a b : Fin 3 → ℂ) (j : ℤ) (p : Fin 3 → ℤ)
-    (hb : ∀ i, b i ≠ 0) (hsl : ∀ i, a i+b i*x^2 ∈ Complex.slitPlane)
-    (hj : j < 0 → x ≠ 0)
-    (hρ : Function.Injective (Fin.cases (0 : ℂ) fun i : Fin 3 => -(a i)/(b i))) :
+theorem complex_three_radical_affine_sheet {x : ℂ} (a b : Fin 3 → ℂ)
+    (hb : ∀ i, b i ≠ 0) (hsl : ∀ i, a i+b i*x^2 ∈ Complex.slitPlane) :
     let ρ (i : Fin 3) := -(a i)/(b i)
-    let ρ₄ (i : Fin 4) : ℂ := Fin.cases 0 ρ i
-    let A := ρ 0
-    let B := ρ 1
-    let C := ρ 2
-    let U := cubicLegendreCoordinate A B
-    let u := U (x^2)
-    let k := (B-A)/(C-A)
     let Y (t : ℂ) := ∏ i, ComplexFunctions.sqrt (a i+b i*t)
-    let e (i : Fin 4) : ℤ := Fin.cases j (fun k : Fin 3 => p k+1) i
-    let T := Finset.univ.filter fun i => (-(e i)).toNat ≠ 0
-    1-u ∈ Complex.slitPlane → 1-k*u ∈ Complex.slitPlane →
-    (j < 0 → x^2/A ∈ Complex.slitPlane) →
-    ∃ (D : ℂ → ℂ) (c₀ c₁ : ℂ) (R : Fin 4 → ℂ), RationalGerm u D ∧
-      HasDerivAt (fun t => (2 : ℂ)⁻¹*
-        complexSplitCubicPrimitive T ρ₄ R A B C (∏ i, b i) (x^2) Y D c₀ c₁ (t^2))
-        (x^(2*j+1)*∏ i, (a i+b i*x^2)^((1/2 : ℂ)+(p i : ℂ))) x := by
-  classical
-  intro ρ ρ₄ A B C U u k Y e T hu1 huk hp
+    Y (x^2) ≠ 0 ∧ DifferentiableAt ℂ Y (x^2) ∧
+      (fun t => Y t^2) =ᶠ[𝓝 (x^2)] fun t => (∏ i, b i)*((t-ρ 0)*(t-ρ 1)*(t-ρ 2)) := by
+  intro ρ Y
   let f (i : Fin 3) (t : ℂ) := a i+b i*t
   have hfac (i : Fin 3) (t : ℂ) : f i t = b i*(t-ρ i) := by
     change a i+b i*t = b i*(t- (-(a i)/(b i)))
     field_simp [hb i]
     ring
-  have hf₀ (i : Fin 3) : f i (x^2) ≠ 0 := Complex.slitPlane_ne_zero (hsl i)
-  have hr₀ (i : Fin 3) : x^2 ≠ ρ i := by
-    intro he
-    exact hf₀ i (by rw [hfac,he,sub_self,mul_zero])
   have hY : DifferentiableAt ℂ Y (x^2) := by
     have hdR (i : Fin 3) : DifferentiableAt ℂ (fun t => ComplexFunctions.sqrt (f i t)) (x^2) := by
       have hlin : HasStrictDerivAt (f i) (b i) (x^2) := by
@@ -242,7 +219,7 @@ theorem complex_three_binomial_odd_primitive {x : ℂ}
       rfl
     rw [hf]
     exact (hdR 0).mul ((hdR 1).mul (hdR 2))
-  have hSq : (fun t => Y t^2) =ᶠ[𝓝 (x^2)] fun t => (∏ i, b i)*((t-A)*(t-B)*(t-C)) := by
+  have hSq : (fun t => Y t^2) =ᶠ[𝓝 (x^2)] fun t => (∏ i, b i)*((t-ρ 0)*(t-ρ 1)*(t-ρ 2)) := by
     apply Filter.Eventually.of_forall
     intro t
     change (∏ i, ComplexFunctions.sqrt (f i t))^2 = _
@@ -250,79 +227,348 @@ theorem complex_three_binomial_odd_primitive {x : ℂ}
     congr 1
     rw [Fin.prod_univ_succ,Fin.prod_univ_succ,Fin.prod_univ_one]
     exact (mul_assoc _ _ _).symm
-  have hn (i : Fin 3) : ρ i ≠ 0 := fun h => Fin.succ_ne_zero i (hρ (show ρ₄ i.succ = ρ₄ 0 from h))
-  have hi : Function.Injective ρ := fun i j h => Fin.succ_inj.mp (hρ (show ρ₄ i.succ = ρ₄ j.succ from h))
-  have hab : A ≠ B := hi.ne (by decide)
-  have hac : A ≠ C := hi.ne (by decide)
-  have hbc : B ≠ C := hi.ne (by decide)
+  exact ⟨Finset.prod_ne_zero_iff.mpr fun i _ => OSR.SymbolicDerivative.FnC.sqrt_ne_zero (hsl i),hY,hSq⟩
+
+/-- For even source weight, a bounded rational coefficient at old infinity
+leaves only branch poles in the reciprocal cubic. An affine permutation
+then selects F/E at every regular nonzero source point. -/
+theorem complex_three_binomial_even_branch_poles {x : ℂ} (hx : x ≠ 0)
+    (a b : Fin 3 → ℂ) (j : ℤ) (p : Fin 3 → ℤ) (hb : ∀ i, b i ≠ 0)
+    (hsl : ∀ i, a i+b i*x^2 ∈ Complex.slitPlane)
+    (hρ : Function.Injective (Fin.cases (0 : ℂ) fun i : Fin 3 => -(a i)/(b i)))
+    (hdeg : j+∑ i, (p i+1) ≤ 0) :
+    let ρ (i : Fin 3) := -(a i)/(b i)
+    let Y (t : ℂ) := x*ComplexFunctions.sqrt (t/x^2)*∏ i, ComplexFunctions.sqrt (a i+b i*t)
+    let Z (v : ℂ) := v^2*Y v⁻¹
+    let q := (∏ i, b i)*(-ρ 0)*(-ρ 1)*(-ρ 2)
+    ∃ A B C : ℂ, ∃ (D : ℂ → ℂ) (F E : ℂ),
+      HasDerivAt (fun t => -(2 : ℂ)⁻¹ *
+        complexSplitCubicPrimitive (∅ : Finset Unit) (fun _ => 0) (fun _ => 0)
+          A B C q (x^2)⁻¹ Z D F E (t^2)⁻¹)
+        (x^(2*j)*∏ i, (a i+b i*x^2)^((1/2 : ℂ)+(p i : ℂ))) x := by
+  intro ρ Y Z q
+  let y (t : ℂ) := ∏ i, ComplexFunctions.sqrt (a i+b i*t)
+  let ρ₄ : Fin 4 → ℂ := Fin.cases 0 ρ
+  let e : Fin 4 → ℤ := Fin.cases j (fun i => p i+1)
+  let n (i : Fin 4) := (-(e i)).toNat
+  let g := ∏ i, b i^(p i+1)
+  let N : Polynomial ℂ := Polynomial.C g * ∏ i : Fin 4, (X-C (ρ₄ i))^(e i).toNat
+  have hfac (i : Fin 3) (t : ℂ) : a i+b i*t = b i*(t-ρ i) := by
+    dsimp [ρ]
+    field_simp [hb i]
+    ring
+  obtain ⟨hy,hyd,hys⟩ := complex_three_radical_affine_sheet (x := x) a b hb hsl
+  have hx₂ : x^2 ≠ 0 := pow_ne_zero 2 hx
+  have hY : Y (x^2) = x*y (x^2) := by
+    change x*ComplexFunctions.sqrt (x^2/x^2)*y (x^2) = _
+    rw [div_self hx₂, OSR.Toolkit.complex_sqrt_one,mul_one]
+  have hYd : DifferentiableAt ℂ Y (x^2) := by
+    have hd : HasStrictDerivAt (fun t : ℂ => t/x^2) (x^2)⁻¹ (x^2) := by
+      simpa [div_eq_mul_inv,mul_comm] using (hasStrictDerivAt_id (x^2)).const_mul (x^2)⁻¹
+    have hs : x^2/x^2 ∈ Complex.slitPlane := by simp [hx₂,Complex.mem_slitPlane_iff]
+    exact ((OSR.SymbolicDerivative.FnC.hasStrictDerivAt_sqrt_comp hd hs).hasDerivAt.differentiableAt.const_mul x).mul hyd
+  have hSq : (fun t => Y t^2) =ᶠ[𝓝 (x^2)] fun t => (∏ i, b i)*((t-0)*(t-ρ 0)*(t-ρ 1)*(t-ρ 2)) := by
+    filter_upwards [hys] with t ht
+    change (x*ComplexFunctions.sqrt (t/x^2)*y t)^2 = _
+    have he : x^2*(t/x^2) = t := by field_simp [hx₂]
+    rw [mul_pow,mul_pow,OSR.SymbolicDerivative.FnC.sqrt_sq,he,show y t^2 = _ from ht]
+    simp only [sub_zero]
+    ring
+  have hreg : ∀ i : Fin 4, x^2 ≠ ρ₄ i := by
+    refine Fin.cases hx₂ fun i he => Complex.slitPlane_ne_zero (hsl i) ?_
+    rw [hfac,show x^2 = ρ i from he,sub_self,mul_zero]
+  have hB (i : Fin 4) : ρ₄ i = 0 ∨ ρ₄ i = ρ 0 ∨ ρ₄ i = ρ 1 ∨ ρ₄ i = ρ 2 := by
+    fin_cases i
+    · exact Or.inl rfl
+    · exact Or.inr (Or.inl rfl)
+    · exact Or.inr (Or.inr (Or.inl rfl))
+    · exact Or.inr (Or.inr (Or.inr rfl))
+  have hN : N.natDegree ≤ ∑ i, n i := by
+    have h₁ : N.natDegree ≤ ∑ i : Fin 4, (e i).toNat := by
+      refine (natDegree_mul_le ..).trans ?_
+      rw [natDegree_C,zero_add]
+      exact (natDegree_prod_le _ _).trans (Finset.sum_le_sum fun i _ => by
+        rw [natDegree_pow,natDegree_X_sub_C,mul_one])
+    have ht (i : Fin 4) : (↑(e i).toNat : ℤ) = e i + ↑(n i) := by
+      have he := (e i).toNat_sub_toNat_neg
+      change (↑(e i).toNat : ℤ) - ↑(n i) = e i at he
+      omega
+    refine h₁.trans (Int.ofNat_le.mp ?_)
+    push_cast
+    simp only [ht, Finset.sum_add_distrib]
+    have he : (∑ i, e i) ≤ 0 := by simpa [e,Fin.sum_univ_succ] using hdeg
+    omega
+  have hr : N.eval (x^2)/(∏ i, (x^2-ρ₄ i)^n i) = (x^2)^j * ∏ i, (a i+b i*x^2)^(p i+1) := by
+    rw [split_zpow_polynomial ρ₄ e g (x^2), Fin.prod_univ_succ]
+    simp only [e,Fin.cases_zero,Fin.cases_succ,show ρ₄ 0 = 0 from rfl,sub_zero,hfac,mul_zpow,Finset.prod_mul_distrib]
+    simp only [g,ρ₄,Fin.cases_succ]
+    ring
+  obtain ⟨A,B,C,_,D,F,E,_,h⟩ := complex_branch_poles_split_quartic_primitive
+    (s := 0) (a := ρ 0) (b := ρ 1) (c := ρ 2)
+    (hρ.ne (show (1 : Fin 4) ≠ 0 by decide)) (hρ.ne (show (2 : Fin 4) ≠ 0 by decide))
+    (hρ.ne (show (3 : Fin 4) ≠ 0 by decide)) (hρ.ne (show (1 : Fin 4) ≠ 2 by decide))
+    (hρ.ne (show (1 : Fin 4) ≠ 3 by decide)) (hρ.ne (show (2 : Fin 4) ≠ 3 by decide))
+    (Finset.prod_ne_zero_iff.mpr fun i _ => hb i) (hY ▸ mul_ne_zero hx hy) hYd hSq
+    (fun i _ k _ hik => hρ.ne hik) (fun i _ => hreg i) (fun i _ => hB i) n N hN
+  rw [hr,hY] at h
+  refine ⟨A,B,C,D,F,E,(square_pullback_even j hx hy h).congr_of_eventuallyEq (.of_forall fun t => ?_) |>.congr_deriv ?_⟩
+  · simp only [q,Z,sub_zero,zero_sub,zero_add,neg_mul,mul_neg]
+  · simp only [← mul_div_assoc, Finset.prod_div_distrib, y, complex_binomial_half_order (Complex.slitPlane_ne_zero (hsl _))]
+
+/-- The odd-weight case gives an affine cubic. A monomial denominator at
+zero is kept only when the square-substituted order is negative. In
+particular, a regular point `x=0` does not need a reciprocal chart. If
+the weight pole meets a branch, collect the orders before reduction. -/
+theorem complex_three_binomial_odd_primitive {x : ℂ}
+    (a b : Fin 3 → ℂ) (j : ℤ) (p : Fin 3 → ℤ)
+    (hb : ∀ i, b i ≠ 0) (hsl : ∀ i, a i+b i*x^2 ∈ Complex.slitPlane)
+    (hj : j < 0 → x ≠ 0)
+    (hρ : Function.Injective (fun i : Fin 3 => -(a i)/(b i))) :
+    let ρ (i : Fin 3) := -(a i)/(b i)
+    let ρ₄ (i : Fin 4) : ℂ := Fin.cases 0 ρ i
+    let A := ρ 0
+    let B := ρ 1
+    let C := ρ 2
+    let U := cubicLegendreCoordinate A B
+    let u := U (x^2)
+    let k := (B-A)/(C-A)
+    let Y (t : ℂ) := ∏ i, ComplexFunctions.sqrt (a i+b i*t)
+    let e (i : Fin 4) : ℤ := Fin.cases j (fun k : Fin 3 => p k+1) i
+    let T := (Finset.univ.image ρ₄).filter fun v => (∑ i : Fin 4 with ρ₄ i = v, e i) < 0
+    1-u ∈ Complex.slitPlane → 1-k*u ∈ Complex.slitPlane →
+    (j < 0 → A ≠ 0 → B ≠ 0 → C ≠ 0 → x^2/A ∈ Complex.slitPlane) →
+    ∃ (D : ℂ → ℂ) (c₀ c₁ : ℂ) (R : ℂ → ℂ), RationalGerm u D ∧
+      HasDerivAt (fun t => (2 : ℂ)⁻¹*
+        complexSplitCubicPrimitive T id R A B C (∏ i, b i) (x^2) Y D c₀ c₁ (t^2))
+        (x^(2*j+1)*∏ i, (a i+b i*x^2)^((1/2 : ℂ)+(p i : ℂ))) x := by
+  classical
+  intro ρ ρ₄ A B C U u k Y e T hu1 huk hp
+  let f (i : Fin 3) (t : ℂ) := a i+b i*t
+  have hfac (i : Fin 3) (t : ℂ) : f i t = b i*(t-ρ i) := by
+    change a i+b i*t = b i*(t- (-(a i)/(b i)))
+    field_simp [hb i]
+    ring
+  have hf₀ (i : Fin 3) : f i (x^2) ≠ 0 := Complex.slitPlane_ne_zero (hsl i)
+  have hr₀ (i : Fin 3) : x^2 ≠ ρ i := by
+    intro he
+    exact hf₀ i (by rw [hfac,he,sub_self,mul_zero])
+  obtain ⟨_,hY,hSq⟩ := complex_three_radical_affine_sheet a b hb hsl
+  have hab : A ≠ B := hρ.ne (by decide)
+  have hac : A ≠ C := hρ.ne (by decide)
+  have hbc : B ≠ C := hρ.ne (by decide)
   have hd : B-A ≠ 0 := sub_ne_zero.mpr hab.symm
   have hu : u ≠ 0 := by
     intro he
     change (x^2-A)/(B-A) = 0 at he
     exact hr₀ 0 (sub_eq_zero.mp ((div_eq_zero_iff.mp he).resolve_right hd))
-  have hPi (i : Fin 4) (hit : i ∈ T) :
-      U (ρ₄ i)*(1-U (ρ₄ i))*(1-k*U (ρ₄ i)) ≠ 0 → 1-(U (ρ₄ i))⁻¹*u ∈ Complex.slitPlane := by
-    refine Fin.cases (motive := fun i => i ∈ T →
-      U (ρ₄ i)*(1-U (ρ₄ i))*(1-k*U (ρ₄ i)) ≠ 0 →
-      1-(U (ρ₄ i))⁻¹*u ∈ Complex.slitPlane) ?_ ?_ i hit
-    · intro hmem _
-      have hneg : j < 0 := by
-        have h := (Finset.mem_filter.mp hmem).2
-        change (-j).toNat ≠ 0 at h
-        omega
-      change 1-(U 0)⁻¹*u ∈ Complex.slitPlane
-      have he : 1-(U 0)⁻¹*u = x^2/A := by
-        change 1-((0-A)/(B-A))⁻¹*((x^2-A)/(B-A)) = _
-        field_simp [hd, show A ≠ 0 from hn 0]
-        ring
-      rw [he]
-      exact hp hneg
-    · intro l _ h
-      exfalso
-      apply h
+  have hPi (v : ℂ) (hv : v ∈ T) :
+      U v*(1-U v)*(1-k*U v) ≠ 0 → 1-(U v)⁻¹*u ∈ Complex.slitPlane := by
+    intro h
+    have hA : v ≠ A := by
+      rintro rfl
+      have he : U A = 0 := by simp [U,cubicLegendreCoordinate]
+      exact h (by rw [he,zero_mul,zero_mul])
+    have hB : v ≠ B := by
+      rintro rfl
+      have he : U B = 1 := by exact div_self hd
+      exact h (by rw [he,sub_self,mul_zero,zero_mul])
+    have hC : v ≠ C := by
+      rintro rfl
+      have he : k*U C = 1 := by
+        change (B-A)/(C-A)*((C-A)/(B-A)) = 1
+        rw [div_mul_div_comm,mul_comm (B-A),div_self (mul_ne_zero (sub_ne_zero.mpr hac.symm) hd)]
+      exact h (by rw [he,sub_self,mul_zero])
+    obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp (Finset.mem_filter.mp hv).1
+    have hi : i = 0 := by
+      fin_cases i
+      · rfl
+      · exact (hA rfl).elim
+      · exact (hB rfl).elim
+      · exact (hC rfl).elim
+    subst i
+    have hS : (Finset.univ.filter fun i : Fin 4 => ρ₄ i = 0) = {0} := by
+      ext l
       fin_cases l
-      · change U A*(1-U A)*(1-k*U A) = 0
-        have he : U A = 0 := by change (A-A)/(B-A) = _; simp
-        rw [he,zero_mul,zero_mul]
-      · change U B*(1-U B)*(1-k*U B) = 0
-        have he : U B = 1 := by change (B-A)/(B-A) = _; exact div_self hd
-        rw [he,sub_self,mul_zero,zero_mul]
-      · change U C*(1-U C)*(1-k*U C) = 0
-        have he : k*U C = 1 := by
-          change (B-A)/(C-A)*((C-A)/(B-A)) = 1
-          rw [div_mul_div_comm,mul_comm (B-A),div_self (mul_ne_zero (sub_ne_zero.mpr hac.symm) hd)]
-        rw [he,sub_self,mul_zero]
-  let n (i : Fin 4) := (-(e i)).toNat
-  have hreg (i : Fin 4) (hit : i ∈ T) : x^2 ≠ ρ₄ i := by
-    revert hit
-    refine Fin.cases (motive := fun i => i ∈ T → x^2 ≠ ρ₄ i) ?_ (fun l _ => hr₀ l) i
-    intro hmem
-    have hneg : j < 0 := by
-      have h := (Finset.mem_filter.mp hmem).2
-      change (-j).toNat ≠ 0 at h
-      omega
-    exact pow_ne_zero 2 (hj hneg)
+      · simp [ρ₄]
+      · simp [show ρ₄ (1 : Fin 4) = ρ 0 from rfl, show ρ 0 ≠ 0 from hA.symm]
+      · simp [show ρ₄ (2 : Fin 4) = ρ 1 from rfl, show ρ 1 ≠ 0 from hB.symm]
+      · simp [show ρ₄ (3 : Fin 4) = ρ 2 from rfl, show ρ 2 ≠ 0 from hC.symm]
+    have hj' := (Finset.mem_filter.mp hv).2
+    change (∑ i ∈ Finset.univ.filter fun i : Fin 4 => ρ₄ i = 0, e i) < 0 at hj'
+    rw [hS,Finset.sum_singleton] at hj'
+    change 1-(U 0)⁻¹*u ∈ Complex.slitPlane
+    have he : 1-(U 0)⁻¹*u = x^2/A := by
+      change 1-((0-A)/(B-A))⁻¹*((x^2-A)/(B-A)) = _
+      field_simp [hd, show A ≠ 0 from hA.symm]
+      ring
+    rw [he]
+    exact hp hj' hA.symm hB.symm hC.symm
+  have hreg (i : Fin 4) : e i < 0 → x^2 ≠ ρ₄ i := by
+    refine Fin.cases (motive := fun i => e i < 0 → x^2 ≠ ρ₄ i) ?_ (fun l _ => hr₀ l) i
+    exact fun h => pow_ne_zero 2 (hj h)
   let g := ∏ i, b i^(p i+1)
-  let N : Polynomial ℂ := Polynomial.C g * ∏ i : Fin 4, (Polynomial.X-Polynomial.C (ρ₄ i))^(e i).toNat
-  have hr : N.eval (x^2)/(∏ i ∈ T, (x^2-ρ₄ i)^n i) =
-      (x^2)^j * (∏ i, (f i (x^2))^(p i+1)) := by
-    have he : (∏ i ∈ T, (x^2-ρ₄ i)^n i) = ∏ i, (x^2-ρ₄ i)^n i := by
-      rw [Finset.prod_filter]
-      apply Finset.prod_congr rfl
-      intro i _
-      by_cases h : n i = 0 <;> simp [h,n] at *
-    rw [he, split_zpow_polynomial ρ₄ e g (x^2), Fin.prod_univ_succ]
-    simp only [e,Fin.cases_zero,Fin.cases_succ,show ρ₄ 0 = 0 from rfl,sub_zero]
-    simp_rw [hfac, mul_zpow, Finset.prod_mul_distrib]
-    dsimp [g,ρ₄]
+  have hr : g*(∏ i, (x^2-ρ₄ i)^e i) = (x^2)^j*(∏ i, (f i (x^2))^(p i+1)) := by
+    rw [Fin.prod_univ_succ]
+    simp only [e,Fin.cases_zero,Fin.cases_succ,show ρ₄ 0 = 0 from rfl,show ∀ i : Fin 3, ρ₄ i.succ = ρ i from fun _ => rfl,sub_zero]
+    simp_rw [hfac,mul_zpow,Finset.prod_mul_distrib]
+    dsimp [g]
     ring
-  obtain ⟨D,c₀,c₁,R,hD,hF⟩ := complex_split_cubic_hermite_primitive (s := T) (ρ := ρ₄)
-    hab hac hbc (Finset.prod_ne_zero_iff.mpr fun i _ => hb i) hY hSq hρ.injOn hreg n N hu hu1 huk hPi
+  obtain ⟨D,c₀,c₁,R,hD,hF⟩ := complex_collected_cubic_primitive Finset.univ ρ₄
+    hab hac hbc (Finset.prod_ne_zero_iff.mpr fun i _ => hb i) hY hSq e g
+    (fun i _ => hreg i) hu hu1 huk hPi
   rw [hr,mul_div_assoc] at hF
   refine ⟨D,c₀,c₁,R,hD,(square_pullback_odd j hF).congr_deriv ?_⟩
   have hh (i : Fin 3) := complex_binomial_half_order (hf₀ i) (p i)
   change x^(2*j+1)*((∏ i, f i (x^2)^(p i+1))/Y (x^2)) = _
   simp only [hh, Finset.prod_div_distrib, Y, f]
+
+/-- For nonnegative odd weight, all finite poles are branch poles. The
+complex affine chart may be chosen at any regular source point, including
+zero, and the result has no third-kind contribution. -/
+theorem complex_three_binomial_nonnegative_odd_primitive {x : ℂ}
+    (a b : Fin 3 → ℂ) (j : ℕ) (p : Fin 3 → ℤ)
+    (hb : ∀ i, b i ≠ 0) (hsl : ∀ i, a i+b i*x^2 ∈ Complex.slitPlane)
+    (hρ : Function.Injective (fun i : Fin 3 => -(a i)/(b i))) :
+    let ρ (i : Fin 3) := -(a i)/(b i)
+    let Y (t : ℂ) := ∏ i, ComplexFunctions.sqrt (a i+b i*t)
+    ∃ A B C : ℂ, (∀ t, (t-ρ 0)*(t-ρ 1)*(t-ρ 2) = (t-A)*(t-B)*(t-C)) ∧
+      ∃ (D : ℂ → ℂ) (F E : ℂ), RationalGerm (cubicLegendreCoordinate A B (x^2)) D ∧
+        HasDerivAt (fun t => (2 : ℂ)⁻¹*
+          complexSplitCubicPrimitive (∅ : Finset Unit) (fun _ => 0) (fun _ => 0)
+            A B C (∏ i, b i) (x^2) Y D F E (t^2))
+          (x^(2*(j : ℤ)+1)*∏ i, (a i+b i*x^2)^((1/2 : ℂ)+(p i : ℂ))) x := by
+  intro ρ Y
+  let e (i : Fin 3) := p i+1
+  let n (i : Fin 3) := (-(e i)).toNat
+  let g := ∏ i, b i^(e i)
+  let M : Polynomial ℂ := Polynomial.C g * ∏ i : Fin 3, (X-Polynomial.C (ρ i))^(e i).toNat
+  let N := X^j * M
+  obtain ⟨hY₀,hY,hSq⟩ := complex_three_radical_affine_sheet a b hb hsl
+  have hbranch (i : Fin 3) (_ : i ∈ Finset.univ) : ρ i = ρ 0 ∨ ρ i = ρ 1 ∨ ρ i = ρ 2 := by
+    fin_cases i <;> simp
+  obtain ⟨A,B,C,he,D,F,E,hD,hF⟩ := complex_branch_poles_split_cubic_primitive
+    (s := Finset.univ) (ρ := ρ) (Y := Y) (x := x^2) (q := ∏ i : Fin 3, b i)
+
+    (hρ.ne (show (0 : Fin 3) ≠ 1 by decide)) (hρ.ne (show (0 : Fin 3) ≠ 2 by decide))
+    (hρ.ne (show (1 : Fin 3) ≠ 2 by decide)) (Finset.prod_ne_zero_iff.mpr fun i _ => hb i)
+    hY₀ hY hSq hρ.injOn hbranch n N
+  have hfac (i : Fin 3) : a i+b i*x^2 = b i*(x^2-ρ i) := by
+    dsimp [ρ]
+    field_simp [hb i]
+    ring
+  have hR : N.eval (x^2) / (∏ i, (x^2-ρ i)^n i) =
+      (x^2)^(j : ℤ)*(∏ i, (a i+b i*x^2)^e i) := by
+    rw [show N.eval (x^2) = (x^2)^j * M.eval (x^2) by simp [N], mul_div_assoc]
+    rw [show M.eval (x^2) / (∏ i, (x^2-ρ i)^n i) = _ from split_zpow_polynomial ρ e g (x^2)]
+    simp only [zpow_natCast,hfac,mul_zpow,Finset.prod_mul_distrib,g,mul_assoc]
+  rw [hR,mul_div_assoc] at hF
+  refine ⟨A,B,C,he,D,F,E,hD,(square_pullback_odd (j : ℤ) hF).congr_deriv ?_⟩
+  have hs (i : Fin 3) := complex_binomial_half_order (Complex.slitPlane_ne_zero (hsl i)) (p i)
+  change x^(2*(j : ℤ)+1)*((∏ i, (a i+b i*x^2)^e i)/Y (x^2)) = _
+  simp only [hs,Finset.prod_div_distrib,e,Y]
+
+theorem complex_two_radical_even_sheet {x : ℂ} (hx : x ≠ 0)
+    (a b c d : ℂ) (hb : b ≠ 0) (hd : d ≠ 0)
+    (hU : a+b*x^2 ∈ Complex.slitPlane) (hV : c+d*x^2 ∈ Complex.slitPlane) :
+    let ρ : Fin 3 → ℂ := ![0,-a/b,-c/d]
+    let y (t : ℂ) := ComplexFunctions.sqrt (a+b*t)*ComplexFunctions.sqrt (c+d*t)
+    let Y (t : ℂ) := x*ComplexFunctions.sqrt (t/x^2)*y t
+    Y (x^2) = x*y (x^2) ∧ y (x^2) ≠ 0 ∧ DifferentiableAt ℂ Y (x^2) ∧
+      (fun t => Y t^2) =ᶠ[𝓝 (x^2)] fun t => (b*d)*((t-ρ 0)*(t-ρ 1)*(t-ρ 2)) := by
+  intro ρ y Y
+  let U (t : ℂ) := a+b*t
+  let V (t : ℂ) := c+d*t
+  have hUf (t : ℂ) : U t = b*(t-ρ 1) := by
+    change a+b*t = b*(t-(-a/b))
+    field_simp [hb]
+    ring
+  have hVf (t : ℂ) : V t = d*(t-ρ 2) := by
+    change c+d*t = d*(t-(-c/d))
+    field_simp [hd]
+    ring
+  have hx₂ : x^2 ≠ 0 := pow_ne_zero _ hx
+  have hY : Y (x^2) = x*y (x^2) := by
+    change x*ComplexFunctions.sqrt (x^2/x^2)*y (x^2) = _
+    rw [div_self hx₂, OSR.Toolkit.complex_sqrt_one, mul_one]
+  have hy : y (x^2) ≠ 0 := mul_ne_zero (OSR.SymbolicDerivative.FnC.sqrt_ne_zero hU)
+    (OSR.SymbolicDerivative.FnC.sqrt_ne_zero hV)
+  have hYd : DifferentiableAt ℂ Y (x^2) := by
+    have hlin : HasStrictDerivAt (fun t : ℂ => t/x^2) (x^2)⁻¹ (x^2) := by
+      simpa [div_eq_mul_inv,mul_comm] using (hasStrictDerivAt_id (x^2)).const_mul (x^2)⁻¹
+    have hsl : x^2/x^2 ∈ Complex.slitPlane := by
+      rw [div_self hx₂]
+      exact Complex.mem_slitPlane_iff.mpr (Or.inl (by simp))
+    have hU' : HasStrictDerivAt U b (x^2) := by
+      simpa [U,add_comm] using ((hasStrictDerivAt_id (x^2)).const_mul b).add_const a
+    have hV' : HasStrictDerivAt V d (x^2) := by
+      simpa [V,add_comm] using ((hasStrictDerivAt_id (x^2)).const_mul d).add_const c
+    have h₀ := (OSR.SymbolicDerivative.FnC.hasStrictDerivAt_sqrt_comp hlin hsl).hasDerivAt.differentiableAt.const_mul x
+    have h₁ := (OSR.SymbolicDerivative.FnC.hasStrictDerivAt_sqrt_comp hU' hU).hasDerivAt.differentiableAt
+    have h₂ := (OSR.SymbolicDerivative.FnC.hasStrictDerivAt_sqrt_comp hV' hV).hasDerivAt.differentiableAt
+    exact h₀.mul (h₁.mul h₂)
+  have hSq : (fun t => Y t^2) =ᶠ[𝓝 (x^2)] fun t => (b*d)*((t-ρ 0)*(t-ρ 1)*(t-ρ 2)) := by
+    apply Filter.Eventually.of_forall
+    intro t
+    have he : x^2*(t/x^2) = t := by field_simp [hx₂]
+    change (x*ComplexFunctions.sqrt (t/x^2)*(ComplexFunctions.sqrt (U t)*ComplexFunctions.sqrt (V t)))^2 = _
+    simp only [mul_pow,OSR.SymbolicDerivative.FnC.sqrt_sq,he,hUf,hVf,show ρ 0 = 0 from rfl,sub_zero]
+    ring
+  exact ⟨hY,hy,hYd,hSq⟩
+
+/-- Two half-orders at distinct nonzero roots, with even monomial weight
+and no other factor. The pole at zero, if present, is a branch pole.
+A branch permutation therefore gives an F/E primitive at every regular
+nonzero source point, including when `x²` is on the principal cut. -/
+theorem complex_two_radical_even_branch_poles {x : ℂ} (hx : x ≠ 0)
+    (a b c d : ℂ) (j p q : ℤ) (hb : b ≠ 0) (hd : d ≠ 0)
+    (hU : a+b*x^2 ∈ Complex.slitPlane) (hV : c+d*x^2 ∈ Complex.slitPlane)
+    (hρ : Function.Injective ![(0 : ℂ),-a/b,-c/d]) :
+    let ρ : Fin 3 → ℂ := ![0,-a/b,-c/d]
+    let Y (t : ℂ) := x*ComplexFunctions.sqrt (t/x^2)*
+      (ComplexFunctions.sqrt (a+b*t)*ComplexFunctions.sqrt (c+d*t))
+    ∃ A B C : ℂ, (∀ t, (t-ρ 0)*(t-ρ 1)*(t-ρ 2) = (t-A)*(t-B)*(t-C)) ∧
+      ∃ (D : ℂ → ℂ) (F E : ℂ), RationalGerm (cubicLegendreCoordinate A B (x^2)) D ∧
+        HasDerivAt (fun t => (2 : ℂ)⁻¹*
+          complexSplitCubicPrimitive (∅ : Finset Unit) (fun _ => 0) (fun _ => 0)
+            A B C (b*d) (x^2) Y D F E (t^2))
+          (x^(2*j)*(a+b*x^2)^((1/2 : ℂ)+(p : ℂ))*(c+d*x^2)^((1/2 : ℂ)+(q : ℂ))) x := by
+  intro ρ Y
+  let y (t : ℂ) := ComplexFunctions.sqrt (a+b*t)*ComplexFunctions.sqrt (c+d*t)
+  let e : Fin 3 → ℤ := ![j,p+1,q+1]
+  let n (i : Fin 3) := (-(e i)).toNat
+  let g := b^(p+1)*d^(q+1)
+  let N : Polynomial ℂ := Polynomial.C g * ∏ i : Fin 3, (X-Polynomial.C (ρ i))^(e i).toNat
+  obtain ⟨hY,hy,hYd,hSq⟩ := complex_two_radical_even_sheet hx a b c d hb hd hU hV
+  change Y (x^2) = x*y (x^2) at hY
+  have hY₀ : Y (x^2) ≠ 0 := by rw [hY]; exact mul_ne_zero hx hy
+  have hbranch (i : Fin 3) (_ : i ∈ Finset.univ) : ρ i = ρ 0 ∨ ρ i = ρ 1 ∨ ρ i = ρ 2 := by
+    fin_cases i <;> simp
+  obtain ⟨A,B,C,he,D,F,E,hD,hF⟩ := complex_branch_poles_split_cubic_primitive
+    (s := Finset.univ) (ρ := ρ) (x := x^2) (Y := Y)
+    (hρ.ne (show (0 : Fin 3) ≠ 1 by decide)) (hρ.ne (show (0 : Fin 3) ≠ 2 by decide))
+    (hρ.ne (show (1 : Fin 3) ≠ 2 by decide)) (mul_ne_zero hb hd) hY₀ hYd hSq hρ.injOn hbranch n N
+  have hU' : a+b*x^2 = b*(x^2-ρ 1) := by
+    change a+b*x^2 = b*(x^2-(-a/b))
+    field_simp [hb]
+    ring
+  have hV' : c+d*x^2 = d*(x^2-ρ 2) := by
+    change c+d*x^2 = d*(x^2-(-c/d))
+    field_simp [hd]
+    ring
+  have hR : N.eval (x^2) / (∏ i, (x^2-ρ i)^n i) =
+      (x^2)^j*((a+b*x^2)^(p+1)*(c+d*x^2)^(q+1)) := by
+    rw [show N.eval (x^2) / (∏ i, (x^2-ρ i)^n i) = _ from split_zpow_polynomial ρ e g (x^2)]
+    rw [Fin.prod_univ_three]
+    change g*((x^2-0)^j*(x^2-ρ 1)^(p+1)*(x^2-ρ 2)^(q+1)) = _
+    rw [hU',hV']
+    simp only [sub_zero,mul_zpow,g]
+    ring
+  rw [hR,hY] at hF
+  refine ⟨A,B,C,he,D,F,E,hD,(square_pullback_even j hx hy hF).congr_deriv ?_⟩
+  rw [complex_binomial_half_order (Complex.slitPlane_ne_zero hU) p,
+    complex_binomial_half_order (Complex.slitPlane_ne_zero hV) q]
+  simp only [div_eq_mul_inv,mul_inv,y]
+  ring
 
 /-- Two half-orders and an even monomial weight give an affine cubic with
 zero as its first branch. An integer-order third binomial contributes a
@@ -365,32 +611,9 @@ theorem complex_two_radical_even_primitive {x : ℂ} (hx : x ≠ 0)
     field_simp [hf]
     ring
   have hx₂ : x^2 ≠ 0 := pow_ne_zero _ hx
-  have hY : Y (x^2) = x*y (x^2) := by
-    change x*ComplexFunctions.sqrt (x^2/x^2)*y (x^2) = _
-    rw [div_self hx₂, OSR.Toolkit.complex_sqrt_one, mul_one]
-  have hy : y (x^2) ≠ 0 := mul_ne_zero (OSR.SymbolicDerivative.FnC.sqrt_ne_zero hU)
-    (OSR.SymbolicDerivative.FnC.sqrt_ne_zero hV)
-  have hYd : DifferentiableAt ℂ Y (x^2) := by
-    have hlin : HasStrictDerivAt (fun t : ℂ => t/x^2) (x^2)⁻¹ (x^2) := by
-      simpa [div_eq_mul_inv,mul_comm] using (hasStrictDerivAt_id (x^2)).const_mul (x^2)⁻¹
-    have hsl : x^2/x^2 ∈ Complex.slitPlane := by
-      rw [div_self hx₂]
-      exact Complex.mem_slitPlane_iff.mpr (Or.inl (by simp))
-    have hU' : HasStrictDerivAt U b (x^2) := by
-      simpa [U,add_comm] using ((hasStrictDerivAt_id (x^2)).const_mul b).add_const a
-    have hV' : HasStrictDerivAt V d (x^2) := by
-      simpa [V,add_comm] using ((hasStrictDerivAt_id (x^2)).const_mul d).add_const c
-    have h₀ := (OSR.SymbolicDerivative.FnC.hasStrictDerivAt_sqrt_comp hlin hsl).hasDerivAt.differentiableAt.const_mul x
-    have h₁ := (OSR.SymbolicDerivative.FnC.hasStrictDerivAt_sqrt_comp hU' hU).hasDerivAt.differentiableAt
-    have h₂ := (OSR.SymbolicDerivative.FnC.hasStrictDerivAt_sqrt_comp hV' hV).hasDerivAt.differentiableAt
-    exact h₀.mul (h₁.mul h₂)
-  have hSq : (fun t => Y t^2) =ᶠ[𝓝 (x^2)] fun t => (b*d)*((t-0)*(t-ρ 1)*(t-ρ 2)) := by
-    apply Filter.Eventually.of_forall
-    intro t
-    have he : x^2*(t/x^2) = t := by field_simp [hx₂]
-    change (x*ComplexFunctions.sqrt (t/x^2)*y t)^2 = _
-    simp only [y,mul_pow,OSR.SymbolicDerivative.FnC.sqrt_sq,he,hUf,hVf,sub_zero]
-    ring
+  obtain ⟨hY,hy,hYd,hSq⟩ := complex_two_radical_even_sheet hx a b c d hb hd hU hV
+  change Y (x^2) = x*y (x^2) at hY
+  change (fun t => Y t^2) =ᶠ[𝓝 (x^2)] fun t => (b*d)*((t-0)*(t-ρ 1)*(t-ρ 2)) at hSq
   have hreg (i : Fin 4) : E i < 0 → x^2 ≠ ρ i := by
     fin_cases i
     · exact fun _ => hx₂
@@ -448,7 +671,7 @@ theorem complex_two_radical_even_primitive {x : ℂ} (hx : x ≠ 0)
     rw [hUf,hVf,hWf]
     simp only [mul_zpow,sub_zero,g]
     ring
-  have chart := complex_collected_cubic_primitive Finset.univ ρ
+  have chart := complex_collected_cubic_primitive (Y := Y) Finset.univ ρ
     h₁ h₂ h₁₂ (mul_ne_zero hb hd) hYd hSq E g (fun i _ => hreg i)
   simp only [sub_zero] at chart
   obtain ⟨D,c₀,c₁,R,hD,hF⟩ := chart hu hu1 huk hPi

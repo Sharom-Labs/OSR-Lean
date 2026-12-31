@@ -47,14 +47,13 @@ private theorem reciprocal_factor {s x r : K} (hx : x ≠ s) (hr : r ≠ s) :
   field_simp [sub_ne_zero.mpr hx, sub_ne_zero.mpr hr, sub_ne_zero.mpr hr.symm]
   ring
 
-/-- Transport of a split rational coefficient. `none` indexes the new
-pole at zero; the moved center itself is deleted from the old index set. -/
-theorem reciprocal_split_rational_uniform {ι : Type*} {S : Finset ι} {ρ : ι → K} {s : K}
+private theorem reciprocal_split_rational_cancel {ι : Type*} {S : Finset ι} {ρ : ι → K} {s : K}
     (hρ : Set.Pairwise ↑S fun i j => ρ i ≠ ρ j)
-    (n : ι → ℕ) (N : Polynomial K) :
+    (n : ι → ℕ) (N : Polynomial K)
+    (k : ℕ) (hkE : k ≤ ∑ i ∈ S, n i) (hkN : k ≤ N.natDegree) :
     let T := (S.filter fun i => ρ i ≠ s).insertNone
     let τ (i : Option ι) := i.elim 0 fun j => (ρ j-s)⁻¹
-    let e (i : Option ι) := i.elim N.natDegree n
+    let e (i : Option ι) := i.elim (N.natDegree-k) n
     Set.Pairwise ↑T (fun i j => τ i ≠ τ j) ∧ ∃ M : Polynomial K,
       ∀ x, x ≠ s → (∀ i ∈ S, x ≠ ρ i) →
       let v := (x-s)⁻¹
@@ -80,7 +79,7 @@ theorem reciprocal_split_rational_uniform {ι : Type*} {S : Finset ι} {ρ : ι 
         exact hρ (hm i hi).1 (hm j hj).1 hij' (sub_left_inj.mp (inv_injective he))
   · let L := ∏ i ∈ S₀, (s-ρ i)^n i
     let E := ∑ i ∈ S, n i
-    refine ⟨C L⁻¹ * X^E * reciprocalNumerator N s, ?_⟩
+    refine ⟨C L⁻¹ * X^(E-k) * reciprocalNumerator N s, ?_⟩
     intro x hs hx v
     have hV : v ≠ 0 := inv_ne_zero (sub_ne_zero.mpr hs)
     have hτ (i : ι) (hi : i ∈ S) : v ≠ (ρ i-s)⁻¹ := by
@@ -112,11 +111,49 @@ theorem reciprocal_split_rational_uniform {ι : Type*} {S : Finset ι} {ρ : ι 
       pow_ne_zero _ (sub_ne_zero.mpr (hx i hi))
     have hh : (∏ i ∈ S₀, (v-(ρ i-s)⁻¹)^n i) ≠ 0 := Finset.prod_ne_zero_iff.mpr fun i hi =>
       pow_ne_zero _ (sub_ne_zero.mpr (hτ i (Finset.mem_filter.mp hi).1))
-    change _ / (v^N.natDegree * (∏ i ∈ S₀, (v-(ρ i-s)⁻¹)^n i)) = _
+    change _ / (v^(N.natDegree-k) * (∏ i ∈ S₀, (v-(ρ i-s)⁻¹)^n i)) = _
     field_simp [hL, hV, hD₀, hh]
     simp only [one_div]
 
-    linear_combination v^N.natDegree * N.eval x * hD
+    have hp : v^(E-k)*v^N.natDegree = v^E*v^(N.natDegree-k) := by
+      rw [← pow_add, ← pow_add]
+      congr 1
+      change k ≤ E at hkE
+      omega
+    linear_combination v^(N.natDegree-k) * N.eval x * hD +
+      (∏ i ∈ S, (x-ρ i)^n i) * N.eval x * hp
+
+/-- Transport the split rational coefficient without canceling powers of the
+reciprocal coordinate. `none` indexes the image of old infinity. -/
+theorem reciprocal_split_rational_uniform {ι : Type*} {S : Finset ι} {ρ : ι → K} {s : K}
+    (hρ : Set.Pairwise ↑S fun i j => ρ i ≠ ρ j)
+    (n : ι → ℕ) (N : Polynomial K) :
+    let T := (S.filter fun i => ρ i ≠ s).insertNone
+    let τ (i : Option ι) := i.elim 0 fun j => (ρ j-s)⁻¹
+    let e (i : Option ι) := i.elim N.natDegree n
+    Set.Pairwise ↑T (fun i j => τ i ≠ τ j) ∧ ∃ M : Polynomial K,
+      ∀ x, x ≠ s → (∀ i ∈ S, x ≠ ρ i) →
+      let v := (x-s)⁻¹
+      (∀ i ∈ T, v ≠ τ i) ∧
+        M.eval v / (∏ i ∈ T, (v-τ i)^e i) = N.eval x / (∏ i ∈ S, (x-ρ i)^n i) := by
+  simpa only [Nat.sub_zero] using reciprocal_split_rational_cancel (s := s) hρ n N 0 (Nat.zero_le _) (Nat.zero_le _)
+
+/-- Cancel the powers of the reciprocal coordinate before reduction. The
+`none` order is zero if the original coefficient has no pole at infinity. -/
+theorem reciprocal_split_rational_reduced {ι : Type*} {S : Finset ι} {ρ : ι → K} {s : K}
+    (hρ : Set.Pairwise ↑S fun i j => ρ i ≠ ρ j)
+    (n : ι → ℕ) (N : Polynomial K) :
+    let T := (S.filter fun i => ρ i ≠ s).insertNone
+    let τ (i : Option ι) := i.elim 0 fun j => (ρ j-s)⁻¹
+    let e (i : Option ι) := i.elim (N.natDegree-∑ i ∈ S, n i) n
+    Set.Pairwise ↑T (fun i j => τ i ≠ τ j) ∧ ∃ M : Polynomial K,
+      ∀ x, x ≠ s → (∀ i ∈ S, x ≠ ρ i) →
+      let v := (x-s)⁻¹
+      (∀ i ∈ T, v ≠ τ i) ∧
+        M.eval v / (∏ i ∈ T, (v-τ i)^e i) = N.eval x / (∏ i ∈ S, (x-ρ i)^n i) := by
+  let k := min (∑ i ∈ S, n i) N.natDegree
+  have he : N.natDegree-k = N.natDegree-∑ i ∈ S, n i := by dsimp [k]; omega
+  simpa only [he] using reciprocal_split_rational_cancel (s := s) hρ n N k (min_le_left ..) (min_le_right ..)
 
 /-- Evaluate the fixed reciprocal rational coefficient at a regular point. -/
 theorem reciprocal_split_rational {ι : Type*} {S : Finset ι} {ρ : ι → K} {s x : K}
