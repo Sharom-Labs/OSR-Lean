@@ -29,15 +29,15 @@ abbrev ewResidual (resonant : Bool) : Expr :=
     (foldS eulerFoldY (foldOffset foldCenter))
 
 /-- Integration by parts avoids dividing by the slope of the Euler substitution. -/
-def eulerWeightedParts (resonant : Bool) : CalculusRule :=
-  { written with
+def eulerWeightedParts (resonant : Bool) (source : CalculusRule := written) : CalculusRule :=
+  { source with
     id := if resonant then "integration.rubi01_04_03Rule021EulerWeightedLogParts"
       else "integration.rubi01_04_03Rule021EulerWeightedPowerParts"
     shape := .antiderivRec
     substs := []
-    conditions := (written).conditions ++ [.eq foldDisc (.int 0), .ne (ew "c") (.int 0),
+    conditions := source.conditions ++ [.eq foldDisc (.int 0), .ne (ew "c") (.int 0),
       if resonant then .eq ewOrder (.int 0) else .ne ewOrder (.int 0)]
-    result := foldS (foldM (foldM ewX (ewCoeff resonant)) (written).body) (ew "I1")
+    result := foldS (foldM (foldM ewX (ewCoeff resonant)) source.body) (ew "I1")
     integrals := [("I1", ewResidual resonant)] }
 
 private theorem euler_weighted_parts_real (resonant : Bool) :
@@ -144,10 +144,12 @@ private theorem euler_weighted_parts_real (resonant : Bool) :
       ring
 
 /-- The nonresonant chart includes both local slopes of the Euler coordinate. -/
-def rubi01_04_03Rule021EulerWeightedPowerParts : CalculusRule := eulerWeightedParts false
+def rubi01_04_03Rule021EulerWeightedPowerParts : CalculusRule :=
+  eulerWeightedParts false rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitutionAsPrinted
 
 /-- At the resonant order the boundary term uses the logarithm of the original radicand. -/
-def rubi01_04_03Rule021EulerWeightedLogParts : CalculusRule := eulerWeightedParts true
+def rubi01_04_03Rule021EulerWeightedLogParts : CalculusRule :=
+  eulerWeightedParts true rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitutionAsPrinted
 
 theorem rubi01_04_03Rule021EulerWeightedPowerParts_holds_real :
     rubi01_04_03Rule021EulerWeightedPowerParts.HoldsForAllExponents .real :=

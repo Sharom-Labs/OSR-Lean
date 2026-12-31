@@ -23,7 +23,8 @@ abbrev ewaConditions : List Condition := [.eq (ew "c") (.int 0), .eq (ew "i") (.
 
 /-- When the radicand is affine, use its square root as the coordinate. The
 inverse polynomial expresses the affine weight without changing its power branch. -/
-def rubi01_04_03Rule021EulerWeightedAffineRoot : CalculusRule := { written with
+def rubi01_04_03Rule021EulerWeightedAffineRoot : CalculusRule :=
+  { rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitutionAsPrinted with
   id := "integration.rubi01_04_03Rule021EulerWeightedAffineRoot"
   conditions := ewaConditions
   result := foldM (foldD (.int 2) (ew "b")) (ew "I1")

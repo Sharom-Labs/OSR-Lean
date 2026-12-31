@@ -29,7 +29,8 @@ abbrev ewsConditions : List Condition := [eulerZero "e", .or (eulerZero "f") (eu
   .or (eulerZero "f") (eulerZero "c")]
 
 /-- Integrate the constant when the weight and Euler coordinate are both constant. -/
-def rubi01_04_03Rule021EulerWeightedConstant : CalculusRule := { written with
+def rubi01_04_03Rule021EulerWeightedConstant : CalculusRule :=
+  { rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitutionAsPrinted with
   id := "integration.rubi01_04_03Rule021EulerWeightedConstant"
   shape := .antideriv
   conditions := ewsConditions ++ [eulerZero "h", eulerZero "i"]
@@ -102,7 +103,8 @@ abbrev ewsBoundary (raise : Bool) := foldD (if raise then .app1 .neg (foldM ewsS
   else foldM ewsSlope (written).body) (ewsD raise)
 
 /-- A stationary Euler factor remains unchanged in either recurrence for the quadratic weight. -/
-def eulerWeightedStationaryRecurrence (raise : Bool) : CalculusRule := { written with
+def eulerWeightedStationaryRecurrence (raise : Bool) (source : CalculusRule := written) : CalculusRule :=
+  { source with
   id := if raise then "integration.rubi01_04_03Rule021EulerWeightedStationaryRaise"
     else "integration.rubi01_04_03Rule021EulerWeightedStationaryLower"
   shape := .antiderivRec
@@ -170,8 +172,10 @@ private theorem euler_weighted_stationary_recurrence {𝕜 : Type} [RCLike 𝕜]
     · exact ⟨⟨hwm, hx.2⟩, hx, hD⟩
     · exact ⟨⟨hwp, hx.2⟩, ⟨⟨hwp, hx.2⟩, hD⟩, by ring⟩
 
-def rubi01_04_03Rule021EulerWeightedStationaryLower : CalculusRule := eulerWeightedStationaryRecurrence false
-def rubi01_04_03Rule021EulerWeightedStationaryRaise : CalculusRule := eulerWeightedStationaryRecurrence true
+def rubi01_04_03Rule021EulerWeightedStationaryLower : CalculusRule :=
+  eulerWeightedStationaryRecurrence false rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitutionAsPrinted
+def rubi01_04_03Rule021EulerWeightedStationaryRaise : CalculusRule :=
+  eulerWeightedStationaryRecurrence true rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitutionAsPrinted
 
 theorem rubi01_04_03Rule021EulerWeightedStationaryLower_holds_real :
     rubi01_04_03Rule021EulerWeightedStationaryLower.HoldsForAllExponents .real :=
@@ -191,7 +195,8 @@ theorem rubi01_04_03Rule021EulerWeightedStationaryRaise_holds_complex :
 
 /-- The remaining repeated weight at the logarithmic order has a primitive
 using the unchanged weight as the logarithm argument. -/
-def rubi01_04_03Rule021EulerWeightedStationaryRepeatedLog : CalculusRule := { written with
+def rubi01_04_03Rule021EulerWeightedStationaryRepeatedLog : CalculusRule :=
+  { rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitutionAsPrinted with
   id := "integration.rubi01_04_03Rule021EulerWeightedStationaryRepeatedLog"
   shape := .antideriv
   conditions := ewsConditions ++ [.ne (ew "i") (.int 0), .eq ewsDisc (.int 0), .eq ewOrder (.int 0)]
@@ -273,7 +278,8 @@ abbrev ewsAffine := foldA (ew "g") (foldM (ew "h") (ew "x"))
 abbrev ewsReciprocalConditions := ewsConditions ++ [eulerZero "i", .ne (ew "h") (.int 0), .eq (ew "m") (.int (-1))]
 
 /-- A stationary Euler factor scales the real logarithmic primitive of the affine reciprocal. -/
-def rubi01_04_03Rule021EulerWeightedStationaryAffineLog : CalculusRule := { written with
+def rubi01_04_03Rule021EulerWeightedStationaryAffineLog : CalculusRule :=
+  { rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitutionAsPrinted with
   id := "integration.rubi01_04_03Rule021EulerWeightedStationaryAffineLog"
   shape := .antideriv
   conditions := ewsReciprocalConditions
@@ -347,7 +353,8 @@ theorem rubi01_04_03Rule021EulerWeightedStationaryAffineLog_holds_real :
 abbrev ewsSigned (negate : Bool) : Expr := if negate then .app1 .neg ewsAffine else ewsAffine
 
 /-- Either logarithm sign is usable wherever its argument avoids the principal cut. -/
-def eulerWeightedAffineComplexLog (negate : Bool) : CalculusRule := { realReciprocal with
+def eulerWeightedAffineComplexLog (negate : Bool) (source : CalculusRule := realReciprocal) : CalculusRule :=
+  { source with
   id := if negate then "integration.rubi01_04_03Rule021EulerWeightedStationaryAffineNegativeLog"
     else "integration.rubi01_04_03Rule021EulerWeightedStationaryAffinePositiveLog"
   result := foldD (foldM (.pow eulerFoldY (ew "n")) (.app1 .ln (ewsSigned negate))) (ew "h")
@@ -430,8 +437,10 @@ private theorem euler_weighted_affine_log_complex (negate : Bool) :
         ewsSigned, evalWithPowers, Function.update, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
         I,P,A,Y,Q,a,b,c,d,e,f,g,h,n,s,K.pow_two]
 
-def rubi01_04_03Rule021EulerWeightedStationaryAffinePositiveLog : CalculusRule := eulerWeightedAffineComplexLog false
-def rubi01_04_03Rule021EulerWeightedStationaryAffineNegativeLog : CalculusRule := eulerWeightedAffineComplexLog true
+def rubi01_04_03Rule021EulerWeightedStationaryAffinePositiveLog : CalculusRule :=
+  eulerWeightedAffineComplexLog false rubi01_04_03Rule021EulerWeightedStationaryAffineLog
+def rubi01_04_03Rule021EulerWeightedStationaryAffineNegativeLog : CalculusRule :=
+  eulerWeightedAffineComplexLog true rubi01_04_03Rule021EulerWeightedStationaryAffineLog
 
 def rubi01_04_03Rule021EulerWeightedStationaryAffinePositiveLog.heads : List HeadSemantics := []
 def rubi01_04_03Rule021EulerWeightedStationaryAffineNegativeLog.heads : List HeadSemantics := []
@@ -447,7 +456,8 @@ theorem rubi01_04_03Rule021EulerWeightedStationaryAffineNegativeLog_holds_comple
 abbrev ewsAffineD := foldM (ew "h") ewsM1
 
 /-- Raise the exponent to integrate the nonlogarithmic affine weight. -/
-def rubi01_04_03Rule021EulerWeightedStationaryAffinePower : CalculusRule := { written with
+def rubi01_04_03Rule021EulerWeightedStationaryAffinePower : CalculusRule :=
+  { rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitutionAsPrinted with
   id := "integration.rubi01_04_03Rule021EulerWeightedStationaryAffinePower"
   shape := .antideriv
   conditions := ewsConditions ++ [eulerZero "i", .ne ewsAffineD (.int 0)]
