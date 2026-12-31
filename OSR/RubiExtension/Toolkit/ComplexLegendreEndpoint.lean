@@ -2,6 +2,7 @@ module
 
 public import OSR.RubiExtension.Toolkit.LegendreSplitHermite
 public import OSR.RubiExtension.Toolkit.LegendreComplex
+import OSR.RubiExtension.Toolkit.SquareNormalization
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.SymbolicDerivative.ComplexInverseFunctions
 import Mathlib.Analysis.Calculus.Deriv.Add
@@ -93,23 +94,81 @@ private theorem complex_hermite_endpoint_boundary {ι : Type*} {s : Finset ι} {
   rw [he.self_of_nhds]
   simpa [L,P,P'] using h
 
-/-- The complete Hermite primitive differentiates at the regular endpoint
-of the signed square pullback. No input denominator factor may vanish at
-zero; canceled factors are to be removed before supplying the coefficient. -/
-theorem complex_legendre_hermite_at_zero {ι : Type*} (s : Finset ι) (ρ : ι → ℂ)
+private theorem complex_signed_boundary_regular {B : ℂ → ℂ} {k w c : ℂ}
+    (hw : w ≠ 0) (h₁ : 1-w^2 ∈ Complex.slitPlane) (h₂ : 1-k*w^2 ∈ Complex.slitPlane)
+    (hB : DifferentiableAt ℂ B (w^2))
+    (hd : ∀ {Y : ℂ → ℂ}, Y (w^2) ≠ 0 → Y (w^2)^2 = w^2*(1-w^2)*(1-k*w^2) →
+      HasDerivAt Y ((1-2*(1+k)*w^2+3*k*(w^2)^2)/(2*Y (w^2))) (w^2) →
+      HasDerivAt (fun u => B u*Y u) (c/Y (w^2)) (w^2)) :
+    HasDerivAt (fun t => B (t^2)*t*ComplexFunctions.sqrt (1-t^2)*ComplexFunctions.sqrt (1-k*t^2)/2)
+      (c/(ComplexFunctions.sqrt (1-w^2)*ComplexFunctions.sqrt (1-k*w^2))) w := by
+  let S (t : ℂ) := ComplexFunctions.sqrt (1-t^2)*ComplexFunctions.sqrt (1-k*t^2)
+  let Z (t : ℂ) := t*S t
+  let y := Z w
+  let J := 1-2*(1+k)*w^2+3*k*(w^2)^2
+  let H (u : ℂ) := y+(u-w^2)*(J/(2*y))
+  have hS : S w ≠ 0 := mul_ne_zero (OSR.SymbolicDerivative.FnC.sqrt_ne_zero h₁)
+    (OSR.SymbolicDerivative.FnC.sqrt_ne_zero h₂)
+  have hy : y ≠ 0 := mul_ne_zero hw hS
+  have hH : H (w^2) = y := by simp [H]
+  have hsq : ∀ t, Z t^2 = t^2*(1-t^2)*(1-k*t^2) := by
+    intro t
+    simp only [Z,S,mul_pow,OSR.SymbolicDerivative.FnC.sqrt_sq,mul_assoc]
+  have hHd : HasDerivAt H (J/(2*y)) (w^2) := by
+    simpa [H,add_comm] using (((hasDerivAt_id (w^2)).sub_const (w^2)).mul_const (J/(2*y))).add_const y
+  have hBound := hd (Y := H) (by rwa [hH]) (by rw [hH]; exact hsq w) (by rw [hH]; exact hHd)
+  rw [hH] at hBound
+  have hW : HasDerivAt (fun t : ℂ => t^2) (2*w) w := by
+    simpa [id_eq] using (hasDerivAt_id w).fun_pow 2
+  have hWs := (hasStrictDerivAt_id w).fun_pow 2
+  have hZdiff : DifferentiableAt ℂ Z w := by
+    have h₁d := (OSR.SymbolicDerivative.FnC.hasStrictDerivAt_sqrt_comp (hWs.const_sub 1) h₁).hasDerivAt.differentiableAt
+    have h₂d := (OSR.SymbolicDerivative.FnC.hasStrictDerivAt_sqrt_comp ((hWs.const_mul k).const_sub 1) h₂).hasDerivAt.differentiableAt
+    exact differentiableAt_id.fun_mul (h₁d.fun_mul h₂d)
+  have hP : HasDerivAt (fun t : ℂ => t^2*(1-t^2)*(1-k*t^2)) (J*(2*w)) w := by
+    refine ((hW.fun_mul (hW.const_sub 1)).fun_mul ((hW.const_mul k).const_sub 1)).congr_deriv ?_
+    dsimp [J]
+    ring
+  have hZd := hasDerivAt_of_sheet_square hZdiff.hasDerivAt hP hy (.of_forall hsq)
+  have hHd' := hHd.comp w (h := fun t : ℂ => t^2) hW
+  have hEq : J*(2*w)/(2*y) = J/(2*y)*(2*w) := by ring
+  have hHd'' := hHd'.congr_deriv hEq.symm
+  have hBH := (hB.hasDerivAt.comp w (h := fun t : ℂ => t^2) hW).fun_mul hHd''
+  have hBZ := (hB.hasDerivAt.comp w (h := fun t : ℂ => t^2) hW).fun_mul hZd
+  have hBC := (hBound.comp w (h := fun t : ℂ => t^2) hW)
+  have hD := hBH.unique hBC
+  have hRes := hBZ.div_const 2
+  convert hRes using 1
+  · funext t
+    simp only [Z,S,Function.comp_apply]
+    ring
+  · change c/S w = (deriv B (w^2)*(2*w)*y+B (w^2)*(J*(2*w)/(2*y)))/2
+    have hD' : (deriv B (w^2)*(2*w))*y+B (w^2)*(J*(2*w)/(2*y)) = (c/y)*(2*w) := by
+      simpa only [Function.comp_apply,hH] using hD
+    rw [hD']
+    change c/S w = (c/(w*S w)*(2*w))/2
+    field_simp [hw,hS]
+
+/-- A single Hermite primitive differentiates throughout a neighborhood of
+the regular endpoint of the signed square pullback. The cuts are avoided
+near zero because their transformed arguments equal one there. No input
+denominator factor may vanish at zero; remove canceled factors first. -/
+theorem complex_legendre_hermite_near_zero {ι : Type*} (s : Finset ι) (ρ : ι → ℂ)
     {k : ℂ} (hk₀ : k ≠ 0) (hk₁ : k ≠ 1) (hinj : Set.InjOn ρ ↑s)
     (hρ : ∀ i ∈ s, ρ i ≠ 0) (n : ι → ℕ) (N : Polynomial ℂ) :
     ∃ (B : ℂ → ℂ) (a b : ℂ) (r : ι → ℂ), RationalGerm 0 B ∧
       (∀ i ∈ s, r i ≠ 0 → ρ i*(1-ρ i)*(1-k*ρ i) ≠ 0) ∧
+      ∀ᶠ w in 𝓝 (0 : ℂ),
       HasDerivAt (fun w => B (w^2)*w*ComplexFunctions.sqrt (1-w^2)*ComplexFunctions.sqrt (1-k*w^2)/2 +
         a*complexEllipticF (ComplexFunctions.arcsin w) k +
         b*((complexEllipticF (ComplexFunctions.arcsin w) k -
           complexEllipticE (ComplexFunctions.arcsin w) k)/k) +
         ∑ i ∈ s, if r i = 0 then 0 else
           (-r i/ρ i)*complexEllipticPi (ρ i)⁻¹ (ComplexFunctions.arcsin w) k)
-        (N.eval 0/(∏ i ∈ s, (0-ρ i)^n i)) 0 := by
+        (N.eval (w^2)/(∏ i ∈ s, (w^2-ρ i)^n i)/
+          (ComplexFunctions.sqrt (1-w^2)*ComplexFunctions.sqrt (1-k*w^2))) w := by
   obtain ⟨B,a,b,r,hr,hd⟩ := legendre_split_hermite_uniform hk₀ hk₁ hinj n N
-  obtain ⟨hB,h⟩ := hd (fun i hi => Ne.symm (hρ i hi))
+  have hB := (hd (fun i hi => Ne.symm (hρ i hi))).1
   have hcoef := complex_hermite_endpoint_boundary hρ hB (fun hx => (hd hx).2)
   refine ⟨B,a,b,r,hB,hr,?_⟩
   obtain ⟨M,D,hD,he⟩ := hB
@@ -127,11 +186,43 @@ theorem complex_legendre_hermite_at_zero {ι : Type*} (s : Finset ι) (ρ : ι �
     hS₂.hasDerivAt).div_const 2
   have hRes := complex_legendre_signed_residual (a := a) (b := b) (w := (0 : ℂ)) s ρ r
     (by simp) (by simp) hk₀ (fun i hi _ => ⟨hρ i hi,by simp⟩)
-  convert hboundary.fun_add hRes using 1
+  have atZero : HasDerivAt (fun w => B (w^2)*w*ComplexFunctions.sqrt (1-w^2)*ComplexFunctions.sqrt (1-k*w^2)/2 +
+      a*complexEllipticF (ComplexFunctions.arcsin w) k +
+      b*((complexEllipticF (ComplexFunctions.arcsin w) k - complexEllipticE (ComplexFunctions.arcsin w) k)/k) +
+      ∑ i ∈ s, if r i = 0 then 0 else (-r i/ρ i)*complexEllipticPi (ρ i)⁻¹ (ComplexFunctions.arcsin w) k)
+      (N.eval 0/(∏ i ∈ s, (0-ρ i)^n i)) 0 := by
+    convert hboundary.fun_add hRes using 1
+    · funext w
+      simp only [id_eq]
+      ring
+    · simp [id_eq, OSR.Toolkit.complex_sqrt_one] at hcoef ⊢
+      linear_combination -hcoef
+  have hsqLim : Tendsto (fun w : ℂ => w^2) (𝓝 0) (𝓝 0) := by
+    have hc : ContinuousAt (fun w : ℂ => w^2) 0 := continuousAt_id.pow 2
+    simpa only [zero_pow two_ne_zero] using hc.tendsto
+  have hn : ∀ᶠ u in 𝓝 (0 : ℂ), ∀ i ∈ s, u ≠ ρ i :=
+    (Finset.eventually_all s).mpr fun i hi => continuousAt_id.eventually_ne (Ne.symm (hρ i hi))
+  have slit (c : ℂ) : ∀ᶠ u in 𝓝 (0 : ℂ), 1-c*u ∈ Complex.slitPlane := by
+    have hc : ContinuousAt (fun u : ℂ => 1-c*u) 0 := by fun_prop
+    exact hc (Complex.isOpen_slitPlane.mem_nhds (by simp))
+  have hp : ∀ᶠ u in 𝓝 (0 : ℂ), ∀ i ∈ s, 1-(ρ i)⁻¹*u ∈ Complex.slitPlane :=
+    (Finset.eventually_all s).mpr fun i _ => slit (ρ i)⁻¹
+  filter_upwards [hsqLim.eventually hn,hsqLim.eventually (slit 1),hsqLim.eventually (slit k),
+    hsqLim.eventually hp] with w hw h₁ h₂ hpw
+  obtain rfl | hw₀ := eq_or_ne w 0
+  · simpa [OSR.Toolkit.complex_sqrt_one] using atZero
+  have h₁' : 1-w^2 ∈ Complex.slitPlane := by simpa using h₁
+  obtain ⟨hG,hD⟩ := hd hw
+  obtain ⟨A,E,hE,hAE⟩ := hG
+  have hdiff := (((A.hasDerivAt _).div (E.hasDerivAt _) hE).congr_of_eventuallyEq hAE).differentiableAt
+  have hbd := complex_signed_boundary_regular hw₀ h₁' h₂ hdiff hD
+  have hR := complex_legendre_signed_residual (a := a) (b := b) s ρ r h₁' h₂ hk₀
+    (fun i hi _ => ⟨hρ i hi,hpw i hi⟩)
+  convert hbd.fun_add hR using 1
   · funext w
-    simp only [id_eq]
     ring
-  · simp [id_eq, OSR.Toolkit.complex_sqrt_one] at hcoef ⊢
-    linear_combination -hcoef
+  · rw [← add_div]
+    congr 1
+    ring
 
 end OSR.RubiExtension.Toolkit

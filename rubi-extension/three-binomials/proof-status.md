@@ -937,6 +937,9 @@ boundary at zero as well. The uniform Hermite proof shows that `B` is a
 regular rational germ wherever its input denominator factors are
 nonzero, without assuming that the sheet is nonzero there. The identity
 for the boundary extends to `u=0`, giving derivative `B(0)/2` for
-`B(w²) w √(1−w²)√(1−kw²)/2`. This completes the normalized endpoint
-primitive for every rational coefficient regular in that chart. It does
+`B(w²) w √(1−w²)√(1−kw²)/2`. The same coefficients and signed amplitude work on a whole neighborhood:
+all transformed slit arguments equal one at the endpoint, and the
+nonzero points obey the Hermite derivative identity after the square
+pullback. This completes the normalized endpoint primitive for every
+rational coefficient regular in that chart. It does
 not select a chart, re-center, or add a Rubi downvalue.
