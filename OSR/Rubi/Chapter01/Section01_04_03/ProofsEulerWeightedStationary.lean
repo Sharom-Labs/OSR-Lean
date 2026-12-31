@@ -7,6 +7,9 @@ import OSR.Toolkit.EulerWeightedParts
 import OSR.Toolkit.PiecewiseLinear
 import OSR.Toolkit.LocallyConstantFactor
 import OSR.FractionalPower.PrincipalValues.Transfer
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+
 
 @[expose] public section
 
@@ -179,5 +182,85 @@ theorem rubi01_04_03Rule021EulerWeightedStationaryLower_holds_complex :
 theorem rubi01_04_03Rule021EulerWeightedStationaryRaise_holds_complex :
     rubi01_04_03Rule021EulerWeightedStationaryRaise.HoldsForAllExponents .complex := .of_off_all_cuts (by decide)
       (euler_weighted_stationary_recurrence InterpretationLaws.complex true)
+
+/-- The remaining repeated weight at the logarithmic order has a primitive
+using the unchanged weight as the logarithm argument. -/
+def rubi01_04_03Rule021EulerWeightedStationaryRepeatedLog : CalculusRule := { written with
+  id := "integration.rubi01_04_03Rule021EulerWeightedStationaryRepeatedLog"
+  shape := .antideriv
+  conditions := ewsConditions ++ [.ne (ew "i") (.int 0), .eq ewsDisc (.int 0), .eq ewOrder (.int 0)]
+  result := foldD (foldM (foldM (foldA (ew "x") (foldD (ew "h") (foldM (.int 2) (ew "i"))))
+    (written).body) (.app1 .ln ewWeightBase)) (.int 2)
+  integrals := []
+  substs := [] }
+
+local notation "repeatedLog" => rubi01_04_03Rule021EulerWeightedStationaryRepeatedLog
+
+private theorem euler_weighted_stationary_repeated_log {𝕜 : Type} [RCLike 𝕜]
+    {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
+    (Dlog : ∀ {w m : 𝕜}, 2*m+1 = 0 → P.powDefined w m → I.lnDefined w ∧ HasDerivAt I.ln w⁻¹ w) :
+    AntiderivativeHoldsForAllExponents I P "x" (repeatedLog).conditions (repeatedLog).body (repeatedLog).result := by
+  intro env hc t hF
+  let a := env "a"; let b := env "b"; let c := env "c"
+  let d := env "d"; let e := env "e"; let f := env "f"
+  let g := env "g"; let h := env "h"; let i := env "i"
+  let m := env "m"; let n := env "n"
+  let W (x : 𝕜) := g+h*x+i*x^2
+  let Q (x : 𝕜) := a+b*x+c*x^2
+  let Y (x : 𝕜) := P.pow (d+e*x+f*I.root (Q x) 2) n
+  have hz (s : String) (hs : ConditionHoldsWithPowers I P env (eulerZero s)) : env s = 0 := by
+    simpa [evalWithPowers] using hs.2.2
+  obtain ⟨he,hs⟩ := weighted_stationary_parameters hz (fun _ _ h => h)
+    (fun k hk => hc k (List.mem_append_left _ hk))
+  have hi := (hc (.ne (ew "i") (.int 0)) (by simp [rubi01_04_03Rule021EulerWeightedStationaryRepeatedLog, ewsConditions])).2.2
+  have hd := (hc (.eq ewsDisc (.int 0)) (by simp [rubi01_04_03Rule021EulerWeightedStationaryRepeatedLog, ewsConditions])).2.2
+  have hm := (hc (.eq ewOrder (.int 0)) (by simp [rubi01_04_03Rule021EulerWeightedStationaryRepeatedLog, ewsConditions])).2.2
+  simp [evalWithPowers, L.pow.pow_two, ← show i = env "i" from rfl, ← show g = env "g" from rfl,
+    ← show h = env "h" from rfl, ← show m = env "m" from rfl] at hi hd hm
+  have hconst (x : 𝕜) : Y x = Y t := by
+    rcases hs with hf | ⟨hb,hc⟩ <;> simp [Y,Q,e,he,f,b,c, *]
+  have dY : HasDerivAt Y 0 t := (hasDerivAt_const t (Y t)).congr_of_eventuallyEq (.of_forall hconst)
+  have hsource := hF.mono fun x hx => (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 hx
+  have hW (x : 𝕜) (hx : TermIsDefined I P (Function.update env "x" x) (written).body) : P.powDefined (W x) m := by
+    simpa [rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitutionAsPrinted,
+      rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitution, TermIsDefined,
+      exprValue, Function.update, L.pow.pow_two, W,g,h,i,m] using hx.1.2.2
+  refine ⟨hsource.mono (fun x hx => ?_), ?_⟩
+  · apply (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.2
+    have hL := (Dlog hm (hW x hx)).1
+    simp [rubi01_04_03Rule021EulerWeightedStationaryRepeatedLog, DefinedWithPowers, TermIsDefined, exprValue, evalWithPowers,
+      Function.update, L.pow.pow_two, W,g,h,i,hi] at hL ⊢
+    exact ⟨(L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.2 hx, hL⟩
+  · have hp := hW t hsource.self_of_nhds
+    have hderiv := hasDerivAt_euler_stationary_repeated_weight L.pow hi hd hm hp dY (Dlog hm hp).2
+    simp_rw [(L.evalWithPowers_eq_exprValue_and_defined_iff _ _).1]
+    simpa [rubi01_04_03Rule021EulerWeightedStationaryRepeatedLog,
+      rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitutionAsPrinted,
+      rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitution,
+      exprValue, evalWithPowers, Function.update, L.pow.pow_two, W,Y,Q,a,b,c,d,e,f,g,h,i,m,n] using hderiv
+
+theorem rubi01_04_03Rule021EulerWeightedStationaryRepeatedLog_holds_real :
+    (repeatedLog).HoldsForAllExponents .real := by
+  apply euler_weighted_stationary_repeated_log InterpretationLaws.real
+  intro w m hm hw
+  have hp : 0 < w := hw.resolve_right fun hn => by
+    obtain ⟨j, hj⟩ := hn.2
+    rw [hj] at hm
+    have hh : (2 : ℤ)*j+1 = 0 := by exact_mod_cast hm
+    omega
+  exact ⟨hp, Real.hasDerivAt_log hp.ne'⟩
+
+theorem rubi01_04_03Rule021EulerWeightedStationaryRepeatedLog_holds_complex :
+    (repeatedLog).HoldsForAllExponents .complex := .of_off_all_cuts (by decide) <| by
+  apply euler_weighted_stationary_repeated_log InterpretationLaws.complex
+  intro w m hm hw
+  have hp : w ∈ Complex.slitPlane := hw.resolve_right fun hn => by
+    obtain ⟨j, hj⟩ := hn.2
+    rw [hj] at hm
+    have hh : (2 : ℝ)*(j : ℝ)+1 = 0 := by
+      simpa [Complex.add_re, Complex.mul_re] using congrArg Complex.re hm
+    have hz : (2 : ℤ)*j+1 = 0 := by exact_mod_cast hh
+    omega
+  exact ⟨Complex.slitPlane_ne_zero hp, Complex.hasDerivAt_log hp⟩
 
 end OSR.Rubi

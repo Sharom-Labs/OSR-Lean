@@ -199,4 +199,37 @@ theorem hasDerivAt_euler_stationary_raise {Y : 𝕜 → 𝕜} {g h i m t : 𝕜}
   subst denom
   ring
 
+/-- At a repeated weight root and order `-1/2`, multiplication by the
+logarithm produces the primitive without combining branches of powers. -/
+theorem hasDerivAt_euler_stationary_repeated_weight {Y : 𝕜 → 𝕜} {g h i m t : 𝕜}
+    (K : PowerDerivativeLaws I P) (hi : i ≠ 0) (hD : 4*i*g-h^2 = 0) (hm : 2*m+1 = 0)
+    (hW : P.powDefined (g+h*t+i*t^2) m) (hY : HasDerivAt Y 0 t)
+    (hlog : HasDerivAt I.ln (g+h*t+i*t^2)⁻¹ (g+h*t+i*t^2)) :
+    HasDerivAt (fun x => (x+h/(2*i))*(P.pow (g+h*x+i*x^2) m*Y x)*I.ln (g+h*x+i*x^2)/2)
+      (P.pow (g+h*t+i*t^2) m*Y t) t := by
+  let z := -h/(2*i)
+  let W (x : 𝕜) := g+h*x+i*x^2
+  have hWc (x : 𝕜) : W x = i*(x-z)^2 :=
+    euler_weight_eq_centered_square hi (by linear_combination -hD) (mul_comm _ _) (mul_comm _ _)
+  have hw0 : W t ≠ 0 := K.ne_zero _ _ hW
+  have hz : t-z ≠ 0 := fun he => hw0 (by rw [hWc,he]; simp)
+  have dM : HasDerivAt (fun x => P.pow (W x) m * Y x) (2*m*(P.pow (W t) m * Y t)/(t-z)) t := by
+    have hw := hW
+    change P.powDefined (W t) m at hw
+    rw [hWc] at hw
+    have dp := hasDerivAt_centered_square_power K hw
+    rw [← hWc] at dp
+    have dq := dp.congr_of_eventuallyEq (.of_forall fun x => congrArg (fun w => P.pow w m) (hWc x))
+    exact (dq.fun_mul hY).congr_deriv (by ring)
+  have dW : HasDerivAt W (2*i*(t-z)) t := by
+    apply (((((hasDerivAt_id' t).sub_const z).fun_pow 2).const_mul i).congr_of_eventuallyEq (.of_forall hWc)).congr_deriv
+    simp; ring
+  have dlog : HasDerivAt (fun x => I.ln (W x)) (2/(t-z)) t := by
+    apply (hlog.comp t dW).congr_deriv
+    change (W t)⁻¹ * (2*i*(t-z)) = _
+    rw [hWc]
+    field_simp [hi,hz]
+  apply (hasDerivAt_centered_weight_log_primitive hz dM hm dlog).congr_of_eventuallyEq
+  exact .of_forall fun x => by simp [z, W, sub_eq_add_neg, neg_div]
+
 end OSR.Toolkit
