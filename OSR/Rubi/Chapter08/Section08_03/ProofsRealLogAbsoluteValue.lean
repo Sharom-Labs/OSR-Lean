@@ -2,6 +2,7 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_03.StatedRules003To005
+public import OSR.Toolkit.ResultOnlyCoverage
 import OSR.FractionalPower.RealCounterexample
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter08.Section08_03.ProofsRules003To005OfExpIntegralEInClosedForm
@@ -20,25 +21,32 @@ private theorem half_not_integer (k : ℤ) : (1 / 2 : ℝ) ≠ (k : ℝ) := by
   have : (2 : ℤ) * k = 1 := by exact_mod_cast hk
   omega
 
+private def logAbsSample003 : String → ℝ := fun _ => -1
+
+private theorem logAbsSample003_source (E : HeadInterpretation ℝ)
+    (hE : E.Admits HeadSemantics.real rubi08_03Rule003ExpIntegralEOverXClosedForm.heads) :
+    (CoverageReading.real E).SourceAt rubi08_03Rule003ExpIntegralEOverXClosedForm logAbsSample003 (-1) := by
+  have hh := hE Heads.expIntegralE (.head _) _ rfl
+  simp only [HeadInterpretation.GivesMeaning, Heads.expIntegralE] at hh
+  refine ⟨?_, ?_⟩
+  · real_defined [CoverageReading.real, rubi08_03Rule003ExpIntegralEOverXClosedForm, logAbsSample003, FieldInterpretation.real,
+      FieldInterpretation.withHeadInterpretation, intValue?_eq_some_iff, half_not_integer]
+  · filter_upwards [gt_mem_nhds (show (-1 : ℝ) < 0 by norm_num)] with u hu
+    have he : E.headDefined ⟨"rubi1", "ExpIntegralE"⟩ [1, -u] := (hh [1, -u]).2.2 (Or.inl (by linarith))
+    real_defined [CoverageReading.real, rubi08_03Rule003ExpIntegralEOverXClosedForm, logAbsSample003, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation,
+      PowerExtension.realWithHeads, DefinedArgumentsWithPowers, evalArgumentsWithPowers, Expr.args, he, hu, hu.ne,
+      show 0 < -u by linarith]
+
 /-- At `b=x=-1`, the source argument is positive but the result calls `log(-1)`. -/
 theorem rubi08_03Rule003ExpIntegralEOverXClosedForm_not_holds_real :
     ¬ rubi08_03Rule003ExpIntegralEOverXClosedForm.HoldsForAllExponentsWithHeads rubi08_03Rule003ExpIntegralEOverXClosedForm.heads .real := by
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
-  have hh := hE Heads.expIntegralE (.head _) _ rfl
-  simp only [HeadInterpretation.GivesMeaning, Heads.expIntegralE] at hh
-  let sample : String → ℝ := fun _ => -1
+  have hs := logAbsSample003_source E hE
   have hold := h.2 E hE
   change rubi08_03Rule003ExpIntegralEOverXClosedForm.HoldsOnDomain _ _ _ _ rubi08_03Rule003ExpIntegralEOverXClosedForm.body at hold
-  refine not_holdsOnDomain_of_closed_form_undefined (r := rubi08_03Rule003ExpIntegralEOverXClosedForm) rfl sample (-1) ?_ ?_ ?_ hold
-  · real_defined [rubi08_03Rule003ExpIntegralEOverXClosedForm, sample, FieldInterpretation.real,
-      FieldInterpretation.withHeadInterpretation, intValue?_eq_some_iff, half_not_integer]
-  · filter_upwards [gt_mem_nhds (show (-1 : ℝ) < 0 by norm_num)] with u hu
-    have he : E.headDefined ⟨"rubi1", "ExpIntegralE"⟩ [1, -u] := (hh [1, -u]).2.2 (Or.inl (by linarith))
-    real_defined [rubi08_03Rule003ExpIntegralEOverXClosedForm, sample, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation,
-      PowerExtension.realWithHeads, DefinedArgumentsWithPowers, evalArgumentsWithPowers, Expr.args, he, hu, hu.ne,
-      show 0 < -u by linarith]
-  · real_defined [rubi08_03Rule003ExpIntegralEOverXClosedForm, sample, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation]
+  refine not_holdsOnDomain_of_closed_form_undefined (r := rubi08_03Rule003ExpIntegralEOverXClosedForm) rfl logAbsSample003 (-1) hs.1 hs.2 ?_ hold
+  · real_defined [CoverageReading.real, rubi08_03Rule003ExpIntegralEOverXClosedForm, logAbsSample003, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation]
 
 /-- Use the real logarithm of `|x|`, leaving the source and other result terms intact. -/
 def rubi08_03Rule003ExpIntegralEOverXClosedFormWithLogAbs : CalculusRule :=
@@ -48,25 +56,32 @@ def rubi08_03Rule003ExpIntegralEOverXClosedFormWithLogAbs : CalculusRule :=
 
 noncomputable def rubi08_03Rule003ExpIntegralEOverXClosedFormWithLogAbs.heads : List HeadSemantics := rubi08_03Rule003ExpIntegralEOverXClosedForm.heads
 
+private def logAbsSample005 : String → ℝ := fun s => if s = "m" then 1/2 else if s = "n" then -(1/2) else -1
+
+private theorem logAbsSample005_source (E : HeadInterpretation ℝ)
+    (hE : E.Admits HeadSemantics.real rubi08_03Rule005XPowerTimesExpIntegralEClosedForm.heads) :
+    (CoverageReading.real E).SourceAt rubi08_03Rule005XPowerTimesExpIntegralEClosedForm logAbsSample005 (-1) := by
+  have hh := hE Heads.expIntegralE (.tail _ (.head _)) _ rfl
+  simp only [HeadInterpretation.GivesMeaning, Heads.expIntegralE] at hh
+  refine ⟨?_, ?_⟩
+  · real_defined [CoverageReading.real, rubi08_03Rule005XPowerTimesExpIntegralEClosedForm, logAbsSample005, FieldInterpretation.real,
+      FieldInterpretation.withHeadInterpretation, intValue?_eq_some_iff, half_not_integer]
+  · filter_upwards [gt_mem_nhds (show (-1 : ℝ) < 0 by norm_num)] with u hu
+    have he : E.headDefined ⟨"rubi1", "ExpIntegralE"⟩ [-(1/2), -u] := (hh [-(1/2), -u]).2.2 (Or.inl (by linarith))
+    real_defined [CoverageReading.real, rubi08_03Rule005XPowerTimesExpIntegralEClosedForm, logAbsSample005, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation,
+      PowerExtension.realWithHeads, DefinedArgumentsWithPowers, evalArgumentsWithPowers, Expr.args, he, hu, hu.ne,
+      show 0 < -u by linarith]
+
 /-- At `m=1/2`, `n=-1/2`, `d=-1`, and `b=x=-1`, the source argument is positive but the result calls `log(-1)`. -/
 theorem rubi08_03Rule005XPowerTimesExpIntegralEClosedForm_not_holds_real :
     ¬ rubi08_03Rule005XPowerTimesExpIntegralEClosedForm.HoldsForAllExponentsWithHeads rubi08_03Rule005XPowerTimesExpIntegralEClosedForm.heads .real := by
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
-  have hh := hE Heads.expIntegralE (.tail _ (.head _)) _ rfl
-  simp only [HeadInterpretation.GivesMeaning, Heads.expIntegralE] at hh
-  let sample : String → ℝ := fun s => if s = "m" then 1/2 else if s = "n" then -(1/2) else -1
+  have hs := logAbsSample005_source E hE
   have hold := h.2 E hE
   change rubi08_03Rule005XPowerTimesExpIntegralEClosedForm.HoldsOnDomain _ _ _ _ rubi08_03Rule005XPowerTimesExpIntegralEClosedForm.body at hold
-  refine not_holdsOnDomain_of_closed_form_undefined (r := rubi08_03Rule005XPowerTimesExpIntegralEClosedForm) rfl sample (-1) ?_ ?_ ?_ hold
-  · real_defined [rubi08_03Rule005XPowerTimesExpIntegralEClosedForm, sample, FieldInterpretation.real,
-      FieldInterpretation.withHeadInterpretation, intValue?_eq_some_iff, half_not_integer]
-  · filter_upwards [gt_mem_nhds (show (-1 : ℝ) < 0 by norm_num)] with u hu
-    have he : E.headDefined ⟨"rubi1", "ExpIntegralE"⟩ [-(1/2), -u] := (hh [-(1/2), -u]).2.2 (Or.inl (by linarith))
-    real_defined [rubi08_03Rule005XPowerTimesExpIntegralEClosedForm, sample, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation,
-      PowerExtension.realWithHeads, DefinedArgumentsWithPowers, evalArgumentsWithPowers, Expr.args, he, hu, hu.ne,
-      show 0 < -u by linarith]
-  · real_defined [rubi08_03Rule005XPowerTimesExpIntegralEClosedForm, sample, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation]
+  refine not_holdsOnDomain_of_closed_form_undefined (r := rubi08_03Rule005XPowerTimesExpIntegralEClosedForm) rfl logAbsSample005 (-1) hs.1 hs.2 ?_ hold
+  · real_defined [CoverageReading.real, rubi08_03Rule005XPowerTimesExpIntegralEClosedForm, logAbsSample005, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation]
 
 /-- Use the real logarithm of `|x|`, leaving the source and other result terms intact. -/
 def rubi08_03Rule005XPowerTimesExpIntegralEClosedFormWithLogAbs : CalculusRule :=
@@ -219,5 +234,21 @@ theorem rubi08_03Rule005XPowerTimesExpIntegralEClosedFormWithLogAbs_holds_real :
     · filter_upwards [hpos] with x hx
       simp [rubi08_03Rule005XPowerTimesExpIntegralEClosedFormWithLogAbs, rubi08_03Rule005XPowerTimesExpIntegralEClosedForm, rubi08_03Rule005XPowerTimesExpIntegralEClosedFormNondegenerate, evalWithPowers, FieldInterpretation.real,
         FieldInterpretation.withHeadInterpretation, abs_of_pos hx]
+
+/-- The absolute-log result covers every written source point, not just the positive half-line. -/
+theorem rubi08_03Rule003ExpIntegralEOverXClosedForm_covered_by_variants_real :
+    rubi08_03Rule003ExpIntegralEOverXClosedForm.CoveredByVariants
+      rubi08_03Rule003ExpIntegralEOverXClosedForm.heads [rubi08_03Rule003ExpIntegralEOverXClosedFormWithLogAbs] .real := by
+  apply CalculusRule.covered_by_result_replacement_real _ _ rfl rfl
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ rubi08_03Rule003ExpIntegralEOverXClosedFormWithLogAbs_holds_real.1
+  exact ⟨E, logAbsSample003, -1, hE, logAbsSample003_source E hE⟩
+
+/-- The absolute-log result covers every written source point, not just the positive half-line. -/
+theorem rubi08_03Rule005XPowerTimesExpIntegralEClosedForm_covered_by_variants_real :
+    rubi08_03Rule005XPowerTimesExpIntegralEClosedForm.CoveredByVariants
+      rubi08_03Rule005XPowerTimesExpIntegralEClosedForm.heads [rubi08_03Rule005XPowerTimesExpIntegralEClosedFormWithLogAbs] .real := by
+  apply CalculusRule.covered_by_result_replacement_real _ _ rfl rfl
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ rubi08_03Rule005XPowerTimesExpIntegralEClosedFormWithLogAbs_holds_real.1
+  exact ⟨E, logAbsSample005, -1, hE, logAbsSample005_source E hE⟩
 
 end OSR.Rubi
