@@ -14,6 +14,8 @@ Q = {
     'ArcsinhBasePositiveQuadratic': ({}, 1),
     'ArctanhBaseInward': ({'f': 4, 'g': -1, 'u': 4, 'v': -1}, 1),
     'ArctanhBaseOutward': ({}, 1),
+    'ArctanhDirectChart': ({'g': -1, 'v': -1}, Fraction(3, 5)),
+    'ArctanhReciprocalChart': ({}, Fraction(3, 4)),
     'CircularArcsinhPair': ({'g': -1, 'v': -1}, Fraction(1, 2)),
     'ExteriorArcsinhBase': ({'f': -1, 'u': -1}, 2),
     'ExteriorArctanhPair': ({'f': -1, 'u': -1}, 2),
@@ -32,6 +34,14 @@ Q = {
     'SimplePoleConjugateRoots': ({}, 2),
     'SimplePoleDoubleLogRoot': ({}, 2),
     'SimplePoleRealRoots': ({'f': -1, 'e': 2}, 2),
+    'SimplePoleChartDDPlus': ({'f': -1, 'e': 2}, (2+I/8)),
+    'SimplePoleChartDDMinus': ({'f': -1, 'e': -2}, (-2+I/8)),
+    'SimplePoleChartDRPlus': ({'f': -1, 'e': 2}, (2+I/8)),
+    'SimplePoleChartDRMinus': ({'f': -1, 'e': -2}, (-2+I/8)),
+    'SimplePoleChartRDPlus': ({'f': -1, 'e': 2}, (2+I/8)),
+    'SimplePoleChartRDMinus': ({'f': -1, 'e': -2}, (-2+I/8)),
+    'SimplePoleChartRRPlus': ({'f': -1, 'e': 2}, (2+I/8)),
+    'SimplePoleChartRRMinus': ({'f': -1, 'e': -2}, (-2+I/8)),
     'SplitReciprocalPole': ({}, 1),
 }
 E = {
@@ -71,6 +81,9 @@ HEADS = {
     'Sqrt': mp.sqrt, 'Log': mp.log, 'Exp': mp.exp, 'PolyLog': mp.polylog,
     'Asinh': mp.asinh, 'Atanh': mp.atanh,
     'Tan': mp.tan, 'Cot': mp.cot, 'Tanh': mp.tanh, 'Coth': mp.coth,
+    'Arg': mp.arg, 'Abs': abs, 'Less': lambda a, b: a < b,
+    'Unequal': lambda a, b: a != b,
+    'Element': lambda a, domain: domain == 'Integers' and mp.isint(a),
     'EqQ': lambda a, b: a == b, 'NeQ': lambda a, b: a != b,
     'GtQ': lambda a, b: a > b, 'LtQ': lambda a, b: a < b, 'LeQ': lambda a, b: a <= b,
     'IntegerQ': lambda a: mp.isint(a),
@@ -84,6 +97,10 @@ def value(tree, env, x, anchor=None, real=False):
         return D(tree)
     if isinstance(tree, str):
         name = tree.rstrip('_.')
+        if name == 'Pi':
+            return +mp.pi
+        if name == 'Integers':
+            return name
         parameter = x if name == 'x' else I if name == 'I' else env[name]
         return parameter(x) if callable(parameter) else parameter
     h, *args = tree
@@ -102,6 +119,12 @@ def value(tree, env, x, anchor=None, real=False):
         params, binder = args
         assert binder == 'x' and params[0] == 'List'
         return all(p in env and not callable(env[p]) and mp.isfinite(env[p]) for p in params[1:])
+    if h == 'ConditionalExpression':
+        body, domain = args
+        assert value(domain, env, x), ('ConditionalExpression', x)
+        return value(body, env, x, anchor, real)
+    if h == 'Or':
+        return any(value(t, env, x) for t in args)
     if h == 'And':
         return all(value(t, env, x) for t in args)
     values = [value(t, env, x, anchor, real) for t in args]
@@ -133,7 +156,7 @@ def main():
         suffix = rule.name.removeprefix('rubiExtension03_')
         section, name = suffix[:2], suffix[2:]
         coefficients, point = params[section, name]
-        x0 = D(scale(point))
+        x0 = scale(point)
         env = {k: scale(v) for k, v in coefficients.items()}
         body, result, guards = map(freeze, (rule.pattern[1], rule.result, rule.guards))
         assert value(guards, env, x0) is True, (name, coefficients)

@@ -168,6 +168,126 @@ Int[(a_.+b_.*Log[c_.*(f_.+g_.*x_^2)^p_.])/(e_.+h_.*x_),x_Symbol] :=
       ((L-b*p*(Log[1-z]+Log[1-w]))*ell-b*p*(PolyLog[2,z]+PolyLog[2,w]))/h]] /;
   FreeQ[{a,b,c,f,g,p,e,h},x] && NeQ[g*h,0] && GtQ[f/g,0] && NeQ[f+g*(e/h)^2,0]
 
+(* integration.rubiExtension03_04ArctanhDirectChart *)
+Int[(a_.+b_.*Log[c_.*(u_.+v_.*x_^2)^p_.])/(x_*Sqrt[f_.+g_.*x_^2]),x_Symbol] :=
+  With[{q=f+g*x^2,D=u+v*x^2,r=Sqrt[f]},
+    With[{y=Sqrt[q]/r,W=c*D^p},
+      With[{w=y,L=a+b*Log[W]},
+        ConditionalExpression[(-(L-2*b*p*Log[y])*ArcTanh[w]-b*p*(PolyLog[2,1-y]+Log[y]*Log[1+y]+PolyLog[2,-y]))/r,
+          Unequal[x,0] && Unequal[q,0] && Less[Abs[Arg[q]],Pi] &&
+          Unequal[D,0] && (Element[p,Integers] || Less[Abs[Arg[D]],Pi]) &&
+          Unequal[W,0] && Less[Abs[Arg[W]],Pi] &&
+          Unequal[1-w,0] && Less[Abs[Arg[1-w]],Pi]]]]] /;
+  FreeQ[{f,g,a,b,c,u,v,p},x] && EqQ[u*g-v*f,0] && NeQ[f*g,0]
+
+(* integration.rubiExtension03_04ArctanhReciprocalChart *)
+Int[(a_.+b_.*Log[c_.*(u_.+v_.*x_^2)^p_.])/(x_*Sqrt[f_.+g_.*x_^2]),x_Symbol] :=
+  With[{q=f+g*x^2,D=u+v*x^2,r=Sqrt[f]},
+    With[{y=Sqrt[q]/r,W=c*D^p},
+      With[{w=1/y,L=a+b*Log[W]},
+        ConditionalExpression[(-(L-2*b*p*Log[y])*ArcTanh[w]-b*p*(PolyLog[2,1-y]+Log[y]*Log[1+y]+PolyLog[2,-y]))/r,
+          Unequal[x,0] && Unequal[q,0] && Less[Abs[Arg[q]],Pi] &&
+          Unequal[D,0] && (Element[p,Integers] || Less[Abs[Arg[D]],Pi]) &&
+          Unequal[W,0] && Less[Abs[Arg[W]],Pi] &&
+          Unequal[1-w,0] && Less[Abs[Arg[1-w]],Pi]]]]] /;
+  FreeQ[{f,g,a,b,c,u,v,p},x] && EqQ[u*g-v*f,0] && NeQ[f*g,0]
+
+(* integration.rubiExtension03_04SimplePoleChartDDPlus *)
+Int[(a_.+b_.*Log[c_.*(f_.+g_.*x_^2)^p_.])/(e_.+h_.*x_),x_Symbol] :=
+  With[{q=-e/h,r=Sqrt[-f/g],D=f+g*x^2},
+    With[{z=(x-q)/(r-q),w=(x-q)/(-r-q),j=x-q,W=c*D^p},
+      With[{B=Log[1-z],C=Log[1-w],G=-PolyLog[2,z],H=-PolyLog[2,w]},
+        ConditionalExpression[((a+b*Log[W]-b*p*(B+C))*Log[j]+b*p*(G+H))/h,
+          Unequal[D,0] && (Element[p,Integers] || Less[Abs[Arg[D]],Pi]) &&
+          Unequal[W,0] && Less[Abs[Arg[W]],Pi] && Unequal[j,0] && Less[Abs[Arg[j]],Pi] &&
+          Unequal[1-z,0] && Less[Abs[Arg[1-z]],Pi] &&
+          Unequal[1-w,0] && Less[Abs[Arg[1-w]],Pi]]]]] /;
+  FreeQ[{a,b,c,f,g,p,e,h},x] && NeQ[f*g*h,0] && NeQ[f+g*(e/h)^2,0]
+
+(* integration.rubiExtension03_04SimplePoleChartDDMinus *)
+Int[(a_.+b_.*Log[c_.*(f_.+g_.*x_^2)^p_.])/(e_.+h_.*x_),x_Symbol] :=
+  With[{q=-e/h,r=Sqrt[-f/g],D=f+g*x^2},
+    With[{z=(x-q)/(r-q),w=(x-q)/(-r-q),j=q-x,W=c*D^p},
+      With[{B=Log[1-z],C=Log[1-w],G=-PolyLog[2,z],H=-PolyLog[2,w]},
+        ConditionalExpression[((a+b*Log[W]-b*p*(B+C))*Log[j]+b*p*(G+H))/h,
+          Unequal[D,0] && (Element[p,Integers] || Less[Abs[Arg[D]],Pi]) &&
+          Unequal[W,0] && Less[Abs[Arg[W]],Pi] && Unequal[j,0] && Less[Abs[Arg[j]],Pi] &&
+          Unequal[1-z,0] && Less[Abs[Arg[1-z]],Pi] &&
+          Unequal[1-w,0] && Less[Abs[Arg[1-w]],Pi]]]]] /;
+  FreeQ[{a,b,c,f,g,p,e,h},x] && NeQ[f*g*h,0] && NeQ[f+g*(e/h)^2,0]
+
+(* integration.rubiExtension03_04SimplePoleChartDRPlus *)
+Int[(a_.+b_.*Log[c_.*(f_.+g_.*x_^2)^p_.])/(e_.+h_.*x_),x_Symbol] :=
+  With[{q=-e/h,r=Sqrt[-f/g],D=f+g*x^2},
+    With[{z=(x-q)/(r-q),w=(x-q)/(-r-q),j=x-q,W=c*D^p},
+      With[{B=Log[1-z],C=Log[1-1/w]+Log[w],G=-PolyLog[2,z],H=PolyLog[2,1/w]+Log[w]^2/2},
+        ConditionalExpression[((a+b*Log[W]-b*p*(B+C))*Log[j]+b*p*(G+H))/h,
+          Unequal[D,0] && (Element[p,Integers] || Less[Abs[Arg[D]],Pi]) &&
+          Unequal[W,0] && Less[Abs[Arg[W]],Pi] && Unequal[j,0] && Less[Abs[Arg[j]],Pi] &&
+          Unequal[1-z,0] && Less[Abs[Arg[1-z]],Pi] &&
+          Unequal[1-1/w,0] && Less[Abs[Arg[1-1/w]],Pi] && Less[Abs[Arg[w]],Pi]]]]] /;
+  FreeQ[{a,b,c,f,g,p,e,h},x] && NeQ[f*g*h,0] && NeQ[f+g*(e/h)^2,0]
+
+(* integration.rubiExtension03_04SimplePoleChartDRMinus *)
+Int[(a_.+b_.*Log[c_.*(f_.+g_.*x_^2)^p_.])/(e_.+h_.*x_),x_Symbol] :=
+  With[{q=-e/h,r=Sqrt[-f/g],D=f+g*x^2},
+    With[{z=(x-q)/(r-q),w=(x-q)/(-r-q),j=q-x,W=c*D^p},
+      With[{B=Log[1-z],C=Log[1-1/w]+Log[w],G=-PolyLog[2,z],H=PolyLog[2,1/w]+Log[w]^2/2},
+        ConditionalExpression[((a+b*Log[W]-b*p*(B+C))*Log[j]+b*p*(G+H))/h,
+          Unequal[D,0] && (Element[p,Integers] || Less[Abs[Arg[D]],Pi]) &&
+          Unequal[W,0] && Less[Abs[Arg[W]],Pi] && Unequal[j,0] && Less[Abs[Arg[j]],Pi] &&
+          Unequal[1-z,0] && Less[Abs[Arg[1-z]],Pi] &&
+          Unequal[1-1/w,0] && Less[Abs[Arg[1-1/w]],Pi] && Less[Abs[Arg[w]],Pi]]]]] /;
+  FreeQ[{a,b,c,f,g,p,e,h},x] && NeQ[f*g*h,0] && NeQ[f+g*(e/h)^2,0]
+
+(* integration.rubiExtension03_04SimplePoleChartRDPlus *)
+Int[(a_.+b_.*Log[c_.*(f_.+g_.*x_^2)^p_.])/(e_.+h_.*x_),x_Symbol] :=
+  With[{q=-e/h,r=Sqrt[-f/g],D=f+g*x^2},
+    With[{z=(x-q)/(r-q),w=(x-q)/(-r-q),j=x-q,W=c*D^p},
+      With[{B=Log[1-1/z]+Log[z],C=Log[1-w],G=PolyLog[2,1/z]+Log[z]^2/2,H=-PolyLog[2,w]},
+        ConditionalExpression[((a+b*Log[W]-b*p*(B+C))*Log[j]+b*p*(G+H))/h,
+          Unequal[D,0] && (Element[p,Integers] || Less[Abs[Arg[D]],Pi]) &&
+          Unequal[W,0] && Less[Abs[Arg[W]],Pi] && Unequal[j,0] && Less[Abs[Arg[j]],Pi] &&
+          Unequal[1-1/z,0] && Less[Abs[Arg[1-1/z]],Pi] && Less[Abs[Arg[z]],Pi] &&
+          Unequal[1-w,0] && Less[Abs[Arg[1-w]],Pi]]]]] /;
+  FreeQ[{a,b,c,f,g,p,e,h},x] && NeQ[f*g*h,0] && NeQ[f+g*(e/h)^2,0]
+
+(* integration.rubiExtension03_04SimplePoleChartRDMinus *)
+Int[(a_.+b_.*Log[c_.*(f_.+g_.*x_^2)^p_.])/(e_.+h_.*x_),x_Symbol] :=
+  With[{q=-e/h,r=Sqrt[-f/g],D=f+g*x^2},
+    With[{z=(x-q)/(r-q),w=(x-q)/(-r-q),j=q-x,W=c*D^p},
+      With[{B=Log[1-1/z]+Log[z],C=Log[1-w],G=PolyLog[2,1/z]+Log[z]^2/2,H=-PolyLog[2,w]},
+        ConditionalExpression[((a+b*Log[W]-b*p*(B+C))*Log[j]+b*p*(G+H))/h,
+          Unequal[D,0] && (Element[p,Integers] || Less[Abs[Arg[D]],Pi]) &&
+          Unequal[W,0] && Less[Abs[Arg[W]],Pi] && Unequal[j,0] && Less[Abs[Arg[j]],Pi] &&
+          Unequal[1-1/z,0] && Less[Abs[Arg[1-1/z]],Pi] && Less[Abs[Arg[z]],Pi] &&
+          Unequal[1-w,0] && Less[Abs[Arg[1-w]],Pi]]]]] /;
+  FreeQ[{a,b,c,f,g,p,e,h},x] && NeQ[f*g*h,0] && NeQ[f+g*(e/h)^2,0]
+
+(* integration.rubiExtension03_04SimplePoleChartRRPlus *)
+Int[(a_.+b_.*Log[c_.*(f_.+g_.*x_^2)^p_.])/(e_.+h_.*x_),x_Symbol] :=
+  With[{q=-e/h,r=Sqrt[-f/g],D=f+g*x^2},
+    With[{z=(x-q)/(r-q),w=(x-q)/(-r-q),j=x-q,W=c*D^p},
+      With[{B=Log[1-1/z]+Log[z],C=Log[1-1/w]+Log[w],G=PolyLog[2,1/z]+Log[z]^2/2,H=PolyLog[2,1/w]+Log[w]^2/2},
+        ConditionalExpression[((a+b*Log[W]-b*p*(B+C))*Log[j]+b*p*(G+H))/h,
+          Unequal[D,0] && (Element[p,Integers] || Less[Abs[Arg[D]],Pi]) &&
+          Unequal[W,0] && Less[Abs[Arg[W]],Pi] && Unequal[j,0] && Less[Abs[Arg[j]],Pi] &&
+          Unequal[1-1/z,0] && Less[Abs[Arg[1-1/z]],Pi] && Less[Abs[Arg[z]],Pi] &&
+          Unequal[1-1/w,0] && Less[Abs[Arg[1-1/w]],Pi] && Less[Abs[Arg[w]],Pi]]]]] /;
+  FreeQ[{a,b,c,f,g,p,e,h},x] && NeQ[f*g*h,0] && NeQ[f+g*(e/h)^2,0]
+
+(* integration.rubiExtension03_04SimplePoleChartRRMinus *)
+Int[(a_.+b_.*Log[c_.*(f_.+g_.*x_^2)^p_.])/(e_.+h_.*x_),x_Symbol] :=
+  With[{q=-e/h,r=Sqrt[-f/g],D=f+g*x^2},
+    With[{z=(x-q)/(r-q),w=(x-q)/(-r-q),j=q-x,W=c*D^p},
+      With[{B=Log[1-1/z]+Log[z],C=Log[1-1/w]+Log[w],G=PolyLog[2,1/z]+Log[z]^2/2,H=PolyLog[2,1/w]+Log[w]^2/2},
+        ConditionalExpression[((a+b*Log[W]-b*p*(B+C))*Log[j]+b*p*(G+H))/h,
+          Unequal[D,0] && (Element[p,Integers] || Less[Abs[Arg[D]],Pi]) &&
+          Unequal[W,0] && Less[Abs[Arg[W]],Pi] && Unequal[j,0] && Less[Abs[Arg[j]],Pi] &&
+          Unequal[1-1/z,0] && Less[Abs[Arg[1-1/z]],Pi] && Less[Abs[Arg[z]],Pi] &&
+          Unequal[1-1/w,0] && Less[Abs[Arg[1-1/w]],Pi] && Less[Abs[Arg[w]],Pi]]]]] /;
+  FreeQ[{a,b,c,f,g,p,e,h},x] && NeQ[f*g*h,0] && NeQ[f+g*(e/h)^2,0]
+
 (* C: the real-sign chart where the released noncoincident pole rule
    would introduce a negative logarithm argument. *)
 

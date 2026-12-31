@@ -254,6 +254,23 @@ Here are regular samples (`a=b=c=p=1`, `h=2`):
 The parts rule above also handles polynomial orders `m≥0` and then admits
 `e+h x=0`. For example `m=2,e=h=f=g=a=b=c=p=1,x=-1` is regular.
 
+### Conditional result charts
+
+The direct `ArcTanh[y]` and reciprocal `ArcTanh[1/y]` rules give two
+`ConditionalExpression` results for the same source pattern. The condition
+is part of the result, not an `Int` selector. The principal `Sqrt[Q]/Sqrt[f]`
+is off the log cut for regular `Q`, so no second root sign is required there.
+`arctanhConditionalChart_cover` shows that the direct or reciprocal
+inverse angle is regular. Try `f=1,g=-1,x=3/5` for the direct result and
+`f=g=1,x=3/4` for the reciprocal one, with `L=1+Log[Q]`.
+
+For two distinct quadratic letters away from the pole, each of the signed
+bare logs is paired with the four direct/reciprocal letter combinations in
+`3.4.m`. `distinctPoleConditionalChart_cover` proves their joint domain
+coverage, and `distinctPoleConditionalChart_holds` proves their derivatives.
+The `D` and `R` in a result name denote the direct and reciprocal letter
+choices. The alternatives are local and are not pasted into one function.
+
 ### Proven local coverage versus written dispatch
 
 `ComplexBaseCoverage.lean` proves that the two Q4 bases have local complex

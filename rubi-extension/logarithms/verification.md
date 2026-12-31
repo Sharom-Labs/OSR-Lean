@@ -10,10 +10,10 @@ is sampled with nonzero initial value and midpoint quadrature over the
 small differentiation interval. The numerical derivative check is not a
 replacement for its translated Lean proof.
 
-At 65 decimal digits, centered differences with step `10^-19` pass 124
-comparisons for the 45 rules (mpmath 1.4.1). Every rule is tested in both
+At 65 decimal digits, centered differences with step `10^-19` pass 135
+comparisons for the 55 rules (mpmath 1.4.1). Every rule is tested in both
 complex coordinate directions, with an additional real test for each of
-the 34 real statements. Principal log, root, noninteger power,
+the 25 real statements. Principal log, root, noninteger power,
 inverse-angle and dilogarithm domains are checked separately at the
 sampled arguments. Complex-only results are not treated as typed real
 rules merely because a particular value is real.
