@@ -832,3 +832,32 @@ check `U=1+x²`, `V=4+x²`, `W=2U` at orders `1/2,-1/2,-2`:
 the common coefficient location has net order `-1`, which reduces as a
 branch pole and contributes no `EllipticPi`. This adds no dispatch rule
 and does not change complex chart selection.
+
+### Composed B5 and the released terminal
+
+`WeightedRationalIntegral.lean` now proves the local primitive for any
+finite product of quadratic binomials of integral order times a
+nonintegral scaled monomial. Constant factors are extracted, equal
+locations are collected with signed orders, and partial fractions in
+`x²` leave polynomial terms, a possible zero pole, and poles elsewhere.
+The polynomial and zero-pole terms use the shifted monomial formula.
+The nonzero poles are evaluated using the two proved hypergeometric
+arguments. The real and complex theorems instantiate the corresponding
+registered head; neither factors the symbolic monomial power.
+
+On the direct chart the formula is exactly the terminal already in
+released §1.1.2.2, rule 39, for negative integral binomial order.
+`weighted_quadratic_released_direct` verifies its shifted-power form.
+There is no reason to insert a second copy of that rule. The reciprocal
+formula certifies domain coverage in the toolkit when the direct argument
+is on the cut, but this does not establish a Rubi dispatch test that can
+choose it for a held integration variable. For example, with `g=2`,
+`m=1/2` and `a=1,b=-1`, regular real points `x=1/2` and `x=3/2` give
+opposite chart choices for the same parameters. The distinction cannot
+be decided by a test involving just those parameters.
+
+`check_weighted_poles.py` checks the three work-row splits and both
+terminals, plus a constant factor and a zero pole alongside a repeated
+nonzero pole. It also compares the released shifted-power expression to
+the direct chart on real and complex inputs. These checks do not replay
+released dispatch.

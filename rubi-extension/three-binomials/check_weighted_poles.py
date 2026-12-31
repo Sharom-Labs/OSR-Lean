@@ -61,3 +61,29 @@ for j in range(1, 4):
     check(lambda x: pole_primitive(x, 1, j, True),
           lambda x: (2*x)**mp.mpf('0.5')/(x*x-1)**j, [mp.mpf('1.5')])
 print('B5: three exact work-row specializations and 12 weighted derivative checks passed')
+
+# A constant factor, a zero intercept, and a repeated nonzero pole.
+assert sp.apart(3/(u*(1-u)**2), u) == 3/u - 3/(u-1) + 3/(u-1)**2
+
+
+def mixed_primitive(x, reciprocal=False):
+    m = mp.mpf('0.5')
+    zero_pole = (2*x)**m/(x*(m-1))
+    return 3*(zero_pole - pole_primitive(x, 1, 1, reciprocal)
+              + pole_primitive(x, 1, 2, reciprocal))
+
+
+def mixed_source(x):
+    return 3*(2*x)**mp.mpf('0.5')/(x*x*(1-x*x)**2)
+
+
+check(mixed_primitive, mixed_source, [mp.mpf('0.4'), mp.mpc('0.4', '0.3')])
+check(lambda x: mixed_primitive(x, True), mixed_source, [mp.mpf('1.5')])
+
+# Released §1.1.2.2 #39 uses the shifted power, not a split of (2*x)^m.
+for x in (mp.mpf('0.4'), mp.mpc('0.4', '0.3')):
+    m = mp.mpf('0.5')
+    for j in range(1, 4):
+        released = (2*x)**(m+1)/(2*(m+1))*mp.hyp2f1(j, (m+1)/2, (m+3)/2, x*x)
+        assert abs(released - (-1)**j*pole_primitive(x, 1, j)) < mp.mpf('1e-45')
+print('B5: mixed constant, zero-pole and repeated-pole split and released direct terminal checked')
