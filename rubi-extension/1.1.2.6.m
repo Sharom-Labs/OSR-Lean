@@ -82,10 +82,10 @@ Int[x_^2/(Sqrt[a_+b_.*x_^2]*Sqrt[c_+d_.*x_^2]*Sqrt[e_+f_.*x_^2]),x_Symbol] :=
 (* Real exterior chart: the negative intercept supplies the branch endpoint. *)
 (* integration.rubiExtension01_01_02ThreeBinomialExteriorPole *)
 Int[x_^2/(Sqrt[a_+b_.*x_^2]*Sqrt[c_+d_.*x_^2]*Sqrt[e_+f_.*x_^2]),x_Symbol] :=
-  With[{left=f-e*(b/a),right=f-e*(d/c)},
-    (-e/f)*EllipticPi[left/f,ArcSin[Sqrt[e+f*x^2]/(Sqrt[left]*x)],left/right]/
-      (Sqrt[a]*Sqrt[c]*Sqrt[right])] /;
-  FreeQ[{a,b,c,d,e,f},x] && GtQ[a,0] && GtQ[c,0] && LtQ[e,0]
+  With[{left=f-e*(b/a),right=c*f-e*d},
+    (-e/f)*EllipticPi[left/f,ArcSin[Sqrt[e+f*x^2]/(Sqrt[left]*x)],c*left/right]/
+      (Sqrt[a]*Sqrt[right])] /;
+  FreeQ[{a,b,c,d,e,f},x] && GtQ[a,0] && LtQ[e,0] && GtQ[c*f-e*d,0]
 
 (* Raise a higher pole after expanding the rational part of a weighted product. *)
 (* integration.rubiExtension01_01_02RaiseWeightedQuadraticPole *)

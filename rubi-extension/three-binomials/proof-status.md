@@ -969,19 +969,18 @@ for the fixed chart, not a dispatch rule or re-centering construction.
 
 ### Real exterior third-kind moment
 
-`ThreeBinomialExteriorPole` writes the `x²/(√U√V√W)` terminal when `a,c>0`
-and `e<0`. Put `L=f−eb/a` and `M=f−ed/c`. Positivity of the source radicands
-implies `x≠0` and `f,L,M>0`; these need no additional parameter tests.
-Use `w=√W/(√L x)`, parameter `L/M`, characteristic `L/f`, and multiply
-`EllipticPi[L/f,ArcSin[w],L/M]` by `−e/(f√a√c√M)`. The coefficient is real
-and the amplitude has the sign of `x`. The rule has no residual and is a
-fallback after the productive released rules.
+`ThreeBinomialExteriorPole` writes the `x²/(√U√V√W)` terminal when `a>0`,
+`e<0` and `D=cf−ed>0`. The last test means `V` is positive at the
+branch of `W`; it follows from regularity when `c≥0`, and for two negative
+intercepts choose for `W` the larger of their two roots in `x²`. With
+`L=f−eb/a`, regularity also implies `x≠0` and `f,L>0`. The result is
+`−e/(f√a√D)` times `EllipticPi[L/f,ArcSin[√W/(√L x)],cL/D]`, signed by `x`.
+There is no residual; the terminal follows the productive released rules.
 
-The fixture uses `U=1+x²`, `V=2+4x²`, `W=−1+3x²` on both components.
-At `x=2`, changing just `a` to `−1` or just `c` to `−2` leaves the source
-regular but invalidates the corresponding real square root in the scale.
-With just `e=1`, `x=1/3` instead gives a regular source and `w²=6`, not a
-real arcsine argument. Letting `b=x` violates `FreeQ` and introduces an
-extra derivative term at `x=1`. This rule is real-only: in the complex example
-`a=c=f=1`, `e=b=−1`, `d=1`, `x=1+i`, all three source bases avoid the cut
-but `L=0`. No new head or real part of a complex primitive is needed.
+The checks differentiate this on both components for `1+x²,2+4x²,−1+3x²`,
+for work 12791's `9−x²,x²−1,x²−4`, and with `V=2x²` (zero parameter).
+Removing `a>0` admits `a=−1` at `x=2`; removing `D>0` admits `V=2W`
+there. Removing `e<0` admits `e=1` at `x=1/3`, with `w²=6`. Each source
+is regular but the stated result is undefined. Letting `b=x` violates
+`FreeQ` and gives a different derivative at `x=1`. The rule is real-only:
+`a=c=f=1`, `e=b=−1`, `d=1`, `x=1+i` has regular complex roots but `L=0`.

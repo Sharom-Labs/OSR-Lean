@@ -62,32 +62,37 @@ for x in map(mp.mpf, ('-0.4', '0', '0.4')):
     assert abs(mp.diff(joined_quartic, x)-expected) < mp.mpf('1e-55'), x
 print('Real even quartic: fixed reciprocal anchor and three endpoint derivative checks passed')
 
-# Third kind at the image of infinity with exactly one negative intercept.
-# The exterior amplitude is signed by x, not by a principal sqrt of x².
-def exterior_pole(x):
-    w = mp.sqrt(3*x*x-1)/(2*x)
-    return mp.ellippi(mp.mpf(4)/3, mp.asin(w), mp.mpf(4)/5)/(3*mp.sqrt(10))
+# The parameter can be negative (work 12791) or zero; neither case needs
+# a different head. The amplitude is signed by x on each real component.
+def exterior_pole(x, a, b, c, d, e, f):
+    left = f-e*b/a
+    right = c*f-e*d
+    w = mp.sqrt(e+f*x*x)/(mp.sqrt(left)*x)
+    return (-e/f)*mp.ellippi(left/f, mp.asin(w), c*left/right)/mp.sqrt(a*right)
 
 
-for x in map(mp.mpf, ('-2', '-1', '1', '2')):
-    expected = x*x/(mp.sqrt(1+x*x)*mp.sqrt(2+4*x*x)*mp.sqrt(3*x*x-1))
-    assert abs(mp.diff(exterior_pole, x)-expected) < mp.mpf('1e-55'), x
+for coeffs, points in (
+    ((1, 1, 2, 4, -1, 3), ('-2', '-1', '1', '2')),
+    ((9, -1, -1, 1, -4, 1), ('-2.9', '-2.1', '2.1', '2.9')),
+    ((1, 1, 0, 2, -1, 3), ('-2', '-1', '1', '2')),
+):
+    a, b, c, d, e, f = map(mp.mpf, coeffs)
+    assert a > 0 and e < 0 and c*f-e*d > 0
+    for x in map(mp.mpf, points):
+        Y = mp.sqrt(a+b*x*x)*mp.sqrt(c+d*x*x)*mp.sqrt(e+f*x*x)
+        got = mp.diff(lambda t: exterior_pole(t, a, b, c, d, e, f), x)
+        assert abs(got-x*x/Y) < mp.mpf('1e-55'), (coeffs, x)
 
-# Dropping just one sign test leaves regular real radicands but makes the
-# advertised real expression undefined. The last case is a complex input
-# satisfying all three intercept tests, with a vanishing chart scale.
-for aa, cc in ((-1, 2), (1, -2)):
-    assert min(aa+4, cc+16, -1+12) > 0
-    assert min(aa, cc) < 0
-assert (1+sp.Rational(3, 9))/(2*sp.Rational(1, 9)) == 6  # e=+1, x=1/3
+# Dropping a sign test can leave the source regular but the result undefined.
+assert min(-1+4, 2+16, -1+12) > 0  # a=-1, x=2: sqrt(a) not real.
+assert min(1+4, -2+24, -1+12) > 0 and (-2)*3-(-1)*6 == 0  # D=0, V=2*W.
+assert min(1+sp.Rational(1, 9), 2+sp.Rational(4, 9), 1+sp.Rational(3, 9)) > 0
+assert (1+sp.Rational(3, 9))/(2*sp.Rational(1, 9)) == 6  # e=+1, x=1/3.
 z2 = (1+sp.I)**2
 assert all(sp.im(g.expand()) != 0 for g in (1-z2, 1+z2, -1+z2))
-assert 1-(-1)*(-1) == 0
-def varying_slope_primitive(x):
-    left = 3+x  # Replacing b by x violates FreeQ.
-    w = mp.sqrt(3*x*x-1)/(mp.sqrt(left)*x)
-    return mp.ellippi(left/3, mp.asin(w), left/5)/(3*mp.sqrt(10))
+assert 1-(-1)*(-1) == 0  # The complex source is regular but L=0.
 
-
-assert abs(mp.diff(varying_slope_primitive, mp.mpf(1))-mp.mpf(1)/mp.sqrt(24)) > mp.mpf('1e-4')
-print('Real exterior pole: both real components and guard witnesses checked')
+# Replacing b by x violates FreeQ; the parameter then has a nonzero derivative.
+assert abs(mp.diff(lambda x: exterior_pole(x, 1, x, 2, 4, -1, 3), mp.mpf(1))
+           -mp.mpf(1)/mp.sqrt(24)) > mp.mpf('1e-4')
+print('Real exterior pole: three intercept patterns, both components, and all guard witnesses checked')
