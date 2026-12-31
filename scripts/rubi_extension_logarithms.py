@@ -4,7 +4,8 @@ import importlib.util
 
 from rubi_extension_forms import RecordForm, TypedRecord
 
-from rubi_extension_logarithm_charts import conditional_form
+from rubi_extension_logarithm_charts import conditional_form as quadratic_form
+from rubi_extension_logarithm_extra_charts import conditional_form as other_chart_form
 
 SECTIONS = ('3.4.m', '3.5.m', '3.6.m')
 NAMESPACE = 'OSR.RubiExtension.Logarithms'
@@ -27,6 +28,10 @@ def translated(root, rule, data, domain):
         return None
     base = f'{NAMESPACE}.{rule.name}'
     return TypedRecord(NAMESPACE, *expected, base, base + '.heads')
+
+
+def conditional_form(rule):
+    return quadratic_form(rule) or other_chart_form(rule)
 
 
 FORM = RecordForm(typed=translated, conditional=conditional_form)

@@ -1,4 +1,5 @@
 """Translation recipes for conditional complex logarithm charts (§3.4)."""
+import re
 from itertools import product
 
 from rubi_extension_conditional import ConditionalForm
@@ -10,6 +11,13 @@ SOURCE_POWER = 'Unequal[d0,0] && (Element[p,Integers] || Less[Abs[Arg[d0]],Pi])'
 ALIGNED_GUARD = 'FreeQ[{f,g,a,b,c,u,v,p},x] && EqQ[u*g-v*f,0] && NeQ[f*g,0]'
 ALIGNED = '(a_.+b_.*Log[c_.*(u_.+v_.*x_^2)^p_.])'
 POLE = 'Int[(a_.+b_.*Log[c_.*(f_.+g_.*x_^2)^p_.])/(e_.+h_.*x_),x]'
+
+
+def chart_proof_name(rule, suffix):
+    """Translate the written chart ID to its snake_case Lean theorem name."""
+    name = re.sub(r'([A-Z]+)([A-Z][a-z])', r'\1_\2', rule.name)
+    name = re.sub(r'([a-z0-9])([A-Z])', r'\1_\2', name)
+    return NS + name.lower() + suffix
 
 
 def slit(s):
@@ -34,7 +42,7 @@ def aligned(recip=None, negative_r=False, negative_v=False):
         rhs = with_(f'q={QUADRATIC},d0=u+v*x^2,r=Sqrt[f]',
                     with_('y=Sqrt[q]/r,w0=c*d0^p', with_(f'w={w}', rhs)))
         return f'Int[{ALIGNED}/(x_*Sqrt[f_.+g_.*x_^2]),x]', rhs, ALIGNED_GUARD, (
-            'arctanhConditionalStatement', (recip,), common)
+            'ArctanhConditionalStatement', (recip,), common)
     r = '-Sqrt[f]' if negative_r else 'Sqrt[f]'
     k = '-Sqrt[g]' if negative_v else 'Sqrt[g]'
     rhs = conditional(with_('A=Log[t0],L=a+b*Log[w0]',
@@ -43,7 +51,7 @@ def aligned(recip=None, negative_r=False, negative_v=False):
     rhs = with_(f'q={QUADRATIC},d0=u+v*x^2,r={r},k={k}', with_('s=Sqrt[q],w0=c*d0^p',
                 with_('t0=(s+k*x)/r,z=-((s-k*x)/r)^2', rhs)))
     return f'Int[{ALIGNED}/Sqrt[f_.+g_.*x_^2],x]', rhs, ALIGNED_GUARD, (
-        'evenConditionalStatement', (negative_r, negative_v), (*common, 'chartRoot'))
+        'EvenConditionalStatement', (negative_r, negative_v), (*common, 'chartRoot'))
 
 
 def letter(z, recip):
@@ -64,7 +72,7 @@ def pole(negative, left, right=None):
         rhs = with_(f'q=-e/h,d0={QUADRATIC}', with_(f'z=(x-q)/(-q-q),j={j},w0=c*d0^p',
                     conditional(with_(f'bb={b},gb={g}', value), *conditions)))
         constraint = 'NeQ[e*h,0] && EqQ[f+g*(e/h)^2,0]'
-        statement = 'coincidentPoleConditionalStatement', (negative, left), helpers
+        statement = 'CoincidentPoleConditionalStatement', (negative, left), helpers
     else:
         c, h, domain_right = letter('w', right)
         value = '((a+b*Log[w0]-b*p*(bb+bc))*Log[j]+b*p*(gb+gc))/h'
@@ -72,7 +80,7 @@ def pole(negative, left, right=None):
             f'z=(x-q)/(r-q),w=(x-q)/(-r-q),j={j},w0=c*d0^p',
             conditional(with_(f'bb={b},bc={c},gb={g},gc={h}', value), *conditions, domain_right)))
         constraint = 'NeQ[g*h,0] && NeQ[f+g*(e/h)^2,0]'
-        statement = 'distinctPoleConditionalStatement', (negative, left, right), helpers
+        statement = 'DistinctPoleConditionalStatement', (negative, left, right), helpers
     return POLE, rhs, f'FreeQ[{{a,b,c,f,g,p,e,h}},x] && {constraint}', statement
 
 
@@ -98,13 +106,13 @@ def conditional_form(rule):
             signature = ': ' + prop + ''.join(' true' if b else ' false' for b in flags)
             definitions = {NS + key: DEFINITIONS[key] for key in (prop, *helpers)}
             return ConditionalForm(pattern, result, selectors,
-                                   {'complex': (NS + rule.name + '_holds_complex', signature)}, definitions)
+                                   {'complex': (chart_proof_name(rule, '_holds_complex'), signature)}, definitions)
     return None
 
 
 # Includes the derivative, its local hypotheses, and the helper meanings.
 DEFINITIONS = {
-    'arctanhConditionalStatement': '''(recip : Bool) : Prop :=
+    'ArctanhConditionalStatement': '''(recip : Bool) : Prop :=
   ∀ (a b c d f g p x : ℂ), f ≠ 0 → g ≠ 0 → x ≠ 0 →
   quadratic f g x ∈ slitPlane →
   PowerExtension.complex.powDefined (d * quadratic f g x) p →
@@ -118,7 +126,7 @@ DEFINITIONS = {
     Heads.complexPolyLog 2 (1-Y t) + log (Y t)*log (1+Y t) +
     Heads.complexPolyLog 2 (-Y t)))/r) (L x/(x*sqrt (quadratic f g x))) x''',
     'chartRoot': '''(negative : Bool) (z : ℂ) : ℂ := if negative then -sqrt z else sqrt z''',
-    'coincidentPoleConditionalStatement': '''(negative recip : Bool) : Prop :=
+    'CoincidentPoleConditionalStatement': '''(negative recip : Bool) : Prop :=
   ∀ (a b c f g p e h x : ℂ), e ≠ 0 → h ≠ 0 →
   quadratic f g (-e/h) = 0 →
   PowerExtension.complex.powDefined (quadratic f g x) p →
@@ -138,7 +146,7 @@ DEFINITIONS = {
   else -Heads.complexPolyLog 2 z''',
     'complexLetterLog': '''(recip : Bool) (z : ℂ) : ℂ :=
   if recip then Complex.log (1-z⁻¹)+Complex.log z else Complex.log (1-z)''',
-    'distinctPoleConditionalStatement': '''(negative leftRecip rightRecip : Bool) : Prop :=
+    'DistinctPoleConditionalStatement': '''(negative leftRecip rightRecip : Bool) : Prop :=
   ∀ (a b c f g p e h x : ℂ), g ≠ 0 → h ≠ 0 →
   quadratic f g (-e/h) ≠ 0 →
   PowerExtension.complex.powDefined (quadratic f g x) p →
@@ -155,7 +163,7 @@ DEFINITIONS = {
       complexLetterLog rightRecip (W t)))*E t +
       b*p*(complexLetterDilog leftRecip (Z t)+complexLetterDilog rightRecip (W t)))/h)
     (L x/(e+h*x)) x''',
-    'evenConditionalStatement': '''(negativeR negativeV : Bool) : Prop :=
+    'EvenConditionalStatement': '''(negativeR negativeV : Bool) : Prop :=
   ∀ (a b c d f g p x : ℂ), f ≠ 0 → g ≠ 0 →
   quadratic f g x ∈ slitPlane →
   PowerExtension.complex.powDefined (d*quadratic f g x) p →
