@@ -33,6 +33,28 @@ abbrev boundary (m p : Expr) := mul (scale p) (mul (.pow affine m) (mul dq (.pow
 abbrev weight (m p : Expr) := mul (z (-1)) (mul (mul m (v "e")) (scale p))
 abbrev residual (m p : Expr) := mul (.pow affine (add m (z (-1)))) (mul dq (.pow q p))
 
+/-- Differentiate the repeated-root primitive's numerator without factoring the power. -/
+theorem primitive_numerator_derivative {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜}
+    {P : PowerExtension I} (L : InterpretationLaws I P) {a b c p t : 𝕜}
+    (hd : b^2 = 4*a*c) (hq : P.powDefined (a+b*t+c*t^2) p) :
+    HasDerivAt (fun w => (b+2*c*w) * P.pow (a+b*w+c*w^2) p)
+      (2*c*(2*p+1) * P.pow (a+b*t+c*t^2) p) t := by
+  let Q := a+b*t+c*t^2
+  let D := b+2*c*t
+  have hq0 : Q ≠ 0 := L.pow.ne_zero _ _ hq
+  have hDQ : D^2 = 4*c*Q := by
+    dsimp [D, Q]
+    linear_combination hd
+  have dQ := L.pow.hasDerivAt_comp (f := fun w => a+b*w+c*w^2) hq (hasDerivAt_trinomial a b c t)
+  have dD : HasDerivAt (fun w => b+2*c*w) (2*c) t :=
+    by simpa using ((hasDerivAt_id t).const_mul (2*c)).const_add b
+  convert dD.mul dQ using 1
+  change 2*c*(2*p+1) * P.pow Q p = 2*c*P.pow Q p + D*(p*P.pow Q (p-1)*D)
+  rw [L.pow.pow_sub_one p hq0]
+  rw [show D*(p*(P.pow Q p / Q)*D) = D^2*(p*(P.pow Q p / Q)) by ring, hDQ]
+  field_simp
+  ring
+
 /-- Integration by parts using the repeated-root quadratic primitive. -/
 theorem power_product {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
     (L : InterpretationLaws I P) {cs : List Condition}
@@ -53,23 +75,9 @@ theorem power_product {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜}
   have ha : P.powDefined (A t) m := by simpa [A, m, exprValue, Function.update] using ht.1.2.2
   have hq : P.powDefined (Q t) p := by simpa [Q, p, exprValue, Function.update] using ht.2.2.2
   have ha' := K.defined_add_neg_one ha
-  have hq0 := K.ne_zero _ _ hq
-  have hdq : D t ^ 2 = 4 * env "c" * Q t := by
-    dsimp [D, Q]
-    linear_combination hd
   have dA := K.hasDerivAt_affine_pow_sub_one ha
-  have dQ := K.hasDerivAt_comp (f := Q) hq (hasDerivAt_trinomial (env "a") (env "b") (env "c") t)
-  have dD : HasDerivAt D (2 * env "c") t :=
-    by simpa [D] using ((hasDerivAt_id t).const_mul (2 * env "c")).const_add (env "b")
-  have dDQ : HasDerivAt (fun x => D x * P.pow (Q x) p) (J * P.pow (Q t) p) t := by
-    convert dD.mul dQ using 1
-    change J * P.pow (Q t) p = (2 * env "c") * P.pow (Q t) p + D t * (p * P.pow (Q t) (p - 1) * D t)
-    rw [K.pow_sub_one p hq0]
-    rw [show D t * (p * (P.pow (Q t) p / Q t) * D t) =
-      (D t ^ 2) * (p * (P.pow (Q t) p / Q t)) by ring, hdq]
-    field_simp
-    dsimp [J]
-    ring
+  have dDQ : HasDerivAt (fun x => D x * P.pow (Q x) p) (J * P.pow (Q t) p) t :=
+    primitive_numerator_derivative L hd hq
   have d := (dA.mul dDQ).const_mul J⁻¹
   refine ⟨J⁻¹ * ((m * P.pow (A t) (m - 1) * env "e") * (D t * P.pow (Q t) p) +
       P.pow (A t) m * (J * P.pow (Q t) p)), ?_, ?_, ⟨?_, ?_, ?_⟩, ?_⟩
