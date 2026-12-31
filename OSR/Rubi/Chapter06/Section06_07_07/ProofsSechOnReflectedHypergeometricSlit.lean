@@ -1,13 +1,14 @@
 module
 
-public import OSR.Rubi.Chapter06.Section06_07_07.ProofsRule021ExpTimesSechPowerClosedForm
+public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter06.Section06_07_07.StatedRules021To022
 import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.FractionalPower.WithExt
+import OSR.Rubi.Chapter06.Section06_07_07.ProofsRule021ExpTimesSechPowerClosedForm
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.AddedTerm
 import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.LawsWithHeads
-import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.SubstitutionRule
 
 @[expose] public noncomputable section

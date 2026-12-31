@@ -2,9 +2,9 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter06.Section06_07_07.StatedRules021To022
-import OSR.Toolkit.UndefinedWrittenResult
-import OSR.Toolkit.ConstantPrimitive
 import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
+import OSR.Toolkit.ConstantPrimitive
+import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public noncomputable section
 

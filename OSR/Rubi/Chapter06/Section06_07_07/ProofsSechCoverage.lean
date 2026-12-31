@@ -1,10 +1,10 @@
 module
 
 public import OSR.Rubi.Chapter06.Section06_07_07.ProofsReciprocalHyperbolicRationalCharts
-public import OSR.Rubi.Chapter06.Section06_07_07.ProofsRule021ExpTimesSechPowerClosedForm
 public import OSR.Rubi.Chapter06.Section06_07_07.ProofsSechOnReflectedHypergeometricSlit
 public import OSR.Toolkit.VariantCoverage
 import OSR.FractionalPower.PrincipalValues.ThinCuts
+import OSR.Rubi.Chapter06.Section06_07_07.ProofsRule021ExpTimesSechPowerClosedForm
 import OSR.Toolkit.ExponentialRoot
 
 @[expose] public noncomputable section

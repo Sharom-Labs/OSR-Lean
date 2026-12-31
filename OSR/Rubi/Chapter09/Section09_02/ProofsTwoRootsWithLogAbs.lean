@@ -3,16 +3,16 @@ module
 public import OSR.Rubi.Chapter09.Section09_02.ProofsArctanhWithNonzeroIntercept
 public import OSR.Toolkit.VariantCoverage
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import OSR.FractionalPower.InverseFunctions
+import OSR.FractionalPower.PrincipalValues.ThinCuts
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter09.Section09_02.ProofsRule006OneOverProductOfFunctionAndSqrtFunctionClosedForm
+import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.LogAbs
 import OSR.Toolkit.PiecewiseLinear
 import OSR.Toolkit.PiecewiseLinearRoots
 import OSR.Toolkit.UndefinedWrittenResult
-import OSR.FractionalPower.InverseFunctions
-import OSR.FractionalPower.PrincipalValues.ThinCuts
-import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.EllipticPiComplex
 
 @[expose] public section
 noncomputable section

@@ -1,8 +1,8 @@
 module
 
 public import OSR.Rubi.Chapter06.Section06_07_07.ProofsSechWithStationaryFactors
-import OSR.Toolkit.ExponentialRoot
 import OSR.FractionalPower.PrincipalValues.RulesWithConstantsOffCuts
+import OSR.Toolkit.ExponentialRoot
 import OSR.Toolkit.InverseSecantSubstitution
 
 @[expose] public noncomputable section

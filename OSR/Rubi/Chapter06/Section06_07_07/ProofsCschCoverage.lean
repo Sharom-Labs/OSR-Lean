@@ -1,15 +1,15 @@
 module
 
-public import OSR.Rubi.Chapter06.Section06_07_07.ProofsReciprocalHyperbolicRationalCharts
-import OSR.Rubi.Chapter06.Section06_07_07.ProofsSechCoverage
-public import OSR.Rubi.Chapter06.Section06_07_07.ProofsCschAtZeroExteriorRate
 public import OSR.Rubi.Chapter06.Section06_07_07.ProofsCschAtConstantPhase
+public import OSR.Rubi.Chapter06.Section06_07_07.ProofsCschAtZeroExteriorRate
 public import OSR.Rubi.Chapter06.Section06_07_07.ProofsCschOnHypergeometricSlit
 public import OSR.Rubi.Chapter06.Section06_07_07.ProofsCschOnReflectedHypergeometricSlit
+public import OSR.Rubi.Chapter06.Section06_07_07.ProofsReciprocalHyperbolicRationalCharts
 public import OSR.Toolkit.VariantCoverage
 import OSR.FractionalPower.PrincipalValues.ThinCuts
-import OSR.Toolkit.ExponentialRoot
+import OSR.Rubi.Chapter06.Section06_07_07.ProofsSechCoverage
 import OSR.Toolkit.BranchCuts
+import OSR.Toolkit.ExponentialRoot
 
 @[expose] public noncomputable section
 namespace OSR.Rubi

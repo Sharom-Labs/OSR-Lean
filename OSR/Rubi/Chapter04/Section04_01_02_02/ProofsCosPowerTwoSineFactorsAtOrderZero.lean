@@ -1,12 +1,11 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_02_02.StatedRules001To016WithPowersOfCosAndLinearInSin
 public import OSR.Toolkit.RationalHalfAngle
 public import OSR.Toolkit.VariantCoverage
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.SubstitutionValues
 import OSR.Toolkit.ConstantPrimitive
+import OSR.Toolkit.SubstitutionValues
 import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public noncomputable section

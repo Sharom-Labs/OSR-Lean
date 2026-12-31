@@ -1,11 +1,10 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_01_02.StatedRules001To038
-import OSR.Toolkit.ConstantPrimitive
 public import OSR.Toolkit.RationalHalfAngle
 public import OSR.Toolkit.VariantCoverage
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Toolkit.ConstantPrimitive
 import OSR.Toolkit.SubstitutionValues
 import OSR.Toolkit.UndefinedWrittenResult
 
