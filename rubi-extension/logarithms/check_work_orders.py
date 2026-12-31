@@ -90,16 +90,7 @@ def at_order(remaining, order):
     return ('Multiply', *factors)
 
 
-def at_terminal(remaining, order):
-    radical, = (t for t in remaining if at(t, 'Power') and t[2] == Fraction(-1, 2))
-    log, = (t for t in remaining if t != radical)
-    root = ('Sqrt', radical[1])
-    denominator = root if order == 0 else ('Multiply', 'x', root)
-    return ('Multiply', log, ('Power', denominator, -1))
-
-
-def terminal_specializations(remaining, order, pattern):
-    body = at_terminal(remaining, order)
+def terminal_specializations(body, pattern):
     env, = match(pattern, body, {'x': 'x'})
     symbols = []
     for name in ('f', 'g'):
@@ -111,7 +102,7 @@ def terminal_specializations(remaining, order, pattern):
     # Test one representative of each sign, not analytic root guards.
     for signs in product((-1, 1), repeat=len(symbols)):
         values = dict(zip(symbols, signs))
-        yield at_terminal([eval_term(t, values) for t in remaining], order)
+        yield normalize(eval_term(body, values))
 
 
 def residuals(tree):
@@ -306,7 +297,7 @@ def main():
     if path.name != 'work.json':
         ap.error('supply only the work corpus')
     expected = work_orders()
-    written = {r.name.removeprefix(PREFIX): (freeze(r.pattern[1]), freeze(r.guards), freeze(r.result))
+    written = {r.name.removeprefix(PREFIX): (normalize(freeze(r.pattern[1])), freeze(r.guards), freeze(r.result))
                for r in shared.read_rules() if r.name in [PREFIX + n for n in set(RULES) | TERMINAL_RULES]}
     assert written.keys() == set(RULES) | TERMINAL_RULES
     counts, bases, seen = Counter(), Counter(), set()
@@ -326,22 +317,25 @@ def main():
         radical, = (t for t in remaining if at(t, 'Power') and t[2] == Fraction(-1, 2))
         order = 0 if not monomial else 1 if monomial[0] == 'x' else monomial[0][2]
         assert order == expected[key], key
+        body = source
         for rule, m in order_trace(order):
             if rule in RULES:
                 lhs, guards, result = written[rule]
-                body = at_order(remaining, m)
                 candidates = [env for env in match(lhs, body, {'x': 'x'}) if eval_term(guards, env) is True]
                 assert candidates, (key, rule, m)
                 children = list(residuals(eval_term(result, candidates[0])))
                 if rule == 'FirstXOrder':
                     assert not children, (key, rule, children)
+                    body = None
                 elif rule == 'RaiseXOrder' and m == -2:
                     assert len(children) == 1 and not has_log(children[0]), (key, rule, children)
+                    body = None
                 else:
                     next_order = m-2 if rule == 'LowerXOrder' else m+2
                     assert len(children) == 2, (key, rule, children)
                     log_children = [child for child in children if has_log(child)]
                     assert log_children == [normalize(at_order(remaining, next_order))], (key, rule, children)
+                    body, = log_children
                 if rule != 'FirstXOrder':
                     bare_order = m if rule == 'LowerXOrder' else m+2
                     bare_child = mul(radical, power('x', bare_order))
@@ -349,7 +343,8 @@ def main():
                     bare_released_trace(radical, bare_order, release, bare_counts)
                 counts[rule] += 1
         if rule in TERMINALS:
-            for specialization in terminal_specializations(remaining, m, written[TERMINALS[rule][0]][0]):
+            assert body == normalize(at_order(remaining, m)), (key, rule, body)
+            for specialization in terminal_specializations(body, written[TERMINALS[rule][0]][0]):
                 selected = []
                 for name in TERMINALS[rule]:
                     lhs, guards, result = written[name]
@@ -360,6 +355,8 @@ def main():
                         selected.append(name)
                 assert len(selected) == 1, (key, rule, specialization, selected)
                 counts[selected[0]] += 1
+        else:
+            assert body is None, (key, rule, body)
         bases[rule] += 1
     assert seen == expected.keys()
     print(f'{len(seen)} normalized aligned inputs')

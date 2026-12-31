@@ -607,6 +607,32 @@ def written_exponential():
             check('E written '+name, F, L, x, complex_direction=bool(mp.im(x)))
 
 
+def reciprocal_chart_counterexamples():
+    # At the same regular point the sign-selected result jumps, but the
+    # other ArcTanh chart gives the holomorphic primitive proved in Lean.
+    for label, g, x0 in (('outward', 1, I*D(3)/5), ('inward', -1, I*D(3)/4)):
+        Q = lambda x: 1+g*x*x
+        L = lambda x: 1+mp.log(Q(x))
+        Y = lambda x: mp.sqrt(Q(x))
+        assert mp.im(Q(x0)) == 0 and mp.re(Q(x0)) > 0 and x0 != 0
+
+        def chart(x, invert):
+            y = Y(x)
+            A = mp.atanh(1/y if invert else y)
+            return (-(L(x)-2*mp.log(y))*A
+                    - (mp.polylog(2, 1-y)+mp.log(y)*mp.log(1+y)+mp.polylog(2, -y)))
+
+        written_inverts = g > 0
+        y0 = Y(x0)
+        assert slit(1/y0 if written_inverts else y0, 1)
+        assert not slit(y0 if written_inverts else 1/y0, 1)
+        h = D('1e-19')
+        jump = chart(x0+h, written_inverts)-chart(x0-h, written_inverts)
+        assert abs(abs(jump)-mp.pi) < D('1e-17'), (label, jump)
+        check('Q4 alternate at sign-selected slit', lambda x: chart(x, not written_inverts),
+              lambda x: L(x)/(x*Y(x)), x0, complex_direction=True)
+
+
 def written_simple_poles():
     def fold(z):
         s = mp.sqrt((1-z)**2)
@@ -716,6 +742,7 @@ def conjugate_pairs():
 if __name__ == '__main__':
     main_quadratic()
     closed_quadratic_bases()
+    reciprocal_chart_counterexamples()
     written_simple_poles()
     conjugate_pairs()
     degenerate()

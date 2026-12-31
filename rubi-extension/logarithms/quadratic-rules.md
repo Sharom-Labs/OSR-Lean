@@ -57,6 +57,17 @@ those charts is available away from `y=0,±1`; `g x²≠0` and `S≠0` exclude
 those three values. Examples for the real closed forms are `f=4`, `g=3`,
 `x=1/2`, `a=b=c=d=p=1`; `g=-3` also exercises the direct `ArcTanh` branch.
 
+The coefficient sign is not sufficient to choose the complex chart.
+With `L=1+Log[Q]`, `f=1`, `g=1`, `x=3 I/5`, the source is regular and
+`y=4/5`, so the written outward argument `1/y=5/4` is on its cut. With
+`g=-1`, `x=3 I/4`, the source is again regular and the written inward
+argument is `y=5/4`. In both examples the coefficient `L−2 Log[y]` is
+`1` on the local source domain, so the angle jump does not cancel.
+`check_formulas.py` checks the jump across each cut and the derivative
+in both complex directions with the alternative chart. The Lean
+coverage proof chooses this alternative; the written sign selector
+alone does not.
+
 The integer-order terminals are proved in
 [`RationalIntegerBases.lean`](../../OSR/RubiExtension/Chapter03/Section03_04/RationalIntegerBases.lean)
 and independently over ℝ in
@@ -330,19 +341,20 @@ origin rule preempts the released substitution.
 ### Released bare-weight children at the work order
 
 For `r=−1/2`, write `B_j=Int[x^j/Sqrt[f+g*x²],x]`. The Q1 work
-orders use the following continuations from the 4.17.3.0 table. These
-are checks of the bare children, not new integration rules.
+orders use the following continuations. Numbers give the 4.17.3.0
+release table first and the converted table in parentheses where they
+differ. These are checks of the bare children, not new integration rules.
 
 | Bare order | Released continuation |
 |---|---|
 | `1` | §1.1.2.2 rule 2, with `p=−1/2`. |
-| `3,5,7` | §1.1.2.2 rule 5 substitutes `t=x²`; §1.1.1.2 rule 12 expands `t^((j−1)/2)*(f+g*t)^(-1/2)` into affine powers, integrated by §1.1.1.1 rule 4. |
-| `2` | §1.1.2.2 rule 24 decreases to `B_0` (`c=1`). Here the binomial is elementary because `p+(m+1)/2` is integral. |
-| `0` | §1.1.2.1 rules 17 and 18 give the two real interior base formulas for `f>0`; rule 19 for `Not[GtQ[f,0]]` substitutes `x/Sqrt[f+g*x²]` and leaves a bare quadratic reciprocal. |
+| `3,5,7` | §1.1.2.2 rule 4 (5) substitutes `t=x²`; §1.1.1.2 rule 21 (12) expands `t^((j−1)/2)*(f+g*t)^(-1/2)` into affine powers, integrated by §1.1.1.1 rule 23 (4). |
+| `2` | §1.1.2.2 rule 23 (24) decreases to `B_0` (`c=1`). Here the binomial is elementary because `p+(m+1)/2` is integral. |
+| `0` | §1.1.2.1 rules 16 (17) and 17 (18) give the two real interior base formulas for `f>0`; rule 18 (19) for `Not[GtQ[f,0]]` substitutes `x/Sqrt[f+g*x²]` and leaves a bare quadratic reciprocal. |
 | `−2` | §1.1.2.2 rule 3 has the exact resonance `m+2*p+3=0`. |
-| `−4,−6` | §1.1.2.2 rule 7 raises the monomial order by two until `B_−2`. |
-| `−3` | §1.1.2.2 rule 5 leaves `t^(-2)*(f+g*t)^(-1/2)`; §1.1.1.2 rule 11 raises `−2` to `−1` with the same second factor. |
-| `−1` | §1.1.2.2 rule 5, then §1.1.1.2 rule 40 with the square-root factor first, leaves an unweighted quadratic reciprocal in `Sqrt[f+g*t]`. For example, the inward real chart and the exact multipliers are shown for 52478 in [the Q1 trace](first-rules.md#worked-reciprocal-reductions-52478-and-52482). |
+| `−4,−6` | §1.1.2.2 rule 6 (7) raises the monomial order by two until `B_−2`. |
+| `−3` | §1.1.2.2 rule 4 (5) leaves `t^(-2)*(f+g*t)^(-1/2)`; §1.1.1.2 rule 20 (11) raises `−2` to `−1` with the same second factor. |
+| `−1` | §1.1.2.2 rule 4 (5), then §1.1.1.2 rule 43 (40) with the square-root factor first, leaves an unweighted quadratic reciprocal in `Sqrt[f+g*t]`. For example, the inward real chart and the exact multipliers are shown for 52478 in [the Q1 trace](first-rules.md#worked-reciprocal-reductions-52478-and-52482). |
 
 [`WorkPrimitiveCoverage.lean`](../../OSR/RubiExtension/Chapter03/Section03_04/WorkPrimitiveCoverage.lean)
 checks that the Q1 steps lift the half-power bases to every admissible

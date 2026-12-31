@@ -126,9 +126,11 @@ primitive `ArcSinh[I x]/I` in place of `ArcSin[x]`.
 
 Run `python3 rubi-extension/logarithms/check_work_orders.py PATH_TO_WORK_JSON`
 to check the 55 designated aligned inputs against the written Q1, Q3 and
-Q4 patterns. It normalizes the reciprocal principal square root to the
-`−1/2` power without factoring its base, checks the monomial order, and
-checks each written match and its residuals along the trace. The run
+Q4 patterns. It applies the same reciprocal principal-square-root
+normalization to the source and written pattern, without factoring the
+quadratic base. Each written match receives the actual logarithmic
+residual from the previous step, and the check separately verifies the
+expected order along that trace. The run
 gave 28 lowering matches, 52 raising matches, and 15 Q3 matches. Terminal
 orders were 15 at Q3, 13 at Q4 even, and 11 at Q4 reciprocal. The other
 16 end at a bare child: for `m=−2,r=−1/2` the coefficient of the logarithmic
