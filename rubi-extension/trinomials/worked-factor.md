@@ -233,3 +233,36 @@ every regular source point of a real split biquadratic with `c!=0`.
   source but the factorization would call for the real `Sqrt[-4]`.
 - Without `FreeQ`, let `c=1+x²` and `a=-1,p=-1/2` near `x=2`.
   The proposed factor pulled outside the integral depends on `x`.
+
+## Unweighted literal handoff with a quadratic term
+
+The two real sign selectors also match without a monomial carrier. With
+`D=1+2*x²`, `p=-1/2` and `x=1/2`, take either `T=2+3*x²+x⁴` or
+`T=2-x²-x⁴`. The first rule passes `4+2*x²` and `2+2*x²`; the second
+passes `2-2*x²` and `4+2*x²`. Both keep `D^q` symbolically and pull out
+`2`, with no absolute values on the residual factors. The literal tests
+verify both downvalues before the absolute-value fallback.
+
+| Omitted guard | Failure |
+|---|---|
+| `c>0` | `a=2,b=1,c=-1,p=-1/2,x=1/2` has a positive source and upper intercept but the scale `4c` is negative. |
+| Upper intercept `>=0` | `a=2,b=-3,c=1,p=-1/2,x=1/2` has a positive source and real discriminant but both residual bases are negative. |
+| `c<0` | `a=2,b=3,c=1,p=-1/2,x=1/2` has a positive source and real discriminant but the proposed scale `-4c` is negative. |
+| Discriminant `>=0` in the negative-leading rule | `a=c=-1,b=1,p=-1,x=0` has a regular source but the new bases require `Sqrt[-3]`. |
+| `FreeQ` | In the first chart take `a=-1,b=1,c=1+x²` near `x=1`; in the second take `a=2,b=-1,c=-(1+x²)` near `x=1/2`. At order `-1/2` the pulled-out factor varies in each case. |
+
+The integral-order rule covers a point neither sign selector matches:
+`a=2,b=-3,c=1,p=-2,x=1/2`, with an arbitrary order `q` on `D=1+2*x²`.
+The upper intercept is negative and both factors are negative at the
+sample point. The ordinary powers `(2*x²-2)^(-2)` and `(2*x²-4)^(-2)`
+are still defined, with constant multiplier `16`. The complex version
+keeps the same integer powers, without absolute values or a phase quotient.
+
+- Without `c!=0`, let `a=1,b=-1,c=0,p=-2`; one residual factor is identically
+  zero but the original quartic power is regular at `x=1/2`.
+- Without the real discriminant guard use `a=b=c=1,p=-2,x=1/2`; the
+  regular source would require a real square root of `-3` in the split.
+- Without the integral-order guard change the witness to `p=-1/2`:
+  the quartic is positive but its ordinary factors are negative.
+- Without `FreeQ` the varying positive `c` above also makes the multiplier
+  vary at `p=-2`, so the pulled-out factor gives a spurious derivative term.

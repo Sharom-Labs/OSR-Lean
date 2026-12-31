@@ -92,9 +92,9 @@ def complexEvenRule : CalculusRule :=
 
 /-- An integer exponent distributes over the scaled product without any
 phase multiplier or absolute-value bases. -/
-def integerRealRule : CalculusRule :=
-  { written "IntegerReal" (base (root discr)) (base (neg (root discr)))
-      [.ge discr (.int 0), .int (.var "p")] [] with
+def integerFor (suffix : String) (carrier : Expr) (names : List String) (sectionId : String) : CalculusRule :=
+  { written suffix (base (root discr)) (base (neg (root discr)))
+      [.ge discr (.int 0), .int (.var "p")] [] carrier names sectionId with
     result := mul (.pow (mul (.int 4) c) (neg (.var "p"))) (.var "I1") }
 
 theorem scaled_factor {K : Type} [Field K] [CharZero K] {a b c s : K}
@@ -104,14 +104,14 @@ theorem scaled_factor {K : Type} [Field K] [CharZero K] {a b c s : K}
   field_simp [hc]
   linear_combination hs
 
-theorem integerRealRule_holds_real :
-    CalculusRule.HoldsForAllExponentsWithHeads [] integerRealRule .real := by
+theorem integer_for_holds_real (suffix : String) (G : Expr) (names : List String) (sectionId : String) :
+    CalculusRule.HoldsForAllExponentsWithHeads [] (integerFor suffix G names sectionId) .real := by
   refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
   let L := InterpretationLaws.realWithHeads E
   let I := FieldInterpretation.real.withHeadInterpretation E
   let P := PowerExtension.realWithHeads E
   refine L.reduction_holds_of_factor_values (n := "I1") (by decide) fun env hc t _ => ?_
-  simp only [integerRealRule, written, x, a, b, c, quartic, discr, base, root, product, pwr,
+  simp only [integerFor, written, x, a, b, c, quartic, discr, base, root, product, pwr,
     add, neg, mul, sq] at hc ⊢
   read_rule at hc ⊢
   obtain ⟨hc, hd, j, hj⟩ := hc
@@ -142,16 +142,17 @@ theorem integerRealRule_holds_real :
       eqQ, mul_zpow, inv_zpow, zpow_neg]
     ring
 
-theorem integerRealRule_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads [] integerRealRule .complex := by
-  apply CalculusRule.HoldsForAllExponentsWithHeads.of_off_all_cuts (by decide)
-
-  refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
+theorem integer_for_complex (E : HeadInterpretation ℂ) (suffix : String) (G : Expr)
+    (names : List String) (sectionId : String) :
+    let r := integerFor suffix G names sectionId
+    ReductionHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation E)
+      (PowerExtension.complexWithHeads E) r.x r.conditions r.body r.result r.integrals := by
+  dsimp only
   let L := InterpretationLaws.complexWithHeads E
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E
   refine L.reduction_holds_of_factor_values (n := "I1") (by decide) fun env hc t _ => ?_
-  simp only [integerRealRule, written, x, a, b, c, quartic, discr, base, root, product, pwr,
+  simp only [integerFor, written, x, a, b, c, quartic, discr, base, root, product, pwr,
     add, neg, mul, sq] at hc ⊢
   read_rule at hc ⊢
   obtain ⟨hc, hd, j, hj⟩ := hc
@@ -186,12 +187,23 @@ theorem integerRealRule_holds_complex :
       eqQ, mul_zpow, inv_zpow, zpow_neg]
     ring
 
+def integerRealRule : CalculusRule := integerFor "IntegerReal" weight weightedVars "01_02_02_04"
+
+theorem integerRealRule_holds_real :
+    CalculusRule.HoldsForAllExponentsWithHeads [] integerRealRule .real :=
+  integer_for_holds_real _ _ _ _
+
+theorem integerRealRule_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads [] integerRealRule .complex := by
+  apply CalculusRule.HoldsForAllExponentsWithHeads.of_off_all_cuts (by decide)
+  exact ⟨by simp [AllHeadsHaveMeaning], fun E _ => integer_for_complex E _ _ _ _⟩
+
 /-- A nonnegative upper intercept makes that factor positive on the
 positive source chart; the inverse scale to the quartic order does the rest. -/
-def positiveRealRule : CalculusRule :=
+def positiveRealFor (carrier : Expr) (names : List String) (sectionId : String) : CalculusRule :=
   let U := base (root discr)
   let V := base (neg (root discr))
-  { written "PositiveReal" U V [] [] with
+  { written "PositiveReal" U V [] [] carrier names sectionId with
     conditions := [.gt c (.int 0), .ge (add b (root discr)) (.int 0)]
     result := mul (.pow (mul (.int 4) c) (neg (.var "p"))) (.var "I1") }
 
@@ -199,8 +211,8 @@ def reversedLower : Expr := add (add (mul (mul (.int (-2)) c) (sq x)) (neg b)) (
 
 /-- For a negative leading coefficient, reverse the lower factor and use
 `(-4*c)^(-p)` to restore the scale of the original power. -/
-def negativeRealRule : CalculusRule :=
-  { written "NegativeReal" (base (root discr)) reversedLower [] [] with
+def negativeRealFor (carrier : Expr) (names : List String) (sectionId : String) : CalculusRule :=
+  { written "NegativeReal" (base (root discr)) reversedLower [] [] carrier names sectionId with
     conditions := [.gt (.int 0) c, .ge discr (.int 0)]
     result := mul (.pow (mul (.int (-4)) c) (neg (.var "p"))) (.var "I1") }
 
@@ -226,14 +238,14 @@ private theorem direct_scaled_powers (E : HeadInterpretation ℝ) {S Q U V p : �
     rw [← Int.cast_neg, Real.rpow_intCast, Real.rpow_intCast, Real.rpow_intCast, Real.rpow_intCast,
       hQ, mul_zpow, mul_zpow, inv_zpow, zpow_neg]
 
-theorem positiveRealRule_holds_real :
-    CalculusRule.HoldsForAllExponentsWithHeads [] positiveRealRule .real := by
+theorem positive_real_for_holds_real (G : Expr) (names : List String) (sectionId : String) :
+    CalculusRule.HoldsForAllExponentsWithHeads [] (positiveRealFor G names sectionId) .real := by
   refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
   let L := InterpretationLaws.realWithHeads E
   let I := FieldInterpretation.real.withHeadInterpretation E
   let P := PowerExtension.realWithHeads E
   refine L.reduction_holds_of_factor_values (n := "I1") (by decide) fun env hc t _ => ?_
-  simp only [positiveRealRule, written, x, a, b, c, quartic, discr, base, root, product, pwr,
+  simp only [positiveRealFor, written, x, a, b, c, quartic, discr, base, root, product, pwr,
     add, neg, mul, sq] at hc ⊢
   read_rule at hc ⊢
   obtain ⟨hc, hs, hv⟩ := hc
@@ -260,14 +272,14 @@ theorem positiveRealRule_holds_real :
   · rw [← hEq]
     ring
 
-theorem negativeRealRule_holds_real :
-    CalculusRule.HoldsForAllExponentsWithHeads [] negativeRealRule .real := by
+theorem negative_real_for_holds_real (G : Expr) (names : List String) (sectionId : String) :
+    CalculusRule.HoldsForAllExponentsWithHeads [] (negativeRealFor G names sectionId) .real := by
   refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
   let L := InterpretationLaws.realWithHeads E
   let I := FieldInterpretation.real.withHeadInterpretation E
   let P := PowerExtension.realWithHeads E
   refine L.reduction_holds_of_factor_values (n := "I1") (by decide) fun env hc t _ => ?_
-  simp only [negativeRealRule, reversedLower, written, x, a, b, c, quartic, discr, base, root, product, pwr,
+  simp only [negativeRealFor, reversedLower, written, x, a, b, c, quartic, discr, base, root, product, pwr,
     add, neg, mul, sq] at hc ⊢
   read_rule at hc ⊢
   obtain ⟨hc, hd⟩ := hc
@@ -301,6 +313,18 @@ theorem negativeRealRule_holds_real :
     rw [neg_one_mul]
   · rw [← hEq]
     ring
+
+def positiveRealRule : CalculusRule := positiveRealFor weight weightedVars "01_02_02_04"
+
+def negativeRealRule : CalculusRule := negativeRealFor weight weightedVars "01_02_02_04"
+
+theorem positiveRealRule_holds_real :
+    CalculusRule.HoldsForAllExponentsWithHeads [] positiveRealRule .real :=
+  positive_real_for_holds_real _ _ _
+
+theorem negativeRealRule_holds_real :
+    CalculusRule.HoldsForAllExponentsWithHeads [] negativeRealRule .real :=
+  negative_real_for_holds_real _ _ _
 
 private theorem scaled_deriv {K : Type} [NontriviallyNormedField K] (c b s x : K) :
     HasStrictDerivAt (fun v : K => 2 * c * v ^ 2 + b + s) (2 * c * (2 * x)) x := by

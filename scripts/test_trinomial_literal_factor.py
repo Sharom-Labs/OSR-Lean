@@ -68,6 +68,33 @@ class LiteralBiquadraticFactor(unittest.TestCase):
                 self.assertEqual(actual, expected)
                 self.assertEqual(trace, {key: 1})
 
+    def test_unweighted_quartic_with_middle_term_emits_ordinary_signed_factors(self):
+        rules = {r.id: r for r in read_rules()}
+        for sign, quartic, factors in (
+            ('Positive', '2+3*x^2+x^4', '(4+2*x^2)^(-1/2)*(2+2*x^2)^(-1/2)'),
+            ('Negative', '2-x^2-x^4', '(2-2*x^2)^(-1/2)*(4+2*x^2)^(-1/2)'),
+        ):
+            with self.subTest(sign=sign):
+                key = f'integration.rubiExtension01_02_02_03Factor{sign}Real'
+                source = eval_term(freeze(term(f'(1+2*x^2)^q*({quartic})^(-1/2)')), {})
+                trace = Counter()
+                utilities = {'GeQ': lambda a, b: a >= b, 'GtQ': lambda a, b: a > b, 'Sqrt': lambda a: isqrt(a.numerator)}
+                result = Downvalues([rules[key]], trace, utilities=utilities).solve(source, lambda b: ('Residual', b))
+                expected = eval_term(freeze(term(f'4^(1/2)*Residual[(1+2*x^2)^q*{factors}]')), {})
+                self.assertEqual(result, expected)
+                self.assertEqual(trace, {key: 1})
+
+    def test_unweighted_integral_order_uses_two_negative_ordinary_factors(self):
+        key = 'integration.rubiExtension01_02_02_03FactorIntegerGeneral'
+        rule = next(r for r in read_rules() if r.id == key)
+        source = eval_term(freeze(term('(1+2*x^2)^q*(2-3*x^2+x^4)^(-2)')), {})
+        utilities = {'GeQ': lambda a, b: a >= b, 'Sqrt': lambda a: isqrt(a.numerator)}
+        trace = Counter()
+        result = Downvalues([rule], trace, utilities=utilities).solve(source, lambda b: ('Residual', b))
+        expected = eval_term(freeze(term('16*Residual[(1+2*x^2)^q*(2*x^2-2)^(-2)*(2*x^2-4)^(-2)]')), {})
+        self.assertEqual(result, expected)
+        self.assertEqual(trace, {key: 1})
+
     def test_complex_biquadratic_keeps_the_conjugate_factors(self):
         for section, weight in (('03', '1'), ('04', 'x^(-2)')):
             with self.subTest(section=section):

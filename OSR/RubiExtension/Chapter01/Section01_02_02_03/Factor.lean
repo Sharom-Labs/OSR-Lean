@@ -33,6 +33,29 @@ theorem negative_even_rule_holds_real :
     CalculusRule.HoldsForAllExponentsWithHeads [] negativeEvenRule .real :=
   Written.negative_even_for_holds_real _ _ _
 
+def integerGeneralRule : CalculusRule := Written.integerFor "IntegerGeneral" carrier vars "01_02_02_03"
+
+theorem integer_general_rule_holds_real :
+    CalculusRule.HoldsForAllExponentsWithHeads [] integerGeneralRule .real :=
+  Written.integer_for_holds_real _ _ _ _
+
+theorem integer_general_rule_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads [] integerGeneralRule .complex := by
+  apply CalculusRule.HoldsForAllExponentsWithHeads.of_off_all_cuts (by decide)
+  exact ⟨by simp [AllHeadsHaveMeaning], fun E _ => Written.integer_for_complex E _ _ _ _⟩
+
+def positiveRealRule : CalculusRule := Written.positiveRealFor carrier vars "01_02_02_03"
+
+def negativeRealRule : CalculusRule := Written.negativeRealFor carrier vars "01_02_02_03"
+
+theorem positive_real_rule_holds_real :
+    CalculusRule.HoldsForAllExponentsWithHeads [] positiveRealRule .real :=
+  Written.positive_real_for_holds_real _ _ _
+
+theorem negative_real_rule_holds_real :
+    CalculusRule.HoldsForAllExponentsWithHeads [] negativeRealRule .real :=
+  Written.negative_real_for_holds_real _ _ _
+
 /-- The local quotient retains the sign lost by taking the two absolute factors. -/
 def realRule : CalculusRule := Written.realFor carrier vars "01_02_02_03"
 

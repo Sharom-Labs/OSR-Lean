@@ -118,11 +118,29 @@ Int[(d_.+e_.*x_^2)^q_.*(a_.+b_.*x_^2+c_.*x_^4)^p_, x_Symbol] :=
 (* Unweighted fallback. The shared-factor definitions above have priority. *)
 
 (* Integral quartic order needs neither absolute factors nor a phase ratio. *)
+(* integration.rubiExtension01_02_02_03FactorIntegerGeneral *)
+Int[(d_.+e_.*x_^2)^q_.*(a_.+b_.*x_^2+c_.*x_^4)^p_, x_Symbol] :=
+  With[{s = Sqrt[b^2-4*a*c]},
+    Dist[(4*c)^(-p), Int[(d+e*x^2)^q*((2*c*x^2+b+s)^p*(2*c*x^2+b-s)^p), x], x]] /;
+  FreeQ[{a,b,c,d,e,p,q}, x] && NeQ[c, 0] && GeQ[b^2-4*a*c, 0] && IntegerQ[p]
+
 (* integration.rubiExtension01_02_02_03FactorIntegerReal *)
 Int[(d_.+e_.*x_^2)^q_.*(a_.+c_.*x_^4)^p_, x_Symbol] :=
   With[{s = Sqrt[-(4*a*c)]},
     Dist[(4*c)^(-p), Int[(d+e*x^2)^q*((2*c*x^2+s)^p*(2*c*x^2-s)^p), x], x]] /;
   FreeQ[{a,c,d,e,p,q}, x] && NeQ[c, 0] && GeQ[-(4*a*c), 0] && IntegerQ[p]
+
+(* integration.rubiExtension01_02_02_03FactorPositiveReal *)
+Int[(d_.+e_.*x_^2)^q_.*(a_.+b_.*x_^2+c_.*x_^4)^p_, x_Symbol] :=
+  With[{s = Sqrt[b^2-4*a*c]},
+    Dist[(4*c)^(-p), Int[(d+e*x^2)^q*((2*c*x^2+b+s)^p*(2*c*x^2+b-s)^p), x], x]] /;
+  FreeQ[{a,b,c,d,e,p,q}, x] && GtQ[c,0] && GeQ[b+Sqrt[b^2-4*a*c],0]
+
+(* integration.rubiExtension01_02_02_03FactorNegativeReal *)
+Int[(d_.+e_.*x_^2)^q_.*(a_.+b_.*x_^2+c_.*x_^4)^p_, x_Symbol] :=
+  With[{s = Sqrt[b^2-4*a*c]},
+    Dist[(-4*c)^(-p), Int[(d+e*x^2)^q*((2*c*x^2+b+s)^p*((-2*c*x^2)-b+s)^p), x], x]] /;
+  FreeQ[{a,b,c,d,e,p,q}, x] && GtQ[0,c] && GeQ[b^2-4*a*c,0]
 
 (* integration.rubiExtension01_02_02_03FactorNegativeEvenReal *)
 Int[(d_.+e_.*x_^2)^q_.*(a_.+c_.*x_^4)^p_, x_Symbol] :=
