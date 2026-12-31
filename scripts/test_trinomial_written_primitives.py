@@ -124,6 +124,27 @@ class CubicTerminals(unittest.TestCase):
                         self.close(mp.diff(lambda y: self.value(name, y, **bindings), x),
                                    numeric(freeze(source), bindings | {'x': x}))
 
+    def test_literal_weighted_reciprocal_cubic_preserves_the_source_differential(self):
+        key = 'integration.rubiExtension01_02_02_04ReciprocalLiteralCubicReal'
+        rule = next(r for r in read_rules() if r.id == key)
+        cases = ((38350, -2, '1/2', '1/2'), (38355, 2, '3/2', '1/2'),
+                 (38373, -2, '-3/2', '1/2'), (38403, -12, '-1/2', '3/2'))
+        for problem, m, q, p in cases:
+            with self.subTest(problem=problem), mp.workdps(60):
+                source = eval_term(freeze(term(f'x^({m})*(1+x^2)^({q})*(1+x^4)^({p})')), {})
+                trace = Counter()
+                result = Downvalues([rule], trace).solve(source, self.fail)
+                self.assertEqual(trace, {key: 1})
+                [pull] = [a for a in result[1:] if isinstance(a, tuple) and a[0] == 'Subst']
+                scale = ('Multiply', *(a for a in result[1:] if a != pull))
+                _, (_, kernel, binder), _, value = pull
+                self.assertEqual(binder, 'x')
+                for x in map(mp.mpf, ('-1.5', '-0.4', '0.4', '1.5')):
+                    u = numeric(value, {'x': x})
+                    jacobian = mp.diff(lambda v: numeric(value, {'x': v}), x)
+                    self.close(numeric(scale, {'x': x}) * numeric(kernel, {'x': u}) * jacobian,
+                               numeric(source, {'x': x}))
+
     def test_unsplit_work_38349_uses_the_written_moments_and_positive_pole(self):
         with mp.workdps(60):
             # The specialization has T(t)=1+t². The Hermite decomposition

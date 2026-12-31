@@ -266,6 +266,28 @@ the quadratic coefficient formulas is zero (here `T` is viewed in `x²`).
 A general rational numerator still has to be reduced in `u` before the
 signed pullback. This one-pole rule does not replace the shared reduction.
 
+### Weighted literal reciprocal chart
+
+`ReciprocalLiteralCubicReal` matches `a+c*x^4` directly and sends its two
+half-integral orders and even weight to the same whole-quadratic cubic
+kernel as `ReciprocalCubicReal`. Its factor of `x/Abs[x]` converts the
+positive cubic square root to the source sheet on either side of zero.
+For example, work 38350 at `a=c=d=e=f=1` (using the signed coefficient
+of `x^4`) has `u=1/(1+x^2)`, `Q=(u-1/2)^2+1/4` and numerator
+`-Q/(u^2*(1-u))` over `Sqrt[-2*(u-1)*Q]` before shared reduction. The
+replay checks this substitution's derivative identity on both sides of
+zero, including at other work orders with positive and negative weights.
+
+For the discriminant guard, changing `c` to `-1` keeps the source
+regular at `x=1/2` but leaves no real height. Taking `d=0` leaves the
+source regular there but makes `e/d` undefined; taking `e=0` makes the
+anchor `-d/e` undefined. The orders are dispatch guards: at `m=1`,
+`q=0`, or `p=0` (changing one at a time) the intended rational
+numerator may contain a square root of the linear branch, the pole at
+zero, or the quadratic branch, respectively. These are not squares of
+rational functions because they have a simple zero or pole. The shared
+cubic reducer requires a rational numerator.
+
 ### Example: a pole at the whole quadratic branch
 
 For work problem 37902 take `D=1+x²` and `T=1+x⁴`. Then

@@ -166,6 +166,21 @@ Int[(f_.*x_)^m_.*(d_.+e_.*x_^2)^q_.*(a_.+b_.*x_^2+c_.*x_^4)^p_, x_Symbol] :=
 (* The shared reducer receives the cubic before the elliptic change of
    variable. The local sign converts its positive root to the source sheet. *)
 
+(* integration.rubiExtension01_02_02_04ReciprocalLiteralCubicReal *)
+Int[(f_.*x_)^m_.*(d_.+e_.*x_^2)^q_.*(a_.+c_.*x_^4)^p_, x_Symbol] :=
+  With[{tau = -d/e},
+    With[{at = a+c*tau^2},
+      With[{lead = -d*at},
+        With[{r = e/d},
+          With[{al = -(2*c*tau)/(2*at)},
+            With[{be = Sqrt[4*a*c]/(2*at)},
+              With[{branch = (x-al)^2+be^2},
+                With[{num = ((-((f^2*tau)^(m/2))*e^(q+1/2)*at^(p+1/2))/2)*
+                    (x-r)^(m/2)*branch^(p+1/2)*x^(-(m/2+(q+1/2)+2*(p+1/2)))},
+                  Dist[x/Abs[x], Subst[Int[num/Sqrt[lead*(x-r)*branch],x],x,e/(d+e*x^2)],x]]]]]]]]] /;
+  FreeQ[{a,c,d,e,f,m,p,q}, x] && GtQ[4*a*c,0] && NeQ[d,0] && NeQ[e,0] &&
+  IntegerQ[m/2] && IntegerQ[q+1/2] && IntegerQ[p+1/2]
+
 (* integration.rubiExtension01_02_02_04ReciprocalCubicReal *)
 Int[(f_.*x_)^m_.*(d_.+e_.*x_^2)^q_.*(a_.+b_.*x_^2+c_.*x_^4)^p_, x_Symbol] :=
   With[{tau = -d/e},

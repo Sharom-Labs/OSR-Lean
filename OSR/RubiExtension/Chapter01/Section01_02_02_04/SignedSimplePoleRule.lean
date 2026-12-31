@@ -256,7 +256,7 @@ theorem rule_for_holds_real (literal : Bool) :
     exact (chart_data literal E env v hΔ hd he hvD hvT).1.1
   · intro v
     cases literal <;> simp only [ruleFor, signedMap, signedScaleExpr, len, absE, r, centerFor, heightFor,
-      leadFor, anchorQuad, discriminantFor, α, β, leading, discriminant, τ, quad, binomial, x, a, b, c, d, e,
+      leadFor, anchorQuad, discriminantFor, α, β, leading, αFor, βFor, leadingFor, centerNum, quadFor, WrittenCubic.discriminantFor, discriminant, τ, quad, binomial, x, a, b, c, d, e,
       neg, root, add, sub, mul, div, WrittenConic.sq, Bool.false_eq_true, ite_false, ite_true] <;> read_rule <;>
       norm_num [w, R, B, H, τ₀, a₀, b₀, c₀, d₀, e₀, middle, signed, signedScale, distance,
         CubicNormalization.center, height, anchor, CubicNormalization.quad, linear, div_eq_mul_inv,
@@ -290,7 +290,7 @@ theorem rule_for_holds_real (literal : Bool) :
       -- The coefficient contains no integration variable or residual value.
       cases literal <;>
         simp only [ruleFor, prefactor, gain, len, leadFor, centerFor, heightFor, anchorQuad, discriminantFor,
-          leading, r, α, β, τ, quad, discriminant, absE, neg, root, a, b, c, d, e, add, sub, mul, div,
+          leading, r, α, β, αFor, βFor, leadingFor, centerNum, quadFor, WrittenCubic.discriminantFor, τ, quad, discriminant, absE, neg, root, a, b, c, d, e, add, sub, mul, div,
           WrittenConic.sq, Bool.false_eq_true, ite_false, ite_true] at hEq hDef ⊢ <;>
         read_rule at hEq hDef ⊢ <;>
         simpa only [true_and, and_true] using And.intro hDef (congrArg (fun z => z * Z "I1" (w v)) hEq)

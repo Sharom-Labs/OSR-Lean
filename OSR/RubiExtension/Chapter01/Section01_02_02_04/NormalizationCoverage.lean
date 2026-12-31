@@ -172,7 +172,8 @@ theorem real_double_half_normalizes (E : HeadInterpretation ℝ) (env : String �
       simp only [L.pow.pow_neg_one, one_mul]
       exact ⟨he, ⟨sqdom, hΔ⟩, ⟨invdom, ⟨j, im⟩⟩, invdom, ⟨l, ip⟩⟩
     · refine ⟨WrittenCubic.rule, by simp [doubleHalfNormalizations], ?_, h⟩
-      simp only [WrittenCubic.rule, WrittenCubic.conditions, WrittenCubic.halfWeight, WrittenCubic.shift,
+      simp only [WrittenCubic.rule, WrittenCubic.ruleFor, WrittenCubic.conditions, WrittenCubic.conditionsFor,
+        WrittenCubic.discriminantFor, Bool.false_eq_true, ite_false, WrittenCubic.halfWeight, WrittenCubic.shift,
         WrittenCubic.discriminant, WrittenCubic.a, WrittenCubic.b, WrittenCubic.c, WrittenConic.sq, WrittenConic.sub,
         WrittenConic.d, WrittenConic.e, WrittenConic.m, WrittenConic.q, WrittenConic.p,
         WrittenConic.div, WrittenConic.mul, WrittenConic.add,
@@ -182,6 +183,37 @@ theorem real_double_half_normalizes (E : HeadInterpretation ℝ) (env : String �
       rw [realWithHeads_lt, neg_one_mul, ← sub_eq_add_neg, L.pow.pow_two]
       simp only [L.pow.pow_neg_one, one_mul]
       exact ⟨⟨sqdom, hΔ⟩, hd, he, ⟨invdom, ⟨j, im⟩⟩, ⟨invdom, ⟨k, iq⟩⟩, invdom, ⟨l, ip⟩⟩
+
+/-- The literal unsplit, nondegenerate double radical reaches the reciprocal
+chart without requiring the matcher to supply a missing quadratic term. -/
+theorem real_literal_double_half_reciprocal_normalizes (E : HeadInterpretation ℝ)
+    (env : String → ℝ) (t : ℝ) (hΔ : 0 < env "a" * env "c")
+    (hd : env "d" ≠ 0) (he : env "e" ≠ 0) {j k l : ℤ}
+    (hj : env "m" / 2 = j) (hk : env "q" + 1 / 2 = k) (hl : env "p" + 1 / 2 = l)
+    (h : ∀ᶠ v in 𝓝 t, (CoverageReading.real E).defined WrittenCubic.literalRule
+      (Function.update env "x" v) (WrittenConic.integrandFor true WrittenConic.x WrittenConic.q)) :
+    (CoverageReading.real E).AppliesAt WrittenCubic.literalRule env t := by
+  let I := FieldInterpretation.real.withHeadInterpretation E
+  let L := InterpretationLaws.realWithHeads E
+  have invdom : (∃ n, I.toInt? (-1) = some n ∧ (n < 0 → True)) ∨
+      (PowerExtension.realWithHeads E).powDefined 2 (-1) :=
+    .inl ⟨-1, (I.toInt?_eq _ _).2 (by norm_num), fun _ => trivial⟩
+  refine ⟨?_, h⟩
+  simp only [WrittenCubic.literalRule, WrittenCubic.ruleFor, WrittenCubic.conditionsFor,
+    WrittenCubic.discriminantFor, ite_true, WrittenCubic.halfWeight, WrittenCubic.shift,
+    WrittenCubic.a, WrittenCubic.c, WrittenConic.d, WrittenConic.e, WrittenConic.m, WrittenConic.q,
+    WrittenConic.p, WrittenConic.div, WrittenConic.mul, WrittenConic.add, CoverageReading.real,
+    List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq, ConditionHoldsWithPowers,
+    conditionHoldsWithPowers_pred]
+  read_rule
+  rw [realWithHeads_lt]
+  simp only [L.pow.pow_neg_one, one_mul]
+  refine ⟨by simpa only [mul_assoc] using mul_pos (by norm_num : (0 : ℝ) < 4) hΔ,
+    hd, he, ⟨invdom, j, (I.toInt?_eq _ _).2 ?_⟩,
+    ⟨invdom, k, (I.toInt?_eq _ _).2 ?_⟩, invdom, l, (I.toInt?_eq _ _).2 ?_⟩
+  · simpa only [div_eq_mul_inv] using hj
+  · simpa only [one_div] using hk
+  · simpa only [one_div] using hl
 
 /-- For a nondegenerate real binomial with just one radical, a real finite
 or infinity chart applies at each point of the original source domain. -/
