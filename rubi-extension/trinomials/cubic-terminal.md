@@ -292,7 +292,11 @@ does not claim that Rubi selects a shared reduction rule.
 quadratic term. It specializes the same signed chart with `b=0` and
 retains the original regular center. For work problem 37893, use
 `a=9,c=16,d=1,e=±1` in the plus-sign convention of the rule. Then
-`len=3/5`, `k=(5+3*e)/10` and `s=5*e/3`. The replay matches the literal
+`len=3/5`, `k=(5+3*e)/10` and `s=5*e/3`. More generally, the literal
+chart has `s²=1+(c/a)*(d/e)²` by
+`CubicNormalization.reciprocal_literal_pole_magnitude`. Thus only the
+strict positive and negative rules can occur on this chart; the two
+unit-pole rules are still needed for general trinomials. The replay matches the literal
 normalization and checks the resulting kernel against the exact written
 pole pattern and guard. It differentiates the written terminal after
 pullback on both sides of zero and at zero. No Hermite step is required
