@@ -1,34 +1,22 @@
 #!/usr/bin/env python3
-"""Elaborate one Lean file directly, as Lake would (`just check-file FILE`).
+"""Check Lean files that somebody is working on (`just check-file FILE...`).
 
-    python3 scripts/check_file.py FILE [--resident [--lenient]]
-    python3 scripts/check_file.py --stop
+    python3 scripts/check_file.py FILE... [options of `loial check`]
 
-Before it builds anything, Lake replays the traces of every job the target depends on, about
-15 s for any OSR module even when nothing changed.  This script runs `lean FILE` directly, with
-the LEAN_PATH and the options (`leanOptions` of `lakefile.toml`) that Lake would use, so the
-time is Lean's alone.
+`loial check` does it: Mathlib and the imports stay in memory between runs, a file that is checked again runs from
+the first changed command on, and imports that are older than their sources are checked first.  It rejects `sorry` and
+axioms that aren't allowed (`loial.toml`), and it writes nothing.
 
-The file's OSR imports must be compiled.  The script checks that every OSR or OSRTest module
-the file imports, directly or not, has a compiled file no older than its source, or a source
-that the builder found up to date when this script last asked it (the builder compares contents, so after a
-branch switch a source can be newer than its unchanged compiled file; `.lake/check-file.json`
-remembers the size and modification time of such sources).  If one has neither, it builds the
-file's imports with the chosen builder first. It does not check beyond that, such as an
-import compiled against an older version of its own imports.  The file itself is only
-elaborated: nothing is written.
+A file outside the library, such as a scratch file under `.scratch/`, is checked as a copy in OSRTest/Generated, which
+git ignores, because Loial wants files of a library.  With OSR_BUILDER=lake, `lake lean` checks the files.
 
-`--resident` checks the file through Angreal's resident checker instead (`resident_check.py`):
-the imports stay loaded between runs, and the file must also be free of `sorry`,
-`native_decide` and new axioms.  `--stop` stops the resident checker.
+The other functions here say which compiled files belong to their sources; scripts/fix_imports.py uses them.
 """
 from __future__ import annotations
 
-import json
-import os
+import re
 import subprocess
 import sys
-import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -38,7 +26,8 @@ from export import BUILD, lean_path  # noqa: E402
 from export_parts import imports_of  # noqa: E402
 
 LIBRARIES = ("OSR", "OSRTest")
-STAMPS = ROOT / ".lake" / "check-file.json"
+STAMPS = ROOT / ".lake" / "check-file.json"  # what scripts/fix_imports.py has found up to date
+COPIES = ROOT / "OSRTest" / "Generated"
 
 
 def sources() -> dict[str, Path]:
@@ -81,76 +70,34 @@ def stale(deps: list[str], mods: dict[str, Path], known: dict[str, list[int]]) -
     return out
 
 
-def flat_options(table: dict, prefix: str = "") -> list[tuple[str, object]]:
-    """A TOML table as dotted option names: TOML reads `pp.unicode.fun = true` as nested tables."""
-    out = []
-    for k, v in table.items():
-        if isinstance(v, dict):
-            out += flat_options(v, f"{prefix}{k}.")
-        else:
-            out.append((prefix + k, v))
-    return out
-
-
-def options() -> list[str]:
-    config = tomllib.loads((ROOT / "lakefile.toml").read_text(encoding="utf-8"))
-    return [f"-Dweak.{k}={str(v).lower() if isinstance(v, bool) else v}"
-            for k, v in flat_options(config.get("leanOptions", {}))]
-
-
-def prepare(file: Path) -> tuple[int, str | None]:
-    """Build the file's imports if they are stale; the exit code and the LEAN_PATH."""
-    mods = sources()
-    deps = closure(file, mods)
-    try:
-        known = json.loads(STAMPS.read_text())
-    except (OSError, ValueError):
-        known = {}
-    old = stale(deps, mods, known)
-    path = lean_path()
-    if old or path is None:
-        why = f"{len(old)} imported modules are not compiled or older than their sources" if old \
-            else "the dependencies are not built"
-        import builder  # noqa: PLC0415
-        print(f"check-file: {file.relative_to(ROOT) if file.is_relative_to(ROOT) else file}: "
-              f"{why}; building its imports with {builder.tool()}", flush=True)
-        targets = [i for i in imports_of(file) if i in mods]
-        rc = builder.build(targets).returncode if targets else 0
-        if rc != 0:
-            return rc, None
-        known.update({str(mods[m]): stamp(mods[m]) for m in deps})
-        STAMPS.write_text(json.dumps(known))
-        path = lean_path()
-        if path is None:
-            print("check-file: missing dependency paths; run `just setup` before checking a file.",
-                  file=sys.stderr)
-            return 2, None
-    return 0, path
-
-
 def main(argv: list[str]) -> int:
-    flags = {a for a in argv if a.startswith("-")}
-    files = [a for a in argv if not a.startswith("-")]
-    if flags == {"--stop"} and not files:
-        import resident_check  # noqa: PLC0415
-        return resident_check.stop(ROOT)
-    if len(files) != 1 or not flags <= {"--resident", "--lenient"} or \
-            ("--lenient" in flags and "--resident" not in flags):
+    import builder  # noqa: PLC0415 - it imports this module
+    files, options = [Path(a).resolve() for a in argv if a.endswith(".lean")], [a for a in argv if not a.endswith(".lean")]
+    if not files or {"-h", "--help"} & set(options):
         print(__doc__, file=sys.stderr)
         return 2
-    file = Path(files[0]).resolve()
-    if not file.is_file():
-        print(f"check-file: no such file: {files[0]}", file=sys.stderr)
+    if missing := [f for f in files if not f.is_file()]:
+        print(f"check-file: no such file: {missing[0]}", file=sys.stderr)
         return 2
-    rc, path = prepare(file)
-    if rc != 0:
-        return rc
-    if "--resident" in flags:
-        import resident_check  # noqa: PLC0415
-        return resident_check.check(ROOT, file, path or "", options(),
-                                    lenient="--lenient" in flags)
-    env = {**os.environ, "LEAN_PATH": path or ""}
-    return subprocess.run(["lean", *options(), str(file)], cwd=ROOT, env=env).returncode
+    if builder.tool() == "lake":
+        return max(subprocess.run(["lake", "lean", str(f)], cwd=ROOT).returncode for f in files)
+    copies = {f: COPIES / f"Scratch_{re.sub(r'\W', '_', f.stem)}.lean" for f in files
+              if not (f.is_relative_to(ROOT) and f.relative_to(ROOT).parts[0] in LIBRARIES)}
+    try:
+        for f, copy in copies.items():
+            copy.parent.mkdir(parents=True, exist_ok=True)
+            copy.write_text(f.read_text(encoding="utf-8"), encoding="utf-8")
+        done = subprocess.run([builder.loial(), "check", *options, *(str(copies.get(f, f)) for f in files)], cwd=ROOT,
+                              env=builder.environment(), stdout=subprocess.PIPE if copies else None, text=True)
+    finally:
+        for copy in copies.values():
+            copy.unlink(missing_ok=True)
+    if copies:
+        text = done.stdout
+        for f, copy in copies.items():
+            text = text.replace(str(copy.relative_to(ROOT)), str(f.relative_to(ROOT) if f.is_relative_to(ROOT) else f))
+        print(text, end="")
+    return done.returncode
 
 
 if __name__ == "__main__":

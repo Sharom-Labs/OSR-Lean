@@ -11,6 +11,7 @@ public import OSR.Rubi.Chapter02.Section02_03.StatedRules058To068
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules072To097
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules077To111AndUnreleasedRule090OfExpOfPowersOfLinearInLogAndGeneralForms -- shake: keep
 import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
+import OSR.Rubi.Chapter02.Section02_03.ProofsAgainstFlattenedAffinePowers -- shake: keep (export discovers the theorem here)
 import OSR.Rubi.Chapter02.Section02_03.ProofsRule058ExpTimesPowerOfLinearInExpClosedForm
 import OSR.Rubi.Chapter02.Section02_03.ProofsRule063AndVersion4_16Rules004To030OfPolynomial
 import OSR.Rubi.Chapter02.Section02_03.ProofsRules002To066AndVersion4_16Rules002To005WithExplicitExpansions

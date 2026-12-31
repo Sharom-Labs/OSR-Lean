@@ -2,22 +2,14 @@ module
 
 public import OSR.FractionalPower.LiteralPowers
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Heads.Polynomial
 public import OSR.Rubi.Chapter03.Section03_05.ProofsRule015LinearPowerTimesLogOfBinomialInExpReduction
-public import OSR.Rubi.Chapter03.Section03_05.StatedRules001To043AndUnreleasedRule042
 public import OSR.Rubi.Chapter03.Section03_05.StatedRules004To044AndUnreleasedRules041To043
 public import OSR.Toolkit.BranchCutDirect
-public import OSR.Toolkit.BranchCutResult
 public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.ExponentialRules
-public import OSR.Toolkit.LogarithmRatios
-public import OSR.Toolkit.Nonconstant
-public import OSR.Toolkit.OffLogLaws
-public import OSR.Toolkit.ReductionDerivative
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
-import OSR.Rubi.Chapter03.Section03_05.ProofsRule015LinearPowerTimesLogOfBinomialInExpReduction
+import OSR.Rubi.Chapter03.Section03_05.ProofsAgainstPoweredLogarithmsByParts -- shake: keep (export discovers the refutations here)
 import OSR.Toolkit.BranchCutResult
 import OSR.Toolkit.ExponentialRules
 import OSR.Toolkit.LawsWithHeads
