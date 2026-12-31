@@ -293,9 +293,9 @@ theorem rubi01_01_02_07Rule062OneOverProductOfSqrtLinearAndSqrtQuadraticBinomial
 
 /-- The actual affine radicand covers the full written range. -/
 theorem rubi01_01_02_07Rule059SqrtLinearOverSqrtQuadraticBinomialSubstitutionAsPrinted_covered_by_variants_real :
-    CalculusRule.CoveredByVariants rubi01_01_02_07Rule059SqrtLinearOverSqrtQuadraticBinomialSubstitutionAsPrinted rubi01_01_02_07Rule059SqrtLinearOverSqrtQuadraticBinomialSubstitutionAsPrinted.heads [rubi01_01_02_07Rule059SqrtLinearOverSqrtQuadraticBinomialSubstitutionWithActualLinearRadicand] .real := by
+    CalculusRule.CoveredByVariants rubi01_01_02_07Rule059SqrtLinearOverSqrtQuadraticBinomialSubstitutionAsPrinted [] [rubi01_01_02_07Rule059SqrtLinearOverSqrtQuadraticBinomialSubstitutionWithActualLinearRadicand] .real := by
   let E : HeadInterpretation ℝ := .none
-  refine ⟨by simp, ?_, ⟨E, sample, 1/2, by simp [HeadInterpretation.Admits, rubi01_01_02_07Rule059SqrtLinearOverSqrtQuadraticBinomialSubstitutionAsPrinted.heads], ?_, ?_⟩, ?_⟩
+  refine ⟨by simp, ?_, ⟨E, sample, 1/2, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
   · intro r hr
     obtain rfl := List.mem_singleton.1 hr
     exact ⟨rfl, rfl, rfl⟩
@@ -313,9 +313,9 @@ theorem rubi01_01_02_07Rule059SqrtLinearOverSqrtQuadraticBinomialSubstitutionAsP
 
 /-- The actual affine radicand covers the full written range. -/
 theorem rubi01_01_02_07Rule062OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialSubstitutionAsPrinted_covered_by_variants_real :
-    CalculusRule.CoveredByVariants rubi01_01_02_07Rule062OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialSubstitutionAsPrinted rubi01_01_02_07Rule062OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialSubstitutionAsPrinted.heads [rubi01_01_02_07Rule062OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialSubstitutionWithActualLinearRadicand] .real := by
+    CalculusRule.CoveredByVariants rubi01_01_02_07Rule062OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialSubstitutionAsPrinted [] [rubi01_01_02_07Rule062OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialSubstitutionWithActualLinearRadicand] .real := by
   let E : HeadInterpretation ℝ := .none
-  refine ⟨by simp, ?_, ⟨E, sample, 1/2, by simp [HeadInterpretation.Admits, rubi01_01_02_07Rule062OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialSubstitutionAsPrinted.heads], ?_, ?_⟩, ?_⟩
+  refine ⟨by simp, ?_, ⟨E, sample, 1/2, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
   · intro r hr
     obtain rfl := List.mem_singleton.1 hr
     exact ⟨rfl, rfl, rfl⟩

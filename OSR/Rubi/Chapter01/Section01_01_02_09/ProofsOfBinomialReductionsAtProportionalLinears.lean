@@ -366,7 +366,7 @@ def rubi01_01_02_09Rule040LinearPowerTimesLinearTimesQuadraticBinomialPowerClose
 
 /-- The determinant-free reduction covers the full written source. -/
 theorem rubi01_01_02_09Rule040LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedFormAsPrintedOnWrittenSelectors_covered_by_variants_real :
-    CalculusRule.CoveredByVariants rubi01_01_02_09Rule040LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedFormAsPrintedOnWrittenSelectors rubi01_01_02_09Rule040LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedFormAsPrintedOnWrittenSelectors.heads [rubi01_01_02_09Rule040LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedFormAsPrintedOnWrittenSelectorsByBinomialOrderSplitting] .real := by
+    CalculusRule.CoveredByVariants rubi01_01_02_09Rule040LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedFormAsPrintedOnWrittenSelectors [] [rubi01_01_02_09Rule040LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedFormAsPrintedOnWrittenSelectorsByBinomialOrderSplitting] .real := by
   let r := rubi01_01_02_09Rule040LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedFormAsPrintedOnWrittenSelectors
   let E : HeadInterpretation ℝ := .none
   let env : String → ℝ := fun s => if s = "c" then -1 else if s = "m" then -5 else 1
@@ -389,7 +389,7 @@ theorem rubi01_01_02_09Rule040LinearPowerTimesLinearTimesQuadraticBinomialPowerC
 
 /-- The determinant-free reduction covers the full written source. -/
 theorem rubi01_01_02_09Rule040LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedFormAsPrintedOnWrittenSelectors_covered_by_variants_complex :
-    CalculusRule.CoveredByVariants rubi01_01_02_09Rule040LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedFormAsPrintedOnWrittenSelectors rubi01_01_02_09Rule040LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedFormAsPrintedOnWrittenSelectors.heads [rubi01_01_02_09Rule040LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedFormAsPrintedOnWrittenSelectorsByBinomialOrderSplitting] .complex := by
+    CalculusRule.CoveredByVariants rubi01_01_02_09Rule040LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedFormAsPrintedOnWrittenSelectors [] [rubi01_01_02_09Rule040LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedFormAsPrintedOnWrittenSelectorsByBinomialOrderSplitting] .complex := by
   let r := rubi01_01_02_09Rule040LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedFormAsPrintedOnWrittenSelectors
   let E : HeadInterpretation ℂ := .none
   let env : String → ℂ := fun s => if s = "c" then -1 else if s = "m" then -5 else 1
@@ -456,7 +456,7 @@ def rubi01_01_02_09Rule062LinearPowerTimesQuadraticBinomialPowerOverLinearReduct
 
 /-- The determinant-free reduction covers the full written source. -/
 theorem rubi01_01_02_09Rule062LinearPowerTimesQuadraticBinomialPowerOverLinearReductionAsPrintedOnWrittenSelectors_covered_by_variants_real :
-    CalculusRule.CoveredByVariants rubi01_01_02_09Rule062LinearPowerTimesQuadraticBinomialPowerOverLinearReductionAsPrintedOnWrittenSelectors rubi01_01_02_09Rule062LinearPowerTimesQuadraticBinomialPowerOverLinearReductionAsPrintedOnWrittenSelectors.heads [rubi01_01_02_09Rule062LinearPowerTimesQuadraticBinomialPowerOverLinearReductionAsPrintedOnWrittenSelectorsByBinomialOrderSplitting] .real := by
+    CalculusRule.CoveredByVariants rubi01_01_02_09Rule062LinearPowerTimesQuadraticBinomialPowerOverLinearReductionAsPrintedOnWrittenSelectors [] [rubi01_01_02_09Rule062LinearPowerTimesQuadraticBinomialPowerOverLinearReductionAsPrintedOnWrittenSelectorsByBinomialOrderSplitting] .real := by
   let r := rubi01_01_02_09Rule062LinearPowerTimesQuadraticBinomialPowerOverLinearReductionAsPrintedOnWrittenSelectors
   let E : HeadInterpretation ℝ := .none
   let env : String → ℝ := fun s => if s = "c" then -1 else if s = "n" then -2 else if s = "p" then -1 else 1
@@ -479,7 +479,7 @@ theorem rubi01_01_02_09Rule062LinearPowerTimesQuadraticBinomialPowerOverLinearRe
 
 /-- The determinant-free reduction covers the full written source. -/
 theorem rubi01_01_02_09Rule062LinearPowerTimesQuadraticBinomialPowerOverLinearReductionAsPrintedOnWrittenSelectors_covered_by_variants_complex :
-    CalculusRule.CoveredByVariants rubi01_01_02_09Rule062LinearPowerTimesQuadraticBinomialPowerOverLinearReductionAsPrintedOnWrittenSelectors rubi01_01_02_09Rule062LinearPowerTimesQuadraticBinomialPowerOverLinearReductionAsPrintedOnWrittenSelectors.heads [rubi01_01_02_09Rule062LinearPowerTimesQuadraticBinomialPowerOverLinearReductionAsPrintedOnWrittenSelectorsByBinomialOrderSplitting] .complex := by
+    CalculusRule.CoveredByVariants rubi01_01_02_09Rule062LinearPowerTimesQuadraticBinomialPowerOverLinearReductionAsPrintedOnWrittenSelectors [] [rubi01_01_02_09Rule062LinearPowerTimesQuadraticBinomialPowerOverLinearReductionAsPrintedOnWrittenSelectorsByBinomialOrderSplitting] .complex := by
   let r := rubi01_01_02_09Rule062LinearPowerTimesQuadraticBinomialPowerOverLinearReductionAsPrintedOnWrittenSelectors
   let E : HeadInterpretation ℂ := .none
   let env : String → ℂ := fun s => if s = "c" then -1 else if s = "n" then -2 else if s = "p" then -1 else 1
@@ -546,7 +546,7 @@ def rubi01_01_02_09Rule093LinearPowerTimesSqrtQuadraticBinomialOverSqrtLinearRed
 
 /-- The determinant-free reduction covers the full written source. -/
 theorem rubi01_01_02_09Rule093LinearPowerTimesSqrtQuadraticBinomialOverSqrtLinearReductionAsPrintedOnWrittenSelectors_covered_by_variants_real :
-    CalculusRule.CoveredByVariants rubi01_01_02_09Rule093LinearPowerTimesSqrtQuadraticBinomialOverSqrtLinearReductionAsPrintedOnWrittenSelectors rubi01_01_02_09Rule093LinearPowerTimesSqrtQuadraticBinomialOverSqrtLinearReductionAsPrintedOnWrittenSelectors.heads [rubi01_01_02_09Rule093LinearPowerTimesSqrtQuadraticBinomialOverSqrtLinearReductionAsPrintedOnWrittenSelectorsByBinomialOrderSplitting] .real := by
+    CalculusRule.CoveredByVariants rubi01_01_02_09Rule093LinearPowerTimesSqrtQuadraticBinomialOverSqrtLinearReductionAsPrintedOnWrittenSelectors [] [rubi01_01_02_09Rule093LinearPowerTimesSqrtQuadraticBinomialOverSqrtLinearReductionAsPrintedOnWrittenSelectorsByBinomialOrderSplitting] .real := by
   let r := rubi01_01_02_09Rule093LinearPowerTimesSqrtQuadraticBinomialOverSqrtLinearReductionAsPrintedOnWrittenSelectors
   let E : HeadInterpretation ℝ := .none
   let env : String → ℝ := fun s => if s = "m" then -2 else 1
@@ -569,7 +569,7 @@ theorem rubi01_01_02_09Rule093LinearPowerTimesSqrtQuadraticBinomialOverSqrtLinea
 
 /-- The determinant-free reduction covers the full written source. -/
 theorem rubi01_01_02_09Rule093LinearPowerTimesSqrtQuadraticBinomialOverSqrtLinearReductionAsPrintedOnWrittenSelectors_covered_by_variants_complex :
-    CalculusRule.CoveredByVariants rubi01_01_02_09Rule093LinearPowerTimesSqrtQuadraticBinomialOverSqrtLinearReductionAsPrintedOnWrittenSelectors rubi01_01_02_09Rule093LinearPowerTimesSqrtQuadraticBinomialOverSqrtLinearReductionAsPrintedOnWrittenSelectors.heads [rubi01_01_02_09Rule093LinearPowerTimesSqrtQuadraticBinomialOverSqrtLinearReductionAsPrintedOnWrittenSelectorsByBinomialOrderSplitting] .complex := by
+    CalculusRule.CoveredByVariants rubi01_01_02_09Rule093LinearPowerTimesSqrtQuadraticBinomialOverSqrtLinearReductionAsPrintedOnWrittenSelectors [] [rubi01_01_02_09Rule093LinearPowerTimesSqrtQuadraticBinomialOverSqrtLinearReductionAsPrintedOnWrittenSelectorsByBinomialOrderSplitting] .complex := by
   let r := rubi01_01_02_09Rule093LinearPowerTimesSqrtQuadraticBinomialOverSqrtLinearReductionAsPrintedOnWrittenSelectors
   let E : HeadInterpretation ℂ := .none
   let env : String → ℂ := fun s => if s = "m" then -2 else 1
@@ -636,7 +636,7 @@ def rubi01_01_02_09Rule104LinearPowerOverProductOfSqrtLinearAndSqrtQuadraticBino
 
 /-- The determinant-free reduction covers the full written source. -/
 theorem rubi01_01_02_09Rule104LinearPowerOverProductOfSqrtLinearAndSqrtQuadraticBinomialReductionAsPrintedOnWrittenSelectors_covered_by_variants_real :
-    CalculusRule.CoveredByVariants rubi01_01_02_09Rule104LinearPowerOverProductOfSqrtLinearAndSqrtQuadraticBinomialReductionAsPrintedOnWrittenSelectors rubi01_01_02_09Rule104LinearPowerOverProductOfSqrtLinearAndSqrtQuadraticBinomialReductionAsPrintedOnWrittenSelectors.heads [rubi01_01_02_09Rule104LinearPowerOverProductOfSqrtLinearAndSqrtQuadraticBinomialReductionAsPrintedOnWrittenSelectorsByBinomialOrderSplitting] .real := by
+    CalculusRule.CoveredByVariants rubi01_01_02_09Rule104LinearPowerOverProductOfSqrtLinearAndSqrtQuadraticBinomialReductionAsPrintedOnWrittenSelectors [] [rubi01_01_02_09Rule104LinearPowerOverProductOfSqrtLinearAndSqrtQuadraticBinomialReductionAsPrintedOnWrittenSelectorsByBinomialOrderSplitting] .real := by
   let r := rubi01_01_02_09Rule104LinearPowerOverProductOfSqrtLinearAndSqrtQuadraticBinomialReductionAsPrintedOnWrittenSelectors
   let E : HeadInterpretation ℝ := .none
   let env : String → ℝ := fun s => if s = "m" then -2 else 1
@@ -659,7 +659,7 @@ theorem rubi01_01_02_09Rule104LinearPowerOverProductOfSqrtLinearAndSqrtQuadratic
 
 /-- The determinant-free reduction covers the full written source. -/
 theorem rubi01_01_02_09Rule104LinearPowerOverProductOfSqrtLinearAndSqrtQuadraticBinomialReductionAsPrintedOnWrittenSelectors_covered_by_variants_complex :
-    CalculusRule.CoveredByVariants rubi01_01_02_09Rule104LinearPowerOverProductOfSqrtLinearAndSqrtQuadraticBinomialReductionAsPrintedOnWrittenSelectors rubi01_01_02_09Rule104LinearPowerOverProductOfSqrtLinearAndSqrtQuadraticBinomialReductionAsPrintedOnWrittenSelectors.heads [rubi01_01_02_09Rule104LinearPowerOverProductOfSqrtLinearAndSqrtQuadraticBinomialReductionAsPrintedOnWrittenSelectorsByBinomialOrderSplitting] .complex := by
+    CalculusRule.CoveredByVariants rubi01_01_02_09Rule104LinearPowerOverProductOfSqrtLinearAndSqrtQuadraticBinomialReductionAsPrintedOnWrittenSelectors [] [rubi01_01_02_09Rule104LinearPowerOverProductOfSqrtLinearAndSqrtQuadraticBinomialReductionAsPrintedOnWrittenSelectorsByBinomialOrderSplitting] .complex := by
   let r := rubi01_01_02_09Rule104LinearPowerOverProductOfSqrtLinearAndSqrtQuadraticBinomialReductionAsPrintedOnWrittenSelectors
   let E : HeadInterpretation ℂ := .none
   let env : String → ℂ := fun s => if s = "m" then -2 else 1

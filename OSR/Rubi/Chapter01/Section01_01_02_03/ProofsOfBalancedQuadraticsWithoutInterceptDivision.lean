@@ -72,12 +72,10 @@ theorem rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedFormByRaisingBothO
 private def sample {𝕜 : Type} [Field 𝕜] (s : String) : 𝕜 :=
   if s = "a" ∨ s = "d" then 0 else if s = "p" then -3/2 else if s = "q" then -1 else 1
 
-def rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedForm.heads : List HeadSemantics := []
-
 theorem rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedForm_covered_by_variants_real :
-    CalculusRule.CoveredByVariants rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedForm rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedForm.heads [rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedFormByRaisingBothOrders] .real := by
+    CalculusRule.CoveredByVariants rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedForm [] [rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedFormByRaisingBothOrders] .real := by
   let E : HeadInterpretation ℝ := .none
-  refine ⟨by simp, ?_, ⟨E, sample, 1, by simp [HeadInterpretation.Admits, rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedForm.heads], ?_, ?_⟩, ?_⟩
+  refine ⟨by simp, ?_, ⟨E, sample, 1, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
   · intro v hv
     obtain rfl := List.mem_singleton.1 hv
     exact ⟨rfl, rfl, rfl⟩
@@ -93,9 +91,9 @@ theorem rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedForm_covered_by_va
     exact ⟨_, List.mem_singleton_self _, h.1, h.2⟩
 
 theorem rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedForm_covered_by_variants_complex :
-    CalculusRule.CoveredByVariants rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedForm rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedForm.heads [rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedFormByRaisingBothOrders] .complex := by
+    CalculusRule.CoveredByVariants rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedForm [] [rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedFormByRaisingBothOrders] .complex := by
   let E : HeadInterpretation ℂ := .none
-  refine ⟨by simp, ?_, ⟨E, sample, 1, by simp [HeadInterpretation.Admits, rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedForm.heads], ?_, ?_⟩, ?_⟩
+  refine ⟨by simp, ?_, ⟨E, sample, 1, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
   · intro v hv
     obtain rfl := List.mem_singleton.1 hv
     exact ⟨rfl, rfl, rfl⟩

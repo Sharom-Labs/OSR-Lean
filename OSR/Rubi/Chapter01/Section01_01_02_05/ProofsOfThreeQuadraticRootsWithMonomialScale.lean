@@ -203,9 +203,9 @@ theorem rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomi
 
 /-- The source needs no sign tests on its intercepts. -/
 theorem rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitutionAsPrinted_covered_by_variants_real :
-    CalculusRule.CoveredByVariants rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitutionAsPrinted rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitutionAsPrinted.heads [rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitutionWithMonomialRadicalScale, rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitutionWithMovingRadicalScale] .real := by
+    CalculusRule.CoveredByVariants rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitutionAsPrinted [] [rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitutionWithMonomialRadicalScale, rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitutionWithMovingRadicalScale] .real := by
   let E : HeadInterpretation ℝ := .none
-  refine ⟨by simp, ?_, ⟨E, sample false, 1, by simp [HeadInterpretation.Admits, rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitutionAsPrinted.heads], ?_, ?_⟩, ?_⟩
+  refine ⟨by simp, ?_, ⟨E, sample false, 1, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
   · intro w hw
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hw
     rcases hw with rfl | rfl <;> exact ⟨rfl, rfl, rfl⟩
@@ -230,9 +230,9 @@ theorem rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitutionAs
 
 /-- The source needs no sign tests on its intercepts. -/
 theorem rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionAsPrinted_covered_by_variants_real :
-    CalculusRule.CoveredByVariants rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionAsPrinted rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionAsPrinted.heads [rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionWithMonomialRadicalScale, rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionWithMovingRadicalScale, rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionAtZeroRadicand] .real := by
+    CalculusRule.CoveredByVariants rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionAsPrinted [] [rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionWithMonomialRadicalScale, rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionWithMovingRadicalScale, rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionAtZeroRadicand] .real := by
   let E : HeadInterpretation ℝ := .none
-  refine ⟨by simp, ?_, ⟨E, sample false, 1, by simp [HeadInterpretation.Admits, rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionAsPrinted.heads], ?_, ?_⟩, ?_⟩
+  refine ⟨by simp, ?_, ⟨E, sample false, 1, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
   · intro w hw
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hw
     rcases hw with rfl | rfl | rfl <;> exact ⟨rfl, rfl, rfl⟩
@@ -261,9 +261,9 @@ theorem rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomi
 
 /-- The source needs no sign tests on its intercepts. -/
 theorem rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitutionAsPrinted_covered_by_variants_real :
-    CalculusRule.CoveredByVariants rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitutionAsPrinted rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitutionAsPrinted.heads [rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitutionWithMonomialRadicalScale, rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitutionWithMovingRadicalScale] .real := by
+    CalculusRule.CoveredByVariants rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitutionAsPrinted [] [rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitutionWithMonomialRadicalScale, rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitutionWithMovingRadicalScale] .real := by
   let E : HeadInterpretation ℝ := .none
-  refine ⟨by simp, ?_, ⟨E, sample false, 1, by simp [HeadInterpretation.Admits, rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitutionAsPrinted.heads], ?_, ?_⟩, ?_⟩
+  refine ⟨by simp, ?_, ⟨E, sample false, 1, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
   · intro w hw
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hw
     rcases hw with rfl | rfl <;> exact ⟨rfl, rfl, rfl⟩

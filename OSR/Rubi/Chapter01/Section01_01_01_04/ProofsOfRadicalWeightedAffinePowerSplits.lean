@@ -72,12 +72,10 @@ theorem rubi01_01_01_04Rule024LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearRedu
   splitOrder_holds_real (r := rubi01_01_01_04Rule024LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearReductionOnWrittenSelectors) (C := twoNumeratorRoots)
     (c := "a") (d := "b") (X := x) (Q := v "m") (by decide) (by decide) (by decide) (by decide) rfl (by decide)
 
-def rubi01_01_01_04Rule024LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearReductionOnWrittenSelectors.heads : List HeadSemantics := []
-
 theorem rubi01_01_01_04Rule024LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearReductionOnWrittenSelectors_covered_by_variants_real :
-    CalculusRule.CoveredByVariants rubi01_01_01_04Rule024LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearReductionOnWrittenSelectors rubi01_01_01_04Rule024LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearReductionOnWrittenSelectors.heads [rubi01_01_01_04Rule024LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearReductionOnWrittenSelectorsByBinomialOrderSplitting] .real := by
+    CalculusRule.CoveredByVariants rubi01_01_01_04Rule024LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearReductionOnWrittenSelectors [] [rubi01_01_01_04Rule024LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearReductionOnWrittenSelectorsByBinomialOrderSplitting] .real := by
   let E : HeadInterpretation ℝ := .none
-  refine ⟨by simp, ?_, ⟨E, sample, 0, by simp [HeadInterpretation.Admits, rubi01_01_01_04Rule024LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearReductionOnWrittenSelectors.heads], ?_, ?_⟩, ?_⟩
+  refine ⟨by simp, ?_, ⟨E, sample, 0, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
   · intro w hw
     obtain rfl := List.mem_singleton.1 hw
     exact ⟨rfl, rfl, rfl⟩
@@ -128,12 +126,10 @@ theorem rubi01_01_01_04Rule033LinearPowerOverThreeSqrtsOfLinearReductionOnWritte
   splitOrder_holds_real (r := rubi01_01_01_04Rule033LinearPowerOverThreeSqrtsOfLinearReductionOnWrittenSelectors) (C := threeDenominatorRoots)
     (c := "a") (d := "b") (X := x) (Q := v "m") (by decide) (by decide) (by decide) (by decide) rfl (by decide)
 
-def rubi01_01_01_04Rule033LinearPowerOverThreeSqrtsOfLinearReductionOnWrittenSelectors.heads : List HeadSemantics := []
-
 theorem rubi01_01_01_04Rule033LinearPowerOverThreeSqrtsOfLinearReductionOnWrittenSelectors_covered_by_variants_real :
-    CalculusRule.CoveredByVariants rubi01_01_01_04Rule033LinearPowerOverThreeSqrtsOfLinearReductionOnWrittenSelectors rubi01_01_01_04Rule033LinearPowerOverThreeSqrtsOfLinearReductionOnWrittenSelectors.heads [rubi01_01_01_04Rule033LinearPowerOverThreeSqrtsOfLinearReductionOnWrittenSelectorsByBinomialOrderSplitting] .real := by
+    CalculusRule.CoveredByVariants rubi01_01_01_04Rule033LinearPowerOverThreeSqrtsOfLinearReductionOnWrittenSelectors [] [rubi01_01_01_04Rule033LinearPowerOverThreeSqrtsOfLinearReductionOnWrittenSelectorsByBinomialOrderSplitting] .real := by
   let E : HeadInterpretation ℝ := .none
-  refine ⟨by simp, ?_, ⟨E, sample, 0, by simp [HeadInterpretation.Admits, rubi01_01_01_04Rule033LinearPowerOverThreeSqrtsOfLinearReductionOnWrittenSelectors.heads], ?_, ?_⟩, ?_⟩
+  refine ⟨by simp, ?_, ⟨E, sample, 0, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
   · intro w hw
     obtain rfl := List.mem_singleton.1 hw
     exact ⟨rfl, rfl, rfl⟩
@@ -184,12 +180,10 @@ theorem rubi01_01_01_04Rule039LinearPowerTimesSqrtLinearOverTwoSqrtsOfLinearRedu
   splitOrder_holds_real (r := rubi01_01_01_04Rule039LinearPowerTimesSqrtLinearOverTwoSqrtsOfLinearReductionOnWrittenSelectors) (C := oneNumeratorRoot)
     (c := "a") (d := "b") (X := x) (Q := v "m") (by decide) (by decide) (by decide) (by decide) rfl (by decide)
 
-def rubi01_01_01_04Rule039LinearPowerTimesSqrtLinearOverTwoSqrtsOfLinearReductionOnWrittenSelectors.heads : List HeadSemantics := []
-
 theorem rubi01_01_01_04Rule039LinearPowerTimesSqrtLinearOverTwoSqrtsOfLinearReductionOnWrittenSelectors_covered_by_variants_real :
-    CalculusRule.CoveredByVariants rubi01_01_01_04Rule039LinearPowerTimesSqrtLinearOverTwoSqrtsOfLinearReductionOnWrittenSelectors rubi01_01_01_04Rule039LinearPowerTimesSqrtLinearOverTwoSqrtsOfLinearReductionOnWrittenSelectors.heads [rubi01_01_01_04Rule039LinearPowerTimesSqrtLinearOverTwoSqrtsOfLinearReductionOnWrittenSelectorsByBinomialOrderSplitting] .real := by
+    CalculusRule.CoveredByVariants rubi01_01_01_04Rule039LinearPowerTimesSqrtLinearOverTwoSqrtsOfLinearReductionOnWrittenSelectors [] [rubi01_01_01_04Rule039LinearPowerTimesSqrtLinearOverTwoSqrtsOfLinearReductionOnWrittenSelectorsByBinomialOrderSplitting] .real := by
   let E : HeadInterpretation ℝ := .none
-  refine ⟨by simp, ?_, ⟨E, sample, 0, by simp [HeadInterpretation.Admits, rubi01_01_01_04Rule039LinearPowerTimesSqrtLinearOverTwoSqrtsOfLinearReductionOnWrittenSelectors.heads], ?_, ?_⟩, ?_⟩
+  refine ⟨by simp, ?_, ⟨E, sample, 0, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
   · intro w hw
     obtain rfl := List.mem_singleton.1 hw
     exact ⟨rfl, rfl, rfl⟩
