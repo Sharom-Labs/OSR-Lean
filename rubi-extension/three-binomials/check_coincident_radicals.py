@@ -62,3 +62,27 @@ for x in (mp.mpc('1.1', '0.3'), mp.mpc('-1.2', '0.4')):
 
     assert abs(mp.diff(primitive, x, direction=mp.mpc(2, 1))-integrand(x)) < mp.mpf('1e-55')
 print('Coincident radicals: exact square removal and secant split; seven derivative checks passed')
+
+# Work in the original variable: the repeated quadratic removes the
+# whole radicand, and the regular origin needs no endpoint gluing.
+assert sp.cancel(1/(2*(1+t)*(1+2*t))+1/(2*(1+t))-1/(1+2*t)) == 0
+
+
+def rational_at_zero(x):
+    return -mp.atan(x)/2+mp.atan(mp.sqrt(2)*x)/mp.sqrt(2)
+
+
+for x in (mp.mpf(0), mp.mpf('-0.3'), mp.mpc('0.3', '0.2')):
+    y = 1/(mp.sqrt(1+x*x)*mp.sqrt(4+4*x*x)*(1+2*x*x))
+    assert abs(mp.diff(rational_at_zero, x)-y) < mp.mpf('1e-55')
+
+# One nonconstant radical, one constant radical, and an integer shift.
+# A negative intercept is allowed on its actual positive/slit domain.
+for x in (mp.mpf('1.4'), mp.mpc('1.4', '0.2')):
+    def conic(z):
+        y = mp.sqrt(z*z-1)
+        return z*y-mp.log(z+y)
+
+    source = mp.sqrt(4)*(x*x-1)/mp.sqrt(x*x-1)
+    assert abs(mp.diff(conic, x)-source) < mp.mpf('1e-55')
+print('Original-variable rational/conic forms: five checks, including a regular origin')

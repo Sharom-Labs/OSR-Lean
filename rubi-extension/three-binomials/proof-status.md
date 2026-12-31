@@ -861,3 +861,23 @@ terminals, plus a constant factor and a zero pole alongside a repeated
 nonzero pole. It also compares the released shifted-power expression to
 the direct chart on real and complex inputs. These checks do not replay
 released dispatch.
+
+### Original-variable rational and conic cases
+
+`BinomialLowDegree.lean` supplies separate real and complex proofs for
+an integral monomial weight times quadratic binomials of integral or
+half-integral order. It builds the regular rational coefficient and
+multiplies the original local roots without taking a new principal root
+of the product. With at most one nonconstant fractional factor the
+radicand has degree at most two. A repeated radicand of degree at most
+four takes the same B4 path after square extraction. Both cases can use
+the original variable, so a regular origin need not be glued across a
+square-map endpoint. The theorem assumes the half-order bases are on
+their real positive or complex principal domains; it does not extend
+a fractional base through its zero.
+
+The collision check now also differentiates the rational primitive for
+`1/(sqrt(1+x²) sqrt(4+4x²) (1+2x²))` at zero and tests the conic with a
+negative intercept, a constant radical, and an integer numerator shift.
+These are coverage lemmas for the rational/conic terminal, not additional
+Rubi patterns.
