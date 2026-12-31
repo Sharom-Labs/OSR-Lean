@@ -1,10 +1,11 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_05.StatedRules003To004
+public import OSR.Toolkit.VariantCoverage
 import OSR.FractionalPower.RealCounterexample
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter08.Section08_05.ProofsRules003To004OfXInClosedForm
+import OSR.Toolkit.ResultOnlyCoverage
 import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section
@@ -14,25 +15,32 @@ namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.FractionalPower.RealCounterexample OSR.Toolkit Filter Topology
 
+private def logAbsSample004 : String → ℝ := fun _ => -1
+
+private theorem logAbsSample004_source (E : HeadInterpretation ℝ)
+    (hE : E.Admits HeadSemantics.real rubi08_05Rule004CoshIntegralOverXClosedForm.heads) :
+    (CoverageReading.real E).SourceAt rubi08_05Rule004CoshIntegralOverXClosedForm logAbsSample004 (-1) := by
+  have hh := hE Heads.coshIntegral (.head _) _ rfl
+  simp only [HeadInterpretation.GivesMeaning, Heads.coshIntegral] at hh
+  refine ⟨?_, ?_⟩
+  · real_defined [CoverageReading.real, rubi08_05Rule004CoshIntegralOverXClosedForm, logAbsSample004, FieldInterpretation.real,
+      FieldInterpretation.withHeadInterpretation, intValue?_eq_some_iff]
+  · filter_upwards [gt_mem_nhds (show (-1 : ℝ) < 0 by norm_num)] with u hu
+    have he : E.headDefined ⟨"rubi1", "CoshIntegral"⟩ [-u] := (hh [-u]).2.2 (by linarith)
+    real_defined [CoverageReading.real, rubi08_05Rule004CoshIntegralOverXClosedForm, logAbsSample004, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation,
+      PowerExtension.realWithHeads, DefinedArgumentsWithPowers, evalArgumentsWithPowers, Expr.args, he, hu, hu.ne,
+      show 0 < -u by linarith]
+
 /-- At `b=x=-1`, the source argument is positive but the result calls `log(-1)`. -/
 theorem rubi08_05Rule004CoshIntegralOverXClosedForm_not_holds_real :
     ¬ rubi08_05Rule004CoshIntegralOverXClosedForm.HoldsForAllExponentsWithHeads rubi08_05Rule004CoshIntegralOverXClosedForm.heads .real := by
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
-  have hh := hE Heads.coshIntegral (.head _) _ rfl
-  simp only [HeadInterpretation.GivesMeaning, Heads.coshIntegral] at hh
-  let sample : String → ℝ := fun _ => -1
+  have hs := logAbsSample004_source E hE
   have hold := h.2 E hE
   change rubi08_05Rule004CoshIntegralOverXClosedForm.HoldsOnDomain _ _ _ _ rubi08_05Rule004CoshIntegralOverXClosedForm.body at hold
-  refine not_holdsOnDomain_of_closed_form_undefined (r := rubi08_05Rule004CoshIntegralOverXClosedForm) rfl sample (-1) ?_ ?_ ?_ hold
-  · real_defined [rubi08_05Rule004CoshIntegralOverXClosedForm, sample, FieldInterpretation.real,
-      FieldInterpretation.withHeadInterpretation, intValue?_eq_some_iff]
-  · filter_upwards [gt_mem_nhds (show (-1 : ℝ) < 0 by norm_num)] with u hu
-    have he : E.headDefined ⟨"rubi1", "CoshIntegral"⟩ [-u] := (hh [-u]).2.2 (by linarith)
-    real_defined [rubi08_05Rule004CoshIntegralOverXClosedForm, sample, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation,
-      PowerExtension.realWithHeads, DefinedArgumentsWithPowers, evalArgumentsWithPowers, Expr.args, he, hu, hu.ne,
-      show 0 < -u by linarith]
-  · real_defined [rubi08_05Rule004CoshIntegralOverXClosedForm, sample, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation]
+  refine not_holdsOnDomain_of_closed_form_undefined (r := rubi08_05Rule004CoshIntegralOverXClosedForm) rfl logAbsSample004 (-1) hs.1 hs.2 ?_ hold
+  · real_defined [CoverageReading.real, rubi08_05Rule004CoshIntegralOverXClosedForm, logAbsSample004, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation]
 
 /-- Use the real logarithm of `|x|`, leaving the source and other result terms intact. -/
 def rubi08_05Rule004CoshIntegralOverXClosedFormWithLogAbs : CalculusRule :=
@@ -104,5 +112,13 @@ theorem rubi08_05Rule004CoshIntegralOverXClosedFormWithLogAbs_holds_real :
     · filter_upwards [hpos] with x hx
       simp [rubi08_05Rule004CoshIntegralOverXClosedFormWithLogAbs, rubi08_05Rule004CoshIntegralOverXClosedForm, rubi08_05Rule004CoshIntegralOverXClosedFormNondegenerate, evalWithPowers, FieldInterpretation.real,
         FieldInterpretation.withHeadInterpretation, abs_of_pos hx]
+
+/-- The absolute-log result covers every written source point, not just the positive half-line. -/
+theorem rubi08_05Rule004CoshIntegralOverXClosedForm_covered_by_variants_real :
+    rubi08_05Rule004CoshIntegralOverXClosedForm.CoveredByVariants
+      rubi08_05Rule004CoshIntegralOverXClosedForm.heads [rubi08_05Rule004CoshIntegralOverXClosedFormWithLogAbs] .real := by
+  apply CalculusRule.covered_by_result_replacement_real _ _ rfl rfl
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ rubi08_05Rule004CoshIntegralOverXClosedFormWithLogAbs_holds_real.1
+  exact ⟨E, logAbsSample004, -1, hE, logAbsSample004_source E hE⟩
 
 end OSR.Rubi

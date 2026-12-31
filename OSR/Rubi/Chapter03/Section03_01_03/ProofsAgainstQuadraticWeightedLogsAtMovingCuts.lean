@@ -1,9 +1,10 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_01_03.StatedRules003To021
+public import OSR.Toolkit.VariantCoverage
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.LogarithmCutPrimitive
 import OSR.Toolkit.LogarithmCutValues
 
 @[expose] public section
@@ -48,5 +49,35 @@ theorem rubi03_01_03Rule011QuadraticBinomialPowerTimesLinearInLogOfXPowerReducti
     apply mul_ne_zero (Complex.ofReal_ne_zero.2 Real.pi_ne_zero) Complex.I_ne_zero
     linear_combination (-3 / 2 : ℂ) * h)
     (fun w => -((2 + 1)⁻¹ * Φ "I1" w) + 2 * (2 + 1)⁻¹ * Φ "I2" w) (by unfold Φ; fun_prop)) H
+
+private def quadraticLogCutSample (s : String) : ℂ :=
+  if s = "c" then -1 else if s = "a" ∨ s = "e" then 0 else 1
+
+/-- The written source can itself jump while its powers stay off their cuts. -/
+theorem rubi03_01_03Rule011QuadraticBinomialPowerTimesLinearInLogOfXPowerReduction_no_local_antiderivative_complex :
+    ∃ (E : HeadInterpretation ℂ) (env : String → ℂ) (t : ℂ), E.Admits HeadSemantics.complex [] ∧
+      (CoverageReading.complex E).SourceAt rubi03_01_03Rule011QuadraticBinomialPowerTimesLinearInLogOfXPowerReduction env t ∧
+      ¬∃ F : ℂ → ℂ, ∀ᶠ v in 𝓝 t, HasDerivAt F
+        (evalWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
+          (Function.update env "x" v) rubi03_01_03Rule011QuadraticBinomialPowerTimesLinearInLogOfXPowerReduction.body) v := by
+  let E := FieldInterpretation.complex.ext
+  let r := rubi03_01_03Rule011QuadraticBinomialPowerTimesLinearInLogOfXPowerReduction
+  refine ⟨E, quadraticLogCutSample, 1, by simp [HeadInterpretation.Admits], ⟨?_, ?_⟩, ?_⟩
+  · norm_num [r, rubi03_01_03Rule011QuadraticBinomialPowerTimesLinearInLogOfXPowerReduction, CoverageReading.complex,
+      ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, FieldInterpretation.complex,
+      FieldInterpretation.withHeadInterpretation, quadraticLogCutSample]
+  · filter_upwards [Complex.isOpen_slitPlane.mem_nhds
+      (show (1 : ℂ) ∈ Complex.slitPlane from Or.inl (by norm_num))] with v hv
+    norm_num [r, rubi03_01_03Rule011QuadraticBinomialPowerTimesLinearInLogOfXPowerReduction, CoverageReading.complex, HasValueOffCuts, evalWithPowers,
+      FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads,
+      PrincipalDomain.complex, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles,
+      Expr.variesWith, Expr.varList, Expr.closed, Function.update, quadraticLogCutSample,
+      Complex.cpow_one, Complex.slitPlane_ne_zero hv, hv, Complex.mem_slitPlane_iff]
+    exact Or.inl (Complex.mem_slitPlane_iff.mp hv)
+  · refine Toolkit.no_antiderivative_across_negative_log (W := fun _ => 1) (a := 0)
+      continuousAt_const one_ne_zero (.of_forall fun z => ?_)
+    norm_num [r, rubi03_01_03Rule011QuadraticBinomialPowerTimesLinearInLogOfXPowerReduction, evalWithPowers, FieldInterpretation.complex,
+      FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads, Function.update,
+      quadraticLogCutSample, Complex.cpow_one]
 
 end OSR.Rubi
