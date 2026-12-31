@@ -8,6 +8,17 @@ Int[u_.*Sin[a_.+b_.*x_]^m_.*Sin[c_.+d_.*x_]^n_., x_Symbol] :=
   Cos[a-c]^m*Int[u*Sin[c+b*x]^(m+n), x] /;
   FreeQ[{a,b,c,d,m,n}, x] && EqQ[d,b] && IntegersQ[m,n] && EqQ[Sin[a-c],0]
 
+(* All partial fractions of two poles at once: r+s integrals with one pole each. The rules without AtOnce
+   prove the same from products with numerators, which then need the expansions below. *)
+(* integration.rubiExtension04_07SplitSinesAtOnce *)
+Int[u_.*Sin[a_.+b_.*x_]^m_.*Sin[c_.+d_.*x_]^n_., x_Symbol] :=
+  With[{r=-m,s=-n,p=Sin[a-c],q=Cot[a-c]},
+    Total[Table[(-1/p)^s*Sum[With[{k=r-j-2*l},Binomial[s+k-1,k]*If[EqQ[k,0],1,q^k]*Binomial[IntPart[(s+k+1)/2]+l-1,l]],{l,0,IntPart[(r-j)/2]}]*
+      Int[u*If[OddQ[r+s-j],Cos[a+b*x],1]*Sin[a+b*x]^(-j),x],{j,1,r}]] +
+    Total[Table[(1/p)^r*Sum[With[{k=s-j-2*l},Binomial[r+k-1,k]*If[EqQ[k,0],1,(-q)^k]*Binomial[IntPart[(r+k+1)/2]+l-1,l]],{l,0,IntPart[(s-j)/2]}]*
+      Int[u*If[OddQ[r+s-j],Cos[c+b*x],1]*Sin[c+b*x]^(-j),x],{j,1,s}]]] /;
+  FreeQ[{a,b,c,d,m,n},x] && EqQ[d,b] && ILtQ[m,0] && ILtQ[n,0] && NeQ[Sin[a-c],0]
+
 (* integration.rubiExtension04_07SplitSines *)
 Int[u_.*Sin[a_.+b_.*x_]^m_.*Sin[c_.+d_.*x_]^n_., x_Symbol] :=
   With[{r=-m, s=-n, p=Sin[a-c]}, With[{w=r+s-1},
@@ -20,6 +31,15 @@ Int[u_.*Cos[a_.+b_.*x_]^m_.*Cos[c_.+d_.*x_]^n_., x_Symbol] :=
   Cos[a-c]^m*Int[u*Cos[c+b*x]^(m+n), x] /;
   FreeQ[{a,b,c,d,m,n}, x] && EqQ[d,b] && IntegersQ[m,n] && EqQ[Sin[a-c],0]
 
+(* integration.rubiExtension04_07SplitCosinesAtOnce *)
+Int[u_.*Cos[a_.+b_.*x_]^m_.*Cos[c_.+d_.*x_]^n_., x_Symbol] :=
+  With[{r=-m,s=-n,p=Sin[a-c],q=Cot[a-c]},
+    Total[Table[(-1/p)^s*Sum[With[{k=r-j-2*l},Binomial[s+k-1,k]*If[EqQ[k,0],1,q^k]*Binomial[IntPart[(s+k+1)/2]+l-1,l]],{l,0,IntPart[(r-j)/2]}]*
+      Int[u*If[OddQ[r+s-j],(-Sin[a+b*x]),1]*Cos[a+b*x]^(-j),x],{j,1,r}]] +
+    Total[Table[(1/p)^r*Sum[With[{k=s-j-2*l},Binomial[r+k-1,k]*If[EqQ[k,0],1,(-q)^k]*Binomial[IntPart[(r+k+1)/2]+l-1,l]],{l,0,IntPart[(s-j)/2]}]*
+      Int[u*If[OddQ[r+s-j],(-Sin[c+b*x]),1]*Cos[c+b*x]^(-j),x],{j,1,s}]]] /;
+  FreeQ[{a,b,c,d,m,n},x] && EqQ[d,b] && ILtQ[m,0] && ILtQ[n,0] && NeQ[Sin[a-c],0]
+
 (* integration.rubiExtension04_07SplitCosines *)
 Int[u_.*Cos[a_.+b_.*x_]^m_.*Cos[c_.+d_.*x_]^n_., x_Symbol] :=
   With[{r=-m, s=-n, p=Sin[a-c]}, With[{w=r+s-1},
@@ -31,6 +51,15 @@ Int[u_.*Cos[a_.+b_.*x_]^m_.*Cos[c_.+d_.*x_]^n_., x_Symbol] :=
 Int[u_.*Sin[a_.+b_.*x_]^m_.*Cos[c_.+d_.*x_]^n_., x_Symbol] :=
   Sin[a-c]^m*Int[u*Cos[c+b*x]^(m+n), x] /;
   FreeQ[{a,b,c,d,m,n}, x] && EqQ[d,b] && IntegersQ[m,n] && EqQ[Cos[a-c],0]
+
+(* integration.rubiExtension04_07SplitSineCosineAtOnce *)
+Int[u_.*Sin[a_.+b_.*x_]^m_.*Cos[c_.+d_.*x_]^n_., x_Symbol] :=
+  With[{r=-m,s=-n,p=-Cos[a-c],q=-Tan[a-c]},
+    Total[Table[(-1/p)^s*Sum[With[{k=r-j-2*l},Binomial[s+k-1,k]*If[EqQ[k,0],1,q^k]*Binomial[IntPart[(s+k+1)/2]+l-1,l]],{l,0,IntPart[(r-j)/2]}]*
+      Int[u*If[OddQ[r+s-j],Cos[a+b*x],1]*Sin[a+b*x]^(-j),x],{j,1,r}]] +
+    Total[Table[(1/p)^r*Sum[With[{k=s-j-2*l},Binomial[r+k-1,k]*If[EqQ[k,0],1,(-q)^k]*Binomial[IntPart[(r+k+1)/2]+l-1,l]],{l,0,IntPart[(s-j)/2]}]*
+      Int[u*If[OddQ[r+s-j],(-Sin[c+b*x]),1]*Cos[c+b*x]^(-j),x],{j,1,s}]]] /;
+  FreeQ[{a,b,c,d,m,n},x] && EqQ[d,b] && ILtQ[m,0] && ILtQ[n,0] && NeQ[Cos[a-c],0]
 
 (* integration.rubiExtension04_07SplitSineCosine *)
 Int[u_.*Sin[a_.+b_.*x_]^m_.*Cos[c_.+d_.*x_]^n_., x_Symbol] :=

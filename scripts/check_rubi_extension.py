@@ -18,6 +18,7 @@ import rubi_extension_exponentials as exponentials
 import rubi_extension_harmonics as harmonics
 import rubi_extension_lambert as lambert
 import rubi_extension_reciprocal as reciprocal
+import rubi_extension_split_poles as split_poles
 from rubi_extension_forms import ANGLES, DEFAULT
 from rubi_extension_conditional import has_conditional
 import rubi_extension_logarithms as logarithms
@@ -35,7 +36,7 @@ from rubi_state.symbols import HEADS
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = 'id rubi_file placement gap lean_real lean_complex measure tests upstream_status'.split()
 KEY = r'integration\.rubiExtension\w+'
-TYPED_RULES = {schema.ID: schema for schema in (harmonics, reciprocal)}
+TYPED_RULES = {schema.ID: schema for schema in (harmonics, reciprocal, *split_poles.SCHEMAS)}
 FORMS = {section: family.FORM for family in (logarithms, three_binomials, trinomials, composed_powers, quartic,
                                      polylogarithms)
          for section in family.SECTIONS} | dict.fromkeys(('4.7.m', '6.7.m'), ANGLES)
@@ -411,7 +412,7 @@ def check_statement(index, rule, data, row, root=ROOT):
         check_conditional(index, rule, row, None)
     schema = match_schema(rule) if data is None and not typed else None
     if typed:
-        if row['lean_real']:
+        if row['lean_real'] and not hasattr(typed, 'proposition'):
             raise ValueError(f'{rule.id}: typed statement is complex-only')
         check_definitions(index, typed.DEFINITIONS)
     elif schema:
@@ -426,7 +427,10 @@ def check_statement(index, rule, data, row, root=ROOT):
         sig = without_lean_comments(signature(source, decl))
         binders, prop = conclusion(sig)
         if data is None:
-            expected = typed.PROPOSITION if typed else angle_conclusion(*schema, domain)
+            if hasattr(typed, 'proposition'):
+                expected = typed.proposition(domain)
+            else:
+                expected = typed.PROPOSITION if typed else angle_conclusion(*schema, domain)
             if binders or compact(prop) != compact(expected):
                 raise ValueError(f'{name}: expected {expected}')
             continue

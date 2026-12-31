@@ -229,5 +229,23 @@ end Fixture
                     check_conditional(declarations(root), rule, row, schema)
 
 
+class SplitPolesTest(unittest.TestCase):
+    def test_wrong_coefficient_or_missing_condition_is_rejected(self):
+        from dataclasses import replace
+
+        from rubi_extension_split_poles import SCHEMAS
+
+        rules = {r.id: r for r in read_rules()}
+        for schema in SCHEMAS:
+            rule = rules[schema.ID]
+            schema.check_rubi(rule)
+            for old, new in (('(s+k+1)/2', '(s+k)/2'), ('(-1/p)^s', '(1/p)^s'), ('OddQ[r+s-j]', 'EvenQ[r+s-j]')):
+                changed = replace(rule, result=term(schema.result.replace(old, new)))
+                with self.subTest(rule=schema.ID, old=old), self.assertRaisesRegex(ValueError, 'result differs'):
+                    schema.check_rubi(changed)
+            with self.assertRaisesRegex(ValueError, 'selectors differs'):
+                schema.check_rubi(replace(rule, guards=rule.guards[:-1]))
+
+
 if __name__ == '__main__':
     unittest.main()

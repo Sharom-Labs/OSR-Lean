@@ -11,6 +11,7 @@ import OSR.Toolkit.RootQuotient
 The phase appears explicitly as the quotient of two sheets. Its square is
 one on the whole open chart, so the quotient is locally constant. In
 particular, this is not a principal-root product identity.
+The rules of 1.2.2.7 and 1.2.2.8 use the form with two roots, `ReciprocalSplitRoots.lean`.
 -/
 namespace OSR.RubiExtension.QuarticQuotients.WrittenReciprocal
 
@@ -144,78 +145,6 @@ theorem reciprocal_holds_complex (pure monomial : Bool) (degree : ℕ) :
   reciprocal_chart InterpretationLaws.complex (fun z hz =>
     InterpretationLaws.complex.rootDefined_of_powDefined_half (show PowerExtension.complex.powDefined z 2⁻¹ from
       Or.inl hz)) pure monomial degree
-
-theorem reciprocal_07_linear_holds_real : ReciprocalStatement PowerExtension.real (0 < ·) false false 1 :=
-  reciprocal_holds_real false false 1
-
-theorem reciprocal_07_linear_holds_complex : ReciprocalStatement PowerExtension.complex (· ∈ Complex.slitPlane) false false 1 :=
-  reciprocal_holds_complex false false 1
-
-theorem reciprocal_07_quadratic_holds_real : ReciprocalStatement PowerExtension.real (0 < ·) false false 2 :=
-  reciprocal_holds_real false false 2
-
-theorem reciprocal_07_quadratic_holds_complex : ReciprocalStatement PowerExtension.complex (· ∈ Complex.slitPlane) false false 2 :=
-  reciprocal_holds_complex false false 2
-
-theorem reciprocal_07_purelinear_holds_real : ReciprocalStatement PowerExtension.real (0 < ·) true false 1 :=
-  reciprocal_holds_real true false 1
-
-theorem reciprocal_07_purelinear_holds_complex : ReciprocalStatement PowerExtension.complex (· ∈ Complex.slitPlane) true false 1 :=
-  reciprocal_holds_complex true false 1
-
-theorem reciprocal_07_purequadratic_holds_real : ReciprocalStatement PowerExtension.real (0 < ·) true false 2 :=
-  reciprocal_holds_real true false 2
-
-theorem reciprocal_07_purequadratic_holds_complex : ReciprocalStatement PowerExtension.complex (· ∈ Complex.slitPlane) true false 2 :=
-  reciprocal_holds_complex true false 2
-
-theorem reciprocal_08_linear_holds_real : ReciprocalStatement PowerExtension.real (0 < ·) false true 1 :=
-  reciprocal_holds_real false true 1
-
-theorem reciprocal_08_linear_holds_complex : ReciprocalStatement PowerExtension.complex (· ∈ Complex.slitPlane) false true 1 :=
-  reciprocal_holds_complex false true 1
-
-theorem reciprocal_08_quadratic_holds_real : ReciprocalStatement PowerExtension.real (0 < ·) false true 2 :=
-  reciprocal_holds_real false true 2
-
-theorem reciprocal_08_quadratic_holds_complex : ReciprocalStatement PowerExtension.complex (· ∈ Complex.slitPlane) false true 2 :=
-  reciprocal_holds_complex false true 2
-
-theorem reciprocal_08_cubic_holds_real : ReciprocalStatement PowerExtension.real (0 < ·) false true 3 :=
-  reciprocal_holds_real false true 3
-
-theorem reciprocal_08_cubic_holds_complex : ReciprocalStatement PowerExtension.complex (· ∈ Complex.slitPlane) false true 3 :=
-  reciprocal_holds_complex false true 3
-
-theorem reciprocal_08_purelinear_holds_real : ReciprocalStatement PowerExtension.real (0 < ·) true true 1 :=
-  reciprocal_holds_real true true 1
-
-theorem reciprocal_08_purelinear_holds_complex : ReciprocalStatement PowerExtension.complex (· ∈ Complex.slitPlane) true true 1 :=
-  reciprocal_holds_complex true true 1
-
-theorem reciprocal_08_purequadratic_holds_real : ReciprocalStatement PowerExtension.real (0 < ·) true true 2 :=
-  reciprocal_holds_real true true 2
-
-theorem reciprocal_08_purequadratic_holds_complex : ReciprocalStatement PowerExtension.complex (· ∈ Complex.slitPlane) true true 2 :=
-  reciprocal_holds_complex true true 2
-
-theorem reciprocal_08_purecubic_holds_real : ReciprocalStatement PowerExtension.real (0 < ·) true true 3 :=
-  reciprocal_holds_real true true 3
-
-theorem reciprocal_08_purecubic_holds_complex : ReciprocalStatement PowerExtension.complex (· ∈ Complex.slitPlane) true true 3 :=
-  reciprocal_holds_complex true true 3
-
-theorem reciprocal_08_cubicunshifted_holds_real : ReciprocalStatement PowerExtension.real (0 < ·) false false 3 :=
-  reciprocal_holds_real false false 3
-
-theorem reciprocal_08_cubicunshifted_holds_complex : ReciprocalStatement PowerExtension.complex (· ∈ Complex.slitPlane) false false 3 :=
-  reciprocal_holds_complex false false 3
-
-theorem reciprocal_08_purecubicunshifted_holds_real : ReciprocalStatement PowerExtension.real (0 < ·) true false 3 :=
-  reciprocal_holds_real true false 3
-
-theorem reciprocal_08_purecubicunshifted_holds_complex : ReciprocalStatement PowerExtension.complex (· ∈ Complex.slitPlane) true false 3 :=
-  reciprocal_holds_complex true false 3
 
 end
 end OSR.RubiExtension.QuarticQuotients.WrittenReciprocal
