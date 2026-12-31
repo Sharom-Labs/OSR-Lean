@@ -92,7 +92,7 @@ def expLogWeightPrimitive (e f : ℂ) (m : ℕ) (t : ℂ) : ℂ := expLogWeight 
 
 def conditionalExpWeightStatement (F : ExpLogHead) (left right : Bool) : Prop :=
   ∀ (a b c d e f x : ℂ) (m : ℕ) (N₁ N₂ : ℂ → ℂ),
-  f ≠ 0 → a-b*expLogScale F ≠ 0 → expLogPoleFactor F (c+d*x) ≠ 0 →
+  0 < m → f ≠ 0 → a-b*expLogScale F ≠ 0 → expLogPoleFactor F (c+d*x) ≠ 0 →
   expLogSource F a b c d x ∈ slitPlane →
   complexExpLetterChartDomain left (expLogFirst F a b c d x) →
   orientedExpLetter right (expLogSecond F c d x) ∈ Heads.polyLogPlane →
@@ -106,7 +106,7 @@ def conditionalExpWeightStatement (F : ExpLogHead) (left right : Bool) : Prop :=
     ν*expLogWeightPrimitive e f m t+N₁ t-N₂ t) ((e+f*x)^m*L x) x
 
 theorem conditionalExpWeight_holds (F : ExpLogHead) (left right : Bool) : conditionalExpWeightStatement F left right := by
-  intro a b c d e f x m N₁ N₂ hf hb hp hu h₁ h₂ k u v ν L hN₁ hN₂
+  intro a b c d e f x m N₁ N₂ _hm hf hb hp hu h₁ h₂ k u v ν L hN₁ hN₂
   exact exp_weighted_conditional_complex (expLogRatio hp) hb hu left right
     (affine_nat_primitive e f x m hf) ((affine_nat_primitive e f x (m+1) hf).div_const _)
     h₁ ⟨fun _ => expLogSecond_ne_zero F c d x, h₂⟩ hN₁ hN₂
@@ -296,7 +296,7 @@ theorem conditionalExpMonomialBase_holds (F : ExpLogHead) (right : Bool) :
 
 def conditionalExpMonomialWeightStatement (F : ExpLogHead) (right : Bool) : Prop :=
   ∀ (a b c d e f x : ℂ) (m : ℕ) (N : ℂ → ℂ),
-  f ≠ 0 → a-b*expLogScale F = 0 → expLogPoleFactor F (c+d*x) ≠ 0 → expLogSource F a b c d x ∈ slitPlane →
+  0 < m → f ≠ 0 → a-b*expLogScale F = 0 → expLogPoleFactor F (c+d*x) ≠ 0 → expLogSource F a b c d x ∈ slitPlane →
   orientedExpLetter right (expLogSecond F (-c) (-d) x) ∈ Heads.polyLogPlane →
   let k := expLogFrequency F*(-d)
   let v := fun t => orientedExpLetter right (expLogSecond F (-c) (-d) t)
@@ -307,12 +307,12 @@ def conditionalExpMonomialWeightStatement (F : ExpLogHead) (right : Bool) : Prop
 
 theorem conditionalExpMonomialWeight_holds (F : ExpLogHead) (right : Bool) :
     conditionalExpMonomialWeightStatement F right := by
-  intro a b c d e f x m N hf hb hp hu hv k v L hN
+  intro a b c d e f x m N hm hf hb hp hu hv k v L hN
   have h₁ : complexExpLetterChartDomain false (expLogFirst F a (-b) (-c) (-d) x) := by
     rw [expLogFirst_reflect_zero hb]
     exact ⟨by simp, .inr (by simp [orientedExpLetter])⟩
   have h := conditionalExpWeight_holds F false right a (-b) (-c) (-d) e f x m (fun _ => 0) N
-    hf (expLog_reflect_nonzero hb hu) (expLogPoleFactor_reflect hp) (by rw [expLogSource_reflect]; exact hu) h₁ hv
+    hm hf (expLog_reflect_nonzero hb hu) (expLogPoleFactor_reflect hp) (by rw [expLogSource_reflect]; exact hu) h₁ hv
     (by simpa [expLogFirst_reflect_zero hb, orientedExpLetter] using hasDerivAt_const x (0 : ℂ)) hN
   dsimp only at h
   convert h using 1
