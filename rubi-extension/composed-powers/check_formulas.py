@@ -364,8 +364,10 @@ def boundary_examples():
     u = mp.sqrt(1 + D(2)**2)
     assert u-2 > 0 and not off((u-1)/(2-1))
     # A regular source can still meet a resonant normalized Gauss parameter.
-    q, W = D(-1), D(2)
+    q, W = D('-0.25'), D(2)
     assert 2+power(W, q) > 0 and mp.isint(1/q) and 1/q <= 0
+    # A vanishing lower coefficient is skipped, even if its letter resonates.
+    aligned('S+', 3, 2, D(-2), p, [D('.6'), D('.9')], False, c=D(0))
 
 
 if __name__ == '__main__':

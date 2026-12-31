@@ -43,6 +43,22 @@ def conditional_form(rule):
              for dom, suffix in (('real', 'realHypergeometric2F1 (· < 1)'),
                                  ('complex', 'hypergeometric2F1 (fun z => 1 - z ∈ Complex.slitPlane)'))},
             {NS + flavor + 'Statement': DEFINITIONS[flavor + 'Statement']})
+    if flavor == 'PositiveLattice':
+        params = 'cc=Binomial[k-1,i]*(-c)^(k-1-i),aa=(i+1)/q'
+        summand = 'If[EqQ[cc,0],0,cc*(w^(i+1)/(i+1)*Hypergeometric2F1[-p,aa,aa+1,z])]'
+        value = '(e*x)^m*x/xx^k*(t^p/(1-z)^p)/(n*d^k)*Sum[' + bind(params, summand) + ',{i,0,k-1}]'
+        resonance = 'Not[MemberQ[Table[' + bind(params, 'NeQ[cc,0] && IntegerQ[aa] && LeQ[aa,0]') + ',{i,0,k-1}],True]]'
+        result = conditional(value, regular('x', 'n'), regular('e*x', 'm'), regular('w', 'q'),
+                             regular('t', 'p'), slit('1-z'), resonance)
+        result = bind('k=(m+1)/n,xx=x^n', bind('w=c+d*xx', bind('z=-(b/a)*w^q,t=a+b*w^q', result)))
+        return ConditionalForm(
+            'Int[(e_.*x_)^m_.*(a_+b_.*(c_+d_.*x_^n_.)^q_)^p_,x]', result,
+            'FreeQ[{a,b,c,d,e,m,n,p,q},x] && NeQ[a*d*n*q,0] && IGtQ[(m+1)/n,0]',
+            {dom: (NS+'positive_lattice_holds_'+dom, f': PositiveLatticeStatement PowerExtension.{dom} {suffix}')
+             for dom, suffix in (('real', 'realHypergeometric2F1 (· < 1)'),
+                                 ('complex', 'hypergeometric2F1 (fun z => 1 - z ∈ Complex.slitPlane)'))},
+            {NS+k: DEFINITIONS[k] for k in ('PositiveLatticeStatement', 'positiveCoefficient',
+                                           'positiveTerm', 'positiveArgument', 'latticeScale', 'innerBase')})
     if flavor == 'PolynomialLattice':
         value = 'e^m/(n*d^k)*Subst[Int[(x-c)^(k-1)*(a+b*x^q)^p,x],x,w]'
         return ConditionalForm(
@@ -124,4 +140,28 @@ DEFINITIONS = {
     HasDerivAt G ((W t-c)^(k-1) * P.pow (a+b*P.pow (W t) q) p) (W t) →
     HasDerivAt (fun x => e^m / ((n : K)*d^k) * G (W x))
       ((e*t)^m * P.pow (a+b*P.pow (W t) q) p) t''',
+    'PositiveLatticeStatement': '''(P : PowerExtension I) (F : K → K → K → K → K) (Off : K → Prop) : Prop :=
+  ∀ (a b c d e m n p q t : K) (N : ℕ),
+    a ≠ 0 → d ≠ 0 → n ≠ 0 → q ≠ 0 → m+1 = ((N+1 : ℕ) : K)*n →
+    P.powDefined t n → P.powDefined (e*t) m →
+    let W := innerBase P c d n
+    let Z := positiveArgument P a b q
+    let T := fun w => a+b*P.pow w q
+    P.powDefined (W t) q → P.powDefined (T (W t)) p →
+    P.powDefined (1-Z (W t)) p → Off (Z (W t)) →
+    (∀ i ∈ Finset.range (N+1), positiveCoefficient c N i ≠ 0 →
+      ¬IsNonpositiveInteger (((i+1 : ℕ) : K) / q)) →
+    HasDerivAt (fun x => latticeScale P e m n (((N+1 : ℕ) : ℤ)) x *
+      (P.pow (T (W x)) p / P.pow (1-Z (W x)) p) / (n*d^(N+1)) *
+      ∑ i ∈ Finset.range (N+1), positiveTerm F c p q N i (W x) (Z (W x)))
+      (P.pow (e*t) m * P.pow (T (W t)) p) t''',
+    'positiveCoefficient': '''(c : K) (N i : ℕ) : K :=
+  (N.choose i : K) * (-c)^(N-i)''',
+    'positiveTerm': '''(F : K → K → K → K → K) (c p q : K) (N i : ℕ) (w z : K) : K := by
+  classical
+  let C := positiveCoefficient c N i
+  exact if C = 0 then 0 else
+    C * (w^(i+1) / ((i+1 : ℕ) : K) * F (-p) (((i+1 : ℕ) : K) / q) (((i+1 : ℕ) : K) / q + 1) z)''',
+    'positiveArgument': '''(P : PowerExtension I) (a b q w : K) : K :=
+  -(b/a)*P.pow w q''',
 }

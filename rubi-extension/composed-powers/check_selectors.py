@@ -21,7 +21,9 @@ def load_rules():
 
 
 def parse(body):
-    return normal(freeze(term(body)))
+    # Multiplicative inversion can expose an integer outer power only on
+    # the second pass. This does not move a fractional power over a product.
+    return normal(normal(freeze(term(body))))
 
 
 def screen(body, rules):
@@ -40,13 +42,15 @@ def main():
     examples = {
         'x^(1/3)/(x-2)^2': ('DirectPole', 'ReciprocalPole'),
         'x^(-3)*(2+3*(4+x^2)^(-1))^(1/2)': ('InnerPower', 'Lattice'),
-        '(e*x)^(3*n-1)*(a+b*(c+d*x^n)^q)^p': ('Lattice',),
+        '(e*x)^(3*n-1)*(a+b*(c+d*x^n)^q)^p': ('PositiveLattice', 'Lattice'),
+        '1/(x^3*(c+d*Sqrt[a+b*x^2])^(3/2))': ('InnerPower',),
     }
     for body, expected in examples.items():
         actual = screen(parse(body), rules)
         assert all(actual.get(name) is True for name in expected), (body, actual, expected)
     for body, excluded in [('x^2/(x-2)^2', 'DirectPole'), ('(2+3*x^(-1))^(1/2)', 'Lattice'),
-                           ('x^2*(2+3*(4+x^2)^(-1))^(1/2)', 'Lattice')]:
+                           ('x^2*(2+3*(4+x^2)^(-1))^(1/2)', 'Lattice'),
+                           ('x^(-1)*(2+3*(4+x^2)^(3/2))^(1/2)', 'PositiveLattice')]:
         actual = screen(parse(body), rules)
         assert excluded not in actual, (body, actual)
     print('Positive and negative selector witnesses passed')

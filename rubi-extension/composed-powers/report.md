@@ -42,3 +42,20 @@ and integer or half-integer residuals take their released rational
 continuations before a new pole chart. The remaining source overlaps are
 also subject to the fallback placement, not evidence that any release
 selector was necessary or sufficient on every specialization.
+
+## Positive lattice order
+
+S+ expands the translated integer weight once. Each nonzero term uses a
+Gauss primitive in the inner base; the prefactor retains the quotient of
+the two written powers so no product-power law across cuts is needed.
+No child integral remains. A nonzero term with nonpositive integral
+Gauss parameter, or a point on the normalized cut, still needs another
+rule. A zero coefficient does not evaluate its exceptional Gauss term.
+
+The selector screen normalizes a reciprocal product a second time when
+it exposes an integer outer power. With this normalization the 325
+sources and their eight possible linearity children match S on 207
+bodies, S1 on 142, polynomial S on 87, and S+ on 100 (overlapping counts).
+S+ follows S1 when the latter has an exact inner-power coordinate; in
+particular these positive lattice hits do not outrank the release's
+integer-inner-power continuations on 25317–25328 or 25335–25337.
