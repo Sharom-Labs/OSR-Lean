@@ -37,6 +37,11 @@ def mul(*args):
                 factors[a[1]] += a[2]
             else:
                 factors[a] += 1
+    i_turns, i_factor = divmod(factors.pop('I', 0), 2)
+    if i_turns % 2:
+        constant = -constant
+    if i_factor:
+        factors['I'] = 1
     if constant == 0:
         return 0
     terms = ([] if constant == 1 else [constant]) + [power(a, n) for a, n in factors.items() if n]
@@ -73,6 +78,8 @@ def power(a, b):
         return 1
     if b == 1:
         return a
+    if a == 'I' and isinstance(b, int):
+        return (1, 'I', -1, ('Multiply', -1, 'I'))[b % 4]
     if isinstance(a, Number) and isinstance(b, int):
         return Fraction(a) ** b
     if isinstance(b, int) and at(a, 'Power') and isinstance(a[2], int):
@@ -96,10 +103,18 @@ def trig_constant(head, x):
     return (head, x)
 
 
+def deferred_condition(t, env):
+    if isinstance(t, tuple) and t[0] in ('And', 'Or', 'Not'):
+        return (t[0], *(deferred_condition(a, env) for a in t[1:]))
+    return eval_term(t, env)
+
+
 def eval_term(tree, env):
     if not isinstance(tree, tuple):
         return env.get(tree, tree)
     h, *a = tree
+    if h == 'ConditionalExpression':
+        return h, eval_term(a[0], env), deferred_condition(a[1], env)
     if h == 'With':
         bindings, body = a
         local = {k: eval_term(v, env) for _, k, v in bindings[1:]}
@@ -128,9 +143,11 @@ def eval_term(tree, env):
         return h == 'And'
     a = [eval_term(t, env) for t in a]
     h = env.get(h, h)
+    if callable(h): return h(*a)
     if h == 'Add': return add(*a)
     if h in ('Multiply', 'Dist', 'Star'): return mul(*(a[:2] if h != 'Multiply' else a))
     if h == 'Power': return power(*a)
+    if h == 'Log' and a == ['E']: return 1
     if h == 'Total': return add(*a[0][1:])
     if h == 'FreeQ': return free_of(*a)
     if h == 'MemberQ': return a[1] in a[0][1:]
@@ -208,9 +225,8 @@ def match(p, t, env):
         if at(t, 'Power'):
             for e in match(args[0], t[1], env):
                 yield from assume(args[1], t[2], e)
-        else:
-            for e in match(args[0], t, env):
-                yield from assume(args[1], 1, e)
+        for e in match(args[0], t, env):
+            yield from assume(args[1], 1, e)
         return
     if not isinstance(t, tuple) or len(t) != len(p):
         return
@@ -221,9 +237,10 @@ def match(p, t, env):
 
 
 class Downvalues:
-    def __init__(self, rules, trace):
+    def __init__(self, rules, trace, *, utilities=None):
         self.rules = [(r.id, freeze(r.pattern[1]), freeze(r.result), freeze(r.guards)) for r in rules]
         self.trace = trace
+        self.utilities = utilities or {}
         self.active = set()
         self.solved = {}
 
@@ -242,11 +259,11 @@ class Downvalues:
             if at(body, 'Add'):
                 return add(*(self.solve(s, terminal) for s in body[1:]))
             for key, pattern, rhs, guards in self.rules:
-                for env in match(pattern, body, {'x': 'x'}):
+                for env in match(pattern, body, {'x': 'x', **self.utilities}):
                     good = eval_term(guards, env)
                     if good is True:
                         self.trace[key] += 1
-                        ans = self.resolve(eval_term(rhs, env), terminal)
+                        ans = self.rule_result(key, body, self.resolve(eval_term(rhs, env), terminal))
                         self.solved[body] = ans
                         return ans
                     if good is not False:
@@ -256,6 +273,9 @@ class Downvalues:
             return ans
         finally:
             self.active.remove(body)
+
+    def rule_result(self, key, body, result):
+        return result
 
     def resolve(self, t, terminal):
         if at(t, 'Int'):
