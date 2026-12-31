@@ -7473,6 +7473,8 @@
 =48a12d2ce7	complex: Even with the quotient P/Q = x off its own power cut near x = 1, c = −1 makes the principal logarithm jump in a regular written source neighborhood. The source itself can fail to have any local complex primitive.
 =953a15aaa4	corrected: For nonzero slope, use the rational half-angle coordinate, retaining every original power base. No order divisor is needed.
 =6a2c7c4280	corrected: Use a signed half-angle coordinate and keep the fold inside the residual. The substitution has a nonzero derivative at the fold and needs neither a positive cosine-integral argument nor a nonzero integration point.
+=204f64f12d	corrected: split the powered affine factor into two residuals without changing the radical weights or dividing by the affine determinants.
+=c6509e325f	strengthened: retain exactly the release selectors and remove the inferred nonzero slope tests.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -27399,11 +27401,11 @@ integration.rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFo
 integration.rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormByReciprocalAffineCoordinate	corrected: use the reciprocal of the moving affine base instead of the Gauss form. The residual is a quadratic power on the new coordinate and requires no additional cut.
 integration.rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormWithConstantAffineBase	corrected: extract the power of the constant affine factor and leave the quadratic power in the residual.
 integration.rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitutionOffResidualCut	strengthened: remove the constant logarithm test while retaining the varying cut forced by the literal residual power.
-integration.rubi01_01_01_03Rule056LinearPowerOverTwoCubeRootsOfLinearReductionOnWrittenSelectors	strengthened: retain exactly the release selectors and remove the inferred nonzero slope tests.
-integration.rubi01_01_01_03Rule056LinearPowerOverTwoCubeRootsOfLinearReductionOnWrittenSelectorsByBinomialOrderSplitting	corrected: split the powered affine factor into two residuals without changing the radical weights or dividing by the affine determinants.
-integration.rubi01_01_01_04Rule024LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearReductionOnWrittenSelectors	strengthened: retain exactly the release selectors and remove the inferred nonzero slope tests.
-integration.rubi01_01_01_04Rule024LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearReductionOnWrittenSelectorsByBinomialOrderSplitting	corrected: split the powered affine factor into two residuals without changing the radical weights or dividing by the affine determinants.
-integration.rubi01_01_01_04Rule033LinearPowerOverThreeSqrtsOfLinearReductionOnWrittenSelectors	strengthened: retain exactly the release selectors and remove the inferred nonzero slope tests.
-integration.rubi01_01_01_04Rule033LinearPowerOverThreeSqrtsOfLinearReductionOnWrittenSelectorsByBinomialOrderSplitting	corrected: split the powered affine factor into two residuals without changing the radical weights or dividing by the affine determinants.
-integration.rubi01_01_01_04Rule039LinearPowerTimesSqrtLinearOverTwoSqrtsOfLinearReductionOnWrittenSelectors	strengthened: retain exactly the release selectors and remove the inferred nonzero slope tests.
-integration.rubi01_01_01_04Rule039LinearPowerTimesSqrtLinearOverTwoSqrtsOfLinearReductionOnWrittenSelectorsByBinomialOrderSplitting	corrected: split the powered affine factor into two residuals without changing the radical weights or dividing by the affine determinants.
+integration.rubi01_01_01_03Rule056LinearPowerOverTwoCubeRootsOfLinearReductionOnWrittenSelectors	=c6509e325f
+integration.rubi01_01_01_03Rule056LinearPowerOverTwoCubeRootsOfLinearReductionOnWrittenSelectorsByBinomialOrderSplitting	=204f64f12d
+integration.rubi01_01_01_04Rule024LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearReductionOnWrittenSelectors	=c6509e325f
+integration.rubi01_01_01_04Rule024LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearReductionOnWrittenSelectorsByBinomialOrderSplitting	=204f64f12d
+integration.rubi01_01_01_04Rule033LinearPowerOverThreeSqrtsOfLinearReductionOnWrittenSelectors	=c6509e325f
+integration.rubi01_01_01_04Rule033LinearPowerOverThreeSqrtsOfLinearReductionOnWrittenSelectorsByBinomialOrderSplitting	=204f64f12d
+integration.rubi01_01_01_04Rule039LinearPowerTimesSqrtLinearOverTwoSqrtsOfLinearReductionOnWrittenSelectors	=c6509e325f
+integration.rubi01_01_01_04Rule039LinearPowerTimesSqrtLinearOverTwoSqrtsOfLinearReductionOnWrittenSelectorsByBinomialOrderSplitting	=204f64f12d
