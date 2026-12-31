@@ -18,6 +18,14 @@ inverse-angle and dilogarithm domains are checked separately at the
 sampled arguments. Complex-only results are not treated as typed real
 rules merely because a particular value is real.
 
+`check_guard_counterexamples.py` verifies 103 independent written-selector
+counterexamples for Q1–Q3, the first-order and affine pole terminals,
+all four Möbius rules, and all 17 exponential rules. Each example keeps the written source regular
+and violates only its target selector. The check distinguishes a wrong
+derivative, a zero divisor or result cut, and an order step moving away
+from its terminal. This is separate from the satisfying witnesses and
+from the analytic-domain examples in the notes below.
+
 The condition counterexamples, dispatch measures, and worked problems
 are in [Q1 and Q3](first-rules.md), [Q0, Q2, Q4 and K](quadratic-rules.md),
 [M](mobius-rules.md), [C](cube-root-rules.md), and [E](exponential-rules.md).

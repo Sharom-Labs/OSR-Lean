@@ -84,7 +84,8 @@ def value(tree, env, x, anchor=None, real=False):
         return D(tree)
     if isinstance(tree, str):
         name = tree.rstrip('_.')
-        return x if name == 'x' else I if name == 'I' else env[name]
+        parameter = x if name == 'x' else I if name == 'I' else env[name]
+        return parameter(x) if callable(parameter) else parameter
     h, *args = tree
     if h == 'With':
         bindings, body = args
@@ -100,7 +101,7 @@ def value(tree, env, x, anchor=None, real=False):
     if h == 'FreeQ':
         params, binder = args
         assert binder == 'x' and params[0] == 'List'
-        return all(p in env and mp.isfinite(env[p]) for p in params[1:])
+        return all(p in env and not callable(env[p]) and mp.isfinite(env[p]) for p in params[1:])
     if h == 'And':
         return all(value(t, env, x) for t in args)
     values = [value(t, env, x, anchor, real) for t in args]

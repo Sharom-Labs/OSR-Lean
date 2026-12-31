@@ -56,6 +56,10 @@ At `g=0` the source instead has a constant coefficient and a monomial weight.
   principal boundary value but the inner power jumps. At `Q=2,d=p=1,c=−1`
   the real log has no value and the varying complex outer log jumps. In
   these examples take `g≠0`, `b=1` and a nonzero log factor on each side.
+- The signed order guards protect the direction of the recurrence. With
+  `r=−1/2` and `f=g=1`, lowering at `m=−3` emits a logarithmic child at
+  `m=−5`; raising at `m=3` emits one at `m=5`. Both move away from the
+  terminal orders. Neither is a failure of the parts identity itself.
 - The branch guards are pointwise domains for the proofs, not heuristic
   sign decisions on a symbolic integration variable. Constant, erased,
   and resonant cases are routed separately; no inference of nonexistence
