@@ -2,9 +2,13 @@
 
 from __future__ import annotations
 
+import json
 import re
 import subprocess
+import tempfile
 from pathlib import Path
+
+import builder
 
 from .plan import reach
 from .render import without_names, without_sorry
@@ -136,7 +140,7 @@ def compare(base: str, compiled: Path | None) -> bool:
 
 
 DUMP = """import Lean
-open Lean
+open Lean Elab Command
 def isMatcher : Name → Bool
   | .str _ s => s.startsWith "match_" || s.startsWith "_sparseCasesOn_"
   | _ => false
@@ -153,7 +157,9 @@ partial def inside (helpers : Std.HashMap Name ConstantInfo) (e : Expr) : Expr :
 def isAboutAnother (here : Std.HashSet Name) : Name → Bool
   | .str f s => !here.contains f && (["congr_simp", "eq_def", "eq_unfold"].contains s || (s.startsWith "eq_" && (s.drop 3).isNat))
   | _ => false
-def main (files : List String) : IO Unit := do
+/-- Write the constants of the compiled `files` to `out`. -/
+def dump (out : String) (files : List String) : IO Unit := do
+  let out ← IO.FS.Handle.mk out .write
   for file in files do
     let (data, _) ← readModuleData file
     let here := Std.HashSet.ofArray data.constNames
@@ -164,22 +170,23 @@ def main (files : List String) : IO Unit := do
     for c in data.constants do
       unless c.name.isInternalDetail || isPrivateName c.name || isAboutAnother here c.name do
         let value := match c with | .defnInfo d => s!"{(inside matchers d.value).hash}" | _ => ""
-        IO.println s!"{c.name}\\t{c.levelParams}\\t{c.type.hash}\\t{value}"
+        out.putStrLn s!"{c.name}\\t{c.levelParams}\\t{c.type.hash}\\t{value}"
 """
 
 
 def compare_compiled(before: Path, removed: list[str], added: list[str], published: set[str] = frozenset()) -> bool:
     """Whether the compiled files have the same declarations, with the same types, and definitions with the same values."""
-    program = ROOT / ".lake" / "build" / "split_dump.lean"
-    program.write_text(DUMP, encoding="utf-8")
-
     def constants(files: list[Path]) -> dict[str, str]:
         if missing := [f for f in files if not f.exists()]:
             raise Stop(f"not compiled: {missing[0]}")
-        out = subprocess.run(["lake", "env", "lean", "--run", str(program), *map(str, files)], cwd=ROOT, capture_output=True, text=True)
-        if out.returncode != 0:
-            raise Stop(out.stderr[-1000:] or out.stdout[-1000:])
-        return dict(l.split("\t", 1) for l in out.stdout.splitlines())
+        with tempfile.TemporaryDirectory() as folder:  # its name also makes the text a new one, which Lean has to run
+            out = Path(folder) / "constants"
+            literal = lambda x: json.dumps(str(x), ensure_ascii=False)  # noqa: E731
+            run = f"run_cmd dump {literal(out)} [{', '.join(map(literal, files))}]\n"
+            answer = builder.check({"SplitDump": DUMP + run})["SplitDump"]
+            if not answer.ok:
+                raise Stop("\n".join(answer.errors)[-1000:] or answer.why)
+            return dict(l.split("\t", 1) for l in out.read_text(encoding="utf-8").splitlines())
     a = constants([before / Path(f).with_suffix(".olean") for f in removed])
     b = constants([LIBRARY / Path(f).with_suffix(".olean") for f in added])
     for k in sorted(published & b.keys() - a.keys()):   # the public part of a compiled file has no private lemmas; the texts agree

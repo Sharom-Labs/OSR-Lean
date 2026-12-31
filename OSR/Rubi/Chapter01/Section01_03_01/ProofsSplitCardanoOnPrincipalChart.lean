@@ -134,6 +134,58 @@ private theorem integer_cardano_error (E : HeadInterpretation ℂ) (env : String
     norm_cast
     rw [← mul_assoc, inv_mul_cancel₀ (zpow_ne_zero _ (pow_ne_zero 2 hd)), one_mul, sub_self]
 
+private theorem cardano_base_ne_zero (a b d : ℂ) (hb : b ≠ 0) (hd : d ≠ 0) :
+    -9 * a * d ^ 2 + ComplexFunctions.sqrt 3 * d *
+      ComplexFunctions.sqrt (4 * b ^ 3 * d + 27 * a ^ 2 * d ^ 2) ≠ 0 := by
+  intro hz
+  have hh : ComplexFunctions.sqrt 3 * d *
+      ComplexFunctions.sqrt (4 * b ^ 3 * d + 27 * a ^ 2 * d ^ 2) = 9 * a * d ^ 2 := by
+    linear_combination hz
+  have hs := congrArg (fun z : ℂ => z ^ 2) hh
+  simp only [mul_pow] at hs
+  rw [show ComplexFunctions.sqrt (3 : ℂ) ^ 2 = 3 from Complex.cpow_ofNat_inv_pow _ 2,
+    show ComplexFunctions.sqrt (4 * b ^ 3 * d + 27 * a ^ 2 * d ^ 2) ^ 2 = _ from
+      Complex.cpow_ofNat_inv_pow _ 2] at hs
+  have hb' : 12 * b ^ 3 * d ^ 3 = 0 := by linear_combination hs
+  exact (mul_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero _ hb)) (pow_ne_zero _ hd)) hb'
+
+set_option maxRecDepth 1024 in
+/-- The printed nonzero `b` and `d` already exclude a zero Cardano denominator.
+The printed integer order makes splitting the two factors phase-independent. -/
+theorem rubi01_03_01Rule015LinearPowerTimesCubicPowerRewriting_holds_complex :
+    rubi01_03_01Rule015LinearPowerTimesCubicPowerRewriting.HoldsForAllExponents .complex := by
+  intro env hc t hF
+  let E := FieldInterpretation.complex.ext
+  let I := FieldInterpretation.complex.withHeadInterpretation E
+  let P := PowerExtension.complexWithHeads E
+  let D v := HasValueOffCuts I P .complex ["x", "I1"] (Function.update env "x" v)
+  let val v := evalWithPowers I P (Function.update env "x" v)
+  have hp := hc (.int (.var "p")) (by simp [rubi01_03_01Rule015LinearPowerTimesCubicPowerRewriting])
+  have hb := hc (.ne (.var "b") (.int 0)) (by simp [rubi01_03_01Rule015LinearPowerTimesCubicPowerRewriting])
+  have hd := hc (.ne (.var "d") (.int 0)) (by simp [rubi01_03_01Rule015LinearPowerTimesCubicPowerRewriting])
+  have hb' : env "b" ≠ 0 := by simpa [evalWithPowers] using hb.2.2
+  have hd' : env "d" ≠ 0 := by simpa [evalWithPowers] using hd.2.2
+  obtain ⟨k, hpk⟩ := hp.2
+  have hk : env "p" = (k : ℂ) := (FieldInterpretation.complex.toInt?_eq _ _).1 hpk
+  have hz := cardano_base_ne_zero (env "a") (env "b") (env "d") hb' hd'
+  have data : ∀ᶠ v in 𝓝 t, D v cardanoPrintedScale ∧ D v (cardanoIntegrand true (cardanoPrincipalRoot cardanoSquareRoot)) ∧
+      val v (.pow cardanoCubic (.var "p")) = val v cardanoPrintedScale * val v cardanoPrintedPowers := by
+    refine hF.mono fun v hv => ?_
+    have er := integer_cardano_error E env v k hk hd' hz hv
+    exact ⟨er.1.2.1, ⟨⟨hv.1, er.1.2.2.1⟩, er.1.2.2.2⟩, sub_eq_zero.mp er.2⟩
+  simp only [rubi01_03_01Rule015LinearPowerTimesCubicPowerRewriting, List.mem_cons, List.mem_nil_iff, or_false, forall_eq]
+  refine ⟨data.mono (fun v hv => hv.2.1), fun Φ hΦ => ⟨data.mono (fun v hv => ⟨hv.1, trivial⟩), ?_⟩⟩
+  have hj : HasDerivAt (Φ "I1") (val t (cardanoIntegrand true (cardanoPrincipalRoot cardanoSquareRoot))) t := hΦ
+  convert hj.const_mul (val t cardanoPrintedScale) using 1
+  · funext v
+    change val t cardanoPrintedScale * Φ "I1" v = val t cardanoPrintedScale * Φ "I1" v
+    rfl
+  · change val t (cardanoBody true) = val t cardanoPrintedScale * val t (cardanoIntegrand true (cardanoPrincipalRoot cardanoSquareRoot))
+    change val t cardanoWeight * val t (.pow cardanoCubic (.var "p")) = _
+    rw [data.self_of_nhds.2.2]
+    simp only [cardanoIntegrand, ite_true, cardanoPrintedPowers, val, evalWithPowers]
+    ring
+
 /-- An arbitrary residual primitive has slope `W*(L^p*Q^p)`. Its scaled slope
 is the given source slope exactly when the phase equation holds, since the source weight is nonzero. -/
 theorem cardano_split_phase_necessary {F : ℂ → ℂ} {t scale weight sourcePower splitPower : ℂ}
