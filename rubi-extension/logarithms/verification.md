@@ -24,3 +24,13 @@ are in [Q1 and Q3](first-rules.md), [Q0, Q2, Q4 and K](quadratic-rules.md),
 The work-trace and [released precedence](released-overlaps.md) checks are
 separate: the per-rule witnesses neither model release dispatch nor read
 any corpus.
+
+`check_work_orders.py work.json` also follows the bare radical children of
+Q1. It matches and compares the selected rows of both released-rule tables:
+the quadratic order steps, square substitution, affine power and reduction
+rules, and inverse-angle terminals. For the affine expansion it checks the
+finite binomial expansion in the surviving affine base, and for the sign
+selectors it tests representatives of the coefficient signs. This reaches
+no residual `Int` on those bare branches. It does not emulate the general
+`ExpandIntegrand` utility or establish exact downvalue precedence outside
+these paths.
