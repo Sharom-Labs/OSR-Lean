@@ -10,6 +10,8 @@ import OSR.Toolkit.PrincipalListedCuts
 
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
+import OSR.FractionalPower.QuadraticToolkit
+
 
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
@@ -441,5 +443,70 @@ theorem rubi01_04_03Rule021EulerWeightedStationaryAffinePositiveLog_holds_comple
 theorem rubi01_04_03Rule021EulerWeightedStationaryAffineNegativeLog_holds_complex :
     rubi01_04_03Rule021EulerWeightedStationaryAffineNegativeLog.HoldsForAllExponentsWithHeads
       rubi01_04_03Rule021EulerWeightedStationaryAffineNegativeLog.heads .complex := euler_weighted_affine_log_complex true
+
+abbrev ewsAffineD := foldM (ew "h") ewsM1
+
+/-- Raise the exponent to integrate the nonlogarithmic affine weight. -/
+def rubi01_04_03Rule021EulerWeightedStationaryAffinePower : CalculusRule := { written with
+  id := "integration.rubi01_04_03Rule021EulerWeightedStationaryAffinePower"
+  shape := .antideriv
+  conditions := ewsConditions ++ [eulerZero "i", .ne ewsAffineD (.int 0)]
+  result := foldD (foldM (.pow ewsAffine ewsM1) (.pow eulerFoldY (ew "n"))) ewsAffineD
+  integrals := []
+  substs := [] }
+
+local notation "affinePower" => rubi01_04_03Rule021EulerWeightedStationaryAffinePower
+
+private theorem euler_weighted_affine_power {𝕜 : Type} [RCLike 𝕜]
+    {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) :
+    AntiderivativeHoldsForAllExponents I P "x" (affinePower).conditions (affinePower).body (affinePower).result := by
+  intro env hc t hF
+  let a := env "a"; let b := env "b"; let c := env "c"
+  let d := env "d"; let e := env "e"; let f := env "f"
+  let g := env "g"; let h := env "h"; let m := env "m"; let n := env "n"
+  let A (x : 𝕜) := g+h*x
+  let Q (x : 𝕜) := a+b*x+c*x^2
+  let Y (x : 𝕜) := P.pow (d+e*x+f*I.root (Q x) 2) n
+  have hz (s : String) (hs : ConditionHoldsWithPowers I P env (eulerZero s)) : env s = 0 := by
+    simpa [evalWithPowers] using hs.2.2
+  obtain ⟨he,hs⟩ := weighted_stationary_parameters hz (fun _ _ h => h)
+    (fun k hk => hc k (List.mem_append_left _ hk))
+  have hi := hz _ (hc (eulerZero "i") (by simp [rubi01_04_03Rule021EulerWeightedStationaryAffinePower, ewsConditions]))
+  have hD : h*(m+1) ≠ 0 := by
+    simpa [evalWithPowers, h,m] using (hc (.ne ewsAffineD (.int 0))
+      (by simp [rubi01_04_03Rule021EulerWeightedStationaryAffinePower, ewsConditions])).2.2
+  have hconst (x : 𝕜) : Y x = Y t := by
+    rcases hs with hf | ⟨hb,hc⟩ <;> simp [Y,Q,e,he,f,b,c, *]
+  have dY : HasDerivAt Y 0 t := (hasDerivAt_const t (Y t)).congr_of_eventuallyEq (.of_forall hconst)
+  have hsource := hF.mono fun x hx => (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 hx
+  have hW (x : 𝕜) (hx : TermIsDefined I P (Function.update env "x" x) (written).body) : P.powDefined (A x) m := by
+    simpa [rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitutionAsPrinted,
+      rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitution, TermIsDefined,
+      exprValue, Function.update, A,g,h,m,hi] using hx.1.2.2
+  refine ⟨hsource.mono (fun x hx => ?_), ?_⟩
+  · apply (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.2
+    have hp := L.pow.defined_add_one (hW x hx)
+    have hy := hx.2
+    simp [rubi01_04_03Rule021EulerWeightedStationaryAffinePower, DefinedWithPowers, TermIsDefined, exprValue,
+      evalWithPowers, Function.update, Expr.closed, L.pow.pow_two, A,g,h,m,hD] at hp hy ⊢
+    exact ⟨hp, hy.1, hy.2⟩
+  · have hp := hW t hsource.self_of_nhds
+    have dp := hasDerivAt_pow_add_one L.pow hp (by simpa [A] using ((hasDerivAt_id' t).const_mul h).const_add g)
+    have H : HasDerivAt (fun x => P.pow (A x) (m+1) * Y x / (h*(m+1))) (P.pow (A t) m * Y t) t := by
+      apply ((dp.fun_mul dY).div_const _).congr_deriv
+      simp only [mul_zero, add_zero, zero_mul, zero_add]
+      rw [show P.pow (A t) m * ((m + 1) * h) * Y t = (P.pow (A t) m * Y t) * (h * (m + 1)) by ring, mul_div_cancel_right₀ _ hD]
+    simp_rw [(L.evalWithPowers_eq_exprValue_and_defined_iff _ _).1]
+    simpa [rubi01_04_03Rule021EulerWeightedStationaryAffinePower,
+      rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitutionAsPrinted,
+      rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitution,
+      exprValue, evalWithPowers, Function.update, L.pow.pow_two, A,Y,Q,a,b,c,d,e,f,g,h,m,n,hi] using H
+
+theorem rubi01_04_03Rule021EulerWeightedStationaryAffinePower_holds_real :
+    (affinePower).HoldsForAllExponents .real := euler_weighted_affine_power InterpretationLaws.real
+
+theorem rubi01_04_03Rule021EulerWeightedStationaryAffinePower_holds_complex :
+    (affinePower).HoldsForAllExponents .complex := .of_off_all_cuts (by decide)
+      (euler_weighted_affine_power InterpretationLaws.complex)
 
 end OSR.Rubi
