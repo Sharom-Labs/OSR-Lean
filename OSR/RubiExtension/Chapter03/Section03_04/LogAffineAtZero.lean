@@ -161,7 +161,7 @@ theorem released_affine_log_at_zero_complex (a b c d e p x : ℂ)
 
 /-- The direct affine terminal on a written open result guard, usable for
 complex slopes as well as for the positive-real-ratio rule. -/
-def affineAtZeroConditionalStatement : Prop :=
+def AffineAtZeroConditionalStatement : Prop :=
   ∀ (a b c d e p x : ℂ), d ≠ 0 → e ≠ 0 →
     PowerExtension.complex.powDefined (d+e*x) p →
     affineLogArg PowerExtension.complex c d e p x ∈ Complex.slitPlane →
@@ -172,7 +172,7 @@ def affineAtZeroConditionalStatement : Prop :=
       b*p*Heads.complexPolyLog 2 (z t)) (L x/x) x
 
 theorem rubiExtension03_04AffineLogAtZeroDirectChart_holds_complex :
-    affineAtZeroConditionalStatement := by
+    AffineAtZeroConditionalStatement := by
   intro a b c d e p x hd he hQ hA hx hz
   have hpoly : -e*x/d ∈ Heads.polyLogPlane := by
     rcases hz with h | h

@@ -28,8 +28,8 @@ def affine_form(rule):
             'Unequal[d0,0]', '(Element[p,Integers] || Less[Abs[Arg[d0]],Pi])',
             slit('w0'), slit('x'), slit('1-z')))),
         'FreeQ[{a,b,c,d,e,p},x] && NeQ[d*e,0]',
-        {'complex': (NS + rule.name + '_holds_complex', ': affineAtZeroConditionalStatement')},
-        {NS+k: DEFINITIONS[k] for k in ('affineAtZeroConditionalStatement', 'affineLog', 'affineLogArg')})
+        {'complex': (NS + rule.name + '_holds_complex', ': AffineAtZeroConditionalStatement')},
+        {NS+k: DEFINITIONS[k] for k in ('AffineAtZeroConditionalStatement', 'affineLog', 'affineLogArg')})
 
 
 HEADS = {
@@ -114,7 +114,7 @@ def exp_form(rule):
                 statements['real'] = (NS+rule.name+'_result_holds_real', REAL_SIGNATURES[(head, mode)])
             defs = [statement, *common]
             if not monomial:
-                defs += ['expLogFirst', 'complexExpLetterChartDomain']
+                defs += ['expLogFirst', 'ComplexExpLetterChartDomain']
             defs += ['expLogWeight', 'expLogWeightPrimitive'] if weighted else ['expLetterRate']
             return ConditionalForm(f'Int[{lhs},x]', exp_terms(head, mode, left, right, monomial), selectors,
                                    statements, {NS+k: DEFINITIONS[k] for k in defs})
@@ -127,7 +127,7 @@ def conditional_form(rule):
 
 # Full Lean propositions and the meanings of their helper definitions.
 DEFINITIONS = {
-    'affineAtZeroConditionalStatement': ''': Prop :=
+    'AffineAtZeroConditionalStatement': ''': Prop :=
   ∀ (a b c d e p x : ℂ), d ≠ 0 → e ≠ 0 →
     PowerExtension.complex.powDefined (d+e*x) p →
     affineLogArg PowerExtension.complex c d e p x ∈ Complex.slitPlane →
@@ -171,16 +171,16 @@ DEFINITIONS = {
   if recip then w⁻¹ else w''',
     'expLetterSlopeShift': '''{K : Type} [Zero K] (recip : Bool) (k : K) : K :=
   if recip then k else 0''',
-    'complexExpLetterChartDomain': '''(recip : Bool) (w : ℂ) : Prop :=
+    'ComplexExpLetterChartDomain': '''(recip : Bool) (w : ℂ) : Prop :=
   (recip = true → w ≠ 0) ∧ orientedExpLetter recip w ∈ Heads.polyLogPlane''',
     'expLogWeight': '''(e f : ℂ) (m : ℕ) (t : ℂ) : ℂ := (e+f*t)^(m+1)/(f*((m : ℂ)+1))''',
     'expLogWeightPrimitive': '''(e f : ℂ) (m : ℕ) (t : ℂ) : ℂ := expLogWeight e f (m+1) t/(f*((m : ℂ)+1))''',
     'expLetterRate': '''{K : Type} [Neg K] (recip : Bool) (k : K) : K :=
   if recip then -k else k''',
-    'conditionalExpBaseStatement': '''(F : ExpLogHead) (left right : Bool) : Prop :=
+    'ConditionalExpBaseStatement': '''(F : ExpLogHead) (left right : Bool) : Prop :=
   ∀ (a b c d x : ℂ), d ≠ 0 → a-b*expLogScale F ≠ 0 →
   expLogPoleFactor F (c+d*x) ≠ 0 → expLogSource F a b c d x ∈ slitPlane →
-  complexExpLetterChartDomain left (expLogFirst F a b c d x) →
+  ComplexExpLetterChartDomain left (expLogFirst F a b c d x) →
   orientedExpLetter right (expLogSecond F c d x) ∈ Heads.polyLogPlane →
   let k := expLogFrequency F*d
   let u := fun t => orientedExpLetter left (expLogFirst F a b c d t)
@@ -189,11 +189,11 @@ DEFINITIONS = {
   HasDerivAt (fun t => t*(log (expLogSource F a b c d t)-log (1-u t)+log (1-v t))-
     ν*t^2/2-Heads.complexPolyLog 2 (u t)/expLetterRate left k+
     Heads.complexPolyLog 2 (v t)/expLetterRate right k) (log (expLogSource F a b c d x)) x''',
-    'conditionalExpWeightStatement': '''(F : ExpLogHead) (left right : Bool) : Prop :=
+    'ConditionalExpWeightStatement': '''(F : ExpLogHead) (left right : Bool) : Prop :=
   ∀ (a b c d e f x : ℂ) (m : ℕ) (N₁ N₂ : ℂ → ℂ),
   0 < m → f ≠ 0 → a-b*expLogScale F ≠ 0 → expLogPoleFactor F (c+d*x) ≠ 0 →
   expLogSource F a b c d x ∈ slitPlane →
-  complexExpLetterChartDomain left (expLogFirst F a b c d x) →
+  ComplexExpLetterChartDomain left (expLogFirst F a b c d x) →
   orientedExpLetter right (expLogSecond F c d x) ∈ Heads.polyLogPlane →
   let k := expLogFrequency F*d
   let u := fun t => orientedExpLetter left (expLogFirst F a b c d t)
@@ -203,7 +203,7 @@ DEFINITIONS = {
   HasDerivAt N₁ ((e+f*x)^m*log (1-u x)) x → HasDerivAt N₂ ((e+f*x)^m*log (1-v x)) x →
   HasDerivAt (fun t => expLogWeight e f m t*(L t-log (1-u t)+log (1-v t))-
     ν*expLogWeightPrimitive e f m t+N₁ t-N₂ t) ((e+f*x)^m*L x) x''',
-    'conditionalExpMonomialBaseStatement': '''(F : ExpLogHead) (right : Bool) : Prop :=
+    'ConditionalExpMonomialBaseStatement': '''(F : ExpLogHead) (right : Bool) : Prop :=
   ∀ (a b c d x : ℂ), d ≠ 0 → a-b*expLogScale F = 0 →
   expLogPoleFactor F (c+d*x) ≠ 0 → expLogSource F a b c d x ∈ slitPlane →
   orientedExpLetter right (expLogSecond F (-c) (-d) x) ∈ Heads.polyLogPlane →
@@ -212,7 +212,7 @@ DEFINITIONS = {
   HasDerivAt (fun t => t*(log (expLogSource F a b c d t)+log (1-v t))+
     expLetterSlopeShift right k*t^2/2+Heads.complexPolyLog 2 (v t)/expLetterRate right k)
     (log (expLogSource F a b c d x)) x''',
-    'conditionalExpMonomialWeightStatement': '''(F : ExpLogHead) (right : Bool) : Prop :=
+    'ConditionalExpMonomialWeightStatement': '''(F : ExpLogHead) (right : Bool) : Prop :=
   ∀ (a b c d e f x : ℂ) (m : ℕ) (N : ℂ → ℂ),
   0 < m → f ≠ 0 → a-b*expLogScale F = 0 → expLogPoleFactor F (c+d*x) ≠ 0 → expLogSource F a b c d x ∈ slitPlane →
   orientedExpLetter right (expLogSecond F (-c) (-d) x) ∈ Heads.polyLogPlane →

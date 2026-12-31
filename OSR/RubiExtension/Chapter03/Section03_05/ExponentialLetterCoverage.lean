@@ -74,13 +74,13 @@ def expLetterSlopeShift {K : Type} [Zero K] (recip : Bool) (k : K) : K :=
 
 /-- A reciprocal chart needs a nonzero original letter; the direct log
 can be used at the identically zero letter. -/
-def complexExpLetterChartDomain (recip : Bool) (w : ℂ) : Prop :=
+def ComplexExpLetterChartDomain (recip : Bool) (w : ℂ) : Prop :=
   (recip = true → w ≠ 0) ∧ orientedExpLetter recip w ∈ Heads.polyLogPlane
 
 /-- The logarithmic correction for either fixed complex orientation. -/
 theorem complex_exponential_letter_on_chart {w : ℂ → ℂ} {k x : ℂ}
     (hW : HasDerivAt w (k*w x) x) (h1 : w x ≠ 1) (recip : Bool)
-    (h : complexExpLetterChartDomain recip (w x)) :
+    (h : ComplexExpLetterChartDomain recip (w x)) :
     HasDerivAt (fun t => Complex.log (1-orientedExpLetter recip (w t)))
       (-k*w x/(1-w x)-expLetterSlopeShift recip k) x := by
   cases recip
@@ -95,7 +95,7 @@ theorem complex_exponential_letter_on_chart {w : ℂ → ℂ} {k x : ℂ}
 /-- The direct and reciprocal result conditions jointly cover every finite
 letter other than the original zero of its affine factor. -/
 theorem complexExpLetterChartDomain_cover {w : ℂ} (h1 : w ≠ 1) :
-    complexExpLetterChartDomain false w ∨ complexExpLetterChartDomain true w := by
+    ComplexExpLetterChartDomain false w ∨ ComplexExpLetterChartDomain true w := by
   rcases polyLogPlane_or_inv h1 with h | ⟨hi, hw⟩
   · exact .inl ⟨by simp, h⟩
   · exact .inr ⟨fun _ => Complex.slitPlane_ne_zero hw, hi⟩
@@ -106,7 +106,7 @@ def expLetterRate {K : Type} [Neg K] (recip : Bool) (k : K) : K :=
 
 theorem complex_exp_dilog_on_chart {w : ℂ → ℂ} {k x : ℂ} (hk : k ≠ 0)
     (hW : HasDerivAt w (k*w x) x) (hz : w = 0 ∨ w x ≠ 0) (recip : Bool)
-    (h : complexExpLetterChartDomain recip (w x)) :
+    (h : ComplexExpLetterChartDomain recip (w x)) :
     HasDerivAt (fun t => -Heads.complexPolyLog 2 (orientedExpLetter recip (w t))/
       expLetterRate recip k) (Complex.log (1-orientedExpLetter recip (w x))) x := by
   cases recip

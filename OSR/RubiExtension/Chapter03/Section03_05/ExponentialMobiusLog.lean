@@ -119,7 +119,7 @@ theorem exp_weighted_conditional_complex {T z V J N₁ N₂ : ℂ → ℂ} {a b 
     let B₁ := fun t => Complex.log (1-orientedExpLetter leftRecip (w₁ t))
     let B₂ := fun t => Complex.log (1-orientedExpLetter rightRecip (w₂ t))
     let ν := expLetterSlopeShift leftRecip κ-expLetterSlopeShift rightRecip κ
-    complexExpLetterChartDomain leftRecip (w₁ x) → complexExpLetterChartDomain rightRecip (w₂ x) →
+    ComplexExpLetterChartDomain leftRecip (w₁ x) → ComplexExpLetterChartDomain rightRecip (w₂ x) →
     HasDerivAt N₁ (P*B₁ x) x → HasDerivAt N₂ (P*B₂ x) x →
     HasDerivAt (fun t => V t*(Complex.log (a+b*T t)-B₁ t+B₂ t)-ν*J t+N₁ t-N₂ t)
       (P*Complex.log (a+b*T x)) x := by
@@ -162,7 +162,7 @@ theorem exp_base_conditional_complex {T z : ℂ → ℂ} {a b η σ κ x : ℂ}
     let u := fun t => orientedExpLetter leftRecip (w₁ t)
     let v := fun t => orientedExpLetter rightRecip (w₂ t)
     let ν := expLetterSlopeShift leftRecip κ-expLetterSlopeShift rightRecip κ
-    complexExpLetterChartDomain leftRecip (w₁ x) → complexExpLetterChartDomain rightRecip (w₂ x) →
+    ComplexExpLetterChartDomain leftRecip (w₁ x) → ComplexExpLetterChartDomain rightRecip (w₂ x) →
     HasDerivAt (fun t => t*(Complex.log (a+b*T t)-Complex.log (1-u t)+Complex.log (1-v t))-
       ν*t^2/2-Heads.complexPolyLog 2 (u t)/expLetterRate leftRecip κ+
       Heads.complexPolyLog 2 (v t)/expLetterRate rightRecip κ) (Complex.log (a+b*T x)) x := by
