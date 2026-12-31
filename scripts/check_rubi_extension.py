@@ -18,11 +18,12 @@ import rubi_extension_exponentials as exponentials
 import rubi_extension_harmonics as harmonics
 import rubi_extension_lambert as lambert
 import rubi_extension_reciprocal as reciprocal
-from rubi_extension_forms import ANGLES, DEFAULT, RecordForm
+from rubi_extension_forms import ANGLES, DEFAULT
 from rubi_extension_conditional import has_conditional
 import rubi_extension_logarithms as logarithms
 import rubi_extension_three_binomials as three_binomials
 import rubi_extension_trinomials as trinomials
+import rubi_extension_quartic as quartic
 from rubi_restated import term
 from rubi_shapes import rewrite
 from rubi_state.lean_terms import ff, lean_cond, lean_expr, lean_str
@@ -33,10 +34,8 @@ ROOT = Path(__file__).resolve().parents[1]
 FIELDS = 'id rubi_file placement gap lean_real lean_complex measure tests upstream_status'.split()
 KEY = r'integration\.rubiExtension\w+'
 TYPED_RULES = {schema.ID: schema for schema in (harmonics, reciprocal)}
-FORMS = {section: family.FORM for family in (logarithms, three_binomials, trinomials)
-         for section in family.SECTIONS} | dict.fromkeys(('4.7.m', '6.7.m'), ANGLES) | {
-             '1.2.2.7.m': RecordForm(pattern_domain=False, constructor_fields=True),
-         }
+FORMS = {section: family.FORM for family in (logarithms, three_binomials, trinomials, quartic)
+         for section in family.SECTIONS} | dict.fromkeys(('4.7.m', '6.7.m'), ANGLES)
 MODULES = {
     '04_07': 'OSR/RubiExtension/Chapter04/Section04_07/Statements.lean',
     '06_07': 'OSR/RubiExtension/Chapter06/Section06_07/Statements.lean',

@@ -12,7 +12,9 @@ import sqlite3
 import mpmath as mp
 import sympy as sp
 
-from check_lambert_w_extension import CORPUS, evaluate
+from check_lambert_w_extension import CORPUS, evaluate, normalize as normalize_downvalue
+from check_rubi_extension import read_rules
+from rubi_extension_match import WrittenConditionExcluded, eval_term, match
 from rubi_restated import term
 
 
@@ -55,8 +57,8 @@ def factors(node, mult=Fraction(1)):
 
 
 def polynomial(node, env, x):
-    if isinstance(node, int):
-        return sp.Integer(node)
+    if isinstance(node, (int, Fraction)):
+        return sp.Rational(node)
     if isinstance(node, str):
         return x if node == 'x' else sp.sympify(env.get(node, sp.Symbol(node)))
     head, *args = node
@@ -94,13 +96,13 @@ def partial_fractions(source, t):
     terms = []
     for r, multiplicity in roots.items():
         field = sp.QQ.algebraic_field(r) if not r.is_Rational else sp.QQ
-        shift = t + r
-        a = sp.Poly(proper.as_expr().subs(t, shift), t, domain=field)
-        b = sp.Poly(d.as_expr().subs(t, shift), t, domain=field).exquo(sp.Poly(t**multiplicity, t))
+        shift = sp.Poly(t+r, t, domain=field)
+        a = proper.set_domain(field).compose(shift).rep
+        b = d.set_domain(field).compose(shift).exquo(sp.Poly(t**multiplicity, t, domain=field)).rep
         c = []
         for i in range(multiplicity):
-            c.append(sp.simplify((a.nth(i) - sum(b.nth(i-j)*v for j, v in enumerate(c))) / b.nth(0)))
-        terms.extend((r, multiplicity-i, v) for i, v in enumerate(c) if v)
+            c.append((a.nth(i) - sum((b.nth(i-j)*v for j, v in enumerate(c)), field.zero)) / b.nth(0))
+        terms.extend((r, multiplicity-i, field.to_sympy(v)) for i, v in enumerate(c) if v)
     return poly, terms
 
 
@@ -199,7 +201,7 @@ def hermite(weight, cubic, u):
     boundary, residual, excess = 0, 0, 0
     F = sp.Poly(cubic, u)
     for r in dict.fromkeys(r for r, _, _ in terms):
-        f = [F.diff((u, i)).eval(r)/sp.factorial(i) for i in range(4)]
+        f = [sp.expand(F.diff((u, i)).eval(r)/sp.factorial(i)) for i in range(4)]
         branch = f[0] == 0
         tip = f[1] if branch else f[0]
         if tip == 0:
@@ -211,10 +213,10 @@ def hermite(weight, cubic, u):
                 continue
             k = n if branch else n-1
             scale = (sp.Rational(1, 2)-k)*tip if branch else -k*tip
-            a = value/scale
+            a = sp.expand(value/scale)
             boundary += a/(u-r)**k
             for i, v in enumerate(f):
-                coeff[i-k-1] -= a*v*(sp.Rational(i, 2)-k)
+                coeff[i-k-1] = sp.expand(coeff[i-k-1] - a*v*(sp.Rational(i, 2)-k))
             excess += 1
         for i, v in coeff.items():
             if i < 0 and v:
@@ -234,16 +236,16 @@ def hermite(weight, cubic, u):
                 top[i+n-1] -= a*v*(n+sp.Rational(i, 2))
         excess += 1
     residual += top[0]+top[1]*u
-    remainder = sp.Poly(sp.cancel(u*residual), u)
+    remainder = sp.Poly(sp.cancel(u*residual, extension=True), u)
     if remainder.degree() > 2:
         raise AssertionError('unreduced cubic weight')
-    if sp.cancel(weight-cubic*sp.diff(boundary, u)-sp.diff(cubic, u)*boundary/2-residual) != 0:
+    if sp.cancel(weight-cubic*sp.diff(boundary, u)-sp.diff(cubic, u)*boundary/2-residual, extension=True) != 0:
         raise AssertionError('invalid exact Hermite decomposition')
     return boundary, remainder, excess
 
 
 @lru_cache(maxsize=256)
-def prepare_split(data_items, t):
+def prepare_cubic(data_items, t):
     u, cubic, weight = elliptic_weight(dict(data_items), t)
     return u, cubic, *hermite(weight, cubic, u)
 
@@ -254,13 +256,16 @@ def split_witness(data, t, at):
     This is a derivative witness, not dispatch or a general cubic terminal.
     The sine argument is formed with x itself, not sqrt(x*x).
     """
-    u, cubic, boundary, residual, steps = prepare_split(tuple(data.items()), t)
+    u, cubic, boundary, residual, steps = prepare_cubic(tuple(data.items()), t)
     D, T = data['D'], data['T']
     d, e = D.subs(t, 0), D.diff(t)
     center = 1/d
     roots = [r for r, n in sp.roots(cubic).items() if r != center and n == 1]
-    lower = max(r for r in roots if r < center)
-    other, = set(roots) - {lower}
+    if all(r.is_real for r in roots):
+        lower = max(r for r in roots if r < center)
+        other, = set(roots) - {lower}
+    else:
+        lower, other = sorted(roots, key=sp.im)
     delta = lower - center
     modulus = numeric(delta / (other - center))
     scale = mp.sqrt(numeric(-e/(d*delta)))
@@ -289,6 +294,51 @@ def split_witness(data, t, at):
             moments += h2/c0*mp.ellippi(-b/c0, phi, modulus)
         boundary_value = stepfn(1/lin)*(x*mp.sqrt(lin)*mp.sqrt(tfn(x*x))/lin**2)
         return boundary_value + (2*b/sheet_scale)*moments
+
+    return primitive, residual.nth(0), steps
+
+
+@lru_cache(maxsize=1)
+def cubic_kernels():
+    prefix = 'rubiExtension01_02_02_04Cubic'
+    wanted = {'First', 'Second', 'PoleMinusOne', 'PolePlusOne', 'PoleNegative', 'PolePositive'}
+    kernels = {r.name.removeprefix(prefix): freeze(r.result) for r in read_rules()
+               if r.name.startswith(prefix) and r.name.removeprefix(prefix) in wanted}
+    assert set(kernels) == wanted
+    return kernels
+
+
+def conjugate_witness(data, t):
+    """Replay the existing real cubic moments in the signed original coordinate."""
+    u, cubic, boundary, residual, steps = prepare_cubic(tuple(data.items()), t)
+    D, T = data['D'], data['T']
+    d, e = D.subs(t, 0), D.diff(t)
+    center = 1/d
+    root, = (z for z in sp.roots(cubic) if sp.im(z) > 0)
+    lead = sp.Poly(cubic, u).LC()
+    length = sp.sqrt((center-sp.re(root))**2+sp.im(root)**2)
+    delta = sp.sign(lead)*length
+    s = sp.simplify(-center/delta)
+    kind = 'PolePlusOne' if s == 1 else 'PoleMinusOne' if s == -1 else 'PolePositive' if s > 0 else 'PoleNegative'
+    p, r, b, g, k = map(numeric, (s, center, delta, sp.sqrt(abs(lead)*length**3),
+                                (1-sp.sign(lead)*(center-sp.re(root))/length)/2))
+    d0, e0 = numeric(d), numeric(e)
+    scale = mp.sqrt(-e0/(d0*b))
+    h0, h1, h2 = (numeric(residual.nth(i)) for i in (1, 2, 0))
+    tfn, stepfn = (sp.lambdify(y, src, 'mpmath') for y, src in ((t, T), (u, boundary)))
+    kernels = cubic_kernels()
+    first, second, pole = (eval_term(kernels[name], {}) for name in ('First', 'Second', kind))
+
+    def primitive(x):
+        lin = d0+e0*x*x
+        w = scale*x/mp.sqrt(lin)
+        env = {'x': w, 'k': k, 's': p}
+        moments = (h0+r*h1)*evaluate(first, env)
+        if h1:
+            moments += b*h1*evaluate(second, env)
+        if h2:
+            moments += (h2/b)*evaluate(pole, env)
+        return stepfn(1/lin)*x*mp.sqrt(lin)*mp.sqrt(tfn(x*x))/lin**2 + (b/g)*moments
 
     return primitive, residual.nth(0), steps
 
@@ -398,12 +448,101 @@ def work_probes():
             print(json.dumps({'id': i, 'fixture': kind, 'derivative_probes': len(points)}))
 
 
+def written_rules(suffixes):
+    prefix = 'rubiExtension01_02_02_07'
+    rules = [r for r in read_rules() if r.name.removeprefix(prefix) in suffixes]
+    if len(rules) != len(suffixes):
+        raise AssertionError(f'missing written rules: {suffixes}')
+    return rules
+
+
+def written_matches(rules, body, params):
+    source = normalize_downvalue(eval_term(freeze(body), params))
+    for rule in rules:
+        pattern = eval_term(freeze(rule.pattern[1]), {})
+        envs = (env for env in match(pattern, source, {'x': 'x'}) if eval_term(freeze(rule.guards), env))
+        # Flat matching can bind optional coefficients to grouped terms.
+        # The written FreeQ guard must reject any such binding involving x.
+        for env in envs:
+            yield rule.id, eval_term(freeze(rule.result), env)
+
+
+def written_symbolic_probes():
+    from rubi_extension_quartic import VARIANTS
+
+    rules = written_rules(VARIANTS)
+    cases = {39468: 'PureLinearSymbolic', 39472: 'PureWeightedSymbolic',
+             39600: 'LinearSymbolic', 39604: 'WeightedSymbolic'}
+    with mp.workdps(65):
+        for case, body in named_witnesses(tuple(cases)):
+            variant = cases[case]
+            pure = variant.startswith('Pure')
+            params = dict(A=2, B=3, C=5, a=4, b=-5, c=-1 if pure else 1, d=3, e=2, q=Fraction(2, 7))
+            points = (mp.mpf('-.2'), mp.mpf(0), mp.mpf('.25'), mp.mpc('.25', '.1'), mp.mpc('-.2', '-.1'))
+            fixtures = ((params, points),
+                        (params | {'c': 1 if pure else 3}, (mp.mpc('.2', '-.1'),)))
+            for fixture, probes in fixtures:
+                [(rule_id, result)] = written_matches(rules, body, fixture)
+                assert rule_id.endswith('07' + variant), (case, rule_id)
+                for x in probes:
+                    evaluate(result, {'x': x})  # Check the center even if the stencil omits it.
+                    check(body, fixture, lambda v: evaluate(result, {'x': v}), x,
+                          direction=1+1j if x.imag else 1)
+            for q in (0, Fraction(5, 2)):
+                assert not list(written_matches(rules, body, params | {'q': q})), (case, q)
+            [(_, result)] = written_matches(rules, body, params)
+            try:
+                evaluate(result, {'x': mp.mpf(3)})
+            except WrittenConditionExcluded:
+                pass
+            else:
+                raise AssertionError(f'{case}: evaluated through a written Appell cut')
+            print(json.dumps({'id': case, 'written_rule': rule_id, 'derivative_probes': 6}))
+
+
+def written_conic_probes():
+    """Match the written conic rules and rationalize the resulting residual."""
+    rules = written_rules({'WeightedConic', 'WeightedConicPure'})
+    params = dict(A=2, B=3, C=5, a=4, b=-5, c=1, d=3, e=2)
+    z = sp.Symbol('z')
+    expected = {39361, 39362, 39364, 39365, 39366, 39502, 39503, 39504, 39506, 39507}
+    solved = set()
+    with mp.workdps(65):
+        for case, body in work_inputs():
+            fixture = params | ({'c': -1} if case in {39361, 39362, 39364, 39365, 39366} else {})
+            accepted = list(written_matches(rules, body, fixture))
+            if not accepted:
+                continue
+            if len(accepted) != 1 or case not in expected:
+                raise AssertionError(f'unexpected conic dispatch at {case}: {accepted}')
+            rule_id, (substitution, (integral, residual, binder), variable, chart) = accepted[0]
+            assert substitution == 'Subst' and integral == 'Int' and binder == variable == 'x'
+            R = sp.cancel(polynomial(residual, {}, z))
+            chart_at = lambda x: evaluate(chart, {'x': x})
+            probes = [mp.mpf('-.2'), mp.mpf(0), mp.mpf('.25'), mp.mpc('.25', '.1'), mp.mpc('-.2', '-.1')]
+            for x in probes:
+                primitive = rational_primitive(R, z, chart_at(x), real=not x.imag)
+                check(body, fixture, lambda v: primitive(chart_at(v)), x, direction=1+1j if x.imag else 1)
+            solved.add(case)
+            print(json.dumps({'id': case, 'written_rule': rule_id, 'derivative_probes': len(probes)}))
+    if solved != expected:
+        raise AssertionError(f'conic dispatch missed {sorted(expected - solved)}')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--written-conic', action='store_true', help='replay the two written conic rules')
+    parser.add_argument('--written-symbolic', action='store_true', help='replay the four written Appell rules')
     parser.add_argument('--work-probes', action='store_true', help='run specialized probes on the work partition only')
     parser.add_argument('--released-shape-candidates', action='store_true',
                         help='inventory already solved inputs of the same literal source shape')
     args = parser.parse_args()
+    if args.written_conic:
+        written_conic_probes()
+        return
+    if args.written_symbolic:
+        written_symbolic_probes()
+        return
     if args.work_probes:
         work_probes()
         return

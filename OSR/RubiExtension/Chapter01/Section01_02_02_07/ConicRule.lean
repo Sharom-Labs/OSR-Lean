@@ -14,6 +14,8 @@ namespace OSR.RubiExtension.QuarticQuotients.WrittenConic
 
 open OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
+variable {K : Type} [RCLike K] {I : FieldInterpretation K} {P : PowerExtension I}
+
 abbrev v := Expr.var
 abbrev i := Expr.int
 abbrev add := Expr.app2 .add
@@ -23,43 +25,48 @@ abbrev inv (u : Expr) := Expr.pow u (i (-1))
 abbrev sq (u : Expr) := Expr.pow u (i 2)
 abbrev x := v "x"
 abbrev D (u : Expr) := add (v "d") (mul (v "e") u)
-abbrev T (u : Expr) := add (add (v "a") (mul (v "b") u)) (mul (v "c") (sq u))
+abbrev T (pure : Bool) (u : Expr) :=
+  add (if pure then v "a" else add (v "a") (mul (v "b") u)) (mul (v "c") (sq u))
 abbrev W (u : Expr) := add (add (v "A") (mul (v "B") u)) (mul (v "C") (sq u))
 abbrev j := add (v "q") (inv (i 2))
 abbrev H := sub (i 1) (mul (v "e") (sq x))
 abbrev t := mul (mul (v "d") (sq x)) (inv H)
 abbrev quartic (a b c : String) :=
   add (add (v a) (mul (v b) (sq x))) (mul (v c) (.pow x (i 4)))
-abbrev source := mul (mul (quartic "A" "B" "C") (.pow (D (sq x)) (v "q"))) (inv (sq (quartic "a" "b" "c")))
-abbrev residual := mul (mul (mul (W t) (.pow (D t) j)) (inv (sq (T t)))) (inv H)
+abbrev source (pure : Bool) := mul (mul (quartic "A" "B" "C") (.pow (D (sq x)) (v "q")))
+  (.pow (if pure then add (v "a") (mul (v "c") (.pow x (i 4))) else quartic "a" "b" "c") (i (-2)))
+abbrev residual (pure : Bool) := mul (mul (mul (W t) (.pow (D t) j)) (inv (sq (T pure t)))) (inv H)
 abbrev chart := mul x (inv (.app2 .root (D (sq x)) (i 2)))
 abbrev conditions : List Condition := [.ne (v "d") (i 0), .int j]
 
-def rubiExtension01_02_02_07WeightedConic : CalculusRule where
-  id := "integration.rubiExtension01_02_02_07WeightedConic"
+def build (pure : Bool) : CalculusRule where
+  id := if pure then "integration.rubiExtension01_02_02_07WeightedConicPure"
+    else "integration.rubiExtension01_02_02_07WeightedConic"
   shape := .antiderivSubst
   x := "x"
-  body := source
+  body := source pure
   result := v "I1"
-  independent := ["a","b","c","d","e","A","B","C","q"]
+  independent := if pure then ["a","c","d","e","A","B","C","q"] else ["a","b","c","d","e","A","B","C","q"]
   conditions := conditions
-  integrals := [("I1", residual)]
+  integrals := [("I1", residual pure)]
   substs := [("I1", chart)]
   priority := 100000
   description := "Send the weighted half-order quartic quotient to an ordinary rational integral"
   provenance := ⟨.derived, []⟩
 
-variable {K : Type} [RCLike K] {I : FieldInterpretation K} {P : PowerExtension I}
+def rubiExtension01_02_02_07WeightedConic : CalculusRule := build false
 
-private theorem holds (L : InterpretationLaws I P) :
-    SubstitutionHoldsForAllExponents I P "x" conditions source (v "I1") [("I1",residual)] [("I1",chart)] := by
+def rubiExtension01_02_02_07WeightedConicPure : CalculusRule := build true
+
+private theorem holds (L : InterpretationLaws I P) (pure : Bool) :
+    SubstitutionHoldsForAllExponents I P "x" conditions (source pure) (v "I1") [("I1",residual pure)] [("I1",chart)] := by
   refine L.substitution_holds_of_integrand_values fun env hc => ?_
   let δ := env "d"
   let ε := env "e"
   let q := env "q"
   let J := q + (2 : K)⁻¹
   let D₀ (u : K) := δ+ε*u
-  let T₀ (u : K) := env "a"+env "b"*u+env "c"*u^2
+  let T₀ (u : K) := env "a"+(if pure then 0 else env "b")*u+env "c"*u^2
   let Y (u : K) := I.root (D₀ (u^2)) 2
   let Z (u : K) := u*(Y u)⁻¹
   let H₀ (u : K) := 1-ε*u^2
@@ -73,7 +80,7 @@ private theorem holds (L : InterpretationLaws I P) :
   have h4 (u : K) : u^4 = (u^2)^2 := by ring
   have hSource : ∀ᶠ v in 𝓝 x₀, P.powDefined (D₀ (v^2)) q ∧ T₀ (v^2) ≠ 0 := by
     filter_upwards [hF] with u hu
-    simpa [source,quartic,D,T,W,x,v,i,add,mul,inv,sq,TermIsDefined,exprValue,Expr.closed,Function.update,
+    cases pure <;> simpa [source,quartic,D,T,W,x,v,i,add,mul,inv,sq,TermIsDefined,exprValue,Expr.closed,Function.update,
       L.pow.pow_two,L.pow_two_defined,L.pow_neg_one_defined,D₀,T₀,δ,ε,q,h4] using hu
   have hh : ∀ᶠ u in 𝓝 x₀, HasStrictDerivAt (fun v => D₀ (v^2)) (2*ε*u) u ∧
       I.rootDefined (D₀ (u^2)) 2 ∧ D₀ (u^2) ≠ 0 := hSource.mono fun u hu => by
@@ -111,30 +118,43 @@ private theorem holds (L : InterpretationLaws I P) :
   refine ⟨H₀ (Z x₀)/Y x₀, ?_, hZ, div_ne_zero hHnz hY, ?_, ?_,fun _ => by simp [v,TermIsDefined,exprValue]⟩
   · simpa [chart,D,x,v,i,add,mul,inv,sq,TermIsDefined,exprValue,Expr.closed,Function.update,
       L.pow.pow_two,L.pow_two_defined,L.pow_neg_one_defined,D₀,Y,δ,ε,hY] using hRoot
-  · simp only [residual, W, T, D, t, H, j, x, v, i, add, sub, mul, inv, sq, TermIsDefined, exprValue,
-      Expr.closed, Function.update, L.pow.pow_two, L.pow_two_defined, L.pow_neg_one_defined, L.pow.pow_neg_one,
-      dite_eq_left, dite_eq_right, not_false_eq_true, true_and, and_true, String.reduceEq]
-    have hd'' : H₀ (Z x₀) ≠ 0 := hHnz
+  · have hd'' : H₀ (Z x₀) ≠ 0 := hHnz
     have hT' : T₀ (U (Z x₀)) ≠ 0 := by rw [hU']; exact hSource.self_of_nhds.2
     have hN' : P.powDefined (D₀ (U (Z x₀))) J := by rwa [hU']
-    norm_num [zpow_neg, pow_ne_zero, H₀, U, D₀, T₀, J, δ, ε, q] at hd'' hT' hN' ⊢
-    repeat' first | assumption | constructor
-  · simp only [source,quartic,residual,W,T,D,t,H,j,x,v,i,add,sub,mul,inv,sq,exprValue,Function.update,
-      L.pow.pow_two,L.pow.pow_neg_one,dite_eq_left,dite_eq_right,not_false_eq_true,String.reduceEq,one_mul]
-    norm_num [zpow_neg]
-    simp only [h4]
-    rw [show (1 : K)/2 = 2⁻¹ by simp]
-    change (env "A" + env "B"*x₀^2 + env "C"*(x₀^2)^2)*P.pow (D₀ (x₀^2)) q*(T₀ (x₀^2)^2)⁻¹ =
-      ((env "A" + env "B"*U (Z x₀) + env "C"*(U (Z x₀))^2)*P.pow (D₀ (U (Z x₀))) J*
-        (T₀ (U (Z x₀))^2)⁻¹*(H₀ (Z x₀))⁻¹)*(H₀ (Z x₀)/Y x₀)
-    rw [hU',hPow]
-    field_simp
+    cases pure <;> simp only [residual, W, T, D, t, H, j, x, v, i, add, sub, mul, inv, sq,
+      Bool.false_eq_true, ite_eq_right, ite_eq_left, not_false_eq_true]
+    all_goals
+      simp only [TermIsDefined, exprValue, Expr.closed, Function.update, L.pow.pow_two, L.pow_two_defined,
+        L.pow_neg_one_defined, L.pow.pow_neg_one, dite_eq_left, dite_eq_right, not_false_eq_true, true_and,
+        and_true, String.reduceEq]
+      norm_num [zpow_neg, pow_ne_zero, H₀, U, D₀, T₀, J, δ, ε, q] at hd'' hT' hN' ⊢
+      repeat' first | assumption | constructor
+  · let W₀ (v : K) := env "A" + env "B"*v + env "C"*v^2
+    have heq : W₀ (x₀^2)*P.pow (D₀ (x₀^2)) q*(T₀ (x₀^2)^2)⁻¹ =
+      (W₀ (U (Z x₀))*P.pow (D₀ (U (Z x₀))) J * (T₀ (U (Z x₀))^2)⁻¹*(H₀ (Z x₀))⁻¹) *
+        (H₀ (Z x₀)/Y x₀) := by
+      rw [hU',hPow]
+      field_simp
+    cases pure <;> simp only [source,quartic,residual,W,T,t,H,j,x,v,i,add,sub,mul,inv,sq,D,
+      Bool.false_eq_true, ite_eq_right, ite_eq_left, not_false_eq_true]
+    all_goals
+      simp only [exprValue,Function.update,L.pow.pow_two,L.pow.pow_neg_one,dite_eq_left,dite_eq_right,
+        not_false_eq_true,String.reduceEq,one_mul]
+      norm_num [zpow_neg, W₀, H₀, U, D₀, T₀, J, δ, ε, q, h4] at heq ⊢
+      exact heq
 
 theorem rubiExtension01_02_02_07WeightedConic_holds_real :
-    rubiExtension01_02_02_07WeightedConic.HoldsForAllExponents .real := holds InterpretationLaws.real
+    rubiExtension01_02_02_07WeightedConic.HoldsForAllExponents .real := holds InterpretationLaws.real false
 
 theorem rubiExtension01_02_02_07WeightedConic_holds_complex :
     rubiExtension01_02_02_07WeightedConic.HoldsForAllExponents .complex :=
-  .of_off_all_cuts (by decide) (holds InterpretationLaws.complex)
+  .of_off_all_cuts (by decide) (holds InterpretationLaws.complex false)
+
+theorem rubiExtension01_02_02_07WeightedConicPure_holds_real :
+    rubiExtension01_02_02_07WeightedConicPure.HoldsForAllExponents .real := holds InterpretationLaws.real true
+
+theorem rubiExtension01_02_02_07WeightedConicPure_holds_complex :
+    rubiExtension01_02_02_07WeightedConicPure.HoldsForAllExponents .complex :=
+  .of_off_all_cuts (by decide) (holds InterpretationLaws.complex true)
 
 end OSR.RubiExtension.QuarticQuotients.WrittenConic
