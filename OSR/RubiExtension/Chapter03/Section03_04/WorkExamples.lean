@@ -3,6 +3,7 @@ module
 public import OSR.RubiExtension.Chapter03.Section03_04.AlignedQuadratic
 import OSR.RubiExtension.Chapter03.Section03_04.ExteriorQuadraticComplex
 import OSR.Toolkit.ComplexSquareRoots
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 
 @[expose] public noncomputable section
 
@@ -124,6 +125,43 @@ theorem worked_circular_even_complex (x : ℂ) (hQ : 1-x^2 ∈ Complex.slitPlane
     zero_lt_one (by norm_num) (by simpa using hQ') (by simpa using hD) (by simpa using hW)
   dsimp only at h ⊢
   simpa [complex_log_unit_power, quadratic, OSR.Toolkit.complex_sqrt_one, sub_eq_add_neg] using h
+
+/-- Row 52482 is at the Q1 resonance: no log-weighted even base is
+needed. The bare circular primitive is expressed via complex `ArcSinh`. -/
+theorem worked52482_complex (x : ℂ) (hx : x ≠ 0) (hQ : quadratic 1 (-1) x ∈ Complex.slitPlane) :
+    let S := fun t => ComplexFunctions.sqrt (quadratic 1 (-1) t)
+    let L := fun t => Complex.log (quadratic 1 (-1) t)
+    HasDerivAt (fun t => -(S t * L t)/t -
+      2*(ComplexFunctions.arcsinh (ComplexFunctions.sqrt (-1)*t)/ComplexFunctions.sqrt (-1)))
+      (x^(-2 : ℤ)*L x/S x) x := by
+  dsimp only
+  let L := fun t : ℂ => Complex.log (quadratic 1 (-1) t)
+  have dq : HasDerivAt (quadratic (1 : ℂ) (-1)) (2*(-1)*x) x := by
+    unfold quadratic
+    exact ((((hasDerivAt_id' x).pow 2).const_mul (-1)).const_add 1).congr_deriv (by ring)
+  have dL : HasDerivAt L (2*(1 : ℂ)*(-1)*x/quadratic 1 (-1) x) x :=
+    ((Complex.hasDerivAt_log hQ).comp x dq).congr_deriv (by ring)
+  have hd : PowerExtension.complex.powDefined (1*quadratic (1 : ℂ) (-1) x) 1 :=
+    .inl (by simpa using hQ)
+  have hw : logArgument PowerExtension.complex 1 1 1 (-1) 1 x ∈ Complex.slitPlane := by
+    simpa [logArgument, PowerExtension.complex] using hQ
+  have db := rubi_extension_03_04_arcsinh_base_complex_quadratic_holds_complex 1 0 1 1 (-1) 1 x 1
+    zero_lt_one (by norm_num) hQ hd hw
+  have dV : HasDerivAt (fun t => ComplexFunctions.arcsinh
+      (ComplexFunctions.sqrt (-1)*t)/ComplexFunctions.sqrt (-1))
+      (weight PowerExtension.complex 1 (-1) (-1/2) 0 x) x := by
+    dsimp only at db
+    simpa [logFactor, OSR.Toolkit.complex_sqrt_one, weight, PowerExtension.complex,
+      ComplexFunctions.sqrt, show (-1/2 : ℂ) = -(2⁻¹) by ring, Complex.cpow_neg, one_div] using db
+  have d := half_power_order_up_at_neg_two PowerDerivativeLaws.complex (.inl hQ) hx one_ne_zero dL dV
+  convert d using 1
+  · funext t
+    simp only [weight, PowerExtension.complex, zpow_neg_one, L, ComplexFunctions.sqrt]
+    rw [show ((-1/2)+1 : ℂ) = 2⁻¹ by ring]
+    ring
+  · simp only [weight, PowerExtension.complex, ComplexFunctions.sqrt, L]
+    rw [show (-1/2 : ℂ) = -(2⁻¹) by ring, Complex.cpow_neg]
+    ring
 
 /-- Row 52504, also covering row 52517 by replacing `g` by `-g`. -/
 theorem worked_reciprocal_four_real (a b c d g p x : ℝ) (hg : g ≠ 0) (hx : x ≠ 0)

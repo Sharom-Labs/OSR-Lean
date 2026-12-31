@@ -411,7 +411,7 @@ noncomputable def rubiExtension03_04AffineLogAtZero : CalculusRule where
   result := (.app2 .add (.app2 .mul (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "p")))))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.var "b") (.var "p")) (.app1 .ln (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.var "x")) (.pow (.var "d") (.int (-1)))))))))) (.app1 .ln (.var "x"))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.var "b") (.var "p")) (.head ⟨"rubi1", "PolyLog"⟩ (.args [(.int 2), (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.var "x")) (.pow (.var "d") (.int (-1))))])))))
   integrals := []
   independent := ["a", "b", "c", "d", "e", "p"]
-  conditions := [.gt (.app2 .mul (.var "e") (.pow (.var "d") (.int (-1)))) (.int 0), .ne (.var "b") (.int 0), .ne (.var "c") (.int 0), .ne (.var "e") (.int 0), .ne (.var "p") (.int 0)]
+  conditions := [.gt (.app2 .mul (.var "e") (.pow (.var "d") (.int (-1)))) (.int 0), .ne (.var "b") (.int 0), .ne (.var "c") (.int 0), .ne (.var "d") (.int 0), .ne (.var "e") (.int 0), .ne (.var "p") (.int 0)]
   priority := 23
   description := "Avoid a negative auxiliary log argument on the real positive coordinate"
   provenance := { method := .derived, sources := [] }

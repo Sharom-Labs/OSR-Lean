@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""Screen the separate already-solved corpus for top-level literal overlaps.
+
+This is not a Rubi dispatcher or a no-regression result. It reuses the
+restricted ordered/flat pattern fragment, checks no released result, and does
+not model recursive normalization or general symbolic selectors.
+"""
+import argparse
+import csv
+import json
+import re
+import sys
+from collections import Counter
+from fractions import Fraction
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts'))
+import check_rubi_extension as shared
+from rubi_extension_match import at, eval_term, freeze, match, power
+from rubi_restated import term
+
+
+def use_heads(tree):
+    if not isinstance(tree, tuple):
+        return set()
+    h, *args = tree
+    heads = {h} if h in {'Log', 'Tan', 'Cot', 'Tanh', 'Coth'} else set()
+    for t in args:
+        heads.update(use_heads(t))
+    return heads
+
+
+def normal(tree):
+    if not isinstance(tree, tuple):
+        return tree
+    h, *args = tree
+    args = tuple(map(normal, args))
+    if h == 'Sqrt' and len(args) == 1:
+        return power(args[0], Fraction(1, 2))
+    if h == 'Power' and isinstance(args[1], int) and at(args[0], 'Power'):
+        base, exponent = args[0][1:]
+        if isinstance(exponent, Fraction):
+            return power(base, exponent*args[1])
+    return eval_term((h, *args), {})
+
+
+def value(tree, env):
+    if at(tree, 'Simplify'):
+        result = value(tree[1], env)
+        if isinstance(result, (Fraction, int)):
+            return result
+    return eval_term(tree, env)
+
+
+def selector(tree, env):
+    head, *args = tree
+    if head in ('And', 'Or'):
+        values = [selector(a, env) for a in args]
+        if head == 'And':
+            return False if False in values else None if None in values else True
+        return True if True in values else None if None in values else False
+    if head in ('EqQ', 'NeQ'):
+        lhs, rhs = (eval_term(a, env) for a in args)
+        return (lhs == rhs) == (head == 'EqQ')
+    if head == 'Not':
+        result = selector(args[0], env)
+        return None if result is None else not result
+    if head == 'IntegerQ':
+        return all(isinstance(v := value(a, env), (int, Fraction)) and int(v) == v for a in args)
+    if head == 'RationalQ':
+        return all(isinstance(value(a, env), (int, Fraction)) for a in args)
+    if head == 'LeQ':
+        lhs, rhs = (eval_term(a, env) for a in args)
+        if isinstance(lhs, (int, Fraction)) and isinstance(rhs, (int, Fraction)):
+            return lhs <= rhs
+        return None
+    result = eval_term(tree, env)
+    return result if isinstance(result, bool) else None
+
+
+def released_precedence(file, numbers):
+    rules = {}
+    with (shared.ROOT / 'data' / file).open() as stream:
+        for row in csv.DictReader(stream, delimiter='\t'):
+            if '/3.4 ' not in row['section'] or row['rule'] not in numbers:
+                continue
+            body, binder = row['pattern'].removesuffix(']').rsplit(', ', 1)
+            assert body.startswith('Int[') and binder == 'x_symbol'
+            body = re.sub(r'(?<=\w)\.(?=\s*[,\]])', '_.', body.removeprefix('Int['))
+            guards = freeze(term(row['conditions']))
+            rules[row['rule']] = (normal(freeze(term(body))), ('And', *guards[1:]))
+    assert rules.keys() == set(numbers)
+    return rules
+
+
+def first_released(body, rules, numbers):
+    for n in numbers:
+        pattern, guards = rules[n]
+        if any(selector(guards, env) is True for env in match(pattern, body, {'x': 'x'})):
+            return n
+    return None
+
+
+def main():
+    arg = argparse.ArgumentParser()
+    arg.add_argument('corpus', type=Path)
+    source = arg.parse_args().corpus
+    if source.name != 'already-solved.json':
+        arg.error('supply the already-solved corpus only')
+    rules = []
+    for rule in shared.read_rules():
+        if rule.name.startswith('rubiExtension03_'):
+            body = normal(freeze(rule.pattern[1]))
+            rules.append((rule.id, use_heads(body), body, freeze(rule.guards)))
+    raw = released_precedence('rubi-release-rules.tsv', ('9', '10', '18'))
+    converted = released_precedence('rubi-rules.tsv', ('6', '7', '14'))
+    raw_ids = {'9': '6', '10': '7', '18': '14'}
+    counts = Counter()
+    earlier = Counter()
+    hits, undecided, errors = {}, {}, {}
+    for row in json.loads(source.read_text()):
+        key, integrand = row['id'], row['integrand']
+        counts['rows'] += 1
+        try:
+            body = normal(freeze(term(integrand)))
+        except (ValueError, IndexError, TypeError, ArithmeticError) as err:
+            errors[key] = type(err).__name__
+            continue
+        heads = use_heads(body)
+        counts['parsed'] += 1
+        for rule_id, required, pattern, guards in rules:
+            if required - heads:
+                continue
+            for env in match(pattern, body, {'x': 'x'}):
+                try:
+                    guard = selector(guards, env)
+                except (ValueError, IndexError, TypeError, ArithmeticError):
+                    guard = None
+                if guard is True:
+                    hits.setdefault(key, set()).add(rule_id)
+                    if rule_id == 'integration.rubiExtension03_04AffinePowerLogParts':
+                        first = first_released(body, raw, raw_ids)
+                        assert first is not None, (key, rule_id)
+                        assert raw_ids[first] == first_released(body, converted, raw_ids.values()), key
+                        earlier[first] += 1
+                elif guard is not False:
+                    undecided.setdefault(key, set()).add(rule_id)
+    print(f"{counts['parsed']}/{counts['rows']} parsed")
+    for label, group in [('literal overlap', hits), ('unevaluated selector', undecided)]:
+        print(f'{len(group)} inputs: {label}')
+        for key, names in sorted(group.items()):
+            print(f'  {key}: {", ".join(sorted(names))}')
+    print('Earlier §3.4 selectors for affine parts:', dict(sorted(earlier.items())))
+    print(f'{len(errors)} parse failures')
+    for key, error in sorted(errors.items()):
+        print(f'  {key}: {error}')
+
+
+if __name__ == '__main__':
+    main()

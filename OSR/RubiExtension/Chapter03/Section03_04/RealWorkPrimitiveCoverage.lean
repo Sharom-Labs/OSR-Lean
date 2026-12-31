@@ -167,4 +167,79 @@ theorem work_half_power_covers_real (a b c d f g p x : ℝ)
   rw [weight_eq]
   ring
 
+private theorem negative_even_half_log_aux {L : ℝ → ℝ} {f g x β : ℝ}
+    (hf : f ≠ 0) (hx : x ≠ 0)
+    (hQ : PowerExtension.real.powDefined (quadratic f g x) (-1/2))
+    (hL : HasDerivAt L (2*β*g*x/quadratic f g x) x)
+    (bare : ∀ n : ℤ, n % 2 = 0 → ∃ V, HasDerivAt V (weight PowerExtension.real f g (-1/2) n x) x)
+    (m : ℤ) (hm : m < 0) (he : m % 2 = 0) :
+    ∃ U, HasDerivAt U (weight PowerExtension.real f g (-1/2) m x * L x) x := by
+  by_cases hz : m = -2
+  · subst m
+    obtain ⟨V,dV⟩ := bare 0 (by decide)
+    exact ⟨_, half_power_order_up_at_neg_two PowerDerivativeLaws.real hQ hx hf hL dV⟩
+  obtain ⟨U,dU⟩ := negative_even_half_log_aux hf hx hQ hL bare (m+2) (by omega) (by omega)
+  obtain ⟨V,dV⟩ := bare (m+2) (by omega)
+  have e₁ : m+1+1 = m+2 := by omega
+  have e₂ : m+1-1 = m := by omega
+  have hJ : (((m+1 : ℤ) : ℝ))*f ≠ 0 := mul_ne_zero (Int.cast_ne_zero.mpr (by omega)) hf
+  have h := order_up (j := m+1) PowerDerivativeLaws.real hQ hx hJ hL
+    (by rwa [e₁]) (by rwa [e₁])
+  exact ⟨_, by simpa only [e₂] using h⟩
+termination_by m.natAbs
+decreasing_by omega
+
+/-- Negative even half-power work orders use a bare terminal at `m=-2`,
+so they close over the reals also for the circular radical. -/
+theorem negative_even_half_log_weight_covers_real (a b c d f g p x : ℝ) (m : ℤ)
+    (hf : f ≠ 0) (hg : g ≠ 0) (hx : x ≠ 0) (hQ : 0 < quadratic f g x)
+    (hD : PowerExtension.real.powDefined (d*quadratic f g x) p)
+    (hW : 0 < logArgument PowerExtension.real c d f g p x) (hm : m < 0) (he : m % 2 = 0) :
+    ∃ U, HasDerivAt U (weight PowerExtension.real f g (-1/2) m x *
+      logFactor PowerExtension.real Real.log a b c d f g p x) x := by
+  obtain ⟨h₀,_⟩ := real_bare_half_power_bases f g x hf hg hQ
+  have bare (n : ℤ) (hn : n % 2 = 0) :
+      ∃ V, HasDerivAt V (weight PowerExtension.real f g (-1/2) n x) x := by
+    apply bare_work_monomial_covers_at_base PowerDerivativeLaws.real hf hg (.inl hQ) n (.inl hx)
+    intro _
+    simpa only [workOrderBase, hn, ite_true] using h₀
+  have dL := hasDerivAt_logFactor_real (a := a) (b := b) hD hW
+  exact negative_even_half_log_aux (β := b*p) hf hx (.inl hQ) (dL.congr_deriv (by ring)) bare m hm he
+
+/-- The negative even half-power work chain written with the original
+square-root denominator. -/
+theorem negative_even_half_log_covers_real (a b c d f g p x : ℝ) (m : ℤ)
+    (hf : f ≠ 0) (hg : g ≠ 0) (hx : x ≠ 0) (hQ : 0 < quadratic f g x)
+    (hD : PowerExtension.real.powDefined (d*quadratic f g x) p)
+    (hW : 0 < logArgument PowerExtension.real c d f g p x) (hm : m < 0) (he : m % 2 = 0) :
+    ∃ U, HasDerivAt U (x^m * logFactor PowerExtension.real Real.log a b c d f g p x /
+      Real.sqrt (quadratic f g x)) x := by
+  obtain ⟨U,dU⟩ := negative_even_half_log_weight_covers_real a b c d f g p x m hf hg hx hQ hD hW hm he
+  refine ⟨U, dU.congr_deriv ?_⟩
+  rw [half_weight_eq f g x hQ m]
+  ring
+
+/-- Input 52482 closes on the regular real source without a weighted
+even-log terminal. The only residual of Q1 is the released bare `ArcSin`. -/
+theorem worked52482_real (x : ℝ) (hx : x ≠ 0) (hQ : 0 < quadratic 1 (-1) x) :
+    HasDerivAt (fun t => -(Real.sqrt (quadratic 1 (-1) t) * Real.log (quadratic 1 (-1) t))/t -
+      2*Real.arcsin t) (x^(-2 : ℤ)*Real.log (quadratic 1 (-1) x)/Real.sqrt (quadratic 1 (-1) x)) x := by
+  let L := fun t : ℝ => Real.log (quadratic 1 (-1) t)
+  have dq : HasDerivAt (quadratic (1 : ℝ) (-1)) (2*(-1)*x) x := by
+    unfold quadratic
+    exact ((((hasDerivAt_id' x).pow 2).const_mul (-1)).const_add 1).congr_deriv (by ring)
+  have dL : HasDerivAt L (2*1*(-1)*x/quadratic 1 (-1) x) x :=
+    ((Real.hasDerivAt_log hQ.ne').comp x dq).congr_deriv (by ring)
+  have dV : HasDerivAt Real.arcsin (weight PowerExtension.real 1 (-1) (-1/2) 0 x) x := by
+    simpa using circular_bare_base_real 1 (-1) x (by norm_num) (by norm_num) hQ
+  have d := half_power_order_up_at_neg_two PowerDerivativeLaws.real (.inl hQ) hx one_ne_zero dL dV
+  convert d using 1
+  · funext t
+    simp only [weight, PowerExtension.real, zpow_neg_one, L]
+    rw [show ((-1/2)+1 : ℝ) = 1/2 by ring, ← Real.sqrt_eq_rpow]
+    ring
+  · rw [half_weight_eq 1 (-1) x hQ (-2)]
+    change _ = x^(-2 : ℤ)/Real.sqrt (quadratic 1 (-1) x) * Real.log (quadratic 1 (-1) x)
+    ring
+
 end OSR.RubiExtension.Logarithms

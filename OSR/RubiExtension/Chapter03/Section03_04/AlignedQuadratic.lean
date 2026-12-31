@@ -132,6 +132,25 @@ theorem order_up (laws : PowerDerivativeLaws I P)
   apply (div_eq_iff h).2
   ring
 
+/-- At half-power order `m = -2`, Q1 raising has no logarithmic child.
+The even terminal is a bare radical primitive even when the even
+logarithmic terminal would require a different chart. -/
+theorem half_power_order_up_at_neg_two (laws : PowerDerivativeLaws I P)
+    {f g x beta : K} {L V : K → K}
+    (hq : P.powDefined (quadratic f g x) (-1/2)) (hx : x ≠ 0) (hf : f ≠ 0)
+    (hL : HasDerivAt L (2*beta*g*x / quadratic f g x) x)
+    (hV : HasDerivAt V (weight P f g (-1/2) 0 x) x) :
+    HasDerivAt (fun t => (weight P f g ((-1/2)+1) (-1) t * L t - 2*beta*g*V t) / (-f))
+      (weight P f g (-1/2) (-2) x * L x) x := by
+  have hb := order_boundary (j := -1) laws hq (.inl hx) hL
+  have e : (((-1 : ℤ) : K)+2*((-1/2 : K)+1))*g = 0 := by push_cast; ring
+  rw [e] at hb
+  simp only [Int.cast_neg, Int.cast_one, neg_add_cancel, zero_mul, zero_add] at hb
+  have h := ((hb.sub (hV.const_mul (2*beta*g))).div_const (-f))
+  apply h.congr_deriv
+  apply (div_eq_iff (neg_ne_zero.mpr hf)).2
+  ring
+
 /-- Q3 with a specified logarithmic derivative. -/
 theorem first_order (laws : PowerDerivativeLaws I P) {f g r x beta : K} {L : K → K}
     (hq : P.powDefined (quadratic f g x) r) (h : g*(r+1) ≠ 0)

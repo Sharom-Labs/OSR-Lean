@@ -278,4 +278,39 @@ theorem inverse_cube_root_log_square_cover_complex (a b c d e p x : ℂ)
   have h := inverse_cube_root_log_square_pullback PowerDerivativeLaws.complex PowerAlgebraLaws.complex hx dG
   exact ⟨_, by simpa [L, affineLog, affineLogArg, div_eq_mul_inv] using h⟩
 
+/-- At a stationary logarithm there is no cube-root substitution. The
+constant factor uses the written value; this identity does not extend
+the source across a pole in its original syntax. -/
+theorem inverse_cube_root_stationary_real (a b c d e p x : ℝ)
+    (h : b = 0 ∨ p = 0 ∨ e = 0) :
+    let L := fun t : ℝ => a+b*Real.log
+      (c*PowerExtension.real.pow (d+e/PowerExtension.real.pow t (1/3)) p)
+    HasDerivAt (fun t => t^3*(L t)^2/3) (x^2*(L x)^2) x := by
+  intro L
+  have dX := (((hasDerivAt_id' x).pow 3).mul_const
+    ((L x)^2)).div_const 3
+  have dX' : HasDerivAt (fun t => t^3*(L x)^2/3) (x^2*(L x)^2) x :=
+    dX.congr_deriv (by norm_num; ring)
+  convert dX' using 1
+  funext t
+  rcases h with rfl | rfl | rfl
+  all_goals simp [L, PowerExtension.real]
+
+/-- The constant complex logarithm can use its principal value on the
+cut, since the constant factor is not differentiated. -/
+theorem inverse_cube_root_stationary_complex (a b c d e p x : ℂ)
+    (h : b = 0 ∨ p = 0 ∨ e = 0) :
+    let L := fun t : ℂ => a+b*Complex.log
+      (c*PowerExtension.complex.pow (d+e/PowerExtension.complex.pow t (1/3)) p)
+    HasDerivAt (fun t => t^3*(L t)^2/3) (x^2*(L x)^2) x := by
+  intro L
+  have dX := (((hasDerivAt_id' x).pow 3).mul_const
+    ((L x)^2)).div_const 3
+  have dX' : HasDerivAt (fun t => t^3*(L x)^2/3) (x^2*(L x)^2) x :=
+    dX.congr_deriv (by norm_num; ring)
+  convert dX' using 1
+  funext t
+  rcases h with rfl | rfl | rfl
+  all_goals simp [L, PowerExtension.complex]
+
 end OSR.RubiExtension.Logarithms

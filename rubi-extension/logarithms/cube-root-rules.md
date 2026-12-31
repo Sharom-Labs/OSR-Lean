@@ -12,6 +12,13 @@ On the rationalized integral, §3.3 rule 10 matches affine weight
 primitive `L^2/(3*y^9)−2*b*p*e/3*Int[y^(-9)*L/Q,y]` after multiplication
 by `−3`. It does not split the original log.
 
+`check_mobius_cube_work.py PATH_TO_WORK_JSON` checks the first substitution
+and the parts rule against both rule tables, including the generated
+exponents. It also checks the extension selector on the final simple-pole
+shape, for positive and negative slope ratios and an absent intercept. The
+intervening partial fraction expansion is documented below rather than
+executed by this literal matcher.
+
 ## Released steps for the rational weights
 
 The residual matches §3.3 rule 57: `RFx=y^(-9)/Q` and log exponent
@@ -86,9 +93,23 @@ terminate without a dilogarithm. In the rationalized variable, when
 `L'=β₀/y` their primitive is
 `(L^2+2*β₀*L/9+2*β₀^2/81)/(3*y^9)`, with `β₀=0` for a stationary log.
 
+The separate `inverse_cube_root_stationary_*` proofs cover `b=0`, `p=0`
+or `e=0` directly by `x³ L²/3`. In these cases `L` is the written constant
+coefficient, so the released monomial rule applies without cube-root
+substitution. For example, `a=b=d=e=1`, `p=0`, `c=-2`, and `x=1` gives a
+constant complex log argument on the cut. The primitive retains its
+principal value without claiming a derivative of the log on that cut.
+This is a constant-value identity, not a change to the written domain of
+the unsimplified input.
+
 This is coverage of the local formulas on the source domain. The
 written extension still selects its direct formula by positive real
 `e/d`; it does not inspect a running `y` to choose a complex chart.
+
+The written pole pattern requires a literal affine intercept `d_`, not an
+optional zero intercept. This leaves monomial logs such as `Log[c*x^n]/x`
+with the released monomial-log rules and never tries the new ratio `e/d`
+when the intercept is absent.
 
 ## Conditions and witnesses
 

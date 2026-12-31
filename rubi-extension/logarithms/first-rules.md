@@ -117,4 +117,24 @@ is zero. The sole surviving integral is `Int[1/S,x]`, matched by
 released §1.1.2.1 rule 18 at `a=1,b=−1`. This gives the terminal
 `−S L/x−2 ArcSin[x]`. These two traces use the original quadratic
 and the exact residue exponents; neither needs an extra normalization
-of the source logarithm.
+of the source logarithm. `worked52482_real` in `RealWorkPrimitiveCoverage.lean`
+checks the full real derivative. `worked52482_complex` in `WorkExamples.lean`
+checks it independently on the regular complex source, using the bare circular
+primitive `ArcSinh[I x]/I` in place of `ArcSin[x]`.
+
+## Work-order check
+
+Run `python3 rubi-extension/logarithms/check_work_orders.py PATH_TO_WORK_JSON`
+to check the 55 designated aligned inputs against the written Q1, Q3 and
+Q4 patterns. It normalizes the reciprocal principal square root to the
+`−1/2` power without factoring its base, checks the monomial order, and
+checks each written match and its residuals along the trace. The run
+gave 28 lowering matches, 52 raising matches, and 15 Q3 matches. Terminal
+orders were 15 at Q3, 13 at Q4 even, and 11 at Q4 reciprocal. The other
+16 end at a bare child: for `m=−2,r=−1/2` the coefficient of the logarithmic
+child is zero, so those traces do not use Q4. Each Q4 trace matches exactly
+one written terminal for each tested nonzero coefficient-sign combination.
+Symbolic coefficients are specialized to `−1` and `1` in these selector
+checks; the computed terminal has no residual integral. This does not check
+analytic result domains or run the full release dispatcher. No stored answers
+or kept-aside inputs are used.

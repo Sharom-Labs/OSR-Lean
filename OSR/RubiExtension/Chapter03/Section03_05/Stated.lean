@@ -230,7 +230,7 @@ noncomputable def rubiExtension03_05CothLogExponentialWeight : CalculusRule wher
 /-- Registered meanings of the heads in this rule. -/
 noncomputable def rubiExtension03_05CothLogExponentialWeight.heads : List OSR.HeadSemantics := []
 
-/-- Tan logarithm with a monomial exponential numerator. -/
+/-- Tan logarithm with a monomial exponential numerator; no real: the monomial selector forces a=b=0, so the log argument is zero. -/
 noncomputable def rubiExtension03_05TanLogMonomialBase : CalculusRule where
   id := "integration.rubiExtension03_05TanLogMonomialBase"
   shape := .antideriv
@@ -241,13 +241,13 @@ noncomputable def rubiExtension03_05TanLogMonomialBase : CalculusRule where
   independent := ["a", "b", "c", "d"]
   conditions := [.eq (.app2 .add (.var "a") (.app2 .mul (.var "b") (.head ⟨"nums1", "i"⟩ (.args [])))) (.int 0), .ne (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.int (-1)) (.app2 .mul (.var "b") (.head ⟨"nums1", "i"⟩ (.args [])))))) (.int 0), .ne (.var "a") (.int 0), .ne (.var "b") (.int 0), .ne (.var "d") (.int 0)]
   priority := 13
-  description := "Tan logarithm with a monomial exponential numerator"
+  description := "Tan logarithm with a monomial exponential numerator; no real: the monomial selector forces a=b=0, so the log argument is zero"
   provenance := { method := .derived, sources := [] }
 
 /-- Registered meanings of the heads in this rule. -/
 noncomputable def rubiExtension03_05TanLogMonomialBase.heads : List OSR.HeadSemantics := [OSR.Heads.imaginaryUnit, OSR.Heads.polyLog]
 
-/-- Tan logarithm with a monomial exponential numerator and positive affine weight. -/
+/-- Tan logarithm with a monomial exponential numerator and positive affine weight; no real: the monomial selector forces a=b=0, so the log argument is zero. -/
 noncomputable def rubiExtension03_05TanLogMonomialWeight : CalculusRule where
   id := "integration.rubiExtension03_05TanLogMonomialWeight"
   shape := .antiderivRec
@@ -258,13 +258,13 @@ noncomputable def rubiExtension03_05TanLogMonomialWeight : CalculusRule where
   independent := ["e", "f", "m", "a", "b", "c", "d"]
   conditions := [.int (.var "m"), .gt (.var "m") (.int 0), .eq (.app2 .add (.var "a") (.app2 .mul (.var "b") (.head ⟨"nums1", "i"⟩ (.args [])))) (.int 0), .ne (.app2 .mul (.var "f") (.app2 .add (.var "a") (.app2 .mul (.int (-1)) (.app2 .mul (.var "b") (.head ⟨"nums1", "i"⟩ (.args [])))))) (.int 0), .ne (.var "f") (.int 0), .ne (.var "b") (.int 0), .ne (.var "d") (.int 0)]
   priority := 14
-  description := "Tan logarithm with a monomial exponential numerator and positive affine weight"
+  description := "Tan logarithm with a monomial exponential numerator and positive affine weight; no real: the monomial selector forces a=b=0, so the log argument is zero"
   provenance := { method := .derived, sources := [] }
 
 /-- Registered meanings of the heads in this rule. -/
 noncomputable def rubiExtension03_05TanLogMonomialWeight.heads : List OSR.HeadSemantics := [OSR.Heads.imaginaryUnit]
 
-/-- Cot logarithm with a monomial exponential numerator. -/
+/-- Cot logarithm with a monomial exponential numerator; no real: the monomial selector forces a=b=0, so the log argument is zero. -/
 noncomputable def rubiExtension03_05CotLogMonomialBase : CalculusRule where
   id := "integration.rubiExtension03_05CotLogMonomialBase"
   shape := .antideriv
@@ -275,13 +275,13 @@ noncomputable def rubiExtension03_05CotLogMonomialBase : CalculusRule where
   independent := ["a", "b", "c", "d"]
   conditions := [.eq (.app2 .add (.var "a") (.app2 .mul (.int (-1)) (.app2 .mul (.var "b") (.head ⟨"nums1", "i"⟩ (.args []))))) (.int 0), .ne (.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.head ⟨"nums1", "i"⟩ (.args []))))) (.int 0), .ne (.var "a") (.int 0), .ne (.var "b") (.int 0), .ne (.var "d") (.int 0)]
   priority := 15
-  description := "Cot logarithm with a monomial exponential numerator"
+  description := "Cot logarithm with a monomial exponential numerator; no real: the monomial selector forces a=b=0, so the log argument is zero"
   provenance := { method := .derived, sources := [] }
 
 /-- Registered meanings of the heads in this rule. -/
 noncomputable def rubiExtension03_05CotLogMonomialBase.heads : List OSR.HeadSemantics := [OSR.Heads.imaginaryUnit, OSR.Heads.polyLog]
 
-/-- Cot logarithm with a monomial exponential numerator and positive affine weight. -/
+/-- Cot logarithm with a monomial exponential numerator and positive affine weight; no real: the monomial selector forces a=b=0, so the log argument is zero. -/
 noncomputable def rubiExtension03_05CotLogMonomialWeight : CalculusRule where
   id := "integration.rubiExtension03_05CotLogMonomialWeight"
   shape := .antiderivRec
@@ -292,7 +292,7 @@ noncomputable def rubiExtension03_05CotLogMonomialWeight : CalculusRule where
   independent := ["e", "f", "m", "a", "b", "c", "d"]
   conditions := [.int (.var "m"), .gt (.var "m") (.int 0), .eq (.app2 .add (.var "a") (.app2 .mul (.int (-1)) (.app2 .mul (.var "b") (.head ⟨"nums1", "i"⟩ (.args []))))) (.int 0), .ne (.app2 .mul (.var "f") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.head ⟨"nums1", "i"⟩ (.args []))))) (.int 0), .ne (.var "f") (.int 0), .ne (.var "b") (.int 0), .ne (.var "d") (.int 0)]
   priority := 16
-  description := "Cot logarithm with a monomial exponential numerator and positive affine weight"
+  description := "Cot logarithm with a monomial exponential numerator and positive affine weight; no real: the monomial selector forces a=b=0, so the log argument is zero"
   provenance := { method := .derived, sources := [] }
 
 /-- Registered meanings of the heads in this rule. -/

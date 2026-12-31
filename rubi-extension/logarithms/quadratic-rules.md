@@ -177,6 +177,18 @@ leave a rational residual. At `h=0,e=1` the source can remain regular but
 the rule's divisor is zero. At `e=h=1,x=−1` the written source has a pole.
 The inner power and outer logarithm still require their written domains.
 
+[`AffineRationalChildren.lean`](../../OSR/RubiExtension/Chapter03/Section03_04/AffineRationalChildren.lean)
+proves closure of this bare child for all regular integer affine orders in
+both fields. Write `y=x−q`, `q=−e/h`, and `J_j=y^j/Q`. Polynomial division
+uses `Q=g y²+2gq y+Q(q)`. Starting from `J_0` and `J_1`, lower `j≥2` by
+one or two. For `j<0` raise by one or two if `Q(q)≠0`. At a coincident
+simple root (`Q(q)=0`, `q≠0`), first remove one factor of `y`; the remaining
+child raises `j` by one. At the double root (`Q(q)=0`, `q=0`), only a bare
+monomial remains. In each case the other terms are released monomial
+integrals. The real bare inverse quadratic uses the released `ArcTan`
+form when the roots are nonreal. These computations verify the bare
+continuation after parts; they add no new Rubi selector.
+
 For distinct real letters the direct and reciprocal dilogarithms can be
 combined without a projection. With `z=(T-a)/(b-a)` define
 `M=(1+z+Abs[1-z])/2`; the written dilogarithm argument `z/M²` is `z` left
@@ -292,6 +304,29 @@ interprets `ImaginaryI` or dilogarithms at complex arguments as real
 heads. Thus the symmetric expressions are tested for real values on the
 real source intervals but are not typed real rules in this bundle.
 
+### The origin pole of the rational weight
+
+For `Int[L/x,x]`, release §3.4 rule 9 (converted row 6) already
+substitutes `y=x²` and multiplies by `1/2`. Its affine child has the
+same shape as C’s final pole. Write `z=−g x²/f` for the pulled-back
+letter, with `f g≠0` and `x≠0`. On the released chart use
+`(L Log[z]+b p PolyLog[2,1−z])/2`. If its log fails on a regular real
+source, use C’s direct result in `x`:
+`((L−b p Log[1−z]) Log[x²]−b p PolyLog[2,z])/2`.
+For `f=g=c=p=1` and `x=±1`, the released letter is `−1`, so the direct
+chart is used. For `f=c=p=1,g=−1,x=±1/2`, the released letter is `1/4`,
+and the released chart stays in place. Both examples have regular
+source logs and also give regular complex charts.
+
+`QuadraticLogAtZero.lean` proves the two formulas independently over
+both fields. The real K coverage uses this result for its zero-intercept
+simple pole. The direct complex proof also guards the slit of `x²`;
+for instance `x=i,f=2,g=1,c=p=1` makes that square negative despite a
+regular source. Complex source coverage outside these displayed charts
+still uses the normalized pole-letter proof. The literal handoff to the
+affine child is checked in `check_mobius_cube_work.py`; no new quadratic
+origin rule preempts the released substitution.
+
 ### Released bare-weight children at the work order
 
 For `r=−1/2`, write `B_j=Int[x^j/Sqrt[f+g*x²],x]`. The Q1 work
@@ -321,9 +356,11 @@ closes all real bare children, including the circular `ArcSin` and the
 exterior `ArcTan` reciprocal. It closes the log-weighted chain wherever
 its terminal real log rule is available: positive odd orders for all
 nondegenerate signs, even orders with `g>0`, and negative odd orders
-with `f>0`. The circular even and exterior negative-odd log chains
-still lack a typed real terminal rule; the bare children are not the
-obstruction.
+with `f>0`. At the work half-power, `negative_even_half_log_covers_real`
+also closes every negative even order, for all nondegenerate signs: at
+`m=−2` the raised logarithmic child has zero coefficient. Circular
+nonnegative even orders and exterior negative odd orders still lack a
+typed real terminal rule; the bare children are not the obstruction.
 
 [`OddOrderCoverage.lean`](../../OSR/RubiExtension/Chapter03/Section03_04/OddOrderCoverage.lean)
 extends the closure from `r=-1/2` to `r=k-1/2` for every integer `k`,
@@ -370,3 +407,62 @@ varying-log terminals are needed. For instance, with `b=0`, the circular
 case `f=4,g=−3,m=0,r=−1/2,x=1/2` reduces to the released bare `ArcSin`
 formula. Removing stationarity is not valid: with `a=b=c=d=p=1`
 at the same point the derivative of the original log is nonzero.
+
+### Aligned coverage in the written shape
+
+[`AlignedCoverage.lean`](../../OSR/RubiExtension/Chapter03/Section03_04/AlignedCoverage.lean)
+combines Q0–Q4 over the complex regular source charts at all integer
+monomial orders and all half-integer quadratic orders. It splits by the
+parity of twice the quadratic order *before* testing the radical cut.
+Thus an even order is allowed at a negative quadratic value, provided
+the inner power and varying outer log themselves are admissible.
+`aligned_pattern_covers_complex` starts with the two written quadratics
+and derives a single proportionality scale from `u g = v f`; it does not
+split the log or distribute a principal power over a product.
+
+The parallel real theorem records three outstanding varying-log
+terminals: the circular even radical, the exterior reciprocal radical,
+and the rational even negative quadratic order with nonreal letters.
+The circular even restriction does not apply to the negative even
+monomial chain at the work half-power: its Q1 resonance uses a bare
+circular primitive instead.
+The stationary theorem needs none of these terminal selectors. For a
+closed nonnegative integer power the stationary polynomial theorem
+also covers `Q=0` in both fields. The coverage proofs assert local
+primitives, not dynamically selected auxiliary charts in the `.m`
+bundle. K with a general affine pole is covered by its separate
+pole-letter theorems on the domains described above.
+
+[`AlignedWorkDomain.lean`](../../OSR/RubiExtension/Chapter03/Section03_04/AlignedWorkDomain.lean)
+instantiates the assembly at the work order and states the derivative with the
+written `Sqrt[Q]` denominator and the original two quadratics. All 55 orders
+are included on the regular complex source domain, without an auxiliary chart
+hypothesis. On the regular real source, the two remaining nonstationary
+selectors are `g_eff>0` for nonnegative even monomial orders and `f>0` for
+negative odd orders (`g_eff` is the coefficient of `x²` in the radical):
+
+| Work group | Real coverage at nonzero coefficients and varying log |
+|---|---|
+| 52465 | Real even base. |
+| 52466, 52471, 52472 | No regular real source; the proved complex formulas are off the written cuts. |
+| 52467, 52480, 52481 | Circular even terminal, recorded as complex only. |
+| 52508, 52520, 52521, 52533, 52534, 52546 | Real on the positive `g_eff` branch; the regular circular branch is complex only. |
+| 52478, 52479, 52504–52506, 52517 | `f>0` as written; real reciprocal terminal. |
+| 52530–52532, 52544, 52545 | Real on the positive `f` branch; the regular exterior reciprocal branch is complex only. |
+| Other 31 work inputs | Q3 or the bare Q1 resonance; no weighted Q4 selector. |
+
+The selectors in this table are for the existing typed real terminals, not
+conditions for the existence of a local real antiderivative. The cases with
+vanishing coefficients or stationary logarithm use the separate arguments
+in the coverage assembly.
+
+[`AffinePoleCoverage.lean`](../../OSR/RubiExtension/Chapter03/Section03_04/AffinePoleCoverage.lean)
+combines the K parts and simple-pole continuations. The complex result
+covers every integer affine order on the regular nonzero-quadratic source
+domain. It includes coincident letters, the double root, and constant
+affine or quadratic coefficients. The real result covers the same
+branches except a nonzero simple pole against a varying logarithm with
+nonreal roots. The real origin pole is different: in the square coordinate
+both root terms become one real letter, irrespective of the sign of
+`−f/g`. The proofs use the resulting expressions in `x`; the square
+coordinate is used only to justify the origin-pole primitive.

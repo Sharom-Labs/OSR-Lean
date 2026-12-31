@@ -816,6 +816,33 @@ def exponential_files(args, ledger):
     return len(items)
 
 
+def expected_signature(key, data, domain):
+    """Read the typed statement for a rule parsed by the common translator.
+
+    Return the short theorem name and full Lean signature. For a rule using
+    the imaginary-unit head, return None in the real interpretation. The
+    common checker still compares the explicit CalculusRule fields and head
+    registry against the same translation before comparing this signature.
+    """
+    from names.lean_source import Source, signature
+
+    if domain not in ('real', 'complex'):
+        raise ValueError(f'unknown theorem domain: {domain}')
+    if domain == 'real' and 'nums1#i' in data['heads']:
+        return None
+    prefix = key.split('.')[1][:len('rubiExtension03_04')]
+    reader = {
+        'rubiExtension03_04': proof_declaration,
+        'rubiExtension03_05': exponential_proof,
+        'rubiExtension03_06': mobius_proof,
+    }.get(prefix)
+    if reader is None:
+        raise ValueError(f'no logarithm signature reader for {key}')
+    generated = Source(reader(key, data, domain))
+    theorem, = (d for d in generated.declarations if d.kind == 'theorem')
+    return theorem.short, signature(generated, theorem)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--write', action='store_true', help='regenerate the Lean declarations')

@@ -35,6 +35,10 @@ branch. For example, `A=-2 B` makes `Log[A/B]=Log[-2]` constant, and
 `A=B/3` makes the reciprocal numerator `Log[1-B/A]=Log[-2]` constant.
 Neither case differentiates `Log` on a cut.
 
+`check_mobius_cube_work.py PATH_TO_WORK_JSON` checks the two written
+matches and their absence of residuals, and checks the stationary variants
+on proportional-affine specializations. This is not a dispatch replay.
+
 ## Conditions and witnesses
 
 - With `A=1+x`, `B=3+2x`, `k=1`, `x=0`, the first varying rule has

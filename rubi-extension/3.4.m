@@ -172,7 +172,7 @@ Int[(a_.+b_.*Log[c_.*(f_.+g_.*x_^2)^p_.])/(e_.+h_.*x_),x_Symbol] :=
    would introduce a negative logarithm argument. *)
 
 (* integration.rubiExtension03_04AffineLogAtZero *)
-Int[(a_.+b_.*Log[c_.*(d_.+e_.*x_)^p_.])/x_,x_Symbol] :=
+Int[(a_.+b_.*Log[c_.*(d_+e_.*x_)^p_.])/x_,x_Symbol] :=
   With[{L=a+b*Log[c*(d+e*x)^p],z=-e*x/d},
     (L-b*p*Log[1-z])*Log[x]-b*p*PolyLog[2,z]] /;
   FreeQ[{a,b,c,d,e,p},x] && GtQ[e/d,0]
