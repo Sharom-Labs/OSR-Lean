@@ -1,11 +1,10 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedLocallyConstantFactor
+public import OSR.Toolkit.VariantCoverage
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.LocallyConstantMonomials
 import OSR.Toolkit.UndefinedWrittenResult
-import OSR.Toolkit.VariantCoverage
 
 @[expose] public section
 
@@ -120,5 +119,70 @@ theorem rubi01_02_03_03Rule056TwoBinomialPowersRewritingAsPrinted_not_holds_comp
   read_reciprocal_cut [Complex.slitPlane]
   intro j hj
   exact (not_int_half ⟨-j, by push_cast; linear_combination -hj⟩).elim
+
+abbrev reciprocalCutAdd := Expr.app2 .add
+abbrev reciprocalPositiveOrder := reciprocalCutMul (.int 2) (reciprocalCutVar "n")
+abbrev reciprocalOrderCondition : Condition := .eq (reciprocalCutVar "mn2")
+  (reciprocalCutMul (.int (-2)) (reciprocalCutVar "n"))
+abbrev reciprocalPositivePower := Expr.pow reciprocalCutX reciprocalPositiveOrder
+abbrev reciprocalRationalBase := reciprocalCutMul
+  (reciprocalCutAdd (reciprocalCutMul (reciprocalCutVar "a") reciprocalPositivePower) (reciprocalCutVar "c"))
+  (.pow reciprocalPositivePower (.int (-1)))
+
+/-- Clear the negative coordinate order inside the base, before taking
+its principal power. No separate power of the numerator is needed. -/
+def rubi01_02_03_03Rule056TwoBinomialPowersRewritingByNestedRationalBase : CalculusRule :=
+  { rubi01_02_03_03Rule056TwoBinomialPowersRewritingAsPrinted with
+    id := rubi01_02_03_03Rule056TwoBinomialPowersRewriting.id ++ "ByNestedRationalBase"
+    conditions := [reciprocalOrderCondition]
+    result := .var "I1"
+    integrals := [("I1", reciprocalCutMul reciprocalCutWeight (.pow reciprocalRationalBase (.var "p")))] }
+
+private theorem nested_rational_holds {K : Type} [RCLike K]
+    {I : FieldInterpretation K} {P : PowerExtension I} (L : InterpretationLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi01_02_03_03Rule056TwoBinomialPowersRewritingByNestedRationalBase.conditions
+      rubi01_02_03_03Rule056TwoBinomialPowersRewritingByNestedRationalBase.body rubi01_02_03_03Rule056TwoBinomialPowersRewritingByNestedRationalBase.result rubi01_02_03_03Rule056TwoBinomialPowersRewritingByNestedRationalBase.integrals := by
+  refine L.reductionHolds_of_linear_combination rfl fun env hc t ht => ?_
+  have hm : env "mn2" = (-2 : K) * env "n" := by
+    simpa [rubi01_02_03_03Rule056TwoBinomialPowersRewritingByNestedRationalBase, reciprocalOrderCondition, reciprocalCutMul, reciprocalCutVar,
+      AllConditionsHold, ConditionHolds, TermIsDefined, exprValue] using hc
+  have hn : P.powDefined t (env "mn2") := by
+    simpa [exprValue, Function.update] using ht.2.1.2.2.2.2
+  have hpos := ((PowerEquals.self hn).zpow L (-1)).congr
+    (b := (2 : K) * env "n") (by push_cast; linear_combination -hm)
+  have hP : P.pow t (2 * env "n") ≠ 0 := hpos.2.symm ▸ hpos.ne_zero L
+  have hprod : (env "a" * P.pow t (2 * env "n") + env "c") * (P.pow t (2 * env "n"))⁻¹ =
+      env "a" + env "c" * P.pow t (env "mn2") := by
+    rw [hpos.2, zpow_neg_one, inv_inv]
+    have hn0 := (PowerEquals.self hn).ne_zero L
+    field_simp
+  have hb : P.powDefined (env "a" + env "c" * P.pow t (env "mn2")) (env "p") := by
+    simpa [TermIsDefined, Expr.closed, exprValue, Function.update] using ht.2.2
+  refine ⟨⟨?_, trivial⟩, trivial, ?_⟩
+  · refine ⟨ht.1, ?_⟩
+    simp [reciprocalRationalBase, reciprocalPositivePower, reciprocalPositiveOrder, reciprocalCutAdd,
+      reciprocalCutMul, reciprocalCutX, reciprocalCutVar, TermIsDefined, Expr.closed, exprValue,
+      Function.update, L.pow.pow_neg_one, hpos.1, hP, hprod, hb]
+  · simp [rubi01_02_03_03Rule056TwoBinomialPowersRewritingByNestedRationalBase, rubi01_02_03_03Rule056TwoBinomialPowersRewritingAsPrinted, rubi01_02_03_03Rule056TwoBinomialPowersRewriting, reciprocalRationalBase, reciprocalPositivePower, reciprocalPositiveOrder,
+      reciprocalCutAdd, reciprocalCutMul, reciprocalCutX, reciprocalCutVar, exprValue, assignmentWithIntegrals,
+      Function.update, L.pow.pow_neg_one, hprod]
+
+theorem rubi01_02_03_03Rule056TwoBinomialPowersRewritingByNestedRationalBase_holds_complex :
+    rubi01_02_03_03Rule056TwoBinomialPowersRewritingByNestedRationalBase.HoldsForAllExponents .complex :=
+  .of_off_all_cuts (by decide) <| nested_rational_holds InterpretationLaws.complex
+
+theorem rubi01_02_03_03Rule056TwoBinomialPowersRewritingAsPrinted_covered_by_variants_complex :
+    rubi01_02_03_03Rule056TwoBinomialPowersRewritingAsPrinted.CoveredByVariants [] [rubi01_02_03_03Rule056TwoBinomialPowersRewritingByNestedRationalBase] .complex := by
+  refine ⟨by simp, ?_, ⟨cutIntegerPart, cutPointEnv, -1, by simp [HeadInterpretation.Admits], reciprocal_cut_source⟩, ?_⟩
+  · simp only [List.mem_singleton]
+    rintro _ rfl
+    exact ⟨rfl, rfl, rfl⟩
+  · intro E _ env t h
+    refine ⟨rubi01_02_03_03Rule056TwoBinomialPowersRewritingByNestedRationalBase, by simp, ?_, h.2⟩
+    intro cond hc
+    apply h.1 cond
+    simp [rubi01_02_03_03Rule056TwoBinomialPowersRewritingByNestedRationalBase] at hc
+    subst cond
+    simp [rubi01_02_03_03Rule056TwoBinomialPowersRewritingAsPrinted, rubi01_02_03_03Rule056TwoBinomialPowersRewriting, reciprocalOrderCondition, reciprocalCutVar, reciprocalCutMul]
 
 end OSR.Rubi
