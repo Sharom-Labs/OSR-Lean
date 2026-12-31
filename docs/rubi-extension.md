@@ -13,7 +13,8 @@ integer sine and cosine numerators into finite harmonics. A shared complex
 reciprocal Gauss chart closes lone exponential secant and cosecant powers
 on the released cut when the Gauss parameters are admissible.
 [Part 1 verification](../rubi-extension/two-angles/two-angle-verification.md) ·
-[Part 2](../rubi-extension/two-angles/harmonics.md).
+[Part 2](../rubi-extension/two-angles/harmonics.md) ·
+[Final report](../rubi-extension/two-angles/report.md).
 
 **Three binomials.** Pole-order reductions and elliptic terminals for the
 three-binomial family (Rubi §§1.1.2.5–6). Family notes go in `rubi-extension/three-binomials/`.

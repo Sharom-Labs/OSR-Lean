@@ -1,5 +1,6 @@
 # Two-angle Rubi extension
 
+- [Final report](report.md): work and held-aside results for both parts.
 - [Part 1](two-angle-verification.md): equal and opposite slopes, over ℝ and ℂ.
 - [Part 2 proposal](plan-2.md) and [release audit](harmonics.md): different
   slopes, finite harmonics over ℂ. The work cases close on the audited

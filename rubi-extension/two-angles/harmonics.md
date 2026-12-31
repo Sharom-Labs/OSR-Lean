@@ -86,7 +86,7 @@ All **29 of 29** work expressions closed on the stated charts: 17 cosecant,
 10 secant, and 2 tangent cases, at **174** derivative checkpoints. No work
 expression was counted merely for reaching a one-angle residual. This is
 not an unconditional solve count on complex cuts or at resonant slopes.
-The Part 2 holdout is reserved for the final report.
+See the [final report](report.md) for the one-time Part 2 holdout.
 
 ## B1: reciprocal chart shared with the exponentials family
 
