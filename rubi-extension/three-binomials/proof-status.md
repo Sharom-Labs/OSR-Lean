@@ -895,3 +895,16 @@ The collision check now also differentiates the rational primitive for
 negative intercept, a constant radical, and an integer numerator shift.
 These are coverage lemmas for the rational/conic terminal, not additional
 Rubi patterns.
+
+### Zero-intercept half-orders
+
+`HalfMonomial.lean` proves separate real and complex normalizations at
+regular points of `b*x²`. Set `s=√(b*x₀²)/x₀` on the source sheet. Near
+`x₀`, `s²=b`, `√(b*x²)=s*x`, and `(b*x²)^(j+1/2)` becomes the integer
+monomial `x^(2j+1)` times `b^(j+1)/s`. The coefficient must retain the
+sign on the reals (`b=4`, `x₀=±1` gives opposite slopes). Over the
+complexes the base can be off the cut even when the slope is on it
+(`b=−4`, `x₀=1+2i`); taking a principal power of the slope is not the
+normalization. The collision script checks both real signs and two
+complex phases, including the reciprocal monomial's logarithm. This
+covers the local collection step, not dispatch or gluing at `x₀=0`.

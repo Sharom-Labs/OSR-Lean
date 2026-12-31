@@ -86,3 +86,18 @@ for x in (mp.mpf('1.4'), mp.mpc('1.4', '0.2')):
     source = mp.sqrt(4)*(x*x-1)/mp.sqrt(x*x-1)
     assert abs(mp.diff(conic, x)-source) < mp.mpf('1e-55')
 print('Original-variable rational/conic forms: five checks, including a regular origin')
+
+# A zero-intercept fractional factor carries its local phase into the
+# coefficient. It does not uniformly become the same power of x on both
+# sides of the real origin, and b itself can be on the complex cut.
+for b, anchor in ((4, mp.mpf('0.6')), (4, mp.mpf('-0.6')),
+                  (-4, mp.mpc('0.2', '0.6')), (-4, mp.mpc('0.2', '-0.6'))):
+    slope = mp.sqrt(b*anchor**2)/anchor
+    for j in (-2, -1, 0, 1):
+        coefficient = b**(j+1)/slope
+        def primitive(x):
+            return coefficient*mp.log(x/anchor) if j == -1 else coefficient*x**(2*j+2)/(2*j+2)
+        direction = 1+1j if isinstance(anchor, mp.mpc) else 1
+        want = (b*anchor**2)**(mp.mpf('0.5')+j)
+        assert abs(mp.diff(primitive, anchor, direction=direction)-want) < mp.mpf('1e-38')*(1+abs(want))
+print('Zero intercept: real sign and complex phase normalization checks passed')
