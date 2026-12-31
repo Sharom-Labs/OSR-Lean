@@ -34,6 +34,31 @@ zero of the quartic; take the positive square root of `d+e*x^2`.
    `-A_r/(y-r)+B_r*Log[(y-r)/(y0-r)]` for every pole, locally at any
    regular center `y0`, with the radical kept on its original sheet.
 
+## Integer orders with symbols
+
+For an integer order of -2 or lower the conic charts of §1.2.2.3 give a
+rational function whose denominator is a power of a quartic in the square
+of the new variable, and with symbols nothing factors it. The integer
+factor rules therefore come first. `FactorIntegerGeneral` and
+`FactorIntegerReal` need a nonnegative discriminant.
+`FactorIntegerComplex` and `FactorIntegerLiteralComplex` need only
+`c≠0`: over ℂ the constant root always has a value, and an integer power
+of a product has no phase. They have no statement over ℝ, where the root
+of a negative discriminant is not defined.
+
+`SplitThreeBinomialPoles` in §1.1.2.5 then separates the two factors:
+
+```text
+(ad-bc) U^p V^q = d U^(p+1) V^q - b U^p V^(q+1),   U=a+b x², V=c+d x².
+```
+
+Each use lowers the total pole order by one. It ends with one integer pole
+beside `(d+e*x^2)^q`, for which the released recurrences of §§1.1.2.3 and
+1.1.2.5 have rules. If the discriminant is 0 the two factors are equal and
+the released rule for a square applies. `check_integer_poles.py` applies
+both steps for orders down to -4, real and complex parameters, and both
+signs of the discriminant.
+
 ## Literal rule trace status
 
 The literal biquadratic rule `FactorIntegerEven` matches the weighted

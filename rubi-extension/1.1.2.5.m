@@ -9,6 +9,14 @@ Int[(a_.+b_.*x_^2)^p_.*(c_.+d_.*x_^2)^q_.*(e_.+f_.*x_^2)^r_.,x_Symbol] :=
   FreeQ[{a,b,c,d,e,f,p,q,r},x] &&
   NeQ[d,0] && (IntegerQ[p] || GtQ[b/d,0]) && EqQ[b*c-a*d,0]
 
+(* Separate two integer poles beside any third power, one order at a time. *)
+(* integration.rubiExtension01_01_02SplitThreeBinomialPoles *)
+Int[(e_.+f_.*x_^2)^r_.*(a_.+b_.*x_^2)^p_*(c_.+d_.*x_^2)^q_,x_Symbol] :=
+  Dist[1/(a*d-b*c),
+    Dist[d,Int[(e+f*x^2)^r*(a+b*x^2)^(p+1)*(c+d*x^2)^q,x],x] -
+    Dist[b,Int[(e+f*x^2)^r*(a+b*x^2)^p*(c+d*x^2)^(q+1),x],x],x] /;
+  FreeQ[{a,b,c,d,e,f,p,q,r},x] && ILtQ[p,0] && ILtQ[q,0] && NeQ[a*d-b*c,0]
+
 (* Third-kind terminal on the common slit chart of the two radicals. *)
 (* integration.rubiExtension01_01_02TwoBinomialFinitePole *)
 Int[1/((e_.+f_.*x_^2)*Sqrt[a_+b_.*x_^2]*Sqrt[c_+d_.*x_^2]),x_Symbol] :=
