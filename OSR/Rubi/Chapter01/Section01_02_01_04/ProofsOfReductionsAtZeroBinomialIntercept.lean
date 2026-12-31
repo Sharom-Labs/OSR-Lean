@@ -179,7 +179,11 @@ def rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReductionAsWr
 
 /-- With zero quadratic slope the first power is a constant multiplier. -/
 def rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReductionAtConstantBinomial : CalculusRule :=
-  { stationary rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten with id := rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReduction.id ++ "AtConstantBinomial" }
+  { rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten with
+    id := rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReduction.id ++ "AtConstantBinomial"
+    conditions := [zeroSlope]
+    result := constantResult
+    integrals := [("I1", constantResidual)] }
 
 theorem rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReductionAtConstantBinomial_holds_real :
     rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReductionAtConstantBinomial.HoldsForAllExponents .real :=
@@ -279,7 +283,11 @@ def rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReductionAsWr
 
 /-- With zero quadratic slope the first power is a constant multiplier. -/
 def rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReductionAtConstantBinomial : CalculusRule :=
-  { stationary rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten with id := rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReduction.id ++ "AtConstantBinomial" }
+  { rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten with
+    id := rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReduction.id ++ "AtConstantBinomial"
+    conditions := [zeroSlope]
+    result := constantResult
+    integrals := [("I1", constantResidual)] }
 
 theorem rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReductionAtConstantBinomial_holds_real :
     rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReductionAtConstantBinomial.HoldsForAllExponents .real :=

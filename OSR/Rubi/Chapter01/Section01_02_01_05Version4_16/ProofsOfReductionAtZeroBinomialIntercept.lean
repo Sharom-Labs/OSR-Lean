@@ -117,7 +117,11 @@ def rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerRe
 
 /-- With zero quadratic slope the first power is a constant multiplier. -/
 def rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAtConstantBinomial : CalculusRule :=
-  { stationary rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten with id := rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReduction.id ++ "AtConstantBinomial" }
+  { rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten with
+    id := rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReduction.id ++ "AtConstantBinomial"
+    conditions := [zeroSlope]
+    result := constantResult
+    integrals := [("I1", constantResidual)] }
 
 theorem rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAtConstantBinomial_holds_real :
     rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAtConstantBinomial.HoldsForAllExponents .real :=
