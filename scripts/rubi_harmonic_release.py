@@ -41,7 +41,7 @@ def deactivate(u, x, check=False):
     if head == 'Sec':
         head, angle = 'Csc', add(angle, mul(power(2, -1), 'Pi'))
     if head == 'Cot':
-        head, angle = 'Tan', add(mul(power(2, -1), 'Pi'), mul(-1, angle))
+        head, angle = 'Tan', expand_linear(add(mul(power(2, -1), 'Pi'), mul(-1, angle)))
     return power((head.lower(), angle), n)
 
 

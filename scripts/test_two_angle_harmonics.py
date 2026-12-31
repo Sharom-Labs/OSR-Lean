@@ -27,6 +27,18 @@ class HarmonicsTest(unittest.TestCase):
                 self.assertEqual(points, 6)
                 self.assertNotIn(RECIPROCAL_ID, trace)
 
+    def test_cotangent_harmonics_close_nonzero_modes_and_the_zero_mode(self):
+        for source, modes in (
+            ('Cot[c+d*x]*Sin[a+b*x]^2', 2),      # 74736, after the freeze
+            ('Cot[c+d*x]^3*Cos[a+b*x]^2', 2),    # higher order, plus zero mode
+            ('Cot[c+d*x]^3*Cos[a+b*x]^3', 4),    # odd order, no zero mode
+        ):
+            with self.subTest(source=source), mp.workdps(85):
+                trace, _, points = run_case(source, self.rules)
+                self.assertEqual(points, 6)
+                self.assertEqual(trace['release:4.7.7#12'], modes)
+                self.assertEqual(trace['release:4.3.1.1#3'], int(modes == 2))
+
     def test_regular_source_on_cut_has_no_direct_value_but_closes_on_reciprocal(self):
         for expr, phase in (
             ('E^(I*b*x)*Csc[c+d*x]', False),

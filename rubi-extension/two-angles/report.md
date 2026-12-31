@@ -16,17 +16,21 @@ on the released charts; the complementary chart has separate cut
 regressions for secant, cosecant and both harmonics of 74589. Part 1 had
 690 work checkpoints and 324 holdout checkpoints in its separate run.
 
-**Open holdout case: 74736**, `Cot[c+d*x]*Sin[a+b*x]^2`. The frozen B0 rule
-admits only `Sec`, `Csc` and `Tan` for the denominator head, and no audited
-release rule selected this different-slope product before B0. The case was
-left unresolved, not counted as closed by the existence of released #12
-for a different residual form. No rule was tuned to the holdout.
+**Solved after the one-time holdout: 74736**, `Cot[c+d*x]*Sin[a+b*x]^2`.
+The frozen rule did not match cotangent. The subsequent generalization adds
+positive integer cotangent powers to the same complex harmonic theorem;
+no new special function is needed. For this case the two nonzero modes
+close via released §4.7.7 #12 and §2.3 #1/#58. The zero mode uses the
+released inert reflection to tangent and §4.3.1.1 #3, giving
+`Log[Sin[c+d*x]]/d` on its logarithm domain. The separate regression passes
+six derivative checkpoints; the 29 original work cases still pass. The
+frozen **13/14** score and the total above are unchanged.
 
 **Conditions still matter.** For Part 2, require the two distinct nonzero
 slopes (`d≠±b`), positive integer orders, and a regular source point. The
 secant/cosecant release recurrences test order and rate; the terminal uses
 the original Gauss chart when valid and the reciprocal one at its regular
-cut points if both parameters are admissible. B1 does not replace tangent
+cut points if both parameters are admissible. B1 does not replace tangent/cotangent
 binomial, logarithm or inverse-hyperbolic branch checks, or remove source
 poles. A nonpositive-integer parameter of a nonzero harmonic is a
 rational-ratio specialization: B2 is elementary and remains open. There
