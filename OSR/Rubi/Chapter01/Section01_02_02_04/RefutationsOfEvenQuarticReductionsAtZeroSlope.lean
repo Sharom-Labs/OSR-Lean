@@ -1,10 +1,9 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules003To022OfXPowerTimesPowersOfQuadraticBinomialAndQuartic
 public import OSR.Rubi.Stated.Common
-import OSR.FractionalPower.RealCounterexample
-import OSR.Toolkit.UndefinedWrittenResult
+public import OSR.Toolkit.VariantCoverage
+public import OSR.Toolkit.WeightedDegreeReductions
 
 @[expose] public section
 
@@ -15,9 +14,14 @@ The release permits a stationary quadratic binomial. Its value is one in
 these witnesses, although the printed coefficient divides by a power of its
 zero slope. A separate witness with nonzero slope and zero quartic evaluation
 only uses the convention excluding zero bases for variable-order powers.
+
+The repaired recurrence lowers the quartic order without evaluating the
+quartic at the quadratic pole or dividing by the quadratic slope.
 -/
 
 namespace OSR.Rubi
+
+open OSR.Toolkit.BinomialOrderSplitting
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.FractionalPower.RealCounterexample OSR.Toolkit Filter Topology
 
@@ -202,5 +206,115 @@ theorem rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinom
     complex_defined [r, rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsPrinted, rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReduction, env, Function.update, h0, Complex.slitPlane_ne_zero h0, h1, Complex.slitPlane_ne_zero h1, h2, Complex.slitPlane_ne_zero h2]
   · intro Φ
     complex_defined [r, rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsPrinted, rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReduction, env]
+
+abbrev evenQuarticCoordinate := Expr.pow (.var "x") (.int 4)
+abbrev evenQuarticSlot : ProductContext := .right
+  (.app2 .mul (.pow (.var "x") (.var "m"))
+    (.pow (binomial "d" "e" (.pow (.var "x") (.int 2))) (.var "q"))) .factor
+
+local macro "coverage_complex_defined" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : tactic =>
+  `(tactic| norm_num [$ts,*, ConditionHoldsWithPrincipalValues, HasValueOffCuts,
+    Function.update, evalWithPowers, FieldInterpretation.complex,
+    FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads, HeadInterpretation.none,
+    intValue?_eq_some_iff, Expr.variesWith, Expr.varList, CalculusRule.varyingVariables,
+    CalculusRule.residualIntegralHoles, PrincipalDomain.complex, PowerExtension.complex,
+    Complex.cpow_natCast, Complex.cpow_neg_one, assignmentWithIntegralValues, substitutedValueAtWithPowers,
+    List.lookup, List.head!])
+
+/-- Lower the quartic order by one without any coefficient divisor. -/
+def rubi01_02_02_04Rule012XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionByBinomialOrderSplitting : CalculusRule :=
+  { splitOrder rubi01_02_02_04Rule012XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsPrinted evenQuarticSlot "a" "c" evenQuarticCoordinate (.var "p") with
+    id := rubi01_02_02_04Rule012XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReduction.id ++ "ByBinomialOrderSplitting"
+    conditions := rubi01_02_02_04Rule012XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsPrinted.conditions
+    result := .app2 .add (.app2 .mul (.var "a") (.var "I1")) (.app2 .mul (.var "c") (.var "I2"))
+    legacyId := rubi01_02_02_04Rule012XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsPrinted.legacyId }
+
+def rubi01_02_02_04Rule012XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionByBinomialOrderSplitting.heads : List HeadSemantics := []
+
+theorem rubi01_02_02_04Rule012XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionByBinomialOrderSplitting_holds_real :
+    rubi01_02_02_04Rule012XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionByBinomialOrderSplitting.HoldsForAllExponentsWithHeads
+      rubi01_02_02_04Rule012XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionByBinomialOrderSplitting.heads .real :=
+  splitOrder_holds_real (r := rubi01_02_02_04Rule012XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsPrinted) (C := evenQuarticSlot) (X := evenQuarticCoordinate) (Q := .var "p")
+    (c := "a") (d := "c") ⟨rfl, rfl⟩ rfl rfl rfl rfl (by decide)
+
+theorem rubi01_02_02_04Rule012XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsPrinted_covered_by_variants_real :
+    rubi01_02_02_04Rule012XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsPrinted.CoveredByVariants [] [rubi01_02_02_04Rule012XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionByBinomialOrderSplitting] .real := by
+  let env : String → ℝ := fun s => if s = "e" then 0 else if s = "m" then 4 else if s = "q" then -2 else 1
+  refine ⟨by simp, ?_, ⟨.none, env, 1, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
+  · simp only [List.mem_singleton]
+    rintro _ rfl
+    exact ⟨rfl, rfl, rfl⟩
+  · real_defined [CoverageReading.real, rubi01_02_02_04Rule012XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsPrinted, rubi01_02_02_04Rule012XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReduction, env, FieldInterpretation.real, PowerExtension.real, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, HeadInterpretation.none]
+  · filter_upwards [base_0_real, base_2_real] with v h0 h2
+    real_defined [CoverageReading.real, rubi01_02_02_04Rule012XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsPrinted, rubi01_02_02_04Rule012XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReduction, env, Function.update, h0, h0.ne', h2, h2.ne', FieldInterpretation.real, PowerExtension.real, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, HeadInterpretation.none]
+  · intro E _ ρ t h
+    exact ⟨rubi01_02_02_04Rule012XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionByBinomialOrderSplitting, by simp, h.1, h.2⟩
+
+theorem rubi01_02_02_04Rule012XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionByBinomialOrderSplitting_holds_complex :
+    rubi01_02_02_04Rule012XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionByBinomialOrderSplitting.HoldsForAllExponentsWithHeads
+      rubi01_02_02_04Rule012XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionByBinomialOrderSplitting.heads .complex :=
+  splitOrder_holds_complex (r := rubi01_02_02_04Rule012XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsPrinted) (C := evenQuarticSlot) (X := evenQuarticCoordinate) (Q := .var "p")
+    (c := "a") (d := "c") ⟨rfl, rfl⟩ rfl rfl rfl rfl (by decide) (by decide)
+
+theorem rubi01_02_02_04Rule012XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsPrinted_covered_by_variants_complex :
+    rubi01_02_02_04Rule012XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsPrinted.CoveredByVariants [] [rubi01_02_02_04Rule012XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionByBinomialOrderSplitting] .complex := by
+  let env : String → ℂ := fun s => if s = "e" then 0 else if s = "m" then 4 else if s = "q" then -2 else 1
+  refine ⟨by simp, ?_, ⟨.none, env, 1, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
+  · simp only [List.mem_singleton]
+    rintro _ rfl
+    exact ⟨rfl, rfl, rfl⟩
+  · coverage_complex_defined [CoverageReading.complex, rubi01_02_02_04Rule012XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsPrinted, rubi01_02_02_04Rule012XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReduction, env]
+  · filter_upwards [base_0_complex, base_2_complex] with v h0 h2
+    coverage_complex_defined [CoverageReading.complex, rubi01_02_02_04Rule012XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsPrinted, rubi01_02_02_04Rule012XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReduction, env, Function.update, h0, Complex.slitPlane_ne_zero h0, h2, Complex.slitPlane_ne_zero h2]
+  · intro E _ ρ t h
+    exact ⟨rubi01_02_02_04Rule012XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionByBinomialOrderSplitting, by simp, h.1, h.2⟩
+
+/-- Lower the quartic order by one without any coefficient divisor. -/
+def rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionByBinomialOrderSplitting : CalculusRule :=
+  { splitOrder rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsPrinted evenQuarticSlot "a" "c" evenQuarticCoordinate (.var "p") with
+    id := rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReduction.id ++ "ByBinomialOrderSplitting"
+    conditions := rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsPrinted.conditions
+    result := .app2 .add (.app2 .mul (.var "a") (.var "I1")) (.app2 .mul (.var "c") (.var "I2"))
+    legacyId := rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsPrinted.legacyId }
+
+def rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionByBinomialOrderSplitting.heads : List HeadSemantics := []
+
+theorem rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionByBinomialOrderSplitting_holds_real :
+    rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionByBinomialOrderSplitting.HoldsForAllExponentsWithHeads
+      rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionByBinomialOrderSplitting.heads .real :=
+  splitOrder_holds_real (r := rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsPrinted) (C := evenQuarticSlot) (X := evenQuarticCoordinate) (Q := .var "p")
+    (c := "a") (d := "c") ⟨rfl, rfl⟩ rfl rfl rfl rfl (by decide)
+
+theorem rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsPrinted_covered_by_variants_real :
+    rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsPrinted.CoveredByVariants [] [rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionByBinomialOrderSplitting] .real := by
+  let env : String → ℝ := fun s => if s = "e" then 0 else if s = "m" then -2 else if s = "q" then -2 else 1
+  refine ⟨by simp, ?_, ⟨.none, env, 1, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
+  · simp only [List.mem_singleton]
+    rintro _ rfl
+    exact ⟨rfl, rfl, rfl⟩
+  · real_defined [CoverageReading.real, rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsPrinted, rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReduction, env, FieldInterpretation.real, PowerExtension.real, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, HeadInterpretation.none]
+  · filter_upwards [base_0_real, base_2_real] with v h0 h2
+    real_defined [CoverageReading.real, rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsPrinted, rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReduction, env, Function.update, h0, h0.ne', h2, h2.ne', FieldInterpretation.real, PowerExtension.real, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, HeadInterpretation.none]
+  · intro E _ ρ t h
+    exact ⟨rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionByBinomialOrderSplitting, by simp, h.1, h.2⟩
+
+theorem rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionByBinomialOrderSplitting_holds_complex :
+    rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionByBinomialOrderSplitting.HoldsForAllExponentsWithHeads
+      rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionByBinomialOrderSplitting.heads .complex :=
+  splitOrder_holds_complex (r := rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsPrinted) (C := evenQuarticSlot) (X := evenQuarticCoordinate) (Q := .var "p")
+    (c := "a") (d := "c") ⟨rfl, rfl⟩ rfl rfl rfl rfl (by decide) (by decide)
+
+theorem rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsPrinted_covered_by_variants_complex :
+    rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsPrinted.CoveredByVariants [] [rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionByBinomialOrderSplitting] .complex := by
+  let env : String → ℂ := fun s => if s = "e" then 0 else if s = "m" then -2 else if s = "q" then -2 else 1
+  refine ⟨by simp, ?_, ⟨.none, env, 1, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
+  · simp only [List.mem_singleton]
+    rintro _ rfl
+    exact ⟨rfl, rfl, rfl⟩
+  · coverage_complex_defined [CoverageReading.complex, rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsPrinted, rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReduction, env]
+  · filter_upwards [base_0_complex, base_2_complex] with v h0 h2
+    coverage_complex_defined [CoverageReading.complex, rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionAsPrinted, rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReduction, env, Function.update, h0, Complex.slitPlane_ne_zero h0, h2, Complex.slitPlane_ne_zero h2]
+  · intro E _ ρ t h
+    exact ⟨rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionByBinomialOrderSplitting, by simp, h.1, h.2⟩
 
 end OSR.Rubi
