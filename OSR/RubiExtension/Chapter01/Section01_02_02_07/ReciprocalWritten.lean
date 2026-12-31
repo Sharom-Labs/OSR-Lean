@@ -30,6 +30,14 @@ def rationalWeight (a b c d e : K) (w : K → K) (m j k : ℤ) (u : K) : K :=
 def chartPhase (I : FieldInterpretation K) (a b c d e x : K) : K :=
   I.root (cubic a b c d e (reciprocalCoordinate d e x)) 2 / reciprocalSheet I a b c d e x
 
+/-- The literal residual and the polynomial-fraction construction use the same weight. -/
+theorem rationalWeight_at_source {a b c d e x : K} (w : K → K) (m j k : ℤ)
+    (he : e ≠ 0) (hd : linear d e (x^2) ≠ 0) :
+    rationalWeight a b c d e w m j k (reciprocalCoordinate d e x) =
+      sourceMultiplier a b c d e w m j k x := by
+  have h : inverseSquare d e (reciprocalCoordinate d e x) = x^2 := inverse_linear he hd
+  simp only [rationalWeight,h,sourceMultiplier,weight]
+
 private theorem chart_phase_eventually_constant (L : InterpretationLaws I P) {a b c d e x : K}
     (he : e ≠ 0) (hx : x ≠ 0) (hD : I.rootDefined (linear d e (x^2)) 2)
     (hT : I.rootDefined (quadratic a b c (x^2)) 2)
@@ -84,10 +92,7 @@ theorem pullback (L : InterpretationLaws I P) {a b c d e x : K} (w : K → K) (m
     (mul_ne_zero (mul_ne_zero hx (L.root_ne_zero hD hd)) (L.root_ne_zero hT ht))
   have hY : Y^2 = cubic a b c d e u := square_reciprocal_sheet he hd (L.root_sq _ hD) (L.root_sq _ hT)
   have hG₀ : G₀ ≠ 0 := L.root_ne_zero hF (hY ▸ pow_ne_zero 2 hy)
-  have hr : rationalWeight a b c d e w m j k u = sourceMultiplier a b c d e w m j k x := by
-    have h := inverse_linear (d := d) (t := x^2) he hd
-    change inverseSquare d e u = x^2 at h
-    simp only [rationalWeight,h,sourceMultiplier,weight]
+  have hr := rationalWeight_at_source (a := a) (b := b) (c := c) w m j k he hd
   have hu : HasDerivAt (fun v => C*G v) (sourceMultiplier a b c d e w m j k x / Y) u := by
     refine (hG.const_mul C).congr_deriv ?_
     change C*(rationalWeight a b c d e w m j k u/G₀) = _

@@ -1,9 +1,9 @@
 module
 
-public import OSR.RubiExtension.Chapter01.Section01_02_02_07.SplitTerminal
 public import OSR.RubiExtension.Chapter01.Section01_02_02_04.CubicDenominator
-public import OSR.RubiExtension.Toolkit.CubicHermiteReduction
+public import OSR.RubiExtension.Chapter01.Section01_02_02_07.SplitTerminal
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import OSR.RubiExtension.Toolkit.CubicHermiteReduction
 
 @[expose] public section
 
@@ -101,6 +101,23 @@ private theorem unsplit_residual_terminal {q r α β h₀ h₁ h₂ u : ℝ} (hq
     funext v
     simp [unsplitResidual, hz]
 
+/-- The receiving conjugate-pair terminal in the reciprocal coordinate.
+The same Hermite correction and residue work throughout the regular chart. -/
+theorem real_unsplit_cubic_terminal {q r α β : ℝ} (hq : q ≠ 0) (hr : r ≠ 0) (hβ : β ≠ 0)
+    (n : Fin 3 → ℕ) (N : Polynomial ℝ) :
+    let Y := fun v => Real.sqrt (CubicChart.cubic q r α β v)
+    ∃ (B : ℝ → ℝ) (h₀ h₁ h₂ : ℝ), ∀ {u : ℝ}, u ≠ 0 → 0 < CubicChart.cubic q r α β u →
+      ∃ (J : ℝ → ℝ), unsplitPoleChoice q r α β h₂ J ∧
+        HasDerivAt (fun v => B v * Y v + unsplitResidual q r α β h₀ h₁ h₂ J v)
+          ((N.eval u / (∏ i, (factors r α β i).eval u ^ n i)) / Y u) u := by
+  intro Y
+  obtain ⟨B,h₀,h₁,h₂,hB⟩ := reduce_unsplit hq hr hβ n N
+  refine ⟨B,h₀,h₁,h₂,fun hu hp => ?_⟩
+  obtain ⟨J,hJ,hF⟩ := unsplit_residual_terminal (h₀ := h₀) (h₁ := h₁) (h₂ := h₂) hq hr hβ hu hp
+  refine ⟨J,hJ,((hB hu hp).fun_add hF).congr_deriv ?_⟩
+  change (_ - _) / Y _ + _ / Y _ = _
+  rw [← add_div, sub_add_cancel]
+
 /-- Compose one shared rational-weight reduction and the real conjugate-pair
 terminal with the original quartic source. -/
 theorem real_unsplit_reciprocal_terminal {a b c d e x q r α β : ℝ}
@@ -132,12 +149,11 @@ theorem real_unsplit_reciprocal_terminal {a b c d e x q r α β : ℝ}
   have hσsq : σ ^ 2 = CubicChart.cubic q r α β u := by
     exact (square_reciprocal_sheet he hD.ne' (L.root_sq _ hd) (L.root_sq _ ht)).trans (hcurve u)
   have hp : 0 < CubicChart.cubic q r α β u := hσsq ▸ sq_pos_of_ne_zero hσ
-  obtain ⟨B,h₀,h₁,h₂,hB⟩ := reduce_unsplit hq hr hβ n N
-  obtain ⟨J,hJ,hF⟩ := unsplit_residual_terminal (h₀ := h₀) (h₁ := h₁) (h₂ := h₂) hq hr hβ hu hp
-  have ht' := (hB hu hp).fun_add hF
+  obtain ⟨B,h₀,h₁,h₂,hG⟩ := real_unsplit_cubic_terminal hq hr hβ n N
+  obtain ⟨J,hJ,ht'⟩ := hG hu hp
   have hW := (ht'.const_mul (Y u/σ)).congr_deriv (g' := sourceMultiplier a b c d e w m j k x / σ) (by
-    change (Y u / σ) * ((_ - _) / Y u + _ / Y u) = _
-    rw [← add_div, sub_add_cancel, hweight]
+    change (Y u / σ) * (_ / Y u) = _
+    rw [hweight]
     have hy : Y u ≠ 0 := (Real.sqrt_pos.2 hp).ne'
     field_simp)
   exact ⟨B,h₀,h₁,h₂,J,hJ,from_reciprocal_terminal L w m j k he hx hd ht (Or.inl hD) (Or.inl hT) hW⟩
