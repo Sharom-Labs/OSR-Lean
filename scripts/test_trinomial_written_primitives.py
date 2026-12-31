@@ -200,6 +200,28 @@ class CubicTerminals(unittest.TestCase):
 
 
 class SharedFactorHandoff(unittest.TestCase):
+    def test_exterior_work_reaches_the_weighted_appell_result(self):
+        release = release_rule('1.1.2.4', 66)
+        rules = {r.id: r for r in read_rules()}
+        for problem, e, q in ((37708, 1, '1/2'), (37716, -1, '-3/2'),
+                              (37717, -1, '-5/2'), (37718, -1, '-7/2'), (37719, -1, '-9/2')):
+            with self.subTest(problem=problem), mp.workdps(60):
+                suffix = 'PositiveExterior' if e > 0 else 'Exterior'
+                key = 'integration.rubiExtension01_02_02_03SharedFactorLiteral' + suffix
+                source = eval_term(freeze(term(f'(1+({e})*x^2)*(-1+x^4)^({q})')), {})
+                trace = Counter()
+                result = Downvalues([rules[key]], trace).solve(source, self.fail)
+                [pull] = [a for a in result[1:] if isinstance(a, tuple) and a[0] == 'Subst']
+                scale = [a for a in result[1:] if a != pull]
+                _, (_, kernel, binder), _, coordinate = pull
+                primitive = Downvalues([release], trace).solve(kernel, self.fail)
+                self.assertEqual(trace, {key: 1, release.id: 1})
+                result = ('Multiply', *scale, ('Subst', primitive, binder, coordinate))
+                for x in map(mp.mpf, ('-3', '-1.25', '1.25', '3')):
+                    got = mp.diff(lambda v: numeric(result, {'x': v}), x)
+                    want = numeric(source, {'x': x})
+                    self.assertLessEqual(abs(got-want), mp.mpf('1e-44') * max(1, abs(want)))
+
     def test_bounded_work_37450_reaches_the_released_appell_result(self):
         release = release_rule('1.1.2.3', 58)
         source = freeze(term('(1-x^2)*(1-x^4)^(-3/2)'))

@@ -21,6 +21,19 @@ Int[(d_.+e_.*x_^2)*(a_.+b_.*x_^2+c_.*x_^4)^p_, x_Symbol] :=
   FreeQ[{a,b,c,d,e,p}, x] && NeQ[e, 0] && EqQ[a*e^2-b*d*e+c*d*d, 0] && GeQ[b*e-c*d, 0] && GeQ[c*e, 0]
 
 (* Invert the exterior chart when the shared factor stays positive. *)
+(* Literal exterior charts. The positive quartic forces |e*x^2|>|d|. *)
+(* integration.rubiExtension01_02_02_03SharedFactorLiteralPositiveExterior *)
+Int[(d_.+e_.*x_^2)*(a_.+c_.*x_^4)^p_, x_Symbol] :=
+  Dist[-((1/e^2)^p),
+    Subst[Int[x^(-4*p+(-4))*((e+d*x^2)^(p+1)*(c*e+(-(c*d))*x^2)^p),x],x,1/x],x] /;
+  FreeQ[{a,c,d,e,p}, x] && GtQ[c,0] && GtQ[e,0] && EqQ[a*e^2+c*d*d,0] && IntegerQ[p+1/2]
+
+(* integration.rubiExtension01_02_02_03SharedFactorLiteralExterior *)
+Int[(d_.+e_.*x_^2)*(a_.+c_.*x_^4)^p_, x_Symbol] :=
+  Dist[(1/e^2)^p,
+    Subst[Int[x^(-4*p+(-4))*(((-e+(-d)*x^2)^(p+1))*(-(c*e)+(-(-(c*d)))*x^2)^p),x],x,1/x],x] /;
+  FreeQ[{a,c,d,e,p}, x] && GtQ[c,0] && GtQ[0,e] && EqQ[a*e^2+c*d*d,0] && IntegerQ[p+1/2]
+
 (* integration.rubiExtension01_02_02_03SharedFactorPositiveExterior *)
 Int[(d_.+e_.*x_^2)*(a_.+b_.*x_^2+c_.*x_^4)^p_, x_Symbol] :=
   Dist[-((1/e^2)^p),

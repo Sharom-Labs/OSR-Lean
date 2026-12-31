@@ -210,3 +210,32 @@ the exterior theorem covers both signs of the numerator and both
 intervals. The weighted lemma explicitly allows the negative even
 weights used in 37708. Its separate complex counterpart uses principal
 arguments and the same registered `AppellF1` head.
+
+### Literal exterior guards
+
+For `a+c*x^4` the literal patterns test `c>0`, the two strict signs of
+`e`, the vanishing remainder `a*e²+c*d²=0`, and the half order. On a
+regular real source point the quartic is positive, so `|e|*x²>|d|`.
+Thus the two reciprocal bases are positive after choosing the sign of
+`e`; there is no need to test the sign of `d` separately. The replay
+matches these literal rules on 37708 and 37716–37719 and differentiates
+the released weighted Appell result after substitution on both exterior
+intervals.
+
+- Dropping `c>0`: take `a=d=1,c=-1,e=±1,p=-3/2,x=0`. The source is
+  regular but inversion is not.
+- Dropping the strict slope sign: take `a=c=1,d=e=0,p=-3/2`. The
+  source is zero and the coefficient `1/e²` is undefined.
+- Dropping the remainder condition: take `a=c=d=1,e=±1,p=-3/2,x=0`.
+  The regular source is not covered by the reciprocal coordinate.
+- Dropping the half-order condition: take `a=-1,c=d=1,e=±1,p=-1,x=0`.
+  An integral order admits the negative quartic value, but inversion
+  is undefined.
+- `FreeQ` ensures the remainder and power identities are transported
+  under the reciprocal substitution with the same parameters. For
+  example, replace `e,d` both by `(1+x²)` times their witness values.
+  With the scale held fixed, the two residual powers contribute scale
+  to order `2p+1` and the outside coefficient contributes order `-2p`.
+  The proposed pullback is therefore `(1+x²)*F(x)`, where `F` is a
+  primitive at unit scale. Its derivative has the extra term `2*x*F(x)`,
+  which is not identically zero on either exterior interval.
