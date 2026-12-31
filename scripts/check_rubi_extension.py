@@ -21,6 +21,7 @@ import rubi_extension_reciprocal as reciprocal
 from rubi_extension_forms import ANGLES, DEFAULT
 from rubi_extension_conditional import has_conditional
 import rubi_extension_logarithms as logarithms
+import rubi_extension_composed_powers as composed_powers
 import rubi_extension_three_binomials as three_binomials
 import rubi_extension_trinomials as trinomials
 from rubi_restated import term
@@ -33,7 +34,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FIELDS = 'id rubi_file placement gap lean_real lean_complex measure tests upstream_status'.split()
 KEY = r'integration\.rubiExtension\w+'
 TYPED_RULES = {schema.ID: schema for schema in (harmonics, reciprocal)}
-FORMS = {section: family.FORM for family in (logarithms, three_binomials, trinomials)
+FORMS = {section: family.FORM for family in (logarithms, three_binomials, trinomials, composed_powers)
          for section in family.SECTIONS} | dict.fromkeys(('4.7.m', '6.7.m'), ANGLES)
 MODULES = {
     '04_07': 'OSR/RubiExtension/Chapter04/Section04_07/Statements.lean',
