@@ -1,0 +1,61 @@
+# Composed binomial powers: local rules in §9.3
+
+The inventory and target domains are in [the plan](plan.md). §1.1.5.2
+is the corpus label; Rubi's §9.3 is the home of the existing power-variable
+and derivative-divides substitutions. The new definitions belong in the
+fallback order immediately before the final §9.3 `CannotIntegrate` rule,
+not ahead of the productive released downvalues. This placement is an
+ordering requirement, not a claim about the order obtained by loading an
+extra file of downvalues. When a released rule already changes coordinates,
+try the extension on its unfinished child rather than replacing the
+successful part of the derivation.
+
+## Aligned substitution and pole letters
+
+S and S1 are chain-rule transfers to the displayed child. The quotient
+scale has derivative zero on its local domain, not one constant value
+across all components. The positive-integer S variant instead uses the
+polynomial Jacobian so that it also applies at the regular origin. The
+inner-power identity raises the chosen value to an integer power; it does
+not replace `Sqrt[x^2]` by `x`. P's direct and reciprocal letters are
+ordered alternatives: try the reciprocal when the direct argument is
+excluded. The two guards cover the regular punctured pole domain. Neither
+letter makes a statement about joining primitives across excluded points.
+
+The rational coefficient of the S1 child belongs with affine
+normalization and rational or pole continuations, rather than another
+composed-power substitution. A real irreducible pole with symbolic
+outer order is still a gap. For a strictly half-integer outer order a
+regular square-root chart can instead yield a rational child.
+
+The restricted matcher read all 325 solved sources and eight possible
+linearity children. It checks literal ordered/flat patterns and the
+exponent and constant selectors; it does not decide derivative-divides,
+all algebraic normalizations, or recursive release success. In this
+stage it found 176 bodies matching S, 120 matching S1, and 87 matching
+polynomial S (overlapping counts); none matched P. These are not new
+solutions of the solved corpus. The selector audit is paired with reading
+§9.3 #17–18, #37–38, #52–54, #67 and the linear-binomial terminals:
+for example the direct derivative test precedes S1 on 25191 and 25331,
+the linear-recipient terminal precedes the extension on 25030–25037,
+and integer or half-integer residuals take their released rational
+continuations before a new pole chart. The remaining source overlaps are
+also subject to the fallback placement, not evidence that any release
+selector was necessary or sufficient on every specialization.
+
+## Positive lattice order
+
+S+ expands the translated integer weight once. Each nonzero term uses a
+Gauss primitive in the inner base; the prefactor retains the quotient of
+the two written powers so no product-power law across cuts is needed.
+No child integral remains. A nonzero term with nonpositive integral
+Gauss parameter, or a point on the normalized cut, still needs another
+rule. A zero coefficient does not evaluate its exceptional Gauss term.
+
+The selector screen normalizes a reciprocal product a second time when
+it exposes an integer outer power. With this normalization the 325
+sources and their eight possible linearity children match S on 207
+bodies, S1 on 142, polynomial S on 87, and S+ on 100 (overlapping counts).
+S+ follows S1 when the latter has an exact inner-power coordinate; in
+particular these positive lattice hits do not outrank the release's
+integer-inner-power continuations on 25317–25328 or 25335–25337.

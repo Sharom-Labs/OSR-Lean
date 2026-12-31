@@ -1,8 +1,8 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedLocallyConstantFactor
 public import OSR.Rubi.Stated.Common
+public import OSR.Toolkit.VariantCoverage
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.PowerIdentities
@@ -146,5 +146,24 @@ theorem rubi01_02_02_04Rule107XPowerTimesQuadraticBinomialPowerTimesQuarticBinom
 theorem rubi01_02_02_04Rule107XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerRewritingByDirectReciprocal_holds_complex : rubi01_02_02_04Rule107XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerRewritingByDirectReciprocal.HoldsForAllExponents .complex :=
   .of_off_all_cuts (by decide)
     (reciprocal_of_laws InterpretationLaws.complex (PowerIdentities.complexWithHeads .none))
+
+/-- The direct reciprocal has exactly the source denominator's zeros,
+and needs no reflected denominator or extra real power of `x`. -/
+theorem rubi01_02_02_04Rule107XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerRewritingAsPrinted_covered_by_variants_real :
+    rubi01_02_02_04Rule107XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerRewritingAsPrinted.CoveredByVariants [] [rubi01_02_02_04Rule107XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerRewritingByDirectReciprocal] .real := by
+  refine ⟨by simp, ?_, ?_, ?_⟩
+  · simp only [List.mem_singleton]
+    rintro _ rfl
+    exact ⟨rfl, rfl, rfl⟩
+  · refine ⟨.none, sample false, 1, by simp [HeadInterpretation.Admits], ?_, ?_⟩
+    · have hq : ∃ k : ℤ, (-1 : ℝ) = k := ⟨-1, by norm_num⟩
+      read_quartic_rationalization [CoverageReading.real, hq]
+    · filter_upwards [Ioi_mem_nhds (by norm_num : (0 : ℝ) < 1)] with x hx
+      change 0 < x at hx
+      have hb : 0 < 1+x^2 := by positivity
+      have hQ : 0 < 1+x^4 := by positivity
+      read_quartic_rationalization [CoverageReading.real, hx, hb, hQ, PowerExtension.realWithHeads]
+  · intro E _ env x h
+    exact ⟨rubi01_02_02_04Rule107XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerRewritingByDirectReciprocal, by simp, h.1, h.2⟩
 
 end OSR.Rubi
