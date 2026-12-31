@@ -35,15 +35,15 @@ abbrev add := Expr.app2 .add
 abbrev pow := Expr.pow
 abbrev inv (e : Expr) := pow e (.int (-1))
 abbrev sq (e : Expr) := pow e (.int 2)
-abbrev L := add (v "c") (mul (v "d") (v "x"))
-abbrev Q := add (v "a") (mul (v "b") (sq (v "x")))
-abbrev g := inv L
+abbrev affineBase := add (v "c") (mul (v "d") (v "x"))
+abbrev quadraticBase := add (v "a") (mul (v "b") (sq (v "x")))
+abbrev g := inv affineBase
 abbrev residualAffine := add (.int 1) (mul (mul (.int (-1)) (v "c")) (v "x"))
 abbrev residualBase := add (mul (v "a") (sq (v "x")))
   (mul (mul (v "b") (inv (sq (v "d")))) (sq residualAffine))
 abbrev residual := pow residualBase (v "p")
-abbrev factor := mul (mul (mul (.int (-1)) (inv (v "d"))) (pow L (v "n")))
-  (pow (sq L) (add (v "p") (.int 1)))
+abbrev factor := mul (mul (mul (.int (-1)) (inv (v "d"))) (pow affineBase (v "n")))
+  (pow (sq affineBase) (add (v "p") (.int 1)))
 
 private def sample (b c n p : ℝ) : String → ℝ := fun k =>
   if k = "b" then b else if k = "c" then c else if k = "n" then n else if k = "p" then p else 1
@@ -101,6 +101,8 @@ theorem rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormAs
     intro k hk _
     exact False.elim (p_not_integer ⟨k, by convert hk using 1; norm_num⟩)
 
+/-- At `x=0` with `a=b=c=d=1`, `n=1/2` and `p=-5/4`, the source is
+regular but the printed square root of `-a*b` is undefined over ℝ. -/
 theorem rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormAsPrinted_not_holds_real :
     ¬ rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormAsPrinted.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormAsPrinted.heads .real :=
   rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormAsPrinted_independent_result_witnesses_real 0
@@ -126,9 +128,9 @@ theorem rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormAs
     exact Or.inl (by rw [abs_lt]; constructor <;> nlinarith [hx.2])
   · balanced_values [hn]
 
-/-- Use `y=1/(c+d*x)`. The residual polynomial is `Q/(c+d*x)²` in the new
+/-- Use `y=1/(c+d*x)`. The residual polynomial is `quadraticBase/(c+d*x)²` in the new
 coordinate. Neither the square root of `-ab` nor a Gauss parameter is needed. -/
-def rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerByReciprocalAffineCoordinate : CalculusRule :=
+def rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormByReciprocalAffineCoordinate : CalculusRule :=
   {rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormAsPrinted with
     id := rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedForm.id ++ "ByReciprocalAffineCoordinate", shape := .antiderivSubst,
     conditions := .ne (v "d") (.int 0) :: rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormAsPrinted.conditions,
@@ -136,16 +138,18 @@ def rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerByReciprocalAffi
     description := "Balanced quadratic power in reciprocal affine coordinates" }
 
 
+def rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormByReciprocalAffineCoordinate.heads : List HeadSemantics := []
+
 set_option linter.unusedSimpArgs false in
-theorem rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerByReciprocalAffineCoordinate_holds_real :
-    rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerByReciprocalAffineCoordinate.HoldsForAllExponentsWithHeads [] .real := by
-  refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
+theorem rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormByReciprocalAffineCoordinate_holds_real :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormByReciprocalAffineCoordinate.heads rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormByReciprocalAffineCoordinate .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormByReciprocalAffineCoordinate.heads], fun E _ => ?_⟩
   let A := InterpretationLaws.realWithHeads E
   let P := PowerExtension.realWithHeads E
   refine A.substitution_holds_with_locally_constant_factor (fun _ => True) (by decide)
     (fun ρ h => ⟨(A.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 h, trivial⟩)
     (fun ρ => (A.evalWithPowers_eq_exprValue_and_defined_iff _ _).1) fun env hc t hF => ?_
-  simp only [rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerByReciprocalAffineCoordinate, rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormAsPrinted, rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedForm, v, pow, mul, add, inv, BalancedAffineQuadratic.sq, L, Q, g, BalancedAffineQuadratic.residual, residualBase, residualAffine, factor] at hc hF ⊢
+  simp only [rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormByReciprocalAffineCoordinate, rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormAsPrinted, rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedForm, v, pow, mul, add, inv, BalancedAffineQuadratic.sq, affineBase, quadraticBase, g, BalancedAffineQuadratic.residual, residualBase, residualAffine, factor] at hc hF ⊢
   read_rule at hc hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d,
     env "n" = n, env "p" = p at hc hF ⊢
@@ -190,27 +194,29 @@ theorem rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerByReciprocal
     field_simp [d0, z0]; ring
 
 /-- For `d=0` the affine power is constant. Keep the quadratic power in the residual. -/
-def rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerWithConstantAffineBase : CalculusRule :=
+def rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormWithConstantAffineBase : CalculusRule :=
   { rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormAsPrinted with
-    id := "integration.rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerWithConstantAffineBase"
+    id := "integration.rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormWithConstantAffineBase"
     shape := .antiderivSubst
     conditions := .eq (v "d") (.int 0) :: rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormAsPrinted.conditions
     result := mul (pow (v "c") (v "n")) (v "I1")
-    integrals := [("I1", pow Q (v "p"))]
+    integrals := [("I1", pow quadraticBase (v "p"))]
     substs := [("I1", v "x")]
     description := "Extract the power of the constant affine factor" }
 
+def rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormWithConstantAffineBase.heads : List HeadSemantics := []
+
 set_option linter.unusedSimpArgs false in
-theorem rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerWithConstantAffineBase_holds_real :
-    rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerWithConstantAffineBase.HoldsForAllExponentsWithHeads [] .real := by
-  refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
+theorem rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormWithConstantAffineBase_holds_real :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormWithConstantAffineBase.heads rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormWithConstantAffineBase .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormWithConstantAffineBase.heads], fun E _ => ?_⟩
   let A := InterpretationLaws.realWithHeads E
   refine A.substitution_holds_with_locally_constant_factor (fun _ => True) (by decide)
     (fun ρ h => ⟨(A.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 h, trivial⟩)
     (fun ρ => (A.evalWithPowers_eq_exprValue_and_defined_iff _ _).1) fun env hc t hF => ?_
-  simp only [rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerWithConstantAffineBase,
+  simp only [rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormWithConstantAffineBase,
     rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormAsPrinted,
-    rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedForm, v, pow, add, mul, Q,
+    rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedForm, v, pow, add, mul, quadraticBase,
     BalancedAffineQuadratic.sq] at hc hF ⊢
   read_rule at hc hF ⊢
   simp only [hc.1, zero_mul, add_zero] at hF ⊢
@@ -221,8 +227,8 @@ theorem rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerWithConstant
 theorem rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormAsPrinted_covered_by_variants_real :
     CalculusRule.CoveredByVariants rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormAsPrinted
       rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormAsPrinted.heads
-      [rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerWithConstantAffineBase,
-       rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerByReciprocalAffineCoordinate] .real := by
+      [rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormWithConstantAffineBase,
+       rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormByReciprocalAffineCoordinate] .real := by
   have hHeads : AllHeadsHaveMeaning HeadSemantics.real rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormAsPrinted.heads := by
     simp [rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormAsPrinted.heads,
       rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedForm.heads, AllHeadsHaveMeaning, Heads.hypergeometric2F1]

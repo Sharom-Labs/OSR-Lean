@@ -33,8 +33,8 @@ open OppositeQuadraticRadicalCharts
 
 /-- The literal release selectors, without the positive-intercept guard. -/
 def rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedFormAsWritten : CalculusRule :=
-  { b8 with
-    id := b8.id ++ "AsWritten", conditions := [balance, .gt (v "a") (z 0), .gt (v "d") (z 0)],
+  { rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedForm with
+    id := rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedForm.id ++ "AsWritten", conditions := [balance, .gt (v "a") (z 0), .gt (v "d") (z 0)],
     offCutComplex := []}
 
 noncomputable def rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedFormAsWritten.heads : List HeadSemantics := rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedForm.heads
@@ -85,7 +85,9 @@ end OppositeQuadraticRadicalCharts
 
 open OppositeQuadraticRadicalCharts
 
+/-- With `a=1`, `b=d=2` and `c=-1`, both source radicals are positive
+near `x=1`, but the printed arcsine argument is `2`. -/
 theorem rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedFormAsWritten_not_holds_real :
-    ¬ rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedFormAsWritten.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedForm.heads .real := arcsine_not_holds_real
+    ¬ rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedFormAsWritten.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedFormAsWritten.heads .real := arcsine_not_holds_real
 
 end OSR.Rubi

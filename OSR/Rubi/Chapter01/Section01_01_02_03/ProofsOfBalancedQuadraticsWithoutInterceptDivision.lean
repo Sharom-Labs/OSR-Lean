@@ -19,8 +19,8 @@ namespace QuadraticPairOrderRaising
 abbrev v := Expr.var
 abbrev mul := Expr.app2 .mul
 abbrev add := Expr.app2 .add
-abbrev A := BinomialOrderSplitting.binomial "a" "b" (.pow (v "x") (.int 2))
-abbrev C := BinomialOrderSplitting.binomial "c" "d" (.pow (v "x") (.int 2))
+abbrev firstBase := BinomialOrderSplitting.binomial "a" "b" (.pow (v "x") (.int 2))
+abbrev secondBase := BinomialOrderSplitting.binomial "c" "d" (.pow (v "x") (.int 2))
 abbrev delta := add (mul (v "b") (v "c")) (mul (mul (.int (-1)) (v "a")) (v "d"))
 abbrev up (p : String) := add (v p) (.int 1)
 
@@ -28,7 +28,7 @@ end QuadraticPairOrderRaising
 
 open QuadraticPairOrderRaising
 
-/-- Multiply the source by `(b*C-d*A)/(b*c-a*d)`. This raises one order in
+/-- Multiply the source by `(b*secondBase-d*firstBase)/(b*c-a*d)`. This raises one order in
  each residual and uses the determinant already tested by the release. -/
 def rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedFormByRaisingBothOrders : CalculusRule :=
   { rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedForm with
@@ -36,8 +36,8 @@ def rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedFormByRaisingBothOrder
     shape := .antiderivRec
     result := add (mul (mul (mul (.int (-1)) (v "d")) (.pow delta (.int (-1)))) (v "I1"))
       (mul (mul (v "b") (.pow delta (.int (-1)))) (v "I2"))
-    integrals := [("I1", mul (.pow A (up "p")) (.pow C (v "q"))),
-      ("I2", mul (.pow A (v "p")) (.pow C (up "q")))] }
+    integrals := [("I1", mul (.pow firstBase (up "p")) (.pow secondBase (v "q"))),
+      ("I2", mul (.pow firstBase (v "p")) (.pow secondBase (up "q")))] }
 
 set_option linter.unusedSimpArgs false in
 private theorem raising_reduction {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
@@ -45,7 +45,7 @@ private theorem raising_reduction {𝕜 : Type} [NontriviallyNormedField 𝕜] [
     ReductionHoldsForAllExponents I P "x" rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedFormByRaisingBothOrders.conditions rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedFormByRaisingBothOrders.body
       rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedFormByRaisingBothOrders.result rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedFormByRaisingBothOrders.integrals := by
   refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
-  simp only [rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedFormByRaisingBothOrders, rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedForm, A, C,
+  simp only [rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedFormByRaisingBothOrders, rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedForm, firstBase, secondBase,
     BinomialOrderSplitting.binomial, delta, up, v, add, mul] at hc hF ⊢
   read_rule at hc hF ⊢
   simp only [assignmentWithIntegrals, String.reduceEq, ite_true, ite_false]
@@ -61,11 +61,13 @@ private theorem raising_reduction {𝕜 : Type} [NontriviallyNormedField 𝕜] [
     _ = (b * c + -1 * a * d) * (b * c + -1 * a * d)⁻¹ * (u * w) := by ring
     _ = u * w := by rw [mul_inv_cancel₀ hn, one_mul]
 
-theorem rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedFormByRaisingBothOrders_holds_real : rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedFormByRaisingBothOrders.HoldsForAllExponentsWithHeads [] .real :=
-  ⟨by simp [AllHeadsHaveMeaning], fun E _ => raising_reduction (InterpretationLaws.realWithHeads E)⟩
+def rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedFormByRaisingBothOrders.heads : List HeadSemantics := []
 
-theorem rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedFormByRaisingBothOrders_holds_complex : rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedFormByRaisingBothOrders.HoldsForAllExponentsWithHeads [] .complex :=
-  .of_off_all_cuts (by decide) ⟨by simp [AllHeadsHaveMeaning], fun E _ => raising_reduction (InterpretationLaws.complexWithHeads E)⟩
+theorem rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedFormByRaisingBothOrders_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedFormByRaisingBothOrders.heads rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedFormByRaisingBothOrders .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedFormByRaisingBothOrders.heads], fun E _ => raising_reduction (InterpretationLaws.realWithHeads E)⟩
+
+theorem rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedFormByRaisingBothOrders_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedFormByRaisingBothOrders.heads rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedFormByRaisingBothOrders .complex :=
+  .of_off_all_cuts (by decide) ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedFormByRaisingBothOrders.heads], fun E _ => raising_reduction (InterpretationLaws.complexWithHeads E)⟩
 
 private def sample {𝕜 : Type} [Field 𝕜] (s : String) : 𝕜 :=
   if s = "a" ∨ s = "d" then 0 else if s = "p" then -3/2 else if s = "q" then -1 else 1

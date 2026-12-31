@@ -66,7 +66,7 @@ noncomputable def rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosed
 
 namespace ReciprocalEllipticChart
 
-private theorem exterior_holds : rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedFormByReciprocalChart.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedForm.heads .real := by
+private theorem exterior_holds : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedFormByReciprocalChart.heads rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedFormByReciprocalChart .real := by
   let interior := rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedFormNondegenerate_holds_real
   refine ⟨interior.1, fun E hE env hcs t hF => ?_⟩
   let I := FieldInterpretation.real.withHeadInterpretation E
@@ -156,7 +156,7 @@ end ReciprocalEllipticChart
 open ReciprocalEllipticChart
 
 theorem rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedFormByReciprocalChart_holds_real :
-    rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedFormByReciprocalChart.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedForm.heads .real := exterior_holds
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedFormByReciprocalChart.heads rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedFormByReciprocalChart .real := exterior_holds
 
 /-- The positive-intercept and reciprocal charts cover every point of the written source. -/
 theorem rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedFormAsWritten_covered_by_variants_real :
