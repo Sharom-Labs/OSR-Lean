@@ -24,3 +24,10 @@ and affine Möbius-logarithm quotients. Family notes go in `rubi-extension/logar
 
 **Trinomials.** Factorization and elliptic reductions for quadratic trinomials
 and even quartics (Rubi §§1.2.2.3–4). Family notes go in `rubi-extension/trinomials/`.
+
+
+**Exponentials.** Rubi §§2.3, 4.7 and 6.7: matched exponential weights,
+same-angle normalization, and two exponential orientations for Gauss and
+Appell primitives. The typed check keeps the chart selectors (including
+negated sign tests) separate from Lean's local power and special-function
+domains. Family notes go in `rubi-extension/exponentials/`.
