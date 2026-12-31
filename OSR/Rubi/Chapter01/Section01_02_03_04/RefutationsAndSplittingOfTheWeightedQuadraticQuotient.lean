@@ -143,7 +143,7 @@ theorem rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionByBin
     (c := "a") (d := "c") ⟨rfl, rfl⟩ rfl rfl rfl rfl (by decide) (by decide)
 
 theorem rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted_covered_by_variants_real :
-    rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted.CoveredByVariants [] [rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionByBinomialOrderSplitting] .real := by
+    rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted.CoveredByVariants rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted.heads [rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionByBinomialOrderSplitting] .real := by
   refine ⟨by simp, ?_, ?_, ?_⟩
   · simp only [List.mem_singleton]
     rintro _ rfl
@@ -153,7 +153,7 @@ theorem rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPri
     exact ⟨rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionByBinomialOrderSplitting, by simp, h.1, h.2⟩
 
 theorem rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted_covered_by_variants_complex :
-    rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted.CoveredByVariants [] [rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionByBinomialOrderSplitting] .complex := by
+    rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted.CoveredByVariants rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted.heads [rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionByBinomialOrderSplitting] .complex := by
   refine ⟨by simp, ?_, ?_, ?_⟩
   · simp only [List.mem_singleton]
     rintro _ rfl

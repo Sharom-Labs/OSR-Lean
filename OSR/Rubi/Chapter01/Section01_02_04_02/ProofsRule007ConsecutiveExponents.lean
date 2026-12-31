@@ -265,8 +265,10 @@ private theorem coversAt_complex (E : HeadInterpretation ℂ) :
     two_endpoints ha hc (fun hz => hp 0 (by simpa using hz))
       (fun hz => by have he := congrArg Complex.re hz; simp at he; linarith [hgap.2]) hr
 
+def rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction.heads : List OSR.HeadSemantics := []
+
 theorem rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction_covered_by_variants_real :
-    rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction.CoveredByVariants [] [rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReductionByLowerEndpoint, rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReductionByUpperEndpoint] .real := by
+    rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction.CoveredByVariants rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction.heads [rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReductionByLowerEndpoint, rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReductionByUpperEndpoint] .real := by
   refine ⟨by simp, ?_, ?_, fun E _ => coversAt_real E⟩
   · simp only [List.mem_cons, List.mem_nil_iff, or_false]
     rintro _ (rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
@@ -275,7 +277,7 @@ theorem rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction_covered_by_va
     · exact rule007_sample_body_real
 
 theorem rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction_covered_by_variants_complex :
-    rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction.CoveredByVariants [] [rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReductionByLowerEndpoint, rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReductionByUpperEndpoint] .complex := by
+    rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction.CoveredByVariants rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction.heads [rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReductionByLowerEndpoint, rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReductionByUpperEndpoint] .complex := by
   refine ⟨by simp, ?_, ?_, fun E _ => coversAt_complex E⟩
   · simp only [List.mem_cons, List.mem_nil_iff, or_false]
     rintro _ (rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩

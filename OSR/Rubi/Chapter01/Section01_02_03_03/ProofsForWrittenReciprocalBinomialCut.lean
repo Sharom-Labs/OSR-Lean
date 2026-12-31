@@ -172,7 +172,7 @@ theorem rubi01_02_03_03Rule056TwoBinomialPowersRewritingByNestedRationalBase_hol
   .of_off_all_cuts (by decide) <| nested_rational_holds InterpretationLaws.complex
 
 theorem rubi01_02_03_03Rule056TwoBinomialPowersRewritingAsPrinted_covered_by_variants_complex :
-    rubi01_02_03_03Rule056TwoBinomialPowersRewritingAsPrinted.CoveredByVariants [] [rubi01_02_03_03Rule056TwoBinomialPowersRewritingByNestedRationalBase] .complex := by
+    rubi01_02_03_03Rule056TwoBinomialPowersRewritingAsPrinted.CoveredByVariants rubi01_02_03_03Rule056TwoBinomialPowersRewritingAsPrinted.heads [rubi01_02_03_03Rule056TwoBinomialPowersRewritingByNestedRationalBase] .complex := by
   refine ⟨by simp, ?_, ⟨cutIntegerPart, cutPointEnv, -1, by simp [HeadInterpretation.Admits], reciprocal_cut_source⟩, ?_⟩
   · simp only [List.mem_singleton]
     rintro _ rfl

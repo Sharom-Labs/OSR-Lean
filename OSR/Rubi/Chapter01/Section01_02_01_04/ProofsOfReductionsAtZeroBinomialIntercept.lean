@@ -200,8 +200,10 @@ theorem rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReduction
   intro env hc
   exact hw env (fun test ht => hc test (List.mem_of_mem_take ht))
 
+def rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten.heads : List OSR.HeadSemantics := []
+
 theorem rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten_covered_by_variants_real :
-    rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten.CoveredByVariants [] [rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReduction, rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReductionAtZeroBinomialIntercept, rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReductionAtConstantBinomial] .real := by
+    rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten.CoveredByVariants rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten.heads [rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReduction, rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReductionAtZeroBinomialIntercept, rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReductionAtConstantBinomial] .real := by
   refine ⟨by simp, ?_, ?_, ?_⟩
   · simp only [List.mem_cons, List.mem_nil_iff, or_false]
     rintro _ (rfl | rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
@@ -241,7 +243,7 @@ theorem rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReduction
   exact hw env (fun test ht => hc test (List.mem_of_mem_take ht))
 
 theorem rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten_covered_by_variants_complex :
-    rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten.CoveredByVariants [] [rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReduction, rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReductionAtZeroBinomialIntercept, rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReductionAtConstantBinomial] .complex := by
+    rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten.CoveredByVariants rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten.heads [rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReduction, rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReductionAtZeroBinomialIntercept, rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReductionAtConstantBinomial] .complex := by
   refine ⟨by simp, ?_, ?_, ?_⟩
   · simp only [List.mem_cons, List.mem_nil_iff, or_false]
     rintro _ (rfl | rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
@@ -298,8 +300,10 @@ theorem rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReduction
   intro env hc
   exact hw env (fun test ht => hc test (List.mem_of_mem_take ht))
 
+def rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten.heads : List OSR.HeadSemantics := []
+
 theorem rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten_covered_by_variants_real :
-    rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten.CoveredByVariants [] [rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReduction, rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReductionAtZeroBinomialIntercept, rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReductionAtConstantBinomial] .real := by
+    rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten.CoveredByVariants rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten.heads [rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReduction, rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReductionAtZeroBinomialIntercept, rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReductionAtConstantBinomial] .real := by
   refine ⟨by simp, ?_, ?_, ?_⟩
   · simp only [List.mem_cons, List.mem_nil_iff, or_false]
     rintro _ (rfl | rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
@@ -339,7 +343,7 @@ theorem rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReduction
   exact hw env (fun test ht => hc test (List.mem_of_mem_take ht))
 
 theorem rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten_covered_by_variants_complex :
-    rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten.CoveredByVariants [] [rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReduction, rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReductionAtZeroBinomialIntercept, rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReductionAtConstantBinomial] .complex := by
+    rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten.CoveredByVariants rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten.heads [rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReduction, rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReductionAtZeroBinomialIntercept, rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReductionAtConstantBinomial] .complex := by
   refine ⟨by simp, ?_, ?_, ?_⟩
   · simp only [List.mem_cons, List.mem_nil_iff, or_false]
     rintro _ (rfl | rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
