@@ -1,6 +1,7 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter01.Section01_02_02_07.StatedRules005To022AndUnreleasedRules033To034AndVersion4_16Rules009To016
 public import OSR.Rubi.Chapter01.Section01_02_02_07.StatedRules013To016AndUnreleasedRules031To032
 import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
 
@@ -192,6 +193,44 @@ theorem rubi01_02_02_07UnreleasedRule032QuadraticBinomialOverProductOfQuadraticB
   rubi01_02_02_07UnreleasedRule032QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedFormByConstantWeightSplit_holds_of_laws InterpretationLaws.real
 
 theorem rubi01_02_02_07UnreleasedRule032QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedFormByConstantWeightSplit_holds_complex : rubi01_02_02_07UnreleasedRule032QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedFormByConstantWeightSplit.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_turned (by decide) fun _ h0 h1 =>
+    rubi01_02_02_07UnreleasedRule032QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedFormByConstantWeightSplit_holds_of_laws (InterpretationLaws.turned_of_pos _ h0 h1)
+
+/-- Reduce only the rational weight, leaving the source expression unchanged. -/
+def rubi01_02_02_07Rule012QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialExpansionByRationalWeightDivision : CalculusRule :=
+  { rubi01_02_02_07Rule012QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialExpansion with
+    id := rubi01_02_02_07Rule012QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialExpansion.id ++ "ByRationalWeightDivision"
+    shape := .antiderivRec
+    conditions := [divideTest]
+    result := dividedResult
+    integrals := dividedResiduals false
+    offCutComplex := [] }
+
+theorem rubi01_02_02_07Rule012QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialExpansionByRationalWeightDivision_holds_real :
+    rubi01_02_02_07Rule012QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialExpansionByRationalWeightDivision.HoldsForAllExponents .real :=
+  rubi01_02_02_07UnreleasedRule032QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedFormByRationalWeightDivision_holds_of_laws InterpretationLaws.real
+
+theorem rubi01_02_02_07Rule012QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialExpansionByRationalWeightDivision_holds_complex :
+    rubi01_02_02_07Rule012QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialExpansionByRationalWeightDivision.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_turned (by decide) fun _ h0 h1 =>
+    rubi01_02_02_07UnreleasedRule032QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedFormByRationalWeightDivision_holds_of_laws (InterpretationLaws.turned_of_pos _ h0 h1)
+
+/-- Reduce only the rational weight, leaving the source expression unchanged. -/
+def rubi01_02_02_07Rule012QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialExpansionByConstantWeightSplit : CalculusRule :=
+  { rubi01_02_02_07Rule012QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialExpansion with
+    id := rubi01_02_02_07Rule012QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialExpansion.id ++ "ByConstantWeightSplit"
+    shape := .antiderivRec
+    conditions := [constantTest]
+    result := constantResult
+    integrals := constantResiduals false
+    offCutComplex := [] }
+
+theorem rubi01_02_02_07Rule012QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialExpansionByConstantWeightSplit_holds_real :
+    rubi01_02_02_07Rule012QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialExpansionByConstantWeightSplit.HoldsForAllExponents .real :=
+  rubi01_02_02_07UnreleasedRule032QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedFormByConstantWeightSplit_holds_of_laws InterpretationLaws.real
+
+theorem rubi01_02_02_07Rule012QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialExpansionByConstantWeightSplit_holds_complex :
+    rubi01_02_02_07Rule012QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialExpansionByConstantWeightSplit.HoldsForAllExponents .complex :=
   holdsForAllExponents_of_turned (by decide) fun _ h0 h1 =>
     rubi01_02_02_07UnreleasedRule032QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedFormByConstantWeightSplit_holds_of_laws (InterpretationLaws.turned_of_pos _ h0 h1)
 
