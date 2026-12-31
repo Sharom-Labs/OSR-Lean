@@ -74,10 +74,10 @@ abbrev add := Expr.app2 .add
 abbrev root (e : Expr) := Expr.app2 .root e (.int 2)
 abbrev d0 : Condition := .eq (v "d") (.int 0)
 abbrev e0 : Condition := .eq (v "e") (.int 0)
-abbrev D := add (v "d") (mul (v "e") (v "x"))
-abbrev F := add (v "f") (mul (v "g") (v "x"))
-abbrev Q := add (v "a") (mul (v "c") ((v "x").pow (.int 2)))
-abbrev H := (mul (mul (root D) (root F)) (root Q)).pow (.int (-1))
+abbrev numeratorBase := add (v "d") (mul (v "e") (v "x"))
+abbrev affineBase := add (v "f") (mul (v "g") (v "x"))
+abbrev quadraticBase := add (v "a") (mul (v "c") ((v "x").pow (.int 2)))
+abbrev residualExpr := (mul (mul (root numeratorBase) (root affineBase)) (root quadraticBase)).pow (.int (-1))
 
 end AffineEllipticWithoutDeterminants
 
@@ -91,15 +91,17 @@ def rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinom
     conditions := [.or (.ne (v "d") (.int 0)) (.ne (v "e") (.int 0))]
     shape := .antiderivRec
     result := add (mul (v "d") (v "I1")) (mul (v "e") (v "I2"))
-    integrals := [("I1", H), ("I2", mul (v "x") H)] }
+    integrals := [("I1", residualExpr), ("I2", mul (v "x") residualExpr)] }
+
+def rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormByRationalizingNumerator.heads : List HeadSemantics := []
 
 theorem rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormByRationalizingNumerator_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads [] rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormByRationalizingNumerator .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormByRationalizingNumerator.heads rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormByRationalizingNumerator .complex := by
   apply holdsForAllExponentsWithHeads_of_holdsOffAllCutsWithHeads (by decide)
-  refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormByRationalizingNumerator.heads], fun E _ => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   refine L.two_integral_reduction_holds (by decide) fun env hc t hF => ?_
-  simp only [rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormByRationalizingNumerator, rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormAsPrintedOnWrittenSelectors, rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedForm, H, D, F, Q, v] at hc hF ⊢
+  simp only [rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormByRationalizingNumerator, rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormAsPrintedOnWrittenSelectors, rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedForm, residualExpr, numeratorBase, affineBase, quadraticBase, v] at hc hF ⊢
   read_rule at hc hF ⊢
   generalize env "a" = a, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" = g at hc hF ⊢
   have hD0 := ((InterpretationLawsNearPoint.complexWithHeads E).eventually_linear_radicand_ne_zero
@@ -126,10 +128,12 @@ def rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinom
     conditions := [d0, e0]
     result := .int 0 }
 
+def rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormWithZeroNumerator.heads : List HeadSemantics := []
+
 theorem rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormWithZeroNumerator_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads [] rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormWithZeroNumerator .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormWithZeroNumerator.heads rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormWithZeroNumerator .complex := by
   apply holdsForAllExponentsWithHeads_of_holdsOffAllCutsWithHeads (by decide)
-  refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormWithZeroNumerator.heads], fun E _ => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   refine L.antiderivative_holds_near_point fun env hc t _ => ?_
   simp only [rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormWithZeroNumerator, rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormAsPrintedOnWrittenSelectors, rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedForm, d0, e0, v] at hc ⊢

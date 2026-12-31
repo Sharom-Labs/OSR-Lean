@@ -28,10 +28,10 @@ abbrev mul := Expr.app2 .mul
 abbrev add := Expr.app2 .add
 abbrev inv (u : Expr) := u.pow (.int (-1))
 abbrev root (u : Expr) := Expr.app2 .root u (.int 2)
-abbrev X := (v "x").pow (.int 2)
-abbrev Q (a b : String) := add (v a) (mul (v b) X)
+abbrev xSquared := (v "x").pow (.int 2)
+abbrev quadratic (a b : String) := add (v a) (mul (v b) xSquared)
 abbrev selector : Condition := .gt (mul (v "d") (inv (v "c"))) (.int 0)
-abbrev H := inv (mul (mul (Q "a" "b") (root (Q "c" "d"))) (root (Q "e" "f")))
+abbrev residualExpr := inv (mul (mul (quadratic "a" "b") (root (quadratic "c" "d"))) (root (quadratic "e" "f")))
 
 def sample (e : ℝ) (k : String) : ℝ := if k = "e" then e else if k = "f" then 2 else 1
 
@@ -75,15 +75,17 @@ def rubi01_01_02_05Rule019ThreeQuadraticBinomialPowersClosedFormByRationalizingN
     id := rubi01_01_02_05Rule019ThreeQuadraticBinomialPowersClosedForm.id ++ "ByRationalizingNumerator"
     shape := .antiderivRec
     result := add (mul (v "c") (v "I1")) (mul (v "d") (v "I2"))
-    integrals := [("I1", H), ("I2", mul X H)] }
+    integrals := [("I1", residualExpr), ("I2", mul xSquared residualExpr)] }
+
+def rubi01_01_02_05Rule019ThreeQuadraticBinomialPowersClosedFormByRationalizingNumerator.heads : List HeadSemantics := []
 
 theorem rubi01_01_02_05Rule019ThreeQuadraticBinomialPowersClosedFormByRationalizingNumerator_holds_real :
-    CalculusRule.HoldsForAllExponentsWithHeads [] rubi01_01_02_05Rule019ThreeQuadraticBinomialPowersClosedFormByRationalizingNumerator .real := by
-  refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_05Rule019ThreeQuadraticBinomialPowersClosedFormByRationalizingNumerator.heads rubi01_01_02_05Rule019ThreeQuadraticBinomialPowersClosedFormByRationalizingNumerator .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_05Rule019ThreeQuadraticBinomialPowersClosedFormByRationalizingNumerator.heads], fun E _ => ?_⟩
   let L := InterpretationLaws.realWithHeads E
   refine L.two_integral_reduction_holds (by decide) fun env hc t hF => ?_
   have ht := hF.self_of_nhds
-  simp only [rubi01_01_02_05Rule019ThreeQuadraticBinomialPowersClosedFormByRationalizingNumerator, rubi01_01_02_05Rule019ThreeQuadraticBinomialPowersClosedFormAsPrinted, rubi01_01_02_05Rule019ThreeQuadraticBinomialPowersClosedForm, selector, H, Q, X, v] at hc ht ⊢
+  simp only [rubi01_01_02_05Rule019ThreeQuadraticBinomialPowersClosedFormByRationalizingNumerator, rubi01_01_02_05Rule019ThreeQuadraticBinomialPowersClosedFormAsPrinted, rubi01_01_02_05Rule019ThreeQuadraticBinomialPowersClosedForm, selector, residualExpr, quadratic, xSquared, v] at hc ht ⊢
   read_rule at hc ht ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f at hc ht ⊢
   obtain ⟨⟨-, hnonneg⟩, hE, hD⟩ := ht

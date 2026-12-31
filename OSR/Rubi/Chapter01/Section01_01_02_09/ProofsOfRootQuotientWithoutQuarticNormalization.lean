@@ -34,15 +34,15 @@ abbrev inv (u : Expr) := Expr.pow u (.int (-1))
 abbrev root (u : Expr) := Expr.app2 .root u (.int 2)
 abbrev nz (u : Expr) := Condition.ne u (.int 0)
 abbrev delta := add (mul d e) (mul (mul (.int (-1)) c) f)
-abbrev C := add c (mul d x)
-abbrev Q := add a (mul b (sq x))
-abbrev N := add (mul b (sq e)) (mul a (sq f))
-abbrev K := add (mul (mul (mul (.int 2) b) c) e) (mul (mul (mul (.int 2) a) d) f)
-abbrev M := add (mul b (sq c)) (mul a (sq d))
-abbrev poly := add (add N (mul (mul (.int (-1)) K) (sq x))) (mul M (.pow x (.int 4)))
+abbrev linear := add c (mul d x)
+abbrev quadratic := add a (mul b (sq x))
+abbrev constantCoeff := add (mul b (sq e)) (mul a (sq f))
+abbrev middleCoeff := add (mul (mul (mul (.int 2) b) c) e) (mul (mul (mul (.int 2) a) d) f)
+abbrev leadingCoeff := add (mul b (sq c)) (mul a (sq d))
+abbrev poly := add (add constantCoeff (mul (mul (.int (-1)) middleCoeff) (sq x))) (mul leadingCoeff (.pow x (.int 4)))
 abbrev ratioDen := add (sq c) (sq d)
 abbrev ratio := mul (add (mul c e) (mul d f)) (inv ratioDen)
-abbrev factor := mul (mul (mul (.int (-2)) C) (root (mul (mul (sq delta) Q) (inv (sq C))))) (inv (mul delta (root Q)))
+abbrev factor := mul (mul (mul (.int (-2)) linear) (root (mul (mul (sq delta) quadratic) (inv (sq linear))))) (inv (mul delta (root quadratic)))
 abbrev written : List Condition := []
 
 def sample (b0 f0 : ℝ) : String → ℝ := fun k => if k = "b" then b0 else if k = "f" then f0 else 1
@@ -74,6 +74,8 @@ def rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomi
     id := (rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitution).id ++ "AsPrinted", offCutComplex := [], conditions := written }
 
 
+def rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionAsPrinted.heads : List HeadSemantics := []
+
 local macro "quotient_values" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" loc:(Lean.Parser.Tactic.location)? : tactic => `(tactic|
   norm_num [$ts,*, rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionAsPrinted, rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitution, written, nz, a, b, d, f, v, sample, Function.update, List.head!,
     FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
@@ -83,11 +85,11 @@ local macro "quotient_values" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" loc:(Lea
 /-- Take `a=c=d=e=1,b=-5,f=2,x=0`. All source radicals are one; the written
 residual has radicand `-1` at the defined substituted point `1`. -/
 theorem rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionAsPrinted_not_holds_real :
-    ¬ (rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionAsPrinted).HoldsForAllExponentsWithHeads [] .real := by
+    ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionAsPrinted.heads rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionAsPrinted .real := by
   intro h
   let E : HeadInterpretation ℝ := .none
   refine not_holdsOnDomain_of_substitution_residual_undefined (r := rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionAsPrinted) rfl (sample (-5) 2) 0 ?_ ?_
-    (rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionAsPrinted).integrals.head! (by simp [rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionAsPrinted, rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitution, List.head!]) ?_ (h.2 E (by simp [HeadInterpretation.Admits]))
+    (rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionAsPrinted).integrals.head! (by simp [rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionAsPrinted, rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitution, List.head!]) ?_ (h.2 E (by simp [HeadInterpretation.Admits, rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionAsPrinted.heads]))
   · quotient_values [E]
   · filter_upwards [source_near_zero (-5) 2] with z hz
     have hb : 0 < 1 + -(5 * z ^ 2) := by linarith [hz.2.2]
@@ -98,12 +100,12 @@ theorem rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBi
 
 /-- The determinant is a separate obstruction. For all coefficients one,
 the coordinate is constant and the printed prefactor divides by zero. -/
-theorem rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionCoincidentRootsAsPrinted_not_holds_real :
-    ¬ (rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionAsPrinted).HoldsForAllExponentsWithHeads [] .real := by
+theorem rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionAsPrinted_not_holds_real_at_coincidence :
+    ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionAsPrinted.heads rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionAsPrinted .real := by
   intro h
   let E : HeadInterpretation ℝ := .none
   obtain ⟨Φ, hΦ⟩ := exists_substitution_result_defined_at_one rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionAsPrinted
-    (h.2 E (by simp [HeadInterpretation.Admits])) (by intro i hi; simp [rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionAsPrinted, rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitution] at hi; rcases hi with rfl; rfl)
+    (h.2 E (by simp [HeadInterpretation.Admits, rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionAsPrinted.heads])) (by intro i hi; simp [rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionAsPrinted, rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitution] at hi; rcases hi with rfl; rfl)
     (sample 1 1) (by quotient_values [E]) (by
       intro z hz _
       have hL : 0 < 1+z := by linarith
@@ -121,13 +123,15 @@ def rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomi
 
 
 set_option linter.unusedSimpArgs false in
+def rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionWithUnnormalizedQuartic.heads : List HeadSemantics := []
+
 theorem rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionWithUnnormalizedQuartic_holds_real :
-    (rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionWithUnnormalizedQuartic).HoldsForAllExponentsWithHeads [] .real := by
-  refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionWithUnnormalizedQuartic.heads rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionWithUnnormalizedQuartic .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionWithUnnormalizedQuartic.heads], fun E _ => ?_⟩
   refine (InterpretationLaws.realWithHeads E).substitution_holds_with_locally_constant_factor (fun _ => True) (by decide) (fun ρ h => ⟨((InterpretationLaws.realWithHeads E).evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 h, trivial⟩)
     (fun ρ => ((InterpretationLaws.realWithHeads E).evalWithPowers_eq_exprValue_and_defined_iff _ _).1) fun env hc t hF => ?_
   have L := InterpretationLaws.realWithHeads E
-  simp only [rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionWithUnnormalizedQuartic, rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionAsPrinted, rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitution, nz, delta, factor, poly, C, Q, N, K, M, written,
+  simp only [rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionWithUnnormalizedQuartic, rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionAsPrinted, rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitution, nz, delta, factor, poly, linear, quadratic, constantCoeff, middleCoeff, leadingCoeff, written,
     x, a, b, c, d, e, f, v] at hc hF ⊢
   read_rule at hc hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f at hc hF ⊢
@@ -213,17 +217,19 @@ def rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomi
     substs := []
     conditions := .eq delta (.int 0) :: written
     result := mul (inv (root ratio)) (v "I1")
-    integrals := [("I1", inv (mul C (root Q)))]
+    integrals := [("I1", inv (mul linear (root quadratic)))]
     description := "Collapse proportional affine square roots without changing coordinate" }
 
 
+def rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionWithCoincidentRoots.heads : List HeadSemantics := []
+
 theorem rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionWithCoincidentRoots_holds_real :
-    (rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionWithCoincidentRoots).HoldsForAllExponentsWithHeads [] .real := by
-  refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionWithCoincidentRoots.heads rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionWithCoincidentRoots .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionWithCoincidentRoots.heads], fun E _ => ?_⟩
   let L := InterpretationLaws.realWithHeads E
   refine L.one_integral_reduction_holds fun env hc t hF => ?_
   have ht := hF.self_of_nhds
-  simp only [rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionWithCoincidentRoots, rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionAsPrinted, rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitution, delta, ratio, ratioDen, written, nz, Q, C, x, a, b, c, d, e, f,
+  simp only [rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionWithCoincidentRoots, rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionAsPrinted, rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitution, delta, ratio, ratioDen, written, nz, quadratic, linear, x, a, b, c, d, e, f,
     v] at hc ht ⊢
   read_rule at hc ht ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d,

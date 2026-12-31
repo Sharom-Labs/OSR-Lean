@@ -28,6 +28,9 @@ def rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitutionA
     id := rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitution.id ++ "AsPrinted"
     conditions := [] }
 
+/-- At `a=-1,b=1,x=2` the quadratic is `3` on a regular source neighborhood.
+The substituted residual base is `-1/3`, on the principal power cut. -/
+
 theorem rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitutionAsPrinted_not_holds_complex : ¬ rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitutionAsPrinted.HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| by
   intro h
   change SubstitutionHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation HeadInterpretation.none) (PowerExtension.complexWithHeads HeadInterpretation.none) "x"
@@ -66,10 +69,10 @@ abbrev v := Expr.var
 abbrev mul := Expr.app2 .mul
 abbrev add := Expr.app2 .add
 abbrev inv (u : Expr) := u.pow (.int (-1))
-abbrev X := (v "x").pow (.int 2)
-abbrev Q := add (v "a") (mul (v "b") X)
-abbrev R := Q.pow (mul (.int 7) (inv (.int 6)))
-abbrev H := inv (mul Q R)
+abbrev xSquared := (v "x").pow (.int 2)
+abbrev quadratic := add (v "a") (mul (v "b") xSquared)
+abbrev powered := quadratic.pow (mul (.int 7) (inv (.int 6)))
+abbrev lowered := inv (mul quadratic powered)
 
 end ReciprocalPowerSplitting
 
@@ -82,16 +85,18 @@ def rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitutionB
     shape := .antiderivRec
     substs := []
     result := add (mul (v "a") (v "I1")) (mul (v "b") (v "I2"))
-    integrals := [("I1", H), ("I2", mul X H)] }
+    integrals := [("I1", lowered), ("I2", mul xSquared lowered)] }
+
+def rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitutionByReciprocalPowerSplitting.heads : List HeadSemantics := []
 
 theorem rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitutionByReciprocalPowerSplitting_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads [] rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitutionByReciprocalPowerSplitting .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitutionByReciprocalPowerSplitting.heads rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitutionByReciprocalPowerSplitting .complex := by
   apply holdsForAllExponentsWithHeads_of_holdsOffAllCutsWithHeads (by decide)
-  refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitutionByReciprocalPowerSplitting.heads], fun E _ => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   refine L.two_integral_reduction_holds (by decide) fun env _ t hF => ?_
   have ht := hF.self_of_nhds
-  simp only [rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitutionByReciprocalPowerSplitting, rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitutionAsPrinted, rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitution, H, Q, R, X, v] at ht ⊢
+  simp only [rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitutionByReciprocalPowerSplitting, rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitutionAsPrinted, rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitution, lowered, quadratic, powered, xSquared, v] at ht ⊢
   read_rule at ht ⊢
   generalize env "a" = a, env "b" = b at ht ⊢
   obtain ⟨hq, hR⟩ := ht
