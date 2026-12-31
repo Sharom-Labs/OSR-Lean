@@ -263,6 +263,8 @@ sign and the reciprocal choice stay fixed on the neighborhood. For K,
 complex pole letters with a frozen direct or reciprocal choice and either
 `Log[x-q]` or `Log[q-x]` for the bare pole in the source variable. The
 proof selects the sign locally; no reference point appears in the formula.
+For each distinct letter, `complex_distinct_letter_chart` certifies both
+the derivative and an open neighborhood on which the same guard holds.
 This removes the fold's result-only
 exclusions at theorem level, not from the written single-form rules.
 `ComplexPoleObstruction.lean` shows that this is necessarily a local

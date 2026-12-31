@@ -68,6 +68,52 @@ theorem complex_direct_letter {T : ℂ → ℂ} {x τ a r : ℂ}
   have hG := distinct_pole_holds_complex (gamma := 0) hT hr ha (complex_pole_log_chart hT ha) hz
   exact ⟨hB, by simpa only [zero_mul, sub_zero] using hG⟩
 
+/-- The guard of one dilogarithm chart, with the choice held fixed. -/
+def complexLetterChartDomain (recip : Bool) : Set ℂ :=
+  {z | z ≠ 0 ∧ if recip then z⁻¹ ∈ Heads.polyLogPlane ∧ z ∈ Complex.slitPlane
+    else z ∈ Heads.polyLogPlane}
+
+private theorem isOpen_polyLogPlane : IsOpen Heads.polyLogPlane := by
+  change IsOpen ({z : ℂ | z.im ≠ 0} ∪ {z : ℂ | z.re < 1})
+  exact (isOpen_ne_fun Complex.continuous_im continuous_const).union
+    (isOpen_lt Complex.continuous_re continuous_const)
+
+/-- The alternate letter rule is valid on a neighborhood, not just at the
+isolated points where the other letter rule encounters its cut. -/
+theorem isOpen_complexLetterChartDomain (recip : Bool) :
+    IsOpen (complexLetterChartDomain recip) := by
+  cases recip
+  · exact (isOpen_ne_fun continuous_id continuous_const).inter isOpen_polyLogPlane
+  · refine isOpen_iff_mem_nhds.mpr fun z ⟨hz, hInv, hLog⟩ => ?_
+    have h₁ : ∀ᶠ w in nhds z, w ≠ 0 :=
+      (isOpen_ne_fun continuous_id continuous_const).mem_nhds hz
+    have h₂ := (continuousAt_inv₀ hz).eventually_mem (isOpen_polyLogPlane.mem_nhds hInv)
+    have h₃ := Complex.isOpen_slitPlane.mem_nhds hLog
+    filter_upwards [h₁, h₂, h₃] with w hw hi hl
+    exact ⟨hw, hi, hl⟩
+
+/-- The two fixed letter guards cover every regular normalized letter. -/
+theorem complexLetterChartDomain_cover {z : ℂ} (h₀ : z ≠ 0) (h₁ : z ≠ 1) :
+    ∃ recip, z ∈ complexLetterChartDomain recip := by
+  rcases polyLogPlane_or_inv h₁ with h | h
+  · exact ⟨false, h₀, h⟩
+  · exact ⟨true, h₀, h⟩
+
+/-- A choice at the reference point is still regular on an entire
+neighborhood. The guard follows the branch, not the differentiating variable. -/
+theorem complex_letter_chart_neighborhood {T : ℂ → ℂ} {x a r : ℂ}
+    (hT : ContinuousAt T x) (hr : r ≠ a) (ha : T x ≠ a) (hb : T x ≠ r) :
+    ∃ recip : Bool, ∀ᶠ t in nhds x, (T t-a)/(r-a) ∈ complexLetterChartDomain recip := by
+  have hZ : ContinuousAt (fun t => (T t-a)/(r-a)) x := (hT.sub continuousAt_const).div_const _
+  have hne : (T x-a)/(r-a) ≠ 1 := by
+    intro h
+    apply hb
+    have he := (div_eq_iff (sub_ne_zero.2 hr)).1 h
+    linear_combination he
+  obtain ⟨recip, hchart⟩ := complexLetterChartDomain_cover
+    (div_ne_zero (sub_ne_zero.2 ha) (sub_ne_zero.2 hr)) hne
+  exact ⟨recip, hZ.eventually_mem ((isOpen_complexLetterChartDomain recip).mem_nhds hchart)⟩
+
 /-- Either direct or reciprocal coordinates suffice for each distinct letter.
 This does not require `Re[z] ≠ 1` as the single written square-root fold does. -/
 theorem complex_distinct_letter_chart {T : ℂ → ℂ} {x τ a r : ℂ}
@@ -78,21 +124,20 @@ theorem complex_distinct_letter_chart {T : ℂ → ℂ} {x τ a r : ℂ}
         else Complex.log (1-Z t)
       let G := fun t => if recip then Heads.complexPolyLog 2 ((Z t)⁻¹)+(Complex.log (Z t))^2/2
         else -Heads.complexPolyLog 2 (Z t)
+      (∀ᶠ t in nhds x, Z t ∈ complexLetterChartDomain recip) ∧
       HasDerivAt B (τ/(T x-r)) x ∧ HasDerivAt G (B x*τ/(T x-a)) x := by
   let Z := fun t => (T t-a)/(r-a)
-  have hneq : Z x ≠ 1 := by
-    intro h; apply hb
-    have he := (div_eq_iff (sub_ne_zero.2 hr)).1 h
-    change (T x-a) = 1*(r-a) at he
-    linear_combination he
-  have hE := complex_pole_log_chart hT ha
-  rcases polyLogPlane_or_inv hneq with hZ | ⟨hZI,hZ⟩
-  · obtain ⟨hB,hG⟩ := complex_direct_letter hT hr ha hZ
-    exact ⟨false, hB, hG⟩
-  · have hB := reciprocal_log_slope hT hr ha hb
-      (Complex.hasDerivAt_log (one_sub_slit hZI)) (Complex.hasDerivAt_log hZ)
-    have hG := distinct_pole_reciprocal_holds_complex (gamma := 0) hT hr ha hE hZI hZ
-    exact ⟨true, hB, by simpa only [ite_true, zero_mul, sub_zero] using hG⟩
+  obtain ⟨recip, hChart⟩ := complex_letter_chart_neighborhood hT.continuousAt hr ha hb
+  have hZ := hChart.self_of_nhds
+  cases recip
+  · obtain ⟨hB,hG⟩ := complex_direct_letter hT hr ha hZ.2
+    exact ⟨false, hChart, hB, hG⟩
+  · obtain ⟨_, hZI, hZL⟩ := hZ
+    have hE := complex_pole_log_chart hT ha
+    have hB := reciprocal_log_slope hT hr ha hb
+      (Complex.hasDerivAt_log (one_sub_slit hZI)) (Complex.hasDerivAt_log hZL)
+    have hG := distinct_pole_reciprocal_holds_complex (gamma := 0) hT hr ha hE hZI hZL
+    exact ⟨true, hChart, hB, by simpa only [ite_true, zero_mul, sub_zero] using hG⟩
 
 /-- A complex rational simple-pole kernel against any finite sum of regular
 logarithmic letters. Coincident letters use the square of the fixed-chart
@@ -117,7 +162,7 @@ theorem complex_finite_letters_cover {ι : Type} (letters : Finset ι)
       · simpa only [hja] using dE
       · apply ((dE.pow 2).div_const 2).congr_deriv
         simp only [Pi.pow_apply, Nat.cast_ofNat, Nat.reduceSub, pow_one]; ring
-    · obtain ⟨recip, hB,hG⟩ := complex_distinct_letter_chart hT hja ha (hr j hj)
+    · obtain ⟨recip, _, hB,hG⟩ := complex_distinct_letter_chart hT hja ha (hr j hj)
       exact ⟨_,_,hB,hG.congr_deriv (by ring)⟩
   have h' (j : ι) : ∃ B G : ℂ → ℂ, j ∈ letters →
       HasDerivAt B (τ/(T x-r j)) x ∧ HasDerivAt G (B x*(τ/(T x-a))) x := by
