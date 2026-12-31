@@ -764,3 +764,9 @@ integration.rubi07_02_06Rule011OneOverSqrtOfLinearInArccoshOfQuadraticBinomialCl
 integration.rubi07_02_06Rule012OneOverThreeHalvesPowerOfLinearInArccoshOfQuadraticBinomialClosedFormWithNegativeRealScale	real	instance	Take a=4, b=-1, d=3, x=1.
 integration.rubi07_02_06Rule013OneOverThreeHalvesPowerOfLinearInArccoshOfQuadraticBinomialClosedFormWithNegativeRealScale	real	instance	Take a=4, b=-1, d=3, x=1.
 integration.rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewritingOnDefinedFlattenedPower	real	instance	Take w=F=d=c=v0=v1=1, e=0, k=2, m=1/4. The written affine base is identically one.
+integration.rubi02_03Rule067TwoExpsTimesPowerOfLinearInExpClosedFormOnFirstLogPhase	complex	instance	At x=0 take F=2, G=H=1, c=f=r=0, p=-1, and all other parameters one. The source value is the nonzero power 2^-1.
+integration.rubi02_03Rule067TwoExpsTimesPowerOfLinearInExpClosedFormOnExteriorLogPhase	complex	instance	At x=0 take G=2, F=H=1, c=f=r=0, p=-1, and all other parameters one. The source value is the nonzero power 2^-1.
+integration.rubi02_03Rule067TwoExpsTimesPowerOfLinearInExpClosedFormAtStationaryValue	complex	instance	At x=0 take F=G=H=1, c=f=r=0, p=-1, and all other parameters one. The source value is the nonzero power 2^-1.
+integration.rubi02_03Rule068TwoExpsTimesPowerOfLinearInExpClosedFormOnFirstLogPhase	complex	instance	At x=0 take F=2, G=H=1, c=f=r=0, p=1/2, and all other parameters one. The source value is the nonzero power 2^1/2.
+integration.rubi02_03Rule068TwoExpsTimesPowerOfLinearInExpClosedFormOnExteriorLogPhase	complex	instance	At x=0 take G=2, F=H=1, c=f=r=0, p=1/2, and all other parameters one. The source value is the nonzero power 2^1/2.
+integration.rubi02_03Rule068TwoExpsTimesPowerOfLinearInExpClosedFormAtStationaryValue	complex	instance	At x=0 take F=G=H=1, c=f=r=0, p=1/2, and all other parameters one. The source value is the nonzero power 2^1/2.
