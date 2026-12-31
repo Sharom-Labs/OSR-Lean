@@ -295,6 +295,54 @@ theorem reciprocal_pole_parameter {a b c d e : ℝ} (hc : 0 < c) (hΔ : b ^ 2 < 
   field_simp [hd, abs_ne_zero.2 hd, hL.ne']
   linear_combination e * sq_abs d
 
+/-- On the unsplit literal biquadratic chart the normalized pole lies
+strictly outside `[-1,1]`. The sign still comes from the original slope. -/
+theorem reciprocal_literal_pole_magnitude {a c d e : ℝ} (ha : 0 < a) (hc : 0 < c)
+    (hd : d ≠ 0) (he : e ≠ 0) :
+    let τ := anchor d e
+    let C := -d * quad a 0 c τ
+    let r := e / d
+    let α := center a 0 c τ
+    let β := height a 0 c τ
+    let s := (-r) / (orientation C * distance r α β)
+    s ^ 2 = 1 + (c / a) * (d / e) ^ 2 ∧ 1 < |s| := by
+  intro τ C r α β s
+  have hΔ : (0 : ℝ) ^ 2 < 4 * a * c := by norm_num; positivity
+  let A := quad a 0 c τ
+  let L := distance r α β
+  have hA : 0 < A := quad_pos hc hΔ _
+  have hL : 0 < L := distance_positive (height_pos hc hΔ).ne'
+  have hAL : A * L ^ 2 = a * r ^ 2 := by
+    have h := completed_square hA.ne' hΔ r
+    change A * ((r - α) ^ 2 + β ^ 2) = A * r ^ 2 + (0 + 2 * c * τ) * r + c at h
+    have hL₂ : L ^ 2 = (r - α) ^ 2 + β ^ 2 := Real.sq_sqrt (by positivity)
+    rw [hL₂, h]
+    dsimp [A, quad, τ, anchor, r]
+    field_simp [hd, he]
+    ring
+  have hden : (|d| * L) ^ 2 * A = a * e ^ 2 := by
+    rw [mul_pow, sq_abs, mul_assoc, mul_comm (L ^ 2), hAL]
+    dsimp only [r]
+    rw [div_pow]
+    field_simp [hd]
+  have hs : s = e / (|d| * L) := reciprocal_pole_parameter hc hΔ hd
+  have hs₂ : s ^ 2 = A / a := by
+    rw [hs, div_pow]
+    apply (div_eq_div_iff (pow_ne_zero _ (mul_ne_zero (abs_ne_zero.2 hd) hL.ne')) ha.ne').2
+    linear_combination -hden
+  refine ⟨?_, ?_⟩
+  · rw [hs₂]
+    dsimp [A, quad, τ, anchor]
+    rw [neg_div, neg_sq, zero_mul, add_zero]
+    field_simp [ha.ne']
+  · have hτ : τ ≠ 0 := div_ne_zero (neg_ne_zero.2 hd) he
+    have hlt : 1 < A / a := by
+      apply (lt_div_iff₀ ha).2
+      simpa [A, quad] using mul_pos hc (sq_pos_of_ne_zero hτ)
+    rw [← hs₂, ← sq_abs] at hlt
+    by_contra! hh
+    nlinarith [mul_nonneg (abs_nonneg s) (sub_nonneg.2 hh)]
+
 /-- Apply the written third-kind terminals after reduction, at the original
 source point. The remaining nonbranch pole is at `u = 0`, not at the
 center `x = 0`. -/

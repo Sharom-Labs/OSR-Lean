@@ -118,6 +118,28 @@ Int[2/((x_^2-s_)*Sqrt[(1+x_^2)^2-4*k_.*x_^2]), x_Symbol] :=
 (* Real conic charts. Use the finite chart when d is positive; otherwise
    the infinity chart covers the real locus with a nonzero radicand. *)
 
+(* Literal biquadratic conic charts. *)
+(* integration.rubiExtension01_02_02_04ConicLiteralFiniteReal *)
+Int[(f_.*x_)^m_.*(d_.+e_.*x_^2)^q_.*(a_.+c_.*x_^4)^p_, x_Symbol] :=
+  With[{u = ((2*Sqrt[d])*x)/(e-x^2)},
+    Subst[Int[(2*((f*u)^m*(d+e*u^2)^(q+1/2)*(a+c*u^4)^p))/(e-x^2),x],
+      x,(e*x)/(Sqrt[d+e*x^2]+Sqrt[d])]] /;
+  FreeQ[{a,c,d,e,f,m,p,q}, x] && IntegerQ[m] && IntegerQ[p] && IntegerQ[q+1/2] && GtQ[d,0] && NeQ[e,0]
+
+(* integration.rubiExtension01_02_02_04ConicLiteralInfinityReal *)
+Int[(f_.*x_)^m_.*(d_.+e_.*x_^2)^q_.*(a_.+c_.*x_^4)^p_, x_Symbol] :=
+  With[{u = (x-d/x)/(2*Sqrt[e])},
+    Subst[Int[((f*u)^m*(d+e*u^2)^(q+1/2)*(a+c*u^4)^p)/(Sqrt[e]*x),x],
+      x,Sqrt[d+e*x^2]+Sqrt[e]*x]] /;
+  FreeQ[{a,c,d,e,f,m,p,q}, x] && IntegerQ[m] && IntegerQ[p] && IntegerQ[q+1/2] && NeQ[d,0] && GtQ[e,0]
+
+(* integration.rubiExtension01_02_02_04ConicLiteralInfinityComplex *)
+Int[(f_.*x_)^m_.*(d_.+e_.*x_^2)^q_.*(a_.+c_.*x_^4)^p_, x_Symbol] :=
+  With[{u = (x-d/x)/(2*Sqrt[e])},
+    Subst[Int[((f*u)^m*(d+e*u^2)^(q+1/2)*(a+c*u^4)^p)/(Sqrt[e]*x),x],
+      x,Sqrt[d+e*x^2]+Sqrt[e]*x]] /;
+  FreeQ[{a,c,d,e,f,m,p,q}, x] && IntegerQ[m] && IntegerQ[p] && IntegerQ[q+1/2] && NeQ[d,0] && NeQ[e,0]
+
 (* integration.rubiExtension01_02_02_04ConicFiniteReal *)
 Int[(f_.*x_)^m_.*(d_.+e_.*x_^2)^q_.*(a_.+b_.*x_^2+c_.*x_^4)^p_, x_Symbol] :=
   With[{u = ((2*Sqrt[d])*x)/(e-x^2)},
@@ -144,6 +166,21 @@ Int[(f_.*x_)^m_.*(d_.+e_.*x_^2)^q_.*(a_.+b_.*x_^2+c_.*x_^4)^p_, x_Symbol] :=
 (* The shared reducer receives the cubic before the elliptic change of
    variable. The local sign converts its positive root to the source sheet. *)
 
+(* integration.rubiExtension01_02_02_04ReciprocalLiteralCubicReal *)
+Int[(f_.*x_)^m_.*(d_.+e_.*x_^2)^q_.*(a_.+c_.*x_^4)^p_, x_Symbol] :=
+  With[{tau = -d/e},
+    With[{at = a+c*tau^2},
+      With[{lead = -d*at},
+        With[{r = e/d},
+          With[{al = -(2*c*tau)/(2*at)},
+            With[{be = Sqrt[4*a*c]/(2*at)},
+              With[{branch = (x-al)^2+be^2},
+                With[{num = ((-((f^2*tau)^(m/2))*e^(q+1/2)*at^(p+1/2))/2)*
+                    (x-r)^(m/2)*branch^(p+1/2)*x^(-(m/2+(q+1/2)+2*(p+1/2)))},
+                  Dist[x/Abs[x], Subst[Int[num/Sqrt[lead*(x-r)*branch],x],x,e/(d+e*x^2)],x]]]]]]]]] /;
+  FreeQ[{a,c,d,e,f,m,p,q}, x] && GtQ[4*a*c,0] && NeQ[d,0] && NeQ[e,0] &&
+  IntegerQ[m/2] && IntegerQ[q+1/2] && IntegerQ[p+1/2]
+
 (* integration.rubiExtension01_02_02_04ReciprocalCubicReal *)
 Int[(f_.*x_)^m_.*(d_.+e_.*x_^2)^q_.*(a_.+b_.*x_^2+c_.*x_^4)^p_, x_Symbol] :=
   With[{tau = -d/e},
@@ -162,6 +199,12 @@ Int[(f_.*x_)^m_.*(d_.+e_.*x_^2)^q_.*(a_.+b_.*x_^2+c_.*x_^4)^p_, x_Symbol] :=
 (* Zero intercept: the local multiplier retains the sign of the monomial
    sheet. The residual has at most one quadratic radical. *)
 
+(* integration.rubiExtension01_02_02_04ZeroInterceptLiteralReal *)
+Int[(f_.*x_)^m_.*(d_.+e_.*x_^2)^q_.*(a_.+c_.*x_^4)^p_, x_Symbol] :=
+  Dist[x/Abs[x],
+    Subst[Int[((f^2)^(m/2)*e^(q+1/2)/(2*Sqrt[e]))*(x^(m/2+(q+1/2)-1)*(a+c*x^2)^p),x], x,x^2], x] /;
+  FreeQ[{a,c,d,e,f,m,p,q}, x] && EqQ[d,0] && IntegerQ[m/2] && IntegerQ[q+1/2]
+
 (* integration.rubiExtension01_02_02_04ZeroInterceptReal *)
 Int[(f_.*x_)^m_.*(d_.+e_.*x_^2)^q_.*(a_.+b_.*x_^2+c_.*x_^4)^p_, x_Symbol] :=
   Dist[x/Abs[x],
@@ -171,6 +214,12 @@ Int[(f_.*x_)^m_.*(d_.+e_.*x_^2)^q_.*(a_.+b_.*x_^2+c_.*x_^4)^p_, x_Symbol] :=
 (* Principal complex monomial sheet. The only moving radical in the
    multiplier is that of the source binomial. *)
 
+(* integration.rubiExtension01_02_02_04ZeroInterceptLiteralComplex *)
+Int[(f_.*x_)^m_.*(d_.+e_.*x_^2)^q_.*(a_.+c_.*x_^4)^p_, x_Symbol] :=
+  Dist[x/Sqrt[d+e*x^2],
+    Subst[Int[((f^2)^(m/2)*e^(q+1/2)/2)*(x^(m/2+(q+1/2)-1)*(a+c*x^2)^p),x],x,x^2],x] /;
+  FreeQ[{a,c,d,e,f,m,p,q},x] && EqQ[d,0] && IntegerQ[m/2] && IntegerQ[q+1/2]
+
 (* integration.rubiExtension01_02_02_04ZeroInterceptComplex *)
 Int[(f_.*x_)^m_.*(d_.+e_.*x_^2)^q_.*(a_.+b_.*x_^2+c_.*x_^4)^p_, x_Symbol] :=
   Dist[x/Sqrt[d+e*x^2],
@@ -179,6 +228,16 @@ Int[(f_.*x_)^m_.*(d_.+e_.*x_^2)^q_.*(a_.+b_.*x_^2+c_.*x_^4)^p_, x_Symbol] :=
 
 (* Constant binomial: retain its original power, and expose the cubic
    with all finite poles at branch factors. *)
+
+(* integration.rubiExtension01_02_02_04ConstantBinomialLiteralReal *)
+Int[(f_.*x_)^m_.*(a_.+c_.*x_^4)^p_, x_Symbol] :=
+  With[{al = 0},
+    With[{be = Sqrt[4*a*c]/(2*c)},
+      Dist[x/Abs[x],
+        Subst[Int[((f^2)^(m/2)*x^(m/2)*(a+c*x^2)^(p+1/2))/
+          (2*Sqrt[(c*x)*((x-al)^2+be^2)]),x],x,x^2],x]]] /;
+  FreeQ[{a,c,f,m,p}, x] && GtQ[4*a*c,0] &&
+  IntegerQ[m/2] && IntegerQ[p+1/2]
 
 (* integration.rubiExtension01_02_02_04ConstantBinomialReal *)
 Int[(f_.*x_)^m_.*(d_.+e_.*x_^2)^q_.*(a_.+b_.*x_^2+c_.*x_^4)^p_, x_Symbol] :=
@@ -226,17 +285,17 @@ Int[1/((x_-v_)*Sqrt[(lead_*(x_-r_))*((x_-al_)^2+be_^2)]), x_Symbol] :=
    Rationalize before dispatching to the ordinary rational terminal. *)
 
 (* integration.rubiExtension01_02_02_04LinearQuadraticConicReal *)
-Int[x_^m_.*(a_.+b_.*x_+c_.*x_^2)^p_, x_Symbol] :=
+Int[r_.*(a_.+b_.*x_+c_.*x_^2)^p_, x_Symbol] :=
   With[{rho = Sqrt[c]},
     With[{den = b+2*rho*x},
       With[{u = (x^2-a)/den},
-        Subst[Int[(2*(u^m*(a+b*u+c*u^2)^(p+1/2)))/den,x],x,rho*x+Sqrt[a+b*x+c*x^2]]]]] /;
-  FreeQ[{a,b,c,m,p},x] && IntegerQ[m] && IntegerQ[p+1/2] && NeQ[b^2-4*a*c,0] && GeQ[c,0]
+        Subst[Int[(2*(ReplaceAll[r,Rule[x,u]]*(a+b*u+c*u^2)^(p+1/2)))/den,x],x,rho*x+Sqrt[a+b*x+c*x^2]]]]] /;
+  FreeQ[{a,b,c,p},x] && RationalFunctionQ[r,x] && IntegerQ[p+1/2] && NeQ[b^2-4*a*c,0] && GeQ[c,0]
 
 (* integration.rubiExtension01_02_02_04LinearQuadraticConicComplex *)
-Int[x_^m_.*(a_.+b_.*x_+c_.*x_^2)^p_, x_Symbol] :=
+Int[r_.*(a_.+b_.*x_+c_.*x_^2)^p_, x_Symbol] :=
   With[{rho = Sqrt[c]},
     With[{den = b+2*rho*x},
       With[{u = (x^2-a)/den},
-        Subst[Int[(2*(u^m*(a+b*u+c*u^2)^(p+1/2)))/den,x],x,rho*x+Sqrt[a+b*x+c*x^2]]]]] /;
-  FreeQ[{a,b,c,m,p},x] && IntegerQ[m] && IntegerQ[p+1/2] && NeQ[b^2-4*a*c,0]
+        Subst[Int[(2*(ReplaceAll[r,Rule[x,u]]*(a+b*u+c*u^2)^(p+1/2)))/den,x],x,rho*x+Sqrt[a+b*x+c*x^2]]]]] /;
+  FreeQ[{a,b,c,p},x] && RationalFunctionQ[r,x] && IntegerQ[p+1/2] && NeQ[b^2-4*a*c,0]

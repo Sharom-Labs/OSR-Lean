@@ -266,6 +266,44 @@ the quadratic coefficient formulas is zero (here `T` is viewed in `x²`).
 A general rational numerator still has to be reduced in `u` before the
 signed pullback. This one-pole rule does not replace the shared reduction.
 
+### Weighted literal reciprocal chart
+
+`ReciprocalLiteralCubicReal` matches `a+c*x^4` directly and sends its two
+half-integral orders and even weight to the same whole-quadratic cubic
+kernel as `ReciprocalCubicReal`. Its factor of `x/Abs[x]` converts the
+positive cubic square root to the source sheet on either side of zero.
+For example, work 38350 at `a=c=d=e=f=1` (using the signed coefficient
+of `x^4`) has `u=1/(1+x^2)`, `Q=(u-1/2)^2+1/4` and numerator
+`-Q/(u^2*(1-u))` over `Sqrt[-2*(u-1)*Q]` before shared reduction. The
+replay checks this substitution's derivative identity on both sides of
+zero, including at other work orders with positive and negative weights.
+
+For the discriminant guard, changing `c` to `-1` keeps the source
+regular at `x=1/2` but leaves no real height. Taking `d=0` leaves the
+source regular there but makes `e/d` undefined; taking `e=0` makes the
+anchor `-d/e` undefined. The orders are dispatch guards: at `m=1`,
+`q=0`, or `p=0` (changing one at a time) the intended rational
+numerator may contain a square root of the linear branch, the pole at
+zero, or the quadratic branch, respectively. These are not squares of
+rational functions because they have a simple zero or pole. The shared
+cubic reducer requires a rational numerator.
+
+If `e=0`, ordinary constant extraction leaves `(f*x)^m*(a+c*x^4)^p`.
+`ConstantBinomialLiteralReal` matches that remaining integrand without
+requiring a vanished summand. It exposes a cubic with branch at zero
+and whole quadratic `u²+a/c`, with no nonbranch factors. For work 38350
+specialized to `D=2`, `a=c=f=1`, remove the constant `Sqrt[2]`;
+the residual after `u=x²` is `(1+u²)/(2*u*Sqrt[u*(u²+1)])`.
+The sign multiplier is again `x/Abs[x]`. If `d=0` instead and `e=2`,
+`ZeroInterceptLiteralReal` leaves `Sqrt[1+u²]/(u*Sqrt[2])` with the same
+sign multiplier. Both substitutions are checked on both half-axes.
+
+For the constant rule, `a=-1,c=1,x=2` has a regular source but the
+height is not real. Odd `m` or `p+1/2` nonintegral can leave an extra
+radical in the numerator, so neither can be admitted to rational
+Hermite dispatch. The zero-intercept guards are the same as in
+[the general conic chart](conic.md#zero-intercept-in-a-real-half-order).
+
 ### Example: a pole at the whole quadratic branch
 
 For work problem 37902 take `D=1+x²` and `T=1+x⁴`. Then
@@ -285,3 +323,30 @@ denote the two normalized primitives at `w`, the result is
 zero. The numerical replay evaluates the written terminal expressions
 on both sides and at zero; it supplies the checked correction above and
 does not claim that Rubi selects a shared reduction rule.
+
+### Literal quartic in the signed pole rule
+
+`SignedLiteralSimplePoleReal` handles `a+c*x^4` without an optional
+quadratic term. It specializes the same signed chart with `b=0` and
+retains the original regular center. For work problem 37893, use
+`a=9,c=16,d=1,e=±1` in the plus-sign convention of the rule. Then
+`len=3/5`, `k=(5+3*e)/10` and `s=5*e/3`. More generally, the literal
+chart has `s²=1+(c/a)*(d/e)²` by
+`CubicNormalization.reciprocal_literal_pole_magnitude`. Thus only the
+strict positive and negative rules can occur on this chart; the two
+unit-pole rules are still needed for general trinomials.
+`SignedUnweighted.terminal_conditions` proves that the normalized residual
+and the written pole body have the same value at the image and that
+exactly one terminal guard holds. The replay matches the literal
+normalization and checks the resulting kernel against the exact written
+pole pattern and guard. It differentiates the written terminal after
+pullback on both sides of zero and at zero. No Hermite step is required
+for this quotient.
+
+The order, `d!=0`, and `e!=0` witnesses just above already have `b=0`.
+For the literal discriminant guard take `a=d=e=1,c=-1,x=0`. The original
+quotient is regular but `a+c*(-d/e)^2=0`, so its proposed chart is undefined.
+For `FreeQ`, replace `a=9,c=16` by `a=9*(1+x^2),c=16*(1+x^2)` in the
+positive-`e` instance. The chart coordinate, modulus and pole do not
+change, but the outside factor acquires `(1+x^2)^(-1/2)`. Differentiating
+that factor introduces a nonzero term on a punctured interval near zero.

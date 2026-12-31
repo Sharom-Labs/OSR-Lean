@@ -143,6 +143,11 @@ def eval_term(tree, env):
         bindings, body = a
         local = {k: eval_term(v, env) for _, k, v in bindings[1:]}
         return eval_term(body, env | local)
+    if h == 'ReplaceAll' and len(a) == 2 and at(a[1], 'Rule'):
+        pattern, value = a[1][1:]
+        if isinstance(pattern, str):
+            target = eval_term(a[0], env)
+            return eval_term(target, {pattern: eval_term(value, env)})
     if h == 'Switch':
         subject = eval_term(a[0], env)
         for key, value in zip(a[1::2], a[2::2], strict=True):

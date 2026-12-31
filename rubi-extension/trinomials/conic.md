@@ -14,7 +14,7 @@ Put `D=d+e x²`, `N=q+1/2` and `Y=Sqrt[D]`. Factor the source as
 
 For nonzero `d,e`, `real_chart_cover` shows that `D>0` implies either
 `d>0` or `e>0`. Try the finite chart first. For complex coefficients with `d,e != 0`,
-`complex_single_conic_normalizes` proves applicability on the entire
+`complex_single_conic_normalizes_for` proves applicability on the entire
 principal source domain at the written orders. Neither substitution introduces
 an exceptional interior point in its chart. With integer `m,p,N` the
 residual is rational in `z`, including when its rational poles coalesce;
@@ -39,6 +39,34 @@ examples. Here `x` denotes the point in the source chart.
 | Infinity needs nonzero `d` | `d=0,e=1,x=-1` gives `z=0` on a regular source chart. |
 | Real infinity needs positive `e` | `d=1,e=-1,x=0` has positive source radicand but no real `rho`. |
 | Complex infinity needs nonzero `e` | `d=1,e=0,x=0` gives `rho=0` and a zero denominator in the inverse. |
+
+## Weighted literal biquadratics
+
+The §1.2.2.4 literal rows match `a+c*x^4` without an absent `x²`
+term, including negative integer weights. The real and principal complex
+coverage theorems `weighted_single_conic_covered_real` and
+`weighted_single_conic_covered_complex` apply to either quartic syntax
+on the nondegenerate source domain. The replay checks the
+first substitution for every nonzero weight in 38130–38144 on the three
+charts. For 38134 with `a=d=e=1,c=-1`, the finite-chart residual is
+
+```
+8*z²*(1-z²)^5 / ((z²+2z-1)*(z²-2z-1)*(1+z²))²
+```
+
+The replay checks its exact partial fractions, leaves `1+z²` whole, and
+matches the released elementary rules on the centered terms before
+checking the pulled-back derivative. The finite-chart replay also reaches
+released elementary terminals for this specialization of all fifteen
+orders, including Laurent terms at zero and linear poles at `z=±1`.
+The zero weights use §1.2.2.3.
+
+The coefficient witnesses above already have the literal shape. For
+`FreeQ`, set `f=1+x²` and `m=2` in a chart with nonzero source:
+with `f` held constant the primitive scales by `f²`. Pulling back
+that parameter-dependent primitive and differentiating it while letting
+`f` vary adds `2*f*f'` times the primitive at unit scale. Thus the
+constant-parameter substitution is not a valid rule with a moving `f`.
 
 ## Zero intercept in a real half order
 
@@ -79,12 +107,28 @@ The multiplier is `i`, and the residual is `1/(2u)` at `u=-1`.
   `q=-1`, at `x=1`. The source integer power is defined, but the proposed
   principal radical is on its cut.
 
+The literal rows in both sections also match `a+c*x^4` directly. With
+`e=-1` and `T=1+x^4`, the unweighted input `Sqrt[-x^2]/T` and the
+weighted input `x^2/(Sqrt[-x^2]*T)` leave `-1/(2*(1+u²))` and
+`1/(2*(1+u²))`, respectively. In both cases the replay reaches released
+§1.1.2.1 #10 and checks the pulled-back derivative on the two opposite
+principal charts. The real companion takes `Sqrt[2*x^2]/T` to
+`1/(Sqrt[2]*(1+u²))` with multiplier `x/Abs[x]`; the same released
+terminal works on both half-axes. The preceding condition witnesses
+use only the literal coefficients as well.
+
 ## The general quadratic left by the square substitution
 
 For `Q(u)=a+b*u+c*u²`, put `rho=Sqrt[c]`, `z=rho*u+Sqrt[Q(u)]`,
 `D(z)=b+2*rho*z`, and `U(z)=(z²-a)/D(z)`. On the source sheet,
 `D(z)` cannot vanish when `b²-4*a*c != 0` and `U(z(u))=u`. The
-residual for `u^m Q(u)^p` is `2 U(z)^m Q(U(z))^(p+1/2)/D(z)`.
+rule matches `r(u)*Q(u)^p` with `RationalFunctionQ[r,u]` and
+`IntegerQ[p+1/2]`. Set `R(u)=r(u)*Q(u)^(p+1/2)`; the residual is
+`2 R(U(z))/D(z)`. Keeping `p` in the pattern also matches all the old
+integer-monomial cases directly, including `r=1`.
+`LinearQuadraticConic.monomial_weight` checks the quotient representation
+at every point of the old monomial's domain. The checker reads the
+rational-function test as a quotient of two polynomial metavariables.
 The square root of the leading coefficient is constant; the moving
 root stays on the source half-power sheet. In the real unsplit case a
 positive source radicand forces `c>0`, so the leading-coefficient chart
@@ -97,15 +141,20 @@ For example, on `x != 0` the zero-intercept rule takes
 `(x/Abs[x])/2 * Log[1+2*(x²+Sqrt[1+x²+x⁴])]`. This uses the usual simple
 rational pole, not a second rational terminal. The complex rule applies
 at `u=1/2` to `Q(u)=1+u-u²`, `m=0`, `p=-1/2`, with `rho=i` and
-`D(z)=i*Sqrt[5]`.
+`D(z)=i*Sqrt[5]`. The same written rule accepts a nonmonomial weight,
+for example `r(u)=(1+2*u)/(3+u²)` at `u=1` with `Q(u)=1+3*u+u²`.
+For an end-to-end elementary example, `1/(u*Sqrt[-1+3*u+u²])` at
+`u=1` leaves `2/(z²+1)`, by exact cancellation. The released arctangent
+rule in §1.1.2.1 #10 integrates it on both charts.
 
 - Without the discriminant guard take `Q=u²` at `u=-1`: the source is
   regular for `p=-1/2`, but `z=0` and `D(z)=0`.
 - Without the real leading-sign guard, the complex example has a regular
   real source but no real `rho`.
-- Without integral `m`, use `Q=1+u+u²`, `m=1/3`, `p=-1/2`, at `u=1`.
+- Without the rational-weight guard, use `Q=1+u+u²`, `r(u)=u^(1/3)`,
+  `p=-1/2`, at `u=1`.
   `U(z)` has a simple zero at `z=1`, so the residual is not rational.
-- Without integral `p+1/2`, use the same `Q` with `m=0`, `p=0` at `u=1`.
+- Without integral `p+1/2`, use the same `Q` with `r=1`, `p=0` at `u=1`.
   The identity `Q(U(z))=(z-U(z))²` shows that in this *particular* chart
   the resulting `1/2` order can cancel. Instead take `p=1/3`: the two
   simple zeros of `z-U(z)=(z²+z+1)/(1+2z)` leave order `5/3`, which
@@ -137,10 +186,10 @@ For `A=2,B=3`, `test_trinomial_written_primitives.py` reads the released
 square substitution and closes the displayed partial fractions with
 released §1.1.1.1 #15–16, §1.1.2.1 #9–10, and §1.1.2.2 #1–2. In
 particular #9 lowers the squared pole while keeping `1+u²` whole, and
-#10 returns its arctangent. The test certifies the supplied split with
-exact rational arithmetic and differentiates the resulting expression
-on both real intervals. The split is supplied, not a replay of the
-released partial-fraction utility or of overall rule priority.
+#10 returns its arctangent. The test computes partial fractions over the rationals, checks the split
+by exact cancellation, and differentiates the result on both real
+intervals. This is a test implementation of the rational expansion, not
+a replay of Rubi’s expansion strategy or overall rule priority.
 
 ## Unweighted single conic: work problem 37791
 
@@ -173,11 +222,10 @@ Each quadratic splits into two real simple roots; the shared rational
 simple- and double-pole terminals give the primitive of this expansion.
 `RationalHandoff.lean` checks the resulting pullback on every regular
 real interval. A separate test matches the literal finite-chart rule,
-checks that rational split exactly, then runs released §1.1.2.1 rules
+computes and checks the rational split exactly, then runs released §1.1.2.1 rules
 9 and 13 and §1.1.2.2 rule 2 on the centered terms. It differentiates
 the resulting real primitive on `-1<x<1`; on that interval both translated
-`ArcTanh` arguments stay in `(-1,1)`. The test supplies the partial fractions
-and does not claim that the full released matcher selects the prefix. To see the infinity charts apply at the same work
+`ArcTanh` arguments stay in `(-1,1)`. The replay does not claim that the full released matcher selects the prefix. To see the infinity charts apply at the same work
 orders, take `a=2,c=-1,d=-1,e=1,x=2` for the real chart, and
 `a=2,c=-1,d=1,e=-1,x=0` for the complex chart; in the latter `Sqrt[e]=i`
 is constant. These are rule witnesses, not priority claims about
@@ -232,6 +280,12 @@ with separate real and principal-complex primitive statements:
   principal-complex phase in the multiplier. The quadratic chart requires
   nonzero discriminant and, over the reals, nonnegative leading
   coefficient; other real split charts use the factoring route.
+
+`ConicHandoff.linear_quadratic_weight_primitive_real` and
+`linear_quadratic_weight_primitive_complex` also verify this terminal
+handoff for arbitrary polynomial quotients with nonzero denominator at
+the source point. The inverse chart sends the image point back to that
+source point, so substituting into the quotient introduces no new pole.
 
 The handoff proves local differentiation against the original integrands.
 It does not add any Rubi definitions or certify dispatch in a Rubi run.

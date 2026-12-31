@@ -1,5 +1,6 @@
 module
 
+public import OSR.Heads.Polynomial
 public import OSR.RubiExtension.Chapter01.Section01_02_02_04.ConicRules
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 import OSR.Toolkit.EulerSubstitutions
@@ -10,22 +11,26 @@ import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 
-/-! # integrand quadratic conic after removing a monomial radical
+/-! # Quadratic conic with rational weight
 
 After `u=x²` removes the zero-intercept radical, the surviving even quartic
 is a general quadratic in `u`, including a linear term in that variable.
-The Euler chart below sends its half orders to the shared rational terminal.
+The Euler chart sends a rational weight times a half order to the shared
+rational terminal. The integer part of the radicand power joins the weight.
 -/
 namespace OSR.RubiExtension.Trinomials.LinearQuadraticConic
 
 open OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
-open WrittenConic (add mul div sub sq root x m p)
+open WrittenConic (add mul div sub sq root x p)
 
 def a : Expr := .var "a"
 def b : Expr := .var "b"
 def c : Expr := .var "c"
 def quadraticExpr (v : Expr) : Expr := add (add a (mul b v)) (mul c (sq v))
-def integrand (v exp : Expr) : Expr := mul (.pow v m) (.pow (quadraticExpr v) exp)
+def weight (v : Expr) : Expr := div (.fn "P" (.args [v])) (.fn "Q" (.args [v]))
+def integrand (v exp : Expr) : Expr := mul (weight v) (.pow (quadraticExpr v) exp)
+def poly (f : String) : Condition := .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn f (.args [x]))]) (.args [])
+noncomputable def heads : List HeadSemantics := [Heads.isPolynomial]
 def shift : Expr := add p (div (.int 1) (.int 2))
 def discr : Expr := sub (sq b) (mul (mul (.int 4) a) c)
 def z : Expr := add (mul (root c) x) (root (quadraticExpr x))
@@ -33,7 +38,7 @@ def den : Expr := add b (mul (mul (.int 2) (root c)) x)
 def inverse : Expr := div (sub (sq x) a) den
 def residual : Expr := div (mul (.int 2) (integrand inverse shift)) den
 
-def common : List Condition := [.int m, .int shift, .ne discr (.int 0)]
+def common : List Condition := [.int shift, .ne discr (.int 0), poly "P", poly "Q"]
 
 def rule (tag : String) (extra : List Condition) : CalculusRule where
   id := "integration.rubiExtension01_02_02_04LinearQuadraticConic" ++ tag
@@ -41,7 +46,7 @@ def rule (tag : String) (extra : List Condition) : CalculusRule where
   x := "x"
   body := integrand x p
   result := .var "I1"
-  independent := ["a", "b", "c", "m", "p"]
+  independent := ["a", "b", "c", "p"]
   conditions := common ++ extra
   integrals := [("I1", residual)]
   substs := [("I1", z)]
@@ -51,6 +56,18 @@ def rule (tag : String) (extra : List Condition) : CalculusRule where
 
 def realRule : CalculusRule := rule "Real" [.ge c (.int 0)]
 def complexRule : CalculusRule := rule "Complex" []
+
+/-- Every former integer monomial weight comes from a polynomial quotient
+with its denominator nonzero wherever the old weight was defined. -/
+theorem monomial_weight {K : Type} [Field K] (m : ℤ) (t : K) (ht : m < 0 → t ≠ 0) :
+    let N := (Polynomial.X : Polynomial K) ^ m.toNat
+    let D := (Polynomial.X : Polynomial K) ^ (-m).toNat
+    D.eval t ≠ 0 ∧ N.eval t / D.eval t = t ^ m := by
+  cases m with
+  | ofNat n => simp
+  | negSucc n =>
+    have hn := ht (by omega)
+    simp [hn, zpow_negSucc]
 
 section Chart
 variable {K : Type} [RCLike K] {I : FieldInterpretation K} {P : PowerExtension I}
@@ -93,14 +110,14 @@ private theorem chart (L : InterpretationLaws I P) (N : QuadraticRadicandNonzero
 
 end Chart
 
-theorem realRule_holds_real : CalculusRule.HoldsForAllExponentsWithHeads [] realRule .real := by
-  refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
+theorem realRule_holds_real : CalculusRule.HoldsForAllExponentsWithHeads heads realRule .real := by
+  refine ⟨by simp [heads, AllHeadsHaveMeaning, Heads.isPolynomial], fun E _ => ?_⟩
   let L := InterpretationLaws.realWithHeads E
   refine L.substitution_holds_of_integrand_values fun env hc => ?_
   simp only [realRule, rule, common, List.cons_append, List.nil_append,
-    m, shift, discr, a, b, c, p, WrittenConic.sq, sub, mul, add, div] at hc
+    shift, discr, a, b, c, p, WrittenConic.sq, sub, mul, add, div] at hc
   read_rule at hc
-  obtain ⟨-, ⟨j, hj⟩, hΔ, hC⟩ := hc
+  obtain ⟨⟨j, hj⟩, hΔ, -, -, hC⟩ := hc
   have hc₀ : 0 ≤ env "c" := hC.elim (fun h => ((realWithHeads_lt E _ _).mp h).le) (fun h => h.ge)
   have hΔ' : env "b" ^ 2 - 4 * env "a" * env "c" ≠ 0 := by
     simpa only [neg_one_mul, ← sub_eq_add_neg] using hΔ
@@ -111,7 +128,7 @@ theorem realRule_holds_real : CalculusRule.HoldsForAllExponentsWithHeads [] real
   let B := fun v : ℝ => env "a" + env "b" * v + env "c" * v ^ 2
   let Y := fun v : ℝ => I.root (B v) 2
   let Z := fun v : ℝ => ρ * v + Y v
-  simp only [realRule, rule, z, residual, inverse, den, integrand, quadraticExpr, shift, discr, a, b, c, m, p, WrittenConic.sq, root, sub, mul, add, div, x]
+  simp only [realRule, rule, z, residual, inverse, den, integrand, quadraticExpr, shift, discr, a, b, c, weight, p, WrittenConic.sq, root, sub, mul, add, div, x]
   read_rule
   refine ⟨1, Z, fun v => by rfl, fun t hF => ?_⟩
   have hj' : env "p" + (2 : ℝ)⁻¹ = j := by simpa only [one_mul] using hj
@@ -126,8 +143,8 @@ theorem realRule_holds_real : CalculusRule.HoldsForAllExponentsWithHeads [] real
   · have hDen : env "b" + 2 * I.root (env "c") 2 * Z t ≠ 0 := hn
     have hRad : (PowerExtension.realWithHeads E).powDefined (B t) (env "p" + 2⁻¹) := hN
     dsimp only [I] at hDen
-    simp only [neg_one_mul, one_mul, hXi, hρd, hDen, hF.self_of_nhds.1, B, hRad, not_false_eq_true, true_and, and_true]
-  · simp only [neg_one_mul, hXi, one_mul]
+    simp [L.pow.pow_two, L.pow.pow_neg_one, intValue?_eq_some_iff, neg_one_mul, one_mul, hXi, hρd, hDen, hF.self_of_nhds.1, B, hRad, not_false_eq_true, true_and, and_true]
+  · simp only [L.pow.pow_two, L.pow.pow_neg_one, neg_one_mul, hXi, one_mul]
     change _ * _ = (2 * (_ * _) * D⁻¹) * Z'
     rw [hPow]
     have hk : 2 * (D⁻¹ * Z') = (Y t)⁻¹ := by
@@ -143,8 +160,8 @@ private abbrev DomainC (E : HeadInterpretation ℂ) :=
   HasValueOffCuts (complexField E) (complexPowers E) PrincipalDomain.complex ["x", "I1"]
 
 set_option maxHeartbeats 900000 in
-theorem complexRule_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads [] complexRule .complex := by
-  refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
+theorem complexRule_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads heads complexRule .complex := by
+  refine ⟨by simp [heads, AllHeadsHaveMeaning, Heads.isPolynomial], fun E _ => ?_⟩
   let L := InterpretationLaws.complexWithHeads E
   simp only [CalculusRule.HoldsOnDomainOffBranchCuts, CalculusRule.HoldsOnDomain, complexRule, rule,
     ne_self_iff_false, not_false_eq_true, false_implies, true_and, List.not_mem_nil, forall_const,
@@ -166,9 +183,12 @@ theorem complexRule_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads [
   let D := fun v => env "b" + 2 * ρ * Z v
   have hρ : ρ ^ 2 = env "c" := complex_sqrt_sq (env "c")
   have data (v : ℂ) (hv : DomainC E (Function.update env "x" v) (integrand x p)) :
-      (complexPowers E).powDefined v (env "m") ∧ (complexPowers E).powDefined (B v) (env "p") := by
-    simpa (config := { decide := true }) [DomainC, integrand, quadraticExpr, x, m, p, a, b, c, add, mul, WrittenConic.sq,
-      HasValueOffCuts, Expr.variesWith, Expr.varList, Expr.closed, evalWithPowers, L.pow.pow_two, B] using hv
+      ((complexField E).ext.fnDefined "P" [v] ∧ (complexField E).ext.fnDefined "Q" [v] ∧ (complexField E).ext.fn "Q" [v] ≠ 0) ∧ (complexPowers E).powDefined (B v) (env "p") := by
+    simp (config := { decide := true }) [DomainC, integrand, quadraticExpr, x, weight, p, a, b, c, add, mul,
+      div, WrittenConic.sq, HasValueOffCuts, Expr.variesWith, Expr.varList, Expr.closed, evalWithPowers,
+      ArgumentsHaveValuesOffCuts, evalArgumentsWithPowers, L.pow.pow_two, B, PrincipalDomain.complex,
+      intValue?_eq_some_iff] at hv
+    exact ⟨⟨hv.1.1, hv.1.2.1, hv.1.2.2.elim id (L.pow.ne_zero _ _)⟩, hv.2⟩
   have hS := hF.mono fun v hv => data v hv
   have hP := hS.mono fun v hv => hv.2
   have geometry (v : ℂ) (hv : ∀ᶠ u in 𝓝 v, (complexPowers E).powDefined (B u) (env "p")) :=
@@ -189,9 +209,9 @@ theorem complexRule_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads [
     have hd' : env "b" + 2 * (complexField E).root (env "c") 2 * Z v ≠ 0 := hd
     have hi' : (Z v ^ 2 + -env "a") * (env "b" + 2 * (complexField E).root (env "c") 2 * Z v)⁻¹ = v := by
       simpa only [← sub_eq_add_neg] using hi
-    simp (config := { decide := true }) [residual, DomainC, integrand, quadraticExpr, shift, den, inverse, a, b, c, m, p, x,
+    simp (config := { decide := true }) [residual, DomainC, integrand, quadraticExpr, shift, den, inverse, a, b, c, weight, p, x,
       root, add, sub, mul, div, WrittenConic.sq, HasValueOffCuts, Expr.variesWith, Expr.varList, Expr.closed,
-      evalWithPowers, L.pow.pow_two, L.pow.pow_neg_one, PrincipalDomain.complex, intValue?_eq_some_iff, hd', hi', hv.1, hn]
+      evalWithPowers, L.pow.pow_two, L.pow.pow_neg_one, ArgumentsHaveValuesOffCuts, evalArgumentsWithPowers, PrincipalDomain.complex, intValue?_eq_some_iff, hd', hi', hv.1, hn]
   refine ⟨?_, ?_⟩
   · intro i hi
     obtain rfl : i = ("I1", residual) := by simpa using hi
@@ -207,13 +227,13 @@ theorem complexRule_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads [
     have hi : (Z t ^ 2 + -env "a") * (env "b" + 2 * (complexField E).root (env "c") 2 * Z t)⁻¹ = t := by
       simpa only [← sub_eq_add_neg] using hX
     have he : evalWithPowers (complexField E) (complexPowers E) (Function.update env "x" (Z t)) residual =
-        (2 * ((complexPowers E).pow t (env "m") * (complexPowers E).pow (B t) (env "p" + 2⁻¹))) * (D t)⁻¹ := by
-      simp [residual, integrand, quadraticExpr, shift, den, inverse, a, b, c, m, p, x, root, add, sub, mul, div,
-        WrittenConic.sq, evalWithPowers, L.pow.pow_two, L.pow.pow_neg_one, hi, B, D, ρ]
+        (2 * (((complexField E).ext.fn "P" [t] * ((complexField E).ext.fn "Q" [t])⁻¹) * (complexPowers E).pow (B t) (env "p" + 2⁻¹))) * (D t)⁻¹ := by
+      simp [residual, integrand, quadraticExpr, shift, den, inverse, a, b, c, weight, p, x, root, add, sub, mul, div,
+        WrittenConic.sq, evalWithPowers, evalArgumentsWithPowers, L.pow.pow_two, L.pow.pow_neg_one, hi, B, D, ρ]
     rw [he] at hΦ'
     have hSrc : evalWithPowers (complexField E) (complexPowers E) (Function.update env "x" t) (integrand x p) =
-        (complexPowers E).pow t (env "m") * ((complexPowers E).pow (B t) (env "p" + 2⁻¹) / Y t) := by
-      simp [integrand, quadraticExpr, a, b, c, m, p, x, add, mul, WrittenConic.sq, evalWithPowers, L.pow.pow_two, hPow, B, Y]
+        ((complexField E).ext.fn "P" [t] * ((complexField E).ext.fn "Q" [t])⁻¹) * ((complexPowers E).pow (B t) (env "p" + 2⁻¹) / Y t) := by
+      simp [integrand, quadraticExpr, a, b, c, weight, p, x, add, mul, div, WrittenConic.sq, evalWithPowers, evalArgumentsWithPowers, L.pow.pow_neg_one, L.pow.pow_two, hPow, B, Y]
     rw [hSrc]
     refine ((hΦ'.comp t hZ.hasDerivAt).congr_deriv ?_).congr_of_eventuallyEq (Filter.Eventually.of_forall fun v => ?_)
     · have hk : 2 * ((D t)⁻¹ * Z') = (Y t)⁻¹ := by

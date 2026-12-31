@@ -147,8 +147,10 @@ def sum_of_integrals(t):
 
 def translate_rule(rule, *, pattern_domain):
     result = rewrite(rule.result, sum_of_integrals)
-    data = translate(ff(rule.pattern), ff(clauses(rule.guards)), ff(result),
-                     v2=True, pattern_domain=pattern_domain)
+    guards = clauses(rule.guards)
+    readings = f"extension:{rule.path.name}:{rule.id}" if any(g[0] == "RationalFunctionQ" for g in guards[1:]) else ""
+    data = translate(ff(rule.pattern), ff(guards), ff(result),
+                     v2=True, readings=readings, pattern_domain=pattern_domain)
     if data['undecided'] or data['unbound']:
         raise ValueError(f"{rule.id}: untranslated selectors or variables: {data['undecided']}, {data['unbound']}")
     return data
