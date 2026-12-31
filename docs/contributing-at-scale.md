@@ -114,6 +114,6 @@ list-only rules. It marks every row it derives as provisional. The tests
 `scripts/work/fixtures/layout-v2.tsv`.
 Those of `just fix-imports` are in `scripts/imports/test_graph.py`.
 
-`just check-mine` starts no Lean process of its own: it asks Loial, which keeps Mathlib in memory
-between runs. The exception is `scripts/imports/Facts.lean`, which is compiled to a program once per
-version.
+`just check-mine` and `just fix-imports` start no Lean process of their own: they ask Loial, which keeps
+Mathlib in memory between runs. The exception is `scripts/imports/Facts.lean`, which is compiled to a
+program once per version.
