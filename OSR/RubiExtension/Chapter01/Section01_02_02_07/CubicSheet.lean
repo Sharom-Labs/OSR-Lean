@@ -1,6 +1,7 @@
 module
 
 public import OSR.RubiExtension.Chapter01.Section01_02_02_07.ReciprocalWeight
+public import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section

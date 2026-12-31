@@ -1,7 +1,7 @@
 module
 
-public import OSR.RubiExtension.Chapter01.Section01_02_02_07.ReciprocalWeight
 public import OSR.RubiExtension.Chapter01.Section01_02_02_04.CubicNormalization
+public import OSR.RubiExtension.Chapter01.Section01_02_02_07.SignedWeight
 
 @[expose] public section
 

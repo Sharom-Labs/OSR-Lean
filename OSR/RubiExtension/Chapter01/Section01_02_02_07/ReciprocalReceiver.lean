@@ -161,7 +161,7 @@ theorem real_unsplit_written_terminal {a b c d e x q r α β : ℝ} (w : ℝ →
     0 < cubic a b c d e u →
     N.eval u / (∏ i, (Trinomials.CubicDenominator.factors r α β i).eval u ^ n i) =
       sourceMultiplier a b c d e w m j k x →
-    ∃ (B : ℝ → ℝ) (A E R : ℝ) (J : ℝ → ℝ), unsplitPoleChoice q r α β R J ∧
+    ∃ (B : ℝ → ℝ) (A E R : ℝ) (J : ℝ → ℝ), UnsplitPoleChoice q r α β R J ∧
       let G (v : ℝ) := B v * Y v + unsplitResidual q r α β A E R J v
       HasDerivAt (fun v => chartPhase FieldInterpretation.real a b c d e v * G (reciprocalCoordinate d e v))
         (poweredSource PowerExtension.real a b c d e w m j k x) x := by

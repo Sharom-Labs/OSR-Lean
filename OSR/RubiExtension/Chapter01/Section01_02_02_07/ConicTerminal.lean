@@ -1,7 +1,7 @@
 module
 
 public import OSR.RubiExtension.Chapter01.Section01_02_02_07.SignedWeight
-public import OSR.RubiExtension.Toolkit.RationalIntegral
+import OSR.RubiExtension.Toolkit.RationalIntegral
 
 @[expose] public section
 

@@ -76,7 +76,7 @@ def unsplitResidual (q r α β h₀ h₁ h₂ : ℝ) (J : ℝ → ℝ) (v : ℝ)
   (b/g)*((h₀+r*h₁)*CubicLegendre.first k θ + b*h₁*CubicLegendre.second k θ +
     (if h₂ = 0 then 0 else (h₂/b)*J θ))
 
-def unsplitPoleChoice (q r α β h₂ : ℝ) (J : ℝ → ℝ) : Prop :=
+def UnsplitPoleChoice (q r α β h₂ : ℝ) (J : ℝ → ℝ) : Prop :=
   let k := CubicChart.modulus q r α β
   let ψ := (0-r) / (CubicChart.orientation q * CubicChart.distance r α β)
   h₂ = 0 ∨ (ψ = -1 ∧ J = CubicLegendre.minusOne k) ∨ (ψ = 1 ∧ J = CubicLegendre.plusOne k) ∨
@@ -85,7 +85,7 @@ def unsplitPoleChoice (q r α β h₂ : ℝ) (J : ℝ → ℝ) : Prop :=
 
 private theorem unsplit_residual_terminal {q r α β h₀ h₁ h₂ u : ℝ} (hq : q ≠ 0) (hr : r ≠ 0)
     (hβ : β ≠ 0) (hu : u ≠ 0) (hp : 0 < CubicChart.cubic q r α β u) :
-    ∃ J, unsplitPoleChoice q r α β h₂ J ∧ HasDerivAt (unsplitResidual q r α β h₀ h₁ h₂ J)
+    ∃ J, UnsplitPoleChoice q r α β h₂ J ∧ HasDerivAt (unsplitResidual q r α β h₀ h₁ h₂ J)
       ((h₀+h₁*u+h₂/u)/Real.sqrt (CubicChart.cubic q r α β u)) u := by
   by_cases hz : h₂ = 0
   · refine ⟨fun _ => 0, Or.inl hz, ?_⟩
@@ -107,7 +107,7 @@ theorem real_unsplit_cubic_terminal {q r α β : ℝ} (hq : q ≠ 0) (hr : r ≠
     (n : Fin 3 → ℕ) (N : Polynomial ℝ) :
     let Y := fun v => Real.sqrt (CubicChart.cubic q r α β v)
     ∃ (B : ℝ → ℝ) (h₀ h₁ h₂ : ℝ), ∀ {u : ℝ}, u ≠ 0 → 0 < CubicChart.cubic q r α β u →
-      ∃ (J : ℝ → ℝ), unsplitPoleChoice q r α β h₂ J ∧
+      ∃ (J : ℝ → ℝ), UnsplitPoleChoice q r α β h₂ J ∧
         HasDerivAt (fun v => B v * Y v + unsplitResidual q r α β h₀ h₁ h₂ J v)
           ((N.eval u / (∏ i, (factors r α β i).eval u ^ n i)) / Y u) u := by
   intro Y
@@ -131,7 +131,7 @@ theorem real_unsplit_reciprocal_terminal {a b c d e x q r α β : ℝ}
     let u := reciprocalCoordinate d e x
     let σ := reciprocalSheet FieldInterpretation.real a b c d e x
     let Y := fun v => Real.sqrt (CubicChart.cubic q r α β v)
-    ∃ (B : ℝ → ℝ) (h₀ h₁ h₂ : ℝ) (J : ℝ → ℝ), unsplitPoleChoice q r α β h₂ J ∧
+    ∃ (B : ℝ → ℝ) (h₀ h₁ h₂ : ℝ) (J : ℝ → ℝ), UnsplitPoleChoice q r α β h₂ J ∧
       HasDerivAt (fun v => (Y u/σ) *
         (B (reciprocalCoordinate d e v) * Y (reciprocalCoordinate d e v) +
           unsplitResidual q r α β h₀ h₁ h₂ J (reciprocalCoordinate d e v)))

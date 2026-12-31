@@ -1,6 +1,7 @@
 module
 
 public import OSR.RubiExtension.Chapter01.Section01_02_02_07.SplitTerminal
+import Mathlib.Tactic.Lemma
 
 @[expose] public section
 

@@ -1,8 +1,8 @@
 module
 
-public import OSR.RubiExtension.Chapter01.Section01_02_02_07.ConjugateNormalization
-public import OSR.RubiExtension.Chapter01.Section01_02_02_07.ReciprocalFraction
 public import OSR.RubiExtension.Chapter01.Section01_02_02_07.UnsplitTerminal
+import OSR.RubiExtension.Chapter01.Section01_02_02_07.ConjugateNormalization
+import OSR.RubiExtension.Chapter01.Section01_02_02_07.ReciprocalFraction
 
 @[expose] public section
 
@@ -75,7 +75,7 @@ theorem real_conjugate_weighted_terminal {ν : ℕ} (p : Fin (ν+1) → ℝ) (m 
     let u := reciprocalCoordinate d e x
     let σ := reciprocalSheet FieldInterpretation.real a b c d e x
     let Y := fun v => Real.sqrt (CubicChart.cubic q r α β v)
-    ∃ (B : ℝ → ℝ) (h₀ h₁ h₂ : ℝ) (J : ℝ → ℝ), unsplitPoleChoice q r α β h₂ J ∧
+    ∃ (B : ℝ → ℝ) (h₀ h₁ h₂ : ℝ) (J : ℝ → ℝ), UnsplitPoleChoice q r α β h₂ J ∧
       HasDerivAt (fun v => (Y u/σ) *
         (B (reciprocalCoordinate d e v) * Y (reciprocalCoordinate d e v) +
           unsplitResidual q r α β h₀ h₁ h₂ J (reciprocalCoordinate d e v)))

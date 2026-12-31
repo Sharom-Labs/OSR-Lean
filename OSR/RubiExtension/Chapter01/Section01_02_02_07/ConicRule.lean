@@ -24,19 +24,19 @@ abbrev sub := Expr.app2 .sub
 abbrev inv (u : Expr) := Expr.pow u (i (-1))
 abbrev sq (u : Expr) := Expr.pow u (i 2)
 abbrev x := v "x"
-abbrev D (u : Expr) := add (v "d") (mul (v "e") u)
-abbrev T (pure : Bool) (u : Expr) :=
+abbrev binomial (u : Expr) := add (v "d") (mul (v "e") u)
+abbrev quarticFactor (pure : Bool) (u : Expr) :=
   add (if pure then v "a" else add (v "a") (mul (v "b") u)) (mul (v "c") (sq u))
-abbrev W (u : Expr) := add (add (v "A") (mul (v "B") u)) (mul (v "C") (sq u))
+abbrev weightPolynomial (u : Expr) := add (add (v "A") (mul (v "B") u)) (mul (v "C") (sq u))
 abbrev j := add (v "q") (inv (i 2))
-abbrev H := sub (i 1) (mul (v "e") (sq x))
-abbrev t := mul (mul (v "d") (sq x)) (inv H)
+abbrev chartDenominator := sub (i 1) (mul (v "e") (sq x))
+abbrev t := mul (mul (v "d") (sq x)) (inv chartDenominator)
 abbrev quartic (a b c : String) :=
   add (add (v a) (mul (v b) (sq x))) (mul (v c) (.pow x (i 4)))
-abbrev source (pure : Bool) := mul (mul (quartic "A" "B" "C") (.pow (D (sq x)) (v "q")))
+abbrev source (pure : Bool) := mul (mul (quartic "A" "B" "C") (.pow (binomial (sq x)) (v "q")))
   (.pow (if pure then add (v "a") (mul (v "c") (.pow x (i 4))) else quartic "a" "b" "c") (i (-2)))
-abbrev residual (pure : Bool) := mul (mul (mul (W t) (.pow (D t) j)) (inv (sq (T pure t)))) (inv H)
-abbrev chart := mul x (inv (.app2 .root (D (sq x)) (i 2)))
+abbrev residual (pure : Bool) := mul (mul (mul (weightPolynomial t) (.pow (binomial t) j)) (inv (sq (quarticFactor pure t)))) (inv chartDenominator)
+abbrev chart := mul x (inv (.app2 .root (binomial (sq x)) (i 2)))
 abbrev conditions : List Condition := [.ne (v "d") (i 0), .int j]
 
 def build (pure : Bool) : CalculusRule where
@@ -76,11 +76,11 @@ private theorem holds (L : InterpretationLaws I P) (pure : Bool) :
     simpa [conditions, AllConditionsHold, ConditionHoldsWithPowers, j, v, i, add, inv, exprValue, J, q, L.pow.pow_neg_one]
       using hc.2.1.2
   refine ⟨1,Z,fun u => ?_,fun x₀ hF => ?_⟩
-  · simp [chart,D,x,v,i,add,mul,inv,sq,exprValue,Function.update,L.pow.pow_two,L.pow.pow_neg_one,Z,Y,D₀,δ,ε]
+  · simp [chart,binomial,x,v,i,add,mul,inv,sq,exprValue,Function.update,L.pow.pow_two,L.pow.pow_neg_one,Z,Y,D₀,δ,ε]
   have h4 (u : K) : u^4 = (u^2)^2 := by ring
   have hSource : ∀ᶠ v in 𝓝 x₀, P.powDefined (D₀ (v^2)) q ∧ T₀ (v^2) ≠ 0 := by
     filter_upwards [hF] with u hu
-    cases pure <;> simpa [source,quartic,D,T,W,x,v,i,add,mul,inv,sq,TermIsDefined,exprValue,Expr.closed,Function.update,
+    cases pure <;> simpa [source,quartic,binomial,quarticFactor,weightPolynomial,x,v,i,add,mul,inv,sq,TermIsDefined,exprValue,Expr.closed,Function.update,
       L.pow.pow_two,L.pow_two_defined,L.pow_neg_one_defined,D₀,T₀,δ,ε,q,h4] using hu
   have hh : ∀ᶠ u in 𝓝 x₀, HasStrictDerivAt (fun v => D₀ (v^2)) (2*ε*u) u ∧
       I.rootDefined (D₀ (u^2)) 2 ∧ D₀ (u^2) ≠ 0 := hSource.mono fun u hu => by
@@ -116,12 +116,12 @@ private theorem holds (L : InterpretationLaws I P) (pure : Bool) :
     apply (eq_div_iff hY).mpr
     simpa only [weight, mul_zero, zpow_zero, one_mul, one_pow, div_one, mul_one] using h
   refine ⟨H₀ (Z x₀)/Y x₀, ?_, hZ, div_ne_zero hHnz hY, ?_, ?_,fun _ => by simp [v,TermIsDefined,exprValue]⟩
-  · simpa [chart,D,x,v,i,add,mul,inv,sq,TermIsDefined,exprValue,Expr.closed,Function.update,
+  · simpa [chart,binomial,x,v,i,add,mul,inv,sq,TermIsDefined,exprValue,Expr.closed,Function.update,
       L.pow.pow_two,L.pow_two_defined,L.pow_neg_one_defined,D₀,Y,δ,ε,hY] using hRoot
   · have hd'' : H₀ (Z x₀) ≠ 0 := hHnz
     have hT' : T₀ (U (Z x₀)) ≠ 0 := by rw [hU']; exact hSource.self_of_nhds.2
     have hN' : P.powDefined (D₀ (U (Z x₀))) J := by rwa [hU']
-    cases pure <;> simp only [residual, W, T, D, t, H, j, x, v, i, add, sub, mul, inv, sq,
+    cases pure <;> simp only [residual, weightPolynomial, quarticFactor, binomial, t, chartDenominator, j, x, v, i, add, sub, mul, inv, sq,
       Bool.false_eq_true, ite_eq_right, ite_eq_left, not_false_eq_true]
     all_goals
       simp only [TermIsDefined, exprValue, Expr.closed, Function.update, L.pow.pow_two, L.pow_two_defined,
@@ -135,7 +135,7 @@ private theorem holds (L : InterpretationLaws I P) (pure : Bool) :
         (H₀ (Z x₀)/Y x₀) := by
       rw [hU',hPow]
       field_simp
-    cases pure <;> simp only [source,quartic,residual,W,T,t,H,j,x,v,i,add,sub,mul,inv,sq,D,
+    cases pure <;> simp only [source,quartic,residual,weightPolynomial,quarticFactor,t,chartDenominator,j,x,v,i,add,sub,mul,inv,sq,binomial,
       Bool.false_eq_true, ite_eq_right, ite_eq_left, not_false_eq_true]
     all_goals
       simp only [exprValue,Function.update,L.pow.pow_two,L.pow.pow_neg_one,dite_eq_left,dite_eq_right,

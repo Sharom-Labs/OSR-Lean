@@ -1,7 +1,8 @@
 module
 
-public import OSR.RubiExtension.Chapter01.Section01_02_02_07.SymbolicPartialFractions
 public import OSR.RubiExtension.Chapter01.Section01_02_02_07.SignedWeight
+import Mathlib.Tactic.TypeStar
+import OSR.RubiExtension.Chapter01.Section01_02_02_07.SymbolicPartialFractions
 
 @[expose] public section
 
