@@ -81,7 +81,7 @@ Int[u_.*F_[a_.+b_.*x_]^m_.*G_[c_.+d_.*x_]^n_.,x_Symbol] :=
   With[{q=Switch[F,Sin,-1,Cos,1],k=Switch[F,Sin,I,Cos,1]},
     u/(2*k)^m*Total[Table[Binomial[m,j]*q^j*E^(I*(m-2*j)*a)*
       Int[E^(I*(m-2*j)*b*x)*G[c+d*x]^n,x],{j,0,m}]]] /;
-  FreeQ[{u,a,b,c,d,m,n},x] && MemberQ[{Sin,Cos},F] && MemberQ[{Sec,Csc,Tan},G] &&
+  FreeQ[{u,a,b,c,d,m,n},x] && MemberQ[{Sin,Cos},F] && MemberQ[{Sec,Csc,Tan,Cot},G] &&
   IGtQ[m,0] && IGtQ[n,0] && NeQ[b,0] && NeQ[d,0] && NeQ[d,b] && NeQ[d,-b]
 
 (* 4.7.7: after the corresponding released #22 or #24 fails its Gauss cut
