@@ -21,7 +21,7 @@ three-binomial family (Rubi §§1.1.2.5–6). Family notes go in `rubi-extension
 
 **Logarithms.** Weighted logarithmic forms, including quadratics at shared roots
 and affine Möbius-logarithm quotients. See the
-[work and domain report](../rubi-extension/logarithms/report.md).
+[work, domain, and held-aside report](../rubi-extension/logarithms/report.md).
 
 **Trinomials.** Factorization and elliptic reductions for quadratic trinomials
 and even quartics (Rubi §§1.2.2.3–4). Family notes go in `rubi-extension/trinomials/`.

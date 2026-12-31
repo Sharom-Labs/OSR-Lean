@@ -38,3 +38,25 @@ so no single-valued function can have that derivative at every point
 of the circle. The Lean theorem `log_quadratic_pole_no_primitive_on_circle`
 proves this obstruction. Local chart coverage does not assert that the
 results glue across such a loop or across a cut of the written source.
+
+## Held-aside replay
+
+One run against the frozen rules at `d074b8772` closed **36 of 40** inputs:
+32 aligned quadratic inputs and four weighted exponential logarithms
+(52600, 52604–52606). For each closed input, three complex checkpoints
+used the same representative coefficients, with derivative comparisons
+in both coordinate directions. A chart could change between checkpoints.
+Residuals had to close through the checked continuation before the input
+counted. No reference antiderivatives were used.
+
+**Not closed:** 51682, 51683, 51685, and 51688. The frozen fragment found
+no written match on the tested representatives, so it supplied neither a
+result nor a residual path for these inputs. This does not assert that
+they lack antiderivatives. No rules were changed after the run; the nine
+deferred work inputs remain deferred.
+
+The shared statement checker passes all 240 ledger entries, including
+104 logarithm rules. It checks result conditions separately from
+selectors and compares the corresponding Lean statements. The local
+proof, numerical checkpoint, and released-precedence checks have
+separate scopes; none is a full before-and-after release-engine replay.
