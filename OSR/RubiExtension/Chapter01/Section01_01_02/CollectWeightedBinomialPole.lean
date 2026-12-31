@@ -31,8 +31,9 @@ abbrev q := v "q"
 abbrev r := v "r"
 abbrev ratio := mul (v "b") (inv (v "d"))
 abbrev det := sub (mul (v "b") (v "c")) (mul (v "a") (v "d"))
-abbrev body := mul (pwr x (v "m")) (mul (pwr U p) (mul (pwr V q) (pwr W r)))
-abbrev residual := mul (pwr x (v "m")) (mul (pwr V (add q p)) (pwr W r))
+abbrev weight := pwr (mul (v "g") x) (v "m")
+abbrev body := mul weight (mul (pwr U p) (mul (pwr V q) (pwr W r)))
+abbrev residual := mul weight (mul (pwr V (add q p)) (pwr W r))
 abbrev result := mul (pwr ratio p) (v "I1")
 abbrev conditions : List Condition := [.ne (v "d") (i 0), .or (.int p) (.gt ratio (i 0)), .eq det (i 0)]
 
@@ -44,7 +45,7 @@ def rubiExtension01_01_02CollectWeightedBinomialPole : CalculusRule where
   result := result
   integrals := [("I1", residual)]
   conditions := conditions
-  independent := ["a", "b", "c", "d", "e", "f", "m", "p", "q", "r"]
+  independent := ["a", "b", "c", "d", "e", "f", "g", "m", "p", "q", "r"]
   priority := 899990
   description := "Merge proportional binomials with an integral exponent or positive scale"
   provenance := ⟨.derived, []⟩
@@ -81,13 +82,13 @@ private theorem extension_holds {K : Type} [RCLike K] {I : FieldInterpretation K
     simpa [TermIsDefined, exprValue, Expr.closed, Function.update, L.pow.pow_two,w,c,d,pp,qq] using hw
   refine ⟨⟨⟨hF.1, hvp, h.2.2⟩, trivial⟩, ?_, ?_⟩
   · simp [TermIsDefined, exprValue, Expr.closed, assignmentWithIntegrals,L.pow.pow_neg_one,k,b,d,pp,hd,hkpow]
-  · suffices P.pow k pp*(P.pow t (env "m")*(P.pow w (qq+pp)*P.pow z rr)) =
-        P.pow t (env "m")*(P.pow u pp*(P.pow w qq*P.pow z rr)) by
+  · suffices P.pow k pp*(P.pow (env "g"*t) (env "m")*(P.pow w (qq+pp)*P.pow z rr)) =
+        P.pow (env "g"*t) (env "m")*(P.pow u pp*(P.pow w qq*P.pow z rr)) by
       simpa [exprValue, assignmentWithIntegrals, Function.update, L.pow.pow_two, L.pow.pow_neg_one,
         u,w,z,k,a,b,c,d,e,f,pp,qq,rr] using this
     rw [heq]
     calc
-      _ = P.pow t (env "m")*((P.pow k pp*P.pow w (qq+pp))*P.pow z rr) := by ring
+      _ = P.pow (env "g"*t) (env "m")*((P.pow k pp*P.pow w (qq+pp))*P.pow z rr) := by ring
       _ = _ := by rw [← hout]; ring
 
 theorem rubiExtension01_01_02CollectWeightedBinomialPole_holds_real :

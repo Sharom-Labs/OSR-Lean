@@ -34,7 +34,7 @@ for name, env, expected in (
                                          p=-3*half, q=-half, r=-half),
      (2+4*x*x)**-2 * (1-x*x)**-half),
     ('CollectWeightedBinomialPole', dict(a=2, b=-2, c=1, d=-1, e=1, f=2,
-                                       m=2, p=-1, q=half, r=half),
+                                       g=1, m=2, p=-1, q=half, r=half),
      x*x * (1-x*x)**-half * (1+2*x*x)**half),
 ):
     rule = rules[name]
@@ -47,10 +47,18 @@ for name, env, expected in (
 
 # The integral-order alternative permits a negative proportionality factor.
 for name, rule in rules.items():
-    env = dict(a=-2, b=-2, c=1, d=1, e=1, f=2, p=-1, q=-half, r=-half, m=2, x=x)
+    env = dict(a=-2, b=-2, c=1, d=1, e=1, f=2, p=-1, q=-half, r=-half, g=1, m=2, x=x)
     assert all(guard(c, env) for c in rule['conditions'])
     (i, child), = rule['integrals']
     assert sp.simplify(term(rule['result'], env | {i: term(child, env)})-term(rule['body'], env)) == 0
+
+# The normalization keeps a genuinely scaled symbolic weight untouched.
+rule = rules['CollectWeightedBinomialPole']
+m = sp.Symbol('m')
+env = dict(a=2, b=2, c=1, d=1, e=3, f=1, p=-2, q=-1, r=-1, g=2, m=m, x=x)
+assert all(guard(c, env) for c in rule['conditions'])
+(i, child), = rule['integrals']
+assert sp.cancel(term(rule['result'], env | {i: term(child, env)})-term(rule['body'], env)) == 0
 
 # Dropping the positive-scale or integer-order test can reverse the
 # square root even with all three bases strictly off the principal cut.

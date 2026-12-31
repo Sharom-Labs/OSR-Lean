@@ -134,7 +134,7 @@ def canonical(tree):
 
 sections = {
     '1.1.2.5': ('CollectUnweightedBinomialPole', 'TwoBinomialFinitePole', 'SplitThreeBinomialSecondKind', 'UnweightedQuadraticConic', 'UnweightedQuadraticConicSlope', 'LowerUnweightedBinomialOrder', 'RaiseUnweightedQuadraticPole'),
-    '1.1.2.6': ('CollectWeightedBinomialPole', 'RaiseWeightAtBinomialPole', 'LowerWeightAtBinomialPole', 'RaiseQuadraticPole', 'RaiseMonomialPole', 'QuadraticConic', 'ThreeBinomialFirstKind', 'ThreeBinomialSecondKind', 'ThreeBinomialInfinityPole', 'RaiseWeightedQuadraticPole', 'WeightedMonomial', 'SplitWeightedQuadraticPoles', 'SplitWeightedQuadraticNumerator', 'QuadraticConicSlope', 'LowerWeightedBinomialOrder', 'LowerMonomialDegree', 'ThreeBinomialFourthMoment'),
+    '1.1.2.6': ('CollectWeightedBinomialPole', 'RaiseWeightAtBinomialPole', 'LowerWeightAtBinomialPole', 'RaiseQuadraticPole', 'RaiseMonomialPole', 'QuadraticConic', 'ThreeBinomialFirstKind', 'ThreeBinomialSecondKind', 'ThreeBinomialInfinityPole', 'RaiseWeightedQuadraticPole', 'WeightedMonomial', 'SplitWeightedQuadraticPoles', 'SplitWeightedTwoQuadraticPoles', 'SplitWeightedQuadraticNumerator', 'QuadraticConicSlope', 'LowerWeightedBinomialOrder', 'LowerMonomialDegree', 'ThreeBinomialFourthMoment'),
 }
 
 

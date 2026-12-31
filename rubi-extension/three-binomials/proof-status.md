@@ -221,11 +221,25 @@ that rational splitting has already dispatched all three symbolic rows.
 
 ### B5 rational split in the original variable
 
-Write `U=a+b*x²`, `V=c+d*x²`, `N=A+B*x²`, and `Z=(g*x)^m`.
-The pairwise rule uses `dU-bV=ad-bc`. Its two children raise `p` or `q`
-by one and hence decrease the nonnegative integer measure `-p-q` by one.
-At a single pole the numerator rule uses `bN=(Ab-Ba)+BU`. Both children
-lose the affine numerator. The symbolic scale remains inside `Z` throughout.
+Write `U=a+b*x²`, `V=c+d*x²`, `W=e+f*x²`, and `Z=(g*x)^m`.
+The pairwise rule uses `dU-bV=ad-bc` and leaves `W^r` alone. Its two
+children raise `p` or `q` by one and decrease the total negative integer
+pole order by one on the rational branch. In particular the rule is not
+restricted to `r=1`: for three distinct negative integral orders, repeat
+on any pair until only a single quadratic pole remains in each term.
+The two-factor residual has its own written rule so this does not rely
+on Rubi matching a missing third factor. Coincident factors are collected first by the weighted collection rule,
+which now keeps the whole factor `(g*x)^m` even when `g≠1`. At a single
+pole with affine numerator `N=A+B*x²`, the numerator rule uses
+`bN=(Ab-Ba)+BU`. Both children lose that numerator.
+
+For three genuine poles, the check reads the written rule at exponents
+`(-2,-1,-2)` and intercepts `(1,2,3)` with unit slopes. It then repeats
+the recurrence down to single poles and checks the final primitive on a
+real and a complex input. The existing `r=1` specializations remain
+covered. The three- and two-factor guards and right-hand sides are checked against
+the real and complex Lean rules. The fallback stays after productive
+released rules; the check does not run the released matcher.
 
 For the work rows 12474, 12481, and 12488, specialize to `g=2`, `m=1/2`,
 `N=1+2*x²`, `U=1+x²`, `V=2+x²`. The coefficients of

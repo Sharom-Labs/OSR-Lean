@@ -5,9 +5,9 @@
 (* Fallback after the released rules; the unconditional Unintegrable rule follows. *)
 (* Collect proportional factors without splitting a principal power across a cut. *)
 (* integration.rubiExtension01_01_02CollectWeightedBinomialPole *)
-Int[x_^m_.*(a_.+b_.*x_^2)^p_.*(c_.+d_.*x_^2)^q_.*(e_.+f_.*x_^2)^r_.,x_Symbol] :=
-  Dist[(b/d)^p,Int[x^m*(c+d*x^2)^(q+p)*(e+f*x^2)^r,x],x] /;
-  FreeQ[{a,b,c,d,e,f,m,p,q,r},x] &&
+Int[(g_.*x_)^m_.*(a_.+b_.*x_^2)^p_.*(c_.+d_.*x_^2)^q_.*(e_.+f_.*x_^2)^r_.,x_Symbol] :=
+  Dist[(b/d)^p,Int[(g*x)^m*(c+d*x^2)^(q+p)*(e+f*x^2)^r,x],x] /;
+  FreeQ[{a,b,c,d,e,f,g,m,p,q,r},x] &&
   NeQ[d,0] && (IntegerQ[p] || GtQ[b/d,0]) && EqQ[b*c-a*d,0]
 
 (* Reduce a negative monomial order at a binomial pole. *)
@@ -93,13 +93,21 @@ Int[(g_.*x_)^m_*x_^n_.,x_Symbol] :=
   x*((g*x)^m*x^n)/(m+n+1) /;
   FreeQ[{g,m,n},x] && NeQ[m+n+1,0]
 
-(* Split a pair of distinct finite poles in the rational factor. *)
+(* Split a pair of distinct finite poles and leave the third exponent alone. *)
 (* integration.rubiExtension01_01_02SplitWeightedQuadraticPoles *)
-Int[(g_.*x_)^m_.*(A_.+B_.*x_^2)*(a_.+b_.*x_^2)^p_*(c_.+d_.*x_^2)^q_,x_Symbol] :=
+Int[(g_.*x_)^m_.*(e_.+f_.*x_^2)^r_.*(a_.+b_.*x_^2)^p_*(c_.+d_.*x_^2)^q_,x_Symbol] :=
   Dist[1/(a*d-b*c),
-    Dist[d,Int[(g*x)^m*(A+B*x^2)*(a+b*x^2)^(p+1)*(c+d*x^2)^q,x],x] -
-    Dist[b,Int[(g*x)^m*(A+B*x^2)*(a+b*x^2)^p*(c+d*x^2)^(q+1),x],x],x] /;
-  FreeQ[{a,b,c,d,A,B,g,m,p,q},x] && ILtQ[p,0] && ILtQ[q,0] && NeQ[a*d-b*c,0]
+    Dist[d,Int[(g*x)^m*(e+f*x^2)^r*(a+b*x^2)^(p+1)*(c+d*x^2)^q,x],x] -
+    Dist[b,Int[(g*x)^m*(e+f*x^2)^r*(a+b*x^2)^p*(c+d*x^2)^(q+1),x],x],x] /;
+  FreeQ[{a,b,c,d,e,f,g,m,p,q,r},x] && ILtQ[p,0] && ILtQ[q,0] && NeQ[a*d-b*c,0]
+
+(* Continue the same split once the third factor has disappeared. *)
+(* integration.rubiExtension01_01_02SplitWeightedTwoQuadraticPoles *)
+Int[(g_.*x_)^m_.*(a_.+b_.*x_^2)^p_*(c_.+d_.*x_^2)^q_,x_Symbol] :=
+  Dist[1/(a*d-b*c),
+    Dist[d,Int[(g*x)^m*(a+b*x^2)^(p+1)*(c+d*x^2)^q,x],x] -
+    Dist[b,Int[(g*x)^m*(a+b*x^2)^p*(c+d*x^2)^(q+1),x],x],x] /;
+  FreeQ[{a,b,c,d,g,m,p,q},x] && ILtQ[p,0] && ILtQ[q,0] && NeQ[a*d-b*c,0]
 
 (* Separate the affine numerator of a single weighted quadratic. *)
 (* integration.rubiExtension01_01_02SplitWeightedQuadraticNumerator *)

@@ -23,7 +23,8 @@ abbrev pwr := Expr.pow
 abbrev quad (a b : Expr) := add a (mul b (pwr x (i 2)))
 abbrev U := quad (v "a") (v "b")
 abbrev V := quad (v "c") (v "d")
-abbrev weight := mul (pwr (mul (v "g") x) (v "m")) (quad (v "A") (v "B"))
+abbrev W := quad (v "e") (v "f")
+abbrev weight := mul (pwr (mul (v "g") x) (v "m")) (pwr W (v "r"))
 abbrev p := v "p"
 abbrev q := v "q"
 abbrev product (s t : Expr) := mul (mul weight (pwr U s)) (pwr V t)
@@ -42,9 +43,9 @@ def rubiExtension01_01_02SplitWeightedQuadraticPoles : CalculusRule where
   result := result
   integrals := [("I1", leftResidual), ("I2", rightResidual)]
   conditions := conditions
-  independent := ["a", "b", "c", "d", "A", "B", "g", "m", "p", "q"]
+  independent := ["a", "b", "c", "d", "e", "f", "g", "m", "p", "q", "r"]
   priority := 900032
-  description := "Separate distinct weighted quadratic poles without distributing the symbolic power"
+  description := "Separate distinct weighted quadratic poles without distributing the symbolic power or changing the third order"
   provenance := ⟨.derived, []⟩
 
 private theorem extension_holds {K : Type} [RCLike K] {I : FieldInterpretation K} {P : PowerExtension I}
@@ -56,7 +57,7 @@ private theorem extension_holds {K : Type} [RCLike K] {I : FieldInterpretation K
   let delta := a*d-b*c
   let u := a+b*t^2; let w := c+d*t^2
   let pp := env "p"; let qq := env "q"
-  let Y := P.pow (env "g"*t) (env "m") * (env "A" + env "B"*t^2)
+  let Y := P.pow (env "g"*t) (env "m") * P.pow (env "e" + env "f"*t^2) (env "r")
   have hdelta : delta ≠ 0 := by simpa [exprValue,delta,a,b,c,d] using hc.2.2.2.2.1.2.2
   have hU : P.powDefined u pp := by
     simpa [exprValue,Expr.closed,Function.update,L.pow.pow_two,u,a,b,pp] using hF.1.2.2.2
@@ -64,9 +65,11 @@ private theorem extension_holds {K : Type} [RCLike K] {I : FieldInterpretation K
     simpa [exprValue,Expr.closed,Function.update,L.pow.pow_two,w,c,d,qq] using hF.2.2.2
   have hY : P.powDefined (env "g"*t) (env "m") := by
     simpa [exprValue,Function.update] using hF.1.1.1.2.2
+  have hW : P.powDefined (env "e"+env "f"*t^2) (env "r") := by
+    simpa [exprValue,Expr.closed,Function.update,L.pow.pow_two] using hF.1.1.2.2.2
   refine ⟨?_, ?_, ?_⟩
   · simp [AllIntegrandsDefined,TermIsDefined,exprValue,Expr.closed,Function.update,L.pow.pow_two,
-      hY,show P.powDefined (env "a"+env "b"*t^2) (env "p") from hU,
+      hY,hW,show P.powDefined (env "a"+env "b"*t^2) (env "p") from hU,
       show P.powDefined (env "c"+env "d"*t^2) (env "q") from hV,
       show P.powDefined (env "a"+env "b"*t^2) (env "p"+1) from L.pow.defined_add_one hU,
       show P.powDefined (env "c"+env "d"*t^2) (env "q"+1) from L.pow.defined_add_one hV]

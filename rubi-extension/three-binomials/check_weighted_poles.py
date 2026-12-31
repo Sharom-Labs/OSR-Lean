@@ -3,6 +3,8 @@
 import mpmath as mp
 import sympy as sp
 
+from check_rubi_agreement import rubi, term, written_rules
+
 mp.mp.dps = 50
 
 
@@ -37,7 +39,7 @@ def pole_primitive(x, r, j, reciprocal=False):
         b = -(m+n)/2
         return x**n*w*mp.hyp2f1(j, b, b+1, r/x**2)/(m+n)
     b = (m+1)/2
-    return (-r)**(-j)*x*w*mp.hyp2f1(j, b, b+1, x**2/r)/(m+1)
+    return mp.mpf(-r)**(-j)*x*w*mp.hyp2f1(j, b, b+1, x**2/r)/(m+1)
 
 
 for q, (a, b) in enumerate((((-3, 3, -1), (3, 0, 0)),
@@ -87,3 +89,53 @@ for x in (mp.mpf('0.4'), mp.mpc('0.4', '0.3')):
         released = (2*x)**(m+1)/(2*(m+1))*mp.hyp2f1(j, (m+1)/2, (m+3)/2, x*x)
         assert abs(released - (-1)**j*pole_primitive(x, 1, j)) < mp.mpf('1e-45')
 print('B5: mixed constant, zero-pole and repeated-pole split and released direct terminal checked')
+
+# Three genuine poles: the third factor is not an affine numerator.
+# Check the first literal Rubi split with m still symbolic, then iterate
+# that same pair recurrence until each summand has only one pole.
+
+rules = {name: rubi(src) for name, src in written_rules()
+         if name in ('SplitWeightedQuadraticPoles', 'SplitWeightedTwoQuadraticPoles')}
+rule = rules['SplitWeightedQuadraticPoles']
+x, m = sp.symbols('x m')
+env = dict(x=x, m=m, g=2, a=1, b=1, c=2, d=1, e=3, f=1, p=-2, q=-1, r=-2)
+children = {name: term(t, env) for name, t in rule['integrals']}
+assert sp.cancel(term(rule['result'], env | children)-term(rule['body'], env)) == 0
+
+
+def split_three(counts):
+    active = [i for i, p in enumerate(counts) if p]
+    if len(active) == 1:
+        i, = active
+        return 1/(u+i+1)**counts[i]
+    i, j = active[:2]
+    bindings = dict(x=x, m=m, g=2, a=i+1, b=1, c=j+1, d=1, p=-counts[i], q=-counts[j])
+    if len(active) == 3:
+        k = active[2]
+        bindings |= dict(e=k+1, f=1, r=-counts[k])
+        rule = rules['SplitWeightedQuadraticPoles']
+    else:
+        rule = rules['SplitWeightedTwoQuadraticPoles']
+    children = {name: term(v, bindings) for name, v in rule['integrals']}
+    assert sp.cancel(term(rule['result'], bindings | children)-term(rule['body'], bindings)) == 0
+    left, right = list(counts), list(counts)
+    left[i] -= 1
+    right[j] -= 1
+    assert sum(left) == sum(right) == sum(counts)-1
+    return (split_three(left)-split_three(right))/(i-j)
+
+
+coeffs = ((-sp.S.Half, sp.Rational(1, 4)), (1,), (-sp.S.Half, -sp.Rational(1, 4)))
+split = sum(c/(u+i+1)**(j+1) for i, cs in enumerate(coeffs) for j, c in enumerate(cs))
+assert sp.cancel(split_three((2, 1, 2))-split) == 0
+assert sp.cancel(split-1/((1+u)**2*(2+u)*(3+u)**2)) == 0
+
+
+def three_pole(x):
+    return sum(mp.mpf(str(c))*pole_primitive(x, -(i+1), j+1)
+               for i, cs in enumerate(coeffs) for j, c in enumerate(cs))
+
+
+check(three_pole, lambda x: (2*x)**mp.mpf('0.5')/((1+x*x)**2*(2+x*x)*(3+x*x)**2),
+      [mp.mpf('0.4'), mp.mpc('0.4', '0.3')])
+print('B5: written three-pole recurrence, exact split and two terminal derivative checks passed')
