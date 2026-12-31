@@ -31,3 +31,12 @@ Abbasi's database or its stored solutions into this repository.
 Run `python3 scripts/check_rubi_extension.py` for the written definitions and
 `loial check -j 1` on the Lean proofs. The former checks statement agreement,
 not proof validity or which of the entire release's downvalues would win.
+
+For ordinary rule records, the checker selects a section's profile from
+[`scripts/rubi_extension_forms.py`](../scripts/rubi_extension_forms.py) and
+the registered family modules. Put family-specific statement projections,
+cut expressions, and exact shared head bundles in the family module. The
+common checker still enforces one row per rule, compares the translated
+fields, checks the theorem domain, and rejects missing or extra semantics.
+The logarithm profile delegates signature generation to its family generator;
+it does not delegate acceptance of ledger rows or rule fields.
