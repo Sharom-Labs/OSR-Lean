@@ -341,6 +341,11 @@ def exponential_signature(source, decl):
     return without_lean_comments(signature(source, decl))
 
 
+def is_exponential(rule, row):
+    return (any(row['lean_' + domain].startswith(exponentials.NS) for domain in ('real', 'complex'))
+            or exponentials.schema(rule) is not None)
+
+
 def check_exponential(index, rule, row):
     kernel = exponentials.check_rubi(rule)
     dependencies = {
@@ -351,7 +356,7 @@ def check_exponential(index, rule, row):
     defs = [exponentials.NS + n for n in dependencies.get(kernel, ())]
     if kernel == 'stated_sum':
         defs += [exponentials.NS + n for n in (rule.name + '.heads',
-                 'hyperbolicSumHeads' if rule.path.stem == '06_07' else 'trigSumHeads')]
+                 'hyperbolicSumHeads' if rule.path.name == '6.7.m' else 'trigSumHeads')]
         defs += ['OSR.Calculus.CalculusRule.' + n for n in
                  ('HoldsAntiderivativeOnWrittenDomain', 'HoldsAntiderivativeOnWrittenDomainWithHeads')]
     for name in defs:
@@ -374,7 +379,7 @@ def check_exponential(index, rule, row):
 
 
 def check_statement(index, rule, data, row, root=ROOT):
-    if rule.path.name in exponentials.FILES:
+    if is_exponential(rule, row):
         check_exponential(index, rule, row)
         return
     typed = TYPED_RULES.get(rule.id)
@@ -450,7 +455,7 @@ def check(root, write=False):
         seen.add(r.id)
         # Optional blanks select syntax; the two-angle identities are valid on
         # their mathematical domain even when Mathematica simplifies a factor.
-        if r.path.name in exponentials.FILES:
+        if is_exponential(r, rows[r.id]):
             data = None
         elif r.id in TYPED_RULES:
             TYPED_RULES[r.id].check_rubi(r)

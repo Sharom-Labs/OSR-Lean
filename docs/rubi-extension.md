@@ -30,4 +30,5 @@ and even quartics (Rubi §§1.2.2.3–4). Family notes go in `rubi-extension/tri
 same-angle normalization, and two exponential orientations for Gauss and
 Appell primitives. The typed check keeps the chart selectors (including
 negated sign tests) separate from Lean's local power and special-function
-domains. Family notes go in `rubi-extension/exponentials/`.
+domains. Rules share the section files `2.3.m`, `4.7.m`, and `6.7.m`; see
+[the family notes](../rubi-extension/exponentials/plan.md) for precedence.
