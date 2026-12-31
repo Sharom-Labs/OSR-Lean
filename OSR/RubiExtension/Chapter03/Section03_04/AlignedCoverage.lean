@@ -1,8 +1,10 @@
 module
 
-public import OSR.RubiExtension.Chapter03.Section03_04.StationaryQuadraticCoverage
+public import OSR.RubiExtension.Chapter03.Section03_04.AlignedQuadratic
+public import OSR.RubiExtension.Chapter03.Section03_04.WorkOrderCoverage
 import OSR.RubiExtension.Chapter03.Section03_04.IntegerOrderCoverage
 import OSR.RubiExtension.Chapter03.Section03_04.RealWorkPrimitiveCoverage
+import OSR.RubiExtension.Chapter03.Section03_04.StationaryQuadraticCoverage
 
 @[expose] public noncomputable section
 

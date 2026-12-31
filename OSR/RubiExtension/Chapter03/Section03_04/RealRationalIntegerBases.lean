@@ -1,11 +1,8 @@
 module
 
 public import OSR.RubiExtension.Chapter03.Section03_04.AlignedQuadratic
-import OSR.RubiExtension.Chapter03.Section03_04.RealPoleCoverage
 import OSR.RubiExtension.Chapter03.Section03_04.RationalLogClosure
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+import OSR.RubiExtension.Chapter03.Section03_04.RealPoleCoverage
 
 @[expose] public noncomputable section
 

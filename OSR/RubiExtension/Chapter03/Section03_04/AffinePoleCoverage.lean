@@ -1,11 +1,12 @@
 module
 
-public import OSR.RubiExtension.Chapter03.Section03_04.AffineRationalChildren
-import OSR.RubiExtension.Chapter03.Section03_04.RealRationalIntegerBases
-import OSR.RubiExtension.Chapter03.Section03_04.RationalIntegerBases
+public import OSR.RubiExtension.Chapter03.Section03_04.AlignedQuadratic
+import OSR.RubiExtension.Chapter03.Section03_04.AffineRationalChildren
 import OSR.RubiExtension.Chapter03.Section03_04.ComplexPoleCoverage
-import OSR.RubiExtension.Chapter03.Section03_04.RealPoleCoverage
 import OSR.RubiExtension.Chapter03.Section03_04.QuadraticLogAtZero
+import OSR.RubiExtension.Chapter03.Section03_04.RationalIntegerBases
+import OSR.RubiExtension.Chapter03.Section03_04.RealPoleCoverage
+import OSR.RubiExtension.Chapter03.Section03_04.RealRationalIntegerBases
 
 @[expose] public noncomputable section
 

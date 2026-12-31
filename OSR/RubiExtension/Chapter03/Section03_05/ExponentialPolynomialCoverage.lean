@@ -1,8 +1,6 @@
 module
 
-public import Mathlib.Algebra.Polynomial.Eval.Defs
-public import OSR.Heads.PolyLog
-import Mathlib.Analysis.Calculus.Deriv.Add
+public import OSR.Interp
 import OSR.RubiExtension.Chapter03.Section03_05.CothLogComplement
 import OSR.RubiExtension.Chapter03.Section03_05.ExponentialHyperbolicLog
 import OSR.RubiExtension.Chapter03.Section03_05.ExponentialMobiusLog

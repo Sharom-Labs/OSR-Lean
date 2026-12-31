@@ -1,9 +1,9 @@
 module
 
 public import OSR.RubiExtension.Chapter03.Section03_04.AlignedQuadratic
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import OSR.RubiExtension.Chapter03.Section03_04.ExteriorQuadraticComplex
 import OSR.Toolkit.ComplexSquareRoots
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 
 @[expose] public noncomputable section
 

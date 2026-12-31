@@ -2,8 +2,8 @@ module
 
 public import OSR.RubiExtension.Chapter03.Section03_04.AlignedQuadratic
 public import OSR.RubiExtension.Chapter03.Section03_04.WorkOrderCoverage
-import OSR.RubiExtension.Chapter03.Section03_04.QuadraticChartDomains
 import OSR.RubiExtension.Chapter03.Section03_04.ComplexBaseCoverage
+import OSR.RubiExtension.Chapter03.Section03_04.QuadraticChartDomains
 
 @[expose] public noncomputable section
 

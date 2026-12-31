@@ -1,12 +1,10 @@
 module
 
 public import OSR.RubiExtension.Chapter03.Section03_04.ConstantQuadratic
-import OSR.RubiExtension.Chapter03.Section03_04.FirstOrderResonance
 public import OSR.RubiExtension.Chapter03.Section03_04.OddOrderCoverage
+import OSR.RubiExtension.Chapter03.Section03_04.FirstOrderResonance
 import OSR.RubiExtension.Chapter03.Section03_04.RealWorkPrimitiveCoverage
 import OSR.Toolkit.IntegerPowers
-import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 
 @[expose] public noncomputable section
 

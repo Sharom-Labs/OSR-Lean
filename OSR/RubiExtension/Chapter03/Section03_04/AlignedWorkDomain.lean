@@ -1,6 +1,7 @@
 module
 
-public import OSR.RubiExtension.Chapter03.Section03_04.AlignedCoverage
+public import OSR.RubiExtension.Chapter03.Section03_04.AlignedQuadratic
+import OSR.RubiExtension.Chapter03.Section03_04.AlignedCoverage
 
 @[expose] public noncomputable section
 

@@ -3,7 +3,6 @@ module
 public import OSR.RubiExtension.Chapter03.Section03_04.AlignedQuadratic
 import OSR.RubiExtension.Chapter03.Section03_04.ComplexPoleCoverage
 import OSR.RubiExtension.Chapter03.Section03_04.RationalLogClosure
-import OSR.Toolkit.ComplexSquareRoots
 
 @[expose] public noncomputable section
 

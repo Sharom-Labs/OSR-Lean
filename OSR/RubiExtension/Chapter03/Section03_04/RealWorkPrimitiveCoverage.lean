@@ -1,10 +1,11 @@
 module
 
-public import OSR.RubiExtension.Chapter03.Section03_04.WorkPrimitiveCoverage
-import OSR.RubiExtension.Chapter03.Section03_04.QuadraticBaseVariants
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+public import OSR.RubiExtension.Chapter03.Section03_04.AlignedQuadratic
+public import OSR.RubiExtension.Chapter03.Section03_04.WorkOrderCoverage
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+import OSR.RubiExtension.Chapter03.Section03_04.QuadraticBaseVariants
+import OSR.RubiExtension.Chapter03.Section03_04.WorkPrimitiveCoverage
 
 @[expose] public noncomputable section
 

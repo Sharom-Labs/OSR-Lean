@@ -1,9 +1,9 @@
 module
 
-public import OSR.RubiExtension.Chapter03.Section03_04.ComplexBaseCoverage
-import OSR.Toolkit.EllipticRoot
-import OSR.Toolkit.ComplexSquareRoots
+public import OSR.RubiExtension.Chapter03.Section03_04.AlignedQuadratic
 import OSR.RubiExtension.Chapter03.Section03_04.QuadraticChartDomains
+import OSR.Toolkit.ComplexSquareRoots
+import OSR.Toolkit.EllipticRoot
 
 @[expose] public noncomputable section
 

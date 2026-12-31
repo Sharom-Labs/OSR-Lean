@@ -1,10 +1,10 @@
 module
 
-public import OSR.RubiExtension.Chapter03.Section03_04.ComplexPoleCoverage
 public import OSR.RubiExtension.Chapter03.Section03_04.AlignedQuadratic
+public import OSR.RubiExtension.Chapter03.Section03_04.ComplexPoleCoverage
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import OSR.RubiExtension.Chapter03.Section03_04.RationalLogClosure
 import OSR.RubiExtension.Chapter03.Section03_04.QuadraticChartDomains
+import OSR.RubiExtension.Chapter03.Section03_04.RationalLogClosure
 
 @[expose] public noncomputable section
 

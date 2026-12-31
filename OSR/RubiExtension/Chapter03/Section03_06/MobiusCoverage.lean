@@ -1,6 +1,7 @@
 module
 
-public import OSR.RubiExtension.Chapter03.Section03_06.MobiusStationary
+public import OSR.RubiExtension.Chapter03.Section03_06.MobiusLogQuotient
+import OSR.RubiExtension.Chapter03.Section03_06.MobiusStationary
 
 @[expose] public noncomputable section
 
