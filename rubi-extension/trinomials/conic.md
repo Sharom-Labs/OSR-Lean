@@ -44,7 +44,9 @@ examples. Here `x` denotes the point in the source chart.
 
 The §1.2.2.4 literal rows match `a+c*x^4` without an absent `x²`
 term, including negative integer weights. The real and principal complex
-coverage lemmas apply to either quartic syntax. The replay checks the
+coverage theorems `weighted_single_conic_covered_real` and
+`weighted_single_conic_covered_complex` apply to either quartic syntax
+on the nondegenerate source domain. The replay checks the
 first substitution for every nonzero weight in 38130–38144 on the three
 charts. For 38134 with `a=d=e=1,c=-1`, the finite-chart residual is
 
