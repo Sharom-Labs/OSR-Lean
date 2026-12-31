@@ -282,7 +282,7 @@ def rubi01_04_03Rule021EulerWeightedStationaryAffineLog : CalculusRule :=
   integrals := []
   substs := [] }
 
-private theorem ewsAffine_reciprocal_deriv {𝕜 : Type} [NontriviallyNormedField 𝕜]
+private theorem ews_affine_reciprocal_deriv {𝕜 : Type} [NontriviallyNormedField 𝕜]
     {Y Log : 𝕜 → 𝕜} {g h t : 𝕜} (hh : h ≠ 0) (hy : HasDerivAt Y 0 t)
     (hl : HasDerivAt (fun x => Log (g+h*x)) ((g+h*t)⁻¹*h) t) :
     HasDerivAt (fun x => Y x*Log (g+h*x)/h) ((g+h*t)⁻¹*Y t) t := by
@@ -328,7 +328,7 @@ theorem rubi01_04_03Rule021EulerWeightedStationaryAffineLog_holds_real :
       evalWithPowers, DefinedWithPowers, Function.update, A,g,h,hi,hm] using hx.1.2.2.resolve_left (by simp [Expr.closed])
   have da : HasDerivAt A h t := by simpa [A] using ((hasDerivAt_id' t).const_mul h).const_add g
   have dlog := (Real.hasDerivAt_log (hA t hF.self_of_nhds)).comp t da
-  have hd := ewsAffine_reciprocal_deriv hh dY dlog
+  have hd := ews_affine_reciprocal_deriv hh dY dlog
   refine ⟨hF.mono (fun x hx => ?_), (hd.congr_deriv ?_).congr_of_eventuallyEq (.of_forall fun x => ?_)⟩
   · have hy := hx.2
     have hn := hA x hx
@@ -355,7 +355,7 @@ def eulerWeightedAffineComplexLog (negate : Bool) (source : CalculusRule := real
   result := foldD (foldM (.pow eulerFoldY (ew "n")) (.app1 .ln (ewsSigned negate))) (ew "h")
   offCutComplex := [ewsSigned negate] }
 
-private theorem ewsAffineComplex_parameters (E : HeadInterpretation ℂ) (env : String → ℂ)
+private theorem ews_affine_complex_parameters (E : HeadInterpretation ℂ) (env : String → ℂ)
     (hc : ∀ k ∈ ewsReciprocalConditions,
       ConditionHoldsWithPrincipalValues (FieldInterpretation.complex.withHeadInterpretation E)
         (PowerExtension.complexWithHeads E) .complex env k) :
@@ -379,7 +379,7 @@ private theorem euler_weighted_affine_log_complex (negate : Bool) :
     cases negate <;> rfl
   · intro E env hc t _ k hk
     obtain rfl := List.mem_singleton.mp hk
-    obtain ⟨-, -, hh, -⟩ := ewsAffineComplex_parameters E env hc
+    obtain ⟨-, -, hh, -⟩ := ews_affine_complex_parameters E env hc
     have ha := ((HasNonzeroDerivativeNear.var t).const_mul hh).const_add (env "g")
     cases negate
     · exact ⟨.of_forall (fun _ => by trivial), ha⟩
@@ -399,7 +399,7 @@ private theorem euler_weighted_affine_log_complex (negate : Bool) :
     let s : ℂ := if negate then -1 else 1
     have hs0 : s ≠ 0 := by cases negate <;> simp [s]
     have hwriteX : (eulerWeightedAffineComplexLog negate).x = "x" := rfl
-    obtain ⟨⟨he,hs⟩,hi,hh,hm⟩ := ewsAffineComplex_parameters E env hc
+    obtain ⟨⟨he,hs⟩,hi,hh,hm⟩ := ews_affine_complex_parameters E env hc
     have hconst (x : ℂ) : Y x = Y t := by
       rcases hs with hf | ⟨hb,hc⟩ <;> simp [Y,Q,e,he,f,b,c, *]
     have dY : HasDerivAt Y 0 t := (hasDerivAt_const t (Y t)).congr_of_eventuallyEq (.of_forall hconst)
@@ -414,7 +414,7 @@ private theorem euler_weighted_affine_log_complex (negate : Bool) :
       have hn : A t ≠ 0 := right_ne_zero_of_mul (Complex.slitPlane_ne_zero hcut.self_of_nhds)
       rw [mul_inv]
       field_simp [hs0,hn]
-    have hderiv := ewsAffine_reciprocal_deriv (Log := fun z => Complex.log (s*z)) (g := g) hh dY dlog
+    have hderiv := ews_affine_reciprocal_deriv (Log := fun z => Complex.log (s*z)) (g := g) hh dY dlog
     refine ⟨?_, (hderiv.congr_deriv ?_).congr_of_eventuallyEq (.of_forall fun x => ?_)⟩
     · filter_upwards [hF,hcut] with x hx hc'
       have hy := hx.2
