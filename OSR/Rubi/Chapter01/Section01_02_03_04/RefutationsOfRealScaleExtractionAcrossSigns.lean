@@ -1,9 +1,10 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules003To114AndVersion4_16Rules079To080
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules015To099
+public import OSR.Toolkit.VariantCoverage
 import OSR.FractionalPower.RealCounterexample
+import OSR.Toolkit.RealRule
 import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section
@@ -213,6 +214,25 @@ local macro "read_opposite_affines" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : 
     sampleOppositeAffines, List.take, Function.update, FieldInterpretation.real, PowerExtension.real,
     Real.rpow_natCast, intValue?_eq_some_iff, Expr.closed])
 
+private theorem opposite_affines_conditions :
+    ∀ c ∈ rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAsPrinted.conditions,
+      ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real sampleOppositeAffines c := by
+  read_opposite_affines [List.nil_append]
+
+private theorem opposite_affines_body :
+    ∀ᶠ x in 𝓝 (1 : ℝ), DefinedWithPowers FieldInterpretation.real PowerExtension.real
+      (Function.update sampleOppositeAffines "x" x) rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAsPrinted.body := by
+  filter_upwards [Ioi_mem_nhds (by norm_num : (0 : ℝ) < 1)] with x hx
+  change 0 < x at hx
+  have hu : 0 < 3+x := by linarith
+  have hv : -3-x ≠ 0 := by linarith
+  have hd : 1+6*(-3-x) ≠ 0 := by linarith
+  have ha : 0 < 6+5*(-3-x)^2 := by positivity
+  have h1 : ∃ k : ℤ, (1 : ℝ) = k := ⟨1, by norm_num⟩
+  have h2 : ∃ k : ℤ, (2 : ℝ) = k := ⟨2, by norm_num⟩
+  simp only [sub_eq_add_neg] at hv hd ha
+  read_opposite_affines [ hu, hv, hd, ha, h1, h2, sub_eq_add_neg]
+
 /-- At `x=1`, the source uses `u=3+x=4` and `m=1/2`. The written substitution
 uses `v=-3-x=-4`, at which the residual's half power has no real value. -/
 theorem rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAsPrinted_not_holds_real :
@@ -220,17 +240,80 @@ theorem rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstit
   let r := rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAsPrinted
   refine not_holdsOnDomain_of_substitution_residual_undefined (r := r) rfl sampleOppositeAffines 1 ?_ ?_
     _ (List.mem_cons_self ..) ?_
-  · read_opposite_affines [r]
-  · filter_upwards [Ioi_mem_nhds (by norm_num : (0 : ℝ) < 1)] with x hx
-    change 0 < x at hx
-    have hu : 0 < 3+x := by linarith
-    have hv : -3-x ≠ 0 := by linarith
-    have hd : 1+6*(-3-x) ≠ 0 := by linarith
-    have ha : 0 < 6+5*(-3-x)^2 := by positivity
-    have h1 : ∃ k : ℤ, (1 : ℝ) = k := ⟨1, by norm_num⟩
-    have h2 : ∃ k : ℤ, (2 : ℝ) = k := ⟨2, by norm_num⟩
-    simp only [sub_eq_add_neg] at hv hd ha
-    read_opposite_affines [r, hu, hv, hd, ha, h1, h2, sub_eq_add_neg]
+  · exact opposite_affines_conditions
+  · exact opposite_affines_body
   · read_opposite_affines [r, WrittenMonomialExtractionAtNegativeScale.half_not_integral]
+
+
+/-! Keep the affine scale inside its power.  With `y = v₀ + v₁ x`,
+`(u₀ + u₁ x)^m` has the same base as `((u₁/v₁)y)^m`, including
+when the scale is negative.  The only factor moved outside the
+integral is the reciprocal Jacobian. -/
+
+namespace ProportionalAffinePullback
+
+abbrev amul := Expr.app2 .mul
+abbrev aadd := Expr.app2 .add
+abbrev av := Expr.var
+abbrev az := Expr.int
+abbrev ainv (e : Expr) := Expr.pow e (az (-1))
+abbrev affineBalance : Condition :=
+  .eq (amul (av "u0") (av "v1")) (amul (av "u1") (av "v0"))
+abbrev affineSlope : Condition := .ne (av "v1") (az 0)
+abbrev affinePullback : Expr := amul (amul (av "u1") (ainv (av "v1"))) (av "x")
+abbrev affineResidual : Expr :=
+  amul (amul (.pow affinePullback (av "m"))
+    (.pow (aadd (av "d") (amul (av "e") (.pow (av "x") (av "n")))) (av "q")))
+    (.pow (aadd (av "a") (amul (av "c") (.pow (av "x") (av "n2")))) (av "p"))
+
+end ProportionalAffinePullback
+
+open ProportionalAffinePullback
+
+/-- Carry the scale with the base and retain the literal orders in the residual. -/
+def rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionKeepingTheAffineScale : CalculusRule :=
+  { rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAsPrinted with
+    id := proportionalAffineTrinomial.id ++ "KeepingTheAffineScale"
+    conditions := [affineBalance, affineSlope]
+    result := amul (ainv (av "v1")) (av "I1")
+    integrals := [("I1", affineResidual)] }
+
+theorem rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionKeepingTheAffineScale_holds_real :
+    rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionKeepingTheAffineScale.HoldsForAllExponents .real := by
+  refine substitutionHoldsForAllExponents_of_constant_factor (x := "x") (N := "I1") (by decide) fun env hc => ?_
+  have hb := hc affineBalance (List.mem_cons_self ..)
+  have hs := hc affineSlope (List.mem_cons_of_mem _ (List.mem_cons_self ..))
+  simp [ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] at hb hs
+  refine ⟨(env "v1")⁻¹, fun x => env "v0" + env "v1" * x, fun x hx => ?_⟩
+  have he : env "u1" * (env "v1")⁻¹ * (env "v0" + env "v1" * x) = env "u0" + env "u1" * x := by
+    field_simp [hs]
+    linear_combination -hb
+  have hd : HasStrictDerivAt (fun x => env "v0" + env "v1" * x) (env "v1") x := by
+    simpa using ((hasStrictDerivAt_id x).const_mul (env "v1")).const_add (env "v0")
+  simp [DefinedWithPowers, evalWithPowers, Function.update, PowerExtension.real, Real.rpow_neg_one,
+    rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionKeepingTheAffineScale,
+    proportionalAffineTrinomial, rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAsPrinted,
+    rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitution, he, hs] at hx ⊢
+  refine ⟨?_, hx, env "v1", by simpa using hd, hs, ?_⟩
+  · intro E hE _
+    rw [hE "v1" (by decide) (by decide)]
+    exact ⟨Or.inl hs, rfl⟩
+  · field_simp [hs]
+
+theorem rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAsPrinted_covered_by_variants_real :
+    rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAsPrinted.CoveredByVariants [] [rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionKeepingTheAffineScale] .real := by
+  refine ⟨by simp, ?_, ?_, ?_⟩
+  · simp only [List.mem_singleton]
+    rintro _ rfl
+    exact ⟨rfl, rfl, rfl⟩
+  · exact ⟨.none, sampleOppositeAffines, 1, by simp [HeadInterpretation.Admits],
+      opposite_affines_conditions, opposite_affines_body⟩
+  · intro E _ env x h
+    refine ⟨rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionKeepingTheAffineScale, by simp, ?_, h.2⟩
+    intro test ht
+    have ht' : test = affineBalance ∨ test = affineSlope := by
+      simpa [rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionKeepingTheAffineScale, List.mem_cons, List.mem_nil_iff, or_false] using ht
+    rcases ht' with rfl | rfl <;> exact h.1 _ (by simp [rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAsPrinted,
+      proportionalAffineTrinomial, rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitution, affineBalance, affineSlope])
 
 end OSR.Rubi

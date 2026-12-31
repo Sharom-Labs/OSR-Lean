@@ -1,10 +1,13 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_03_04.ProofsOfWeightedReductionsUnderIrrationalOrderSelectors
+public import OSR.Toolkit.VariantCoverage
 import Mathlib.NumberTheory.Real.Irrational
 import Mathlib.Tactic.TypeStar
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.UndefinedWrittenResult
+import OSR.Toolkit.WithoutHeads
 
 @[expose] public section
 
@@ -61,7 +64,7 @@ private theorem complex_near : ∀ᶠ x : ℂ in 𝓝 1, x ∈ Complex.slitPlane
   have hn2 := continuousAt_cpow_const (b := 2*(n : ℂ)) h1
   have h0 : ∀ᶠ x : ℂ in 𝓝 1, x ∈ Complex.slitPlane := Complex.isOpen_slitPlane.mem_nhds h1
   refine h0.and (Filter.Eventually.and ?_ ?_)
-  · exact hn2.eventually (Complex.isOpen_slitPlane.mem_nhds (by simpa using h1))
+  · exact hn2.eventually (Complex.isOpen_slitPlane.mem_nhds (by simp))
   · exact (hn.add hn2).eventually (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.mem_slitPlane_iff]))
 
 theorem as_printed_not_holds_real (tri : Bool) : ¬ (asPrinted tri).HoldsForAllExponentsWithHeads [] .real := by
@@ -126,11 +129,99 @@ theorem printed_selector_has_complex_instance (tri : Bool) :
   · have hp : ∃ k : ℤ, (-2 : ℂ) = k := ⟨-2, by norm_num⟩
     cases tri <;> read_irr_complex [printedWithNonzeroIntercept, Complex.one_cpow, hp] <;> done
 
+/-! Split only the affine weight in the monomial coordinate. The two
+resulting integrals have monomial weights but keep the original powered
+base. This does not invert the trinomial intercept or change either
+variable order, even when that intercept is zero. -/
+
+abbrev monomialCoordinate := Expr.pow (v "x") (v "n")
+abbrev monomialWeight := Expr.pow (m (v "f") (v "x")) (v "m")
+abbrev affineWeight := s (v "d") (m (v "e") monomialCoordinate)
+abbrev tailBase (tri : Bool) := s (if tri then s (v "a") (m (v "b") monomialCoordinate) else v "a")
+  (m (v "c") (.pow (v "x") (v "n2")))
+abbrev tailPower (tri : Bool) := Expr.pow (tailBase tri) (v "p")
+abbrev splittingResult := s (m (v "d") (v "I1")) (m (v "e") (v "I2"))
+abbrev splittingIntegrals (tri : Bool) :=
+  [("I1", m monomialWeight (tailPower tri)),
+   ("I2", m (m monomialWeight monomialCoordinate) (tailPower tri))]
+
+def splitting (tri : Bool) : CalculusRule :=
+  { asPrinted tri with
+    id := (original tri).id ++ "ByAffineWeightSplitting"
+    result := splittingResult
+    integrals := splittingIntegrals tri }
+
+private theorem split_holds {K : Type} [NontriviallyNormedField K]
+    {I : FieldInterpretation K} {P : PowerExtension I} (L : InterpretationLaws I P) (tri : Bool) :
+    ReductionHoldsForAllExponents I P "x" (asPrinted tri).conditions
+      (m (m monomialWeight affineWeight) (tailPower tri))
+      splittingResult (splittingIntegrals tri) := by
+  refine L.reductionHolds_of_linear_combination rfl fun env _ t ht => ?_
+  obtain ⟨⟨hW, ⟨_, _, hX⟩⟩, hQ⟩ := ht
+  refine ⟨⟨⟨hW, hQ⟩, ⟨⟨hW, hX⟩, hQ⟩, trivial⟩,
+    ⟨⟨trivial, trivial⟩, trivial, trivial⟩, ?_⟩
+  simp [splittingIntegrals, splittingResult, assignmentWithIntegrals, exprValue, Function.update]
+  ring
+
+theorem splitting_holds_real (tri : Bool) : (splitting tri).HoldsForAllExponents .real := by
+  cases tri
+  · exact split_holds InterpretationLaws.real false
+  · exact split_holds InterpretationLaws.real true
+
+theorem splitting_holds_complex (tri : Bool) : (splitting tri).HoldsForAllExponents .complex := by
+  apply CalculusRule.HoldsForAllExponents.of_off_all_cuts (by cases tri <;> decide)
+  cases tri
+  · exact split_holds InterpretationLaws.complex false
+  · exact split_holds InterpretationLaws.complex true
+
+private theorem sample_real (tri : Bool) : (CoverageReading.real .none).SourceAt (asPrinted tri) (sample n 0) 1 := by
+  constructor
+  · have hi : ∃ k : ℤ, (-1 : ℝ) = k := ⟨-1, by norm_num⟩
+    cases tri <;> read_irr_real [CoverageReading.real, irr_real, hi]
+  · filter_upwards [Ioi_mem_nhds (by norm_num : (0 : ℝ) < 1)] with x hx
+    change 0 < x at hx
+    have h1 : 0 < x ^ n := Real.rpow_pos_of_pos hx _
+    have h2 : 0 < x ^ (2*n) := Real.rpow_pos_of_pos hx _
+    have h3 : 0 < x ^ n+x ^ (2*n) := add_pos h1 h2
+    cases tri <;> read_irr_real [CoverageReading.real, hx, h1, h2, h3]
+
+private theorem sample_complex (tri : Bool) :
+    (CoverageReading.complex .none).SourceAt (asPrinted tri) (sample (n : ℂ) 0) 1 := by
+  constructor
+  · have hi : ∃ k : ℤ, (-1 : ℂ) = k := ⟨-1, by norm_num⟩
+    cases tri <;> read_irr_complex [CoverageReading.complex, irr_complex, hi]
+  · filter_upwards [complex_near] with x hx
+    obtain ⟨h1, h2, h3⟩ := hx
+    have h1' := Complex.slitPlane_ne_zero h1
+    have h2' := Complex.slitPlane_ne_zero h2
+    have h3' := Complex.slitPlane_ne_zero h3
+    have hxcut := (Complex.mem_slitPlane_iff).1 h1
+    have hp : ∃ k : ℤ, (-2 : ℂ) = k := ⟨-2, by norm_num⟩
+    cases tri <;> read_irr_complex [CoverageReading.complex, h1', h2', h3', hxcut, hp]
+
+theorem splitting_covers_real (tri : Bool) : (asPrinted tri).CoveredByVariants [] [splitting tri] .real := by
+  refine ⟨by simp, ?_, ⟨.none, sample n 0, 1, by simp [HeadInterpretation.Admits], sample_real tri⟩, ?_⟩
+  · simp only [List.mem_singleton]
+    rintro _ rfl
+    exact ⟨rfl, rfl, rfl⟩
+  · intro E _ env t h
+    refine ⟨splitting tri, by simp, h.1, ?_⟩
+    cases tri <;> exact h.2
+
+theorem splitting_covers_complex (tri : Bool) : (asPrinted tri).CoveredByVariants [] [splitting tri] .complex := by
+  refine ⟨by simp, ?_, ⟨.none, sample (n : ℂ) 0, 1, by simp [HeadInterpretation.Admits], sample_complex tri⟩, ?_⟩
+  · simp only [List.mem_singleton]
+    rintro _ rfl
+    exact ⟨rfl, rfl, rfl⟩
+  · intro E _ env t h
+    refine ⟨splitting tri, by simp, h.1, ?_⟩
+    cases tri <;> exact h.2
+
 end OSR.Rubi.WrittenIrrationalOrderReductionsAtZeroIntercept
 
 namespace OSR.Rubi
 
-open OSR.Calculus WeightedReductionsUnderIrrationalOrderSelectors WrittenIrrationalOrderReductionsAtZeroIntercept
+open OSR.Toolkit OSR.FractionalPower OSR.Calculus WeightedReductionsUnderIrrationalOrderSelectors WrittenIrrationalOrderReductionsAtZeroIntercept
 
 /-- The release's trinomial reduction has an unguarded intercept divisor. -/
 def rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsPrinted : OSR.Calculus.CalculusRule := asPrinted true
@@ -165,5 +256,63 @@ regular at `x=1` but the literal intercept divisor is zero. -/
 theorem rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPrinted_not_holds_complex :
     ¬ rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPrinted.HoldsForAllExponentsWithHeads
       rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPrinted.heads .complex := as_printed_not_holds_complex false
+
+/-- Expand the affine weight, without extracting a factor from the powered base. -/
+def rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionByAffineWeightSplitting : CalculusRule :=
+  { splitting true with
+    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m:91"
+    conditions := rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsPrinted.conditions
+    result := splittingResult
+    integrals := splittingIntegrals true }
+
+def rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionByAffineWeightSplitting.heads : List OSR.HeadSemantics := []
+
+theorem rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionByAffineWeightSplitting_holds_real :
+    rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionByAffineWeightSplitting.HoldsForAllExponentsWithHeads
+      rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionByAffineWeightSplitting.heads .real :=
+  holdsOffAllCutsWithHeads_real_of_holds_f (by decide) (splitting_holds_real true)
+
+theorem rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsPrinted_covered_by_variants_real :
+    rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsPrinted.CoveredByVariants [] [rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionByAffineWeightSplitting] .real :=
+  splitting_covers_real true
+
+theorem rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionByAffineWeightSplitting_holds_complex :
+    rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionByAffineWeightSplitting.HoldsForAllExponentsWithHeads
+      rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionByAffineWeightSplitting.heads .complex :=
+  .of_off_all_cuts (by decide) <| holdsOffAllCutsWithHeads_complex_of_holds_f (by decide) <|
+    holdsOffAllCuts_of_holdsForAllExponents (by decide) (splitting_holds_complex true)
+
+theorem rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsPrinted_covered_by_variants_complex :
+    rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsPrinted.CoveredByVariants [] [rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionByAffineWeightSplitting] .complex :=
+  splitting_covers_complex true
+
+/-- Expand the affine weight, without extracting a factor from the powered base. -/
+def rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionByAffineWeightSplitting : CalculusRule :=
+  { splitting false with
+    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m:92"
+    conditions := rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPrinted.conditions
+    result := splittingResult
+    integrals := splittingIntegrals false }
+
+def rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionByAffineWeightSplitting.heads : List OSR.HeadSemantics := []
+
+theorem rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionByAffineWeightSplitting_holds_real :
+    rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionByAffineWeightSplitting.HoldsForAllExponentsWithHeads
+      rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionByAffineWeightSplitting.heads .real :=
+  holdsOffAllCutsWithHeads_real_of_holds_f (by decide) (splitting_holds_real false)
+
+theorem rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPrinted_covered_by_variants_real :
+    rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPrinted.CoveredByVariants [] [rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionByAffineWeightSplitting] .real :=
+  splitting_covers_real false
+
+theorem rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionByAffineWeightSplitting_holds_complex :
+    rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionByAffineWeightSplitting.HoldsForAllExponentsWithHeads
+      rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionByAffineWeightSplitting.heads .complex :=
+  .of_off_all_cuts (by decide) <| holdsOffAllCutsWithHeads_complex_of_holds_f (by decide) <|
+    holdsOffAllCuts_of_holdsForAllExponents (by decide) (splitting_holds_complex false)
+
+theorem rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPrinted_covered_by_variants_complex :
+    rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPrinted.CoveredByVariants [] [rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionByAffineWeightSplitting] .complex :=
+  splitting_covers_complex false
 
 end OSR.Rubi

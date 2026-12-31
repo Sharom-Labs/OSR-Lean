@@ -7512,6 +7512,11 @@
 =c6509e325f	strengthened: retain exactly the release selectors and remove the inferred nonzero slope tests.
 =cbd3908a1b	strengthened: retain only the printed negative ratio and positive intercept.
 =691bbfb88c	strengthened: retain the printed formula under the release selectors alone.
+=15b52ee241	corrected: At zero quadratic slope, pull the reciprocal of the constant denominator root outside and keep the original quartic radicand in the residual.
+=8ab101db4b	corrected: Lower the quartic order by splitting the original quartic base into its constant and quartic terms. No quadratic slope or evaluation at its pole is needed.
+=61e3269466	corrected: Move the first binomial power outside the integral when its quadratic coefficient is zero.
+=1ea0dbab43	corrected: Split the affine weight into its constant and monomial terms. Leave the other power on its original base and do not divide by its intercept.
+=d6b8d25877	strengthened: Use the edition’s written selectors; this removes the optional nonzero coefficient restrictions without changing the formula.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -27610,3 +27615,19 @@ integration.rubi01_04_03Rule021EulerWeightedStationaryAffineLog	corrected: corre
 integration.rubi01_04_03Rule021EulerWeightedStationaryAffinePositiveLog	corrected: corrects integration.rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitutionAsPrinted: At m=-1 use the principal logarithm of the affine weight off its cut.
 integration.rubi01_04_03Rule021EulerWeightedStationaryAffineNegativeLog	corrected: corrects integration.rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitutionAsPrinted: At m=-1 use the principal logarithm of the negated affine weight off its cut.
 integration.rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitutionAsPrintedNondegenerate	strengthened: strengthens integration.rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitutionAsPrinted: Keep the printed substitution for nonzero f and c and a nonzero discriminant.
+integration.rubi01_02_03_03Rule056TwoBinomialPowersRewritingByNestedRationalBase	corrected: Clear the negative coordinate order inside the base without splitting its principal power or imposing additional cuts.
+integration.rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReductionByLowerEndpoint	corrected: Isolate the lowest monomial by differentiating x times the weight times the raised original trinomial power, divided by x^q. The original trinomial remains the base of both powers.
+integration.rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReductionByUpperEndpoint	corrected: Isolate the highest monomial by differentiating x times the weight times the raised original trinomial power, divided by x^r. The original trinomial remains the base of both powers.
+integration.rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionKeepingTheAffineScale	corrected: Leave u1/v1 inside the affine power in the residual and move out only the reciprocal Jacobian. Keep the source exponents unchanged.
+integration.rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten	=d6b8d25877
+integration.rubi01_02_01_04Rule014QuadraticBinomialPowerTimesQuadraticPowerReductionAtConstantBinomial	=61e3269466
+integration.rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten	=d6b8d25877
+integration.rubi01_02_01_04Rule017QuadraticBinomialPowerTimesQuadraticPowerReductionAtConstantBinomial	=61e3269466
+integration.rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAsWritten	=d6b8d25877
+integration.rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadraticPowerReductionAtConstantBinomial	=61e3269466
+integration.rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionByAffineWeightSplitting	=1ea0dbab43
+integration.rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionByAffineWeightSplitting	=1ea0dbab43
+integration.rubi01_02_02_04Rule012XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionByBinomialOrderSplitting	=8ab101db4b
+integration.rubi01_02_02_04Rule014XPowerTimesQuadraticBinomialPowerTimesQuarticBinomialPowerReductionByBinomialOrderSplitting	=8ab101db4b
+integration.rubi01_02_02_03Rule102OneOverProductOfSqrtQuadraticBinomialAndSqrtQuarticTrinomialClosedFormAtConstantDenominator	=15b52ee241
+integration.rubi01_02_02_03Rule106SqrtQuarticTrinomialOverSqrtQuadraticBinomialClosedFormAtConstantDenominator	=15b52ee241
