@@ -300,15 +300,13 @@ theorem rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstit
     exact ⟨Or.inl hs, rfl⟩
   · field_simp [hs]
 
-def rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAsPrinted.heads : List OSR.HeadSemantics := []
-
 theorem rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAsPrinted_covered_by_variants_real :
-    rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAsPrinted.CoveredByVariants rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAsPrinted.heads [rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionKeepingTheAffineScale] .real := by
+    rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAsPrinted.CoveredByVariants [] [rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionKeepingTheAffineScale] .real := by
   refine ⟨by simp, ?_, ?_, ?_⟩
   · simp only [List.mem_singleton]
     rintro _ rfl
     exact ⟨rfl, rfl, rfl⟩
-  · exact ⟨.none, sampleOppositeAffines, 1, by simp [HeadInterpretation.Admits, rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAsPrinted.heads],
+  · exact ⟨.none, sampleOppositeAffines, 1, by simp [HeadInterpretation.Admits],
       opposite_affines_conditions, opposite_affines_body⟩
   · intro E _ env x h
     refine ⟨rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionKeepingTheAffineScale, by simp, ?_, h.2⟩

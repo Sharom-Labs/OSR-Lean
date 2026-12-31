@@ -220,7 +220,7 @@ end OSR.Rubi.WrittenIrrationalOrderReductionsAtZeroIntercept
 
 namespace OSR.Rubi
 
-open OSR.Calculus WeightedReductionsUnderIrrationalOrderSelectors WrittenIrrationalOrderReductionsAtZeroIntercept
+open OSR.FractionalPower OSR.Calculus WeightedReductionsUnderIrrationalOrderSelectors WrittenIrrationalOrderReductionsAtZeroIntercept
 
 /-- The release's trinomial reduction has an unguarded intercept divisor. -/
 def rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsPrinted : OSR.Calculus.CalculusRule := asPrinted true
@@ -264,20 +264,25 @@ def rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionByAffin
     result := splittingResult
     integrals := splittingIntegrals true }
 
+def rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionByAffineWeightSplitting.heads : List OSR.HeadSemantics := []
+
 theorem rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionByAffineWeightSplitting_holds_real :
-    rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionByAffineWeightSplitting.HoldsForAllExponents .real :=
-  splitting_holds_real true
+    rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionByAffineWeightSplitting.HoldsForAllExponentsWithHeads
+      rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionByAffineWeightSplitting.heads .real :=
+  holdsOffAllCutsWithHeads_real_of_holds_f (by decide) (splitting_holds_real true)
 
 theorem rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsPrinted_covered_by_variants_real :
-    rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsPrinted.CoveredByVariants rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsPrinted.heads [rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionByAffineWeightSplitting] .real :=
+    rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsPrinted.CoveredByVariants [] [rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionByAffineWeightSplitting] .real :=
   splitting_covers_real true
 
 theorem rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionByAffineWeightSplitting_holds_complex :
-    rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionByAffineWeightSplitting.HoldsForAllExponents .complex :=
-  splitting_holds_complex true
+    rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionByAffineWeightSplitting.HoldsForAllExponentsWithHeads
+      rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionByAffineWeightSplitting.heads .complex :=
+  .of_off_all_cuts (by decide) <| holdsOffAllCutsWithHeads_complex_of_holds_f (by decide) <|
+    holdsOffAllCuts_of_holdsForAllExponents (by decide) (splitting_holds_complex true)
 
 theorem rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsPrinted_covered_by_variants_complex :
-    rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsPrinted.CoveredByVariants rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsPrinted.heads [rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionByAffineWeightSplitting] .complex :=
+    rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsPrinted.CoveredByVariants [] [rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionByAffineWeightSplitting] .complex :=
   splitting_covers_complex true
 
 /-- Expand the affine weight, without extracting a factor from the powered base. -/
@@ -288,20 +293,25 @@ def rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionByAffine
     result := splittingResult
     integrals := splittingIntegrals false }
 
+def rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionByAffineWeightSplitting.heads : List OSR.HeadSemantics := []
+
 theorem rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionByAffineWeightSplitting_holds_real :
-    rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionByAffineWeightSplitting.HoldsForAllExponents .real :=
-  splitting_holds_real false
+    rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionByAffineWeightSplitting.HoldsForAllExponentsWithHeads
+      rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionByAffineWeightSplitting.heads .real :=
+  holdsOffAllCutsWithHeads_real_of_holds_f (by decide) (splitting_holds_real false)
 
 theorem rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPrinted_covered_by_variants_real :
-    rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPrinted.CoveredByVariants rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPrinted.heads [rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionByAffineWeightSplitting] .real :=
+    rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPrinted.CoveredByVariants [] [rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionByAffineWeightSplitting] .real :=
   splitting_covers_real false
 
 theorem rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionByAffineWeightSplitting_holds_complex :
-    rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionByAffineWeightSplitting.HoldsForAllExponents .complex :=
-  splitting_holds_complex false
+    rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionByAffineWeightSplitting.HoldsForAllExponentsWithHeads
+      rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionByAffineWeightSplitting.heads .complex :=
+  .of_off_all_cuts (by decide) <| holdsOffAllCutsWithHeads_complex_of_holds_f (by decide) <|
+    holdsOffAllCuts_of_holdsForAllExponents (by decide) (splitting_holds_complex false)
 
 theorem rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPrinted_covered_by_variants_complex :
-    rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPrinted.CoveredByVariants rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPrinted.heads [rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionByAffineWeightSplitting] .complex :=
+    rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionAsPrinted.CoveredByVariants [] [rubi01_02_03_04Rule092XPowerTimesBinomialTimesBinomialPowerReductionByAffineWeightSplitting] .complex :=
   splitting_covers_complex false
 
 end OSR.Rubi
