@@ -20,9 +20,9 @@ rules merely because a particular value is real. Twelve further cases exercise a
 rejected result condition and a valid alternative at the same regular
 source point.
 
-`check_guard_counterexamples.py` verifies 144 counterexamples to written
+`check_guard_counterexamples.py` verifies 262 counterexamples to written
 selectors across Q0–Q4, K, the first-order and affine poles and parts,
-all four Möbius rules, and the 17 original exponential rules. Each example keeps
+all four Möbius rules, and all 57 exponential rules. Each example keeps
 the written source regular and violates only its target selector. The
 check distinguishes a wrong derivative, a zero divisor or result cut,
 and an order step moving away from its terminal. This is separate from
@@ -48,3 +48,12 @@ selectors it tests representatives of the coefficient signs. This reaches
 no residual `Int` on those bare branches. It does not emulate the general
 `ExpandIntegrand` utility or establish exact downvalue precedence outside
 these paths.
+
+The replay used for the held-aside check can first self-test on the work
+corpus with `check_held_aside.py --work-self-test work.json`. It closed
+74 work cases at three complex checkpoints under fixed representative
+coefficients per input. Its rationalized cube-root path uses the parts
+and rational-weight recurrences directly; its other residuals must close
+through the checked fragment before a path counts. It takes no stored
+answers. This is not a replay of all release downvalues, and an unmatched
+input counts as unclosed rather than being assigned a conjectural result.

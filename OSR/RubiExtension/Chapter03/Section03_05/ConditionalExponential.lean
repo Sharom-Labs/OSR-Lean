@@ -1,7 +1,8 @@
 module
 
-public import OSR.RubiExtension.Chapter03.Section03_05.ExponentialMobiusLog
+public import OSR.RubiExtension.Chapter03.Section03_05.ExponentialLetterCoverage
 import OSR.RubiExtension.Chapter03.Section03_05.ExponentialLogKernel
+import OSR.RubiExtension.Chapter03.Section03_05.ExponentialMobiusLog
 
 @[expose] public noncomputable section
 

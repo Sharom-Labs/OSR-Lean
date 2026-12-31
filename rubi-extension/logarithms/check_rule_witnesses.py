@@ -116,8 +116,8 @@ HEADS = {
 
 
 def value(tree, env, x, anchor=None, real=False):
-    if isinstance(tree, int):
-        return D(tree)
+    if isinstance(tree, (int, Fraction)):
+        return scale(tree)
     if isinstance(tree, str):
         name = tree.rstrip('_.')
         if name == 'Pi':

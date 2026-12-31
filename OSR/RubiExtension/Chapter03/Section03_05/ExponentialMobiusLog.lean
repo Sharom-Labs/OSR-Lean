@@ -1,9 +1,8 @@
 module
 
-public import OSR.Heads.PolyLog
+public import OSR.RubiExtension.Chapter03.Section03_05.ExponentialLetterCoverage
 public import OSR.Toolkit.ArctanByParts
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-public import OSR.RubiExtension.Chapter03.Section03_05.ExponentialLetterCoverage
 import OSR.RubiExtension.Chapter03.Section03_05.ExponentialLogKernel
 
 @[expose] public noncomputable section

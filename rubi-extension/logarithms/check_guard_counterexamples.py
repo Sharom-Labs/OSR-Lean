@@ -274,12 +274,16 @@ def check_exponential(rule, name):
     by_kind = {g[0]: g for g in clauses}
     assert len(by_kind) == len(clauses)
     base = dict.fromkeys('a b c d e f m'.split(), 1) | {'a': 2, 'c': 0, 'm': 2} | E[name]
-    x = D(1)/8
-    real = not name.startswith(('TanLog', 'CotLog'))
-    weighted = name.endswith('Weight')
-    derivative_failure(rule, by_kind['FreeQ'], base | {'a': lambda t: base['a']+t-x}, x, False, real=real)
+    conditional = 'Chart' in name or name.split('Log')[1] in ('ExponentialBase', 'ExponentialWeight')
+    x = (D(1)/8 + I/10) if conditional else D(1)/8
+    real = not conditional and not name.startswith(('TanLog', 'CotLog'))
+    weighted = 'Weight' in name
+    derivative_failure(rule, by_kind['FreeQ'], base | {'a': lambda t: base['a']+(t-x)}, x, False, real=real)
     derivative_failure(rule, by_kind['NeQ'], base | {('f' if weighted else 'd'): 0}, x, True, real=real)
     tested = {'FreeQ', 'NeQ'}
+    if conditional and 'Monomial' not in name:
+        eta = {'Tan': -I, 'Cot': I, 'Tanh': 1, 'Coth': 1}[name.split('Log')[0]]
+        derivative_failure(rule, by_kind['NeQ'], base | {'a': eta*base['b']}, x, True, real=False)
     if weighted:
         derivative_failure(rule, by_kind['IGtQ'], base | {'m': -1}, x, True, real=real)
         tested.add('IGtQ')
@@ -350,6 +354,13 @@ def main():
                 letter_seen.add(q_name)
             elif q_name == 'SplitReciprocalPole':
                 split_count += check_split_pole(rule)
+            elif q_name == 'AffineLogAtZeroDirectChart':
+                clauses = conjunctions(freeze(rule.guards))
+                base = dict.fromkeys('a b c d e p'.split(), 1) | Q[q_name][0]
+                x = scale(Q[q_name][1])
+                derivative_failure(rule, clauses[0], base | {'a': lambda t: 1+t-x}, x, False, real=False)
+                derivative_failure(rule, clauses[1], base | {'d': 0}, x, True, real=False)
+                pole_count += 2
             elif q_name in ('AffineLogAtZero', 'FirstXOrderPole'):
                 pole_count += (check_c_pole if q_name == 'AffineLogAtZero' else check_first_pole)(rule)
                 pole_seen.add(q_name)

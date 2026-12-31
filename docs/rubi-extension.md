@@ -20,7 +20,8 @@ on the released cut when the Gauss parameters are admissible.
 three-binomial family (Rubi §§1.1.2.5–6). Family notes go in `rubi-extension/three-binomials/`.
 
 **Logarithms.** Weighted logarithmic forms, including quadratics at shared roots
-and affine Möbius-logarithm quotients. Family notes go in `rubi-extension/logarithms/`.
+and affine Möbius-logarithm quotients. See the
+[work and domain report](../rubi-extension/logarithms/report.md).
 
 **Trinomials.** Factorization and elliptic reductions for quadratic trinomials
 and even quartics (Rubi §§1.2.2.3–4). Family notes go in `rubi-extension/trinomials/`.
