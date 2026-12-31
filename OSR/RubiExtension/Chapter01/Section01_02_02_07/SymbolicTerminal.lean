@@ -40,7 +40,7 @@ theorem real_symbolic_split_terminal {ι : Type*} {s : Finset ι} {ρ : ι → �
     rw [Real.rpow_neg (sub_pos.2 (hcut i hi hr)).le, Real.rpow_natCast, hscale]
     simp only [Int.cast_zero, mul_zero, zpow_zero, one_mul, div_eq_mul_inv]
     dsimp only [b]
-    simp only [mul_assoc]
+    simp only [div_eq_mul_inv, mul_assoc]
 
 /-- Complex centered primitives. The written argument-sum guard ensures
 that the product of principal powers uses the actual source sheet. -/
@@ -65,7 +65,7 @@ theorem complex_symbolic_split_terminal {ι : Type*} {s : Finset ι} {ρ : ι �
     rw [Complex.cpow_neg, Complex.cpow_natCast, hscale]
     simp only [Int.cast_zero, mul_zero, zpow_zero, one_mul, div_eq_mul_inv]
     dsimp only [b]
-    simp only [mul_assoc]
+    simp only [div_eq_mul_inv, mul_assoc]
 
 end
 end OSR.RubiExtension.QuarticQuotients
