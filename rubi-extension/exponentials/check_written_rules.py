@@ -215,10 +215,21 @@ def check_fractional_reciprocal_gap(rules):
     x, e = -m.j, m.mpf(3)/5
     params = dict(x=x, F=m.e, d=2*m.pi, e=e, p=half, q=half, f=2, g=3,
                   slope=1, ex=half+x)
-    for suffix, angle in [('CotSec', m.sin), ('SinCsc', m.sin), ('CosSec', m.cos)]:
+    for suffix, angle, d, sign in [('CotSec', m.sin, 2*m.pi, 1),
+                                    ('SinCsc', m.sin, 2*m.pi, 1),
+                                    ('CosSec', m.cos, 3*m.pi/2, -1)]:
         # 73231 uses equal powers of cotangent and secant; the other two
         # cases have residual reciprocal order q-p = 1/2.
-        env = params if suffix == 'CotSec' else params | {'q': 2*half}
+        env = params | {'d': d}
+        if suffix != 'CotSec':
+            env['q'] = 2*half
+        u = d+e*x
+        released = sign*m.exp(2*m.j*u)
+        assert abs(released.imag) < EPS and released.real > 1
+        if suffix == 'CotSec':
+            assert close(m.csc(u)**half,
+                         -(2*m.j)**half*m.exp(-m.j*half*u)
+                         *(1-m.exp(-2*m.j*u))**(-half))
         if suffix != 'CotSec':
             _, _, guard, result = next(rule for rule in rules if rule[0].endswith(
                 'Normalize' + suffix + 'ToReciprocal'))

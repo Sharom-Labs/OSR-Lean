@@ -120,9 +120,8 @@ relative to the released rules is specified separately in the ledger.
 The single-reciprocal cut fallback belongs in `rubi-extension/4.7.m`, not
 in this family. Work problem **73231** reduces to `W*Sin[u]^(-1/2)`, or
 `W*Csc[u]^(1/2)` after moving the branch quotient outside the integral.
-When the released continuation is unavailable and its Gauss argument
-`Exp[2 I u]` lies on `[1,∞)`, the lone-cosecant route awaits that shared
-fallback. The reciprocal product problems **73233** and **73236** can
+The shared fallback in `4.7.m` at `1ae55d35f` does not select this
+order. The reciprocal product problems **73233** and **73236** can
 also reach a single cosecant or secant at orders `q-p` when their chosen
 normalization is written reciprocally. They depend on the shared rule
 only in those specializations, when the written released Gauss result
@@ -153,4 +152,5 @@ normalizer with the shared formula at `q-p=2` on the released cut and
 checks the full derivative. This is not a Rubi runtime test. For `q=p`
 the previous cancellation is unchanged. For 73231 (`q-p=1/2` in the
 reciprocal form), and for nonintegral orders in 73233 and 73236, the
-released cut remains a gap: the shared rule does not select such orders.
+released cut remains a gap: the shared rule does not select such orders. The witness at `u=2 Pi-I v`
+checks that the integer formula itself cannot be reused unchanged.
