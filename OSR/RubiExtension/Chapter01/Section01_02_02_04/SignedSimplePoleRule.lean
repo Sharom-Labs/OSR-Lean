@@ -1,6 +1,7 @@
 module
 
 public import OSR.RubiExtension.Chapter01.Section01_02_02_04.CubicReductionRule
+public import OSR.RubiExtension.Chapter01.Section01_02_02_03.ConicRules
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 import OSR.Toolkit.RealPowers
 import OSR.Toolkit.SubstitutionDomain
@@ -16,58 +17,130 @@ open WrittenConic (add mul div sub sq root x d e m p q binomial quartic)
 open Real (sqrt)
 
 open CubicChart CubicNormalization
-def len : Expr := root (add (sq (sub r α)) (sq β))
-def dir : Expr := div leading (absE leading)
-def stretch : Expr := mul dir len
-def gain : Expr := root (mul (absE leading) (mul (sq len) len))
-def modulusExpr : Expr := div (sub (.int 1) (div (mul dir (sub r α)) len)) (.int 2)
-def signedScaleExpr : Expr := root (div (sq e) (mul (absE d) len))
-def signedMap : Expr := div (mul signedScaleExpr x) (root (binomial x))
-def radicandExpr : Expr := sub (sq (add (.int 1) (sq x))) (mul (mul (.int 4) modulusExpr) (sq x))
-def pole : Expr := div (neg r) stretch
-def residual : Expr := div (.int 2) (mul (sub (sq x) pole) (root radicandExpr))
-def prefactor : Expr := div (neg e) (mul (.int 2) gain)
-def guards : List Condition := [.gt discriminant (.int 0), .ne d (.int 0), .ne e (.int 0),
+def anchorQuad (literal : Bool) : Expr :=
+  if literal then add a (mul c (sq τ)) else quad τ
+
+def leadFor (literal : Bool) : Expr := mul (neg d) (anchorQuad literal)
+
+def discriminantFor (literal : Bool) : Expr :=
+  if literal then mul (mul (.int 4) a) c else discriminant
+
+def centerFor (literal : Bool) : Expr :=
+  if literal then div (neg (mul (mul (.int 2) c) τ)) (mul (.int 2) (anchorQuad literal)) else α
+
+def heightFor (literal : Bool) : Expr :=
+  div (root (discriminantFor literal)) (mul (.int 2) (anchorQuad literal))
+
+def len (literal : Bool) : Expr := root (add (sq (sub r (centerFor literal))) (sq (heightFor literal)))
+def dir (literal : Bool) : Expr := div (leadFor literal) (absE (leadFor literal))
+def stretch (literal : Bool) : Expr := mul (dir literal) (len literal)
+def gain (literal : Bool) : Expr := root (mul (absE (leadFor literal)) (mul (sq (len literal)) (len literal)))
+def modulusExpr (literal : Bool) : Expr :=
+  div (sub (.int 1) (div (mul (dir literal) (sub r (centerFor literal))) (len literal))) (.int 2)
+def signedScaleExpr (literal : Bool) : Expr := root (div (sq e) (mul (absE d) (len literal)))
+def signedMap (literal : Bool) : Expr := div (mul (signedScaleExpr literal) x) (root (binomial x))
+def radicandExpr (literal : Bool) : Expr :=
+  sub (sq (add (.int 1) (sq x))) (mul (mul (.int 4) (modulusExpr literal)) (sq x))
+def pole (literal : Bool) : Expr := div (neg r) (stretch literal)
+def residual (literal : Bool) : Expr := div (.int 2) (mul (sub (sq x) (pole literal)) (root (radicandExpr literal)))
+def prefactor (literal : Bool) : Expr := div (neg e) (mul (.int 2) (gain literal))
+def guards (literal : Bool) : List Condition := [.gt (discriminantFor literal) (.int 0), .ne d (.int 0), .ne e (.int 0),
   .eq q (div (.int 1) (.int 2)), .eq p (neg (div (.int 1) (.int 2)))]
-def rule : CalculusRule where
-  id := "integration.rubiExtension01_02_02_03SignedSimplePoleReal"
+def ruleFor (literal : Bool) : CalculusRule where
+  id := "integration.rubiExtension01_02_02_03" ++ (if literal then "SignedLiteralSimplePoleReal" else "SignedSimplePoleReal")
   shape := .antiderivSubst
   x := "x"
-  body := WrittenConic.unweightedIntegrand x q
-  result := mul prefactor (.var "I1")
-  independent := ["a", "b", "c", "d", "e", "p", "q"]
-  conditions := guards
-  integrals := [("I1", residual)]
-  substs := [("I1", signedMap)]
+  body := WrittenConic.unweightedIntegrandFor literal x q
+  result := mul (prefactor literal) (.var "I1")
+  independent := if literal then ["a", "c", "d", "e", "p", "q"] else ["a", "b", "c", "d", "e", "p", "q"]
+  conditions := guards literal
+  integrals := [("I1", residual literal)]
+  substs := [("I1", signedMap literal)]
   priority := 100000
   description := "Use the signed chart when the unweighted radical quotient has only a simple pole"
   provenance := ⟨.derived, []⟩
-private theorem chart_data (E : HeadInterpretation ℝ) (env : String → ℝ) (t : ℝ)
-    (hΔ : env "b" ^ 2 < 4 * env "a" * env "c") (hd : env "d" ≠ 0) (he : env "e" ≠ 0)
+
+abbrev rule := ruleFor false
+abbrev literalRule := ruleFor true
+
+private def middle (literal : Bool) (env : String → ℝ) : ℝ := if literal then 0 else env "b"
+
+private theorem coefficients_for (literal : Bool) (E : HeadInterpretation ℝ) (env : String → ℝ) (v : ℝ)
+    (hc : 0 < env "c") (hΔ : middle literal env ^ 2 < 4 * env "a" * env "c")
+    (hd : env "d" ≠ 0) (he : env "e" ≠ 0) :
+    let ρ := Function.update env "x" v
+    let τ₀ := anchor (env "d") (env "e")
+    let a₀ := env "a"
+    let b₀ := middle literal env
+    let c₀ := env "c"
+    Reads E ρ r (env "e" / env "d") ∧
+      Reads E ρ (centerFor literal) (CubicNormalization.center a₀ b₀ c₀ τ₀) ∧
+      Reads E ρ (heightFor literal) (height a₀ b₀ c₀ τ₀) ∧
+      Reads E ρ (leadFor literal) (-env "d" * CubicNormalization.quad a₀ b₀ c₀ τ₀) := by
+  dsimp only
+  cases literal
+  · exact (read_coefficients (E := E) env v hc hΔ hd he).2
+  · let ρ := Function.update env "x" v
+    let τ₀ := anchor (env "d") (env "e")
+    let A := CubicNormalization.quad (env "a") 0 (env "c") τ₀
+    have da := parameter (E := E) env v "d" (by decide)
+    have ea := parameter (E := E) env v "e" (by decide)
+    have ca := parameter (E := E) env v "c" (by decide)
+    have aa := parameter (E := E) env v "a" (by decide)
+    have two : Reads E ρ (.int 2) 2 := by exact_mod_cast Reads.lit (E := E) (env := ρ) 2
+    have four : Reads E ρ (.int 4) 4 := by exact_mod_cast Reads.lit (E := E) (env := ρ) 4
+    have ht : Reads E ρ τ τ₀ := da.minus.quotient ea he
+    have hA : Reads E ρ (anchorQuad true) A := by
+      simpa [A, τ₀, ρ, anchorQuad, a, c, CubicNormalization.quad] using aa.plus (ca.times ht.square)
+    have hAp : 0 < A := quad_pos hc hΔ _
+    have hm := mul_ne_zero two_ne_zero hAp.ne'
+    have hB := (((two.times ca).times ht).minus).quotient (two.times hA) hm
+    have hδ : 0 ≤ 4 * env "a" * env "c" := by simpa [middle] using hΔ.le
+    have hH := (((four.times aa).times ca).radical hδ).quotient (two.times hA) hm
+    exact ⟨ea.quotient da hd, by simpa [ρ, A, τ₀, a, c, centerFor, middle, CubicNormalization.center] using hB,
+      by simpa [ρ, A, τ₀, a, c, heightFor, discriminantFor, middle, height] using hH, da.minus.times hA⟩
+
+private theorem source_reading_for (literal : Bool) (E : HeadInterpretation ℝ) (env : String → ℝ) (t : ℝ) :
+    let D := linear (env "d") (env "e") (t ^ 2)
+    let T := CubicNormalization.quad (env "a") (middle literal env) (env "c") (t ^ 2)
+    let F := WrittenConic.unweightedIntegrandFor literal x q
+    (TermIsDefined (realField E) (realPowers E) (Function.update env "x" t) F ↔
+      (realPowers E).powDefined D (env "q") ∧ (realPowers E).powDefined T (env "p")) ∧
+    exprValue (realField E) (realPowers E) (Function.update env "x" t) F = D ^ env "q" * T ^ env "p" := by
+  dsimp only
+  cases literal
+  · exact unweighted_source_reading E env t
+  · simp only [WrittenConic.unweightedIntegrandFor, WrittenConic.literalQuartic, binomial, x, d, e, p, q,
+      add, mul, WrittenConic.sq, ite_true]
+    read_rule
+    simp [linear, CubicNormalization.quad, middle, ← pow_mul, realWithHeads_pow]
+
+private theorem chart_data (literal : Bool) (E : HeadInterpretation ℝ) (env : String → ℝ) (t : ℝ)
+    (hΔ : middle literal env ^ 2 < 4 * env "a" * env "c") (hd : env "d" ≠ 0) (he : env "e" ≠ 0)
     (hD : 0 < linear (env "d") (env "e") (t ^ 2))
-    (hT : 0 < CubicNormalization.quad (env "a") (env "b") (env "c") (t ^ 2)) :
-    let A := CubicNormalization.quad (env "a") (env "b") (env "c") (anchor (env "d") (env "e"))
+    (hT : 0 < CubicNormalization.quad (env "a") (middle literal env) (env "c") (t ^ 2)) :
+    let A := CubicNormalization.quad (env "a") (middle literal env) (env "c") (anchor (env "d") (env "e"))
     let C := -env "d" * A
     let R := env "e" / env "d"
-    let B := CubicNormalization.center (env "a") (env "b") (env "c") (anchor (env "d") (env "e"))
-    let H := height (env "a") (env "b") (env "c") (anchor (env "d") (env "e"))
+    let B := CubicNormalization.center (env "a") (middle literal env) (env "c") (anchor (env "d") (env "e"))
+    let H := height (env "a") (middle literal env) (env "c") (anchor (env "d") (env "e"))
     let w := signed (env "d") (env "e") R B H t
-    Reads E (Function.update env "x" t) signedMap w ∧
-    Reads E (Function.update env "x" w) residual
+    Reads E (Function.update env "x" t) (signedMap literal) w ∧
+    Reads E (Function.update env "x" w) (residual literal)
       (2 / ((w ^ 2 - (-R / (orientation C * distance R B H))) *
         CubicLegendre.radical (modulus C R B H) w)) ∧
-    (∀ v : ℝ, Reads E (Function.update env "x" v) prefactor (-env "e" / (2 * scale C R B H))) := by
+    (∀ v : ℝ, Reads E (Function.update env "x" v) (prefactor literal) (-env "e" / (2 * scale C R B H))) := by
   intro A C R B H w
   have hc := leading_pos hΔ hT
   have hA : 0 < A := quad_pos hc hΔ _
   have hH : 0 < H := height_pos hc hΔ
   have hC : C ≠ 0 := mul_ne_zero (neg_ne_zero.2 hd) hA.ne'
   have hread (v : ℝ) :
-      Reads E (Function.update env "x" v) len (distance R B H) ∧
-      Reads E (Function.update env "x" v) leading C ∧
+      Reads E (Function.update env "x" v) (len literal) (distance R B H) ∧
+      Reads E (Function.update env "x" v) (leadFor literal) C ∧
       Reads E (Function.update env "x" v) r R ∧
-      Reads E (Function.update env "x" v) α B ∧ Reads E (Function.update env "x" v) β H := by
-    obtain ⟨_, hr, hB, hH', hC'⟩ := read_coefficients (E := E) env v hc hΔ hd he
+      Reads E (Function.update env "x" v) (centerFor literal) B ∧ Reads E (Function.update env "x" v) (heightFor literal) H := by
+    obtain ⟨hr, hB, hH', hC'⟩ := coefficients_for literal E env v hc hΔ hd he
     exact ⟨((hr.subtr hB).square.plus hH'.square).radical (by positivity), hC', hr, hB, hH'⟩
   have hL : 0 < distance R B H := by unfold distance; positivity
   have zread (v : ℝ) : Reads E (Function.update env "x" v) x v := by
@@ -98,33 +171,35 @@ private theorem chart_data (E : HeadInterpretation ℝ) (env : String → ℝ) (
     have hMod := (h1.subtr ((hDir.times (hR.subtr hB)).quotient hLen hL.ne')).quotient h2 two_ne_zero
     have hRad : 0 < CubicLegendre.radical (modulus C R B H) w := radical_pos (modulus_range hC hH.ne').2
     have hRad' := (h1.plus (zread w).square).square.subtr ((h4.times hMod).times (zread w).square)
-    have hRoot : Reads E ρ (root radicandExpr) (CubicLegendre.radical (modulus C R B H) w) :=
+    have hRoot : Reads E ρ (root (radicandExpr literal)) (CubicLegendre.radical (modulus C R B H) w) :=
       hRad'.radical (Real.sqrt_pos.1 hRad).le
     exact h2.quotient (((zread w).square.subtr hs).times hRoot) (mul_ne_zero hPole hRad.ne')
   · intro v
     obtain ⟨hLen, hLead, _, _, _⟩ := hread v
     have hg : 0 < scale C R B H := by unfold scale; positivity
-    have hGain : Reads E (Function.update env "x" v) gain (scale C R B H) := by
+    have hGain : Reads E (Function.update env "x" v) (gain literal) (scale C R B H) := by
       unfold scale
       rw [pow_succ]
       exact (hLead.absolute.times (hLen.square.times hLen)).radical (by positivity)
     have h2 : Reads E (Function.update env "x" v) (.int 2) 2 := by exact_mod_cast Reads.lit (E := E) 2
     exact (parameter env v "e" (by decide)).minus.quotient (h2.times hGain) (mul_ne_zero two_ne_zero hg.ne')
-theorem rule_holds_real : CalculusRule.HoldsForAllExponentsWithHeads [] rule .real := by
+theorem rule_for_holds_real (literal : Bool) :
+    CalculusRule.HoldsForAllExponentsWithHeads [] (ruleFor literal) .real := by
   refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
   let L := InterpretationLaws.realWithHeads E
   refine L.substitution_holds_near_point fun env hc t hF => ?_
-  have hg : env "b" ^ 2 < 4 * env "a" * env "c" ∧ env "d" ≠ 0 ∧ env "e" ≠ 0 ∧
+  have hg : middle literal env ^ 2 < 4 * env "a" * env "c" ∧ env "d" ≠ 0 ∧ env "e" ≠ 0 ∧
       env "q" = 1 / 2 ∧ env "p" = -1 / 2 := by
-    simp only [rule, guards, discriminant, a, b, c, d, e, q, p, neg, WrittenConic.sq, add, sub, mul, div] at hc
-    read_rule at hc
-    rw [realWithHeads_lt, neg_one_mul, ← sub_eq_add_neg, sub_pos] at hc
-    simpa only [div_eq_mul_inv, one_mul, Int.cast_neg, Int.cast_one, neg_one_mul, neg_div] using hc
+    cases literal <;> simp only [ruleFor, guards, discriminantFor, discriminant, a, b, c, d, e, q, p,
+      neg, WrittenConic.sq, add, sub, mul, div, Bool.false_eq_true, ite_false, ite_true] at hc <;>
+      read_rule at hc <;>
+      simp only [realWithHeads_lt, neg_one_mul, ← sub_eq_add_neg, sub_pos] at hc <;>
+      simpa [middle, div_eq_mul_inv, neg_div] using hc
   obtain ⟨hΔ, hd, he, hq, hp⟩ := hg
   have hj : env "q" + 1 / 2 = ((1 : ℤ) : ℝ) := by rw [hq]; norm_num
   have hk : env "p" + 1 / 2 = ((0 : ℤ) : ℝ) := by rw [hp]; norm_num
   let a₀ := env "a"
-  let b₀ := env "b"
+  let b₀ := middle literal env
   let c₀ := env "c"
   let d₀ := env "d"
   let e₀ := env "e"
@@ -137,8 +212,8 @@ theorem rule_holds_real : CalculusRule.HoldsForAllExponentsWithHeads [] rule .re
   let D := fun v : ℝ => linear d₀ e₀ (v ^ 2)
   let T := fun v : ℝ => CubicNormalization.quad a₀ b₀ c₀ (v ^ 2)
   have data (v : ℝ) (hv : TermIsDefined (realField E) (realPowers E) (Function.update env "x" v)
-      (WrittenConic.unweightedIntegrand x q)) : 0 < D v ∧ 0 < T v := by
-    obtain ⟨hD, hT⟩ := (unweighted_source_reading E env v).1.mp hv
+      (WrittenConic.unweightedIntegrandFor literal x q)) : 0 < D v ∧ 0 < T v := by
+    obtain ⟨hD, hT⟩ := (source_reading_for literal E env v).1.mp hv
     exact ⟨source_positive E hD hj, source_positive E hT hk⟩
   obtain ⟨hD, hT⟩ := data t hF.self_of_nhds
   have hlead := leading_pos hΔ hT
@@ -169,20 +244,20 @@ theorem rule_holds_real : CalculusRule.HoldsForAllExponentsWithHeads [] rule .re
     exact (div_ne_zero he hD.ne') (by simpa [hz] using hU.symm)
   refine ⟨w, w', f₀, hw.hasDerivAt, hF.mono fun v hv => ?_, ?_, ?_, ?_, ?_⟩
   · obtain ⟨hvD, hvT⟩ := data v hv
-    exact (chart_data E env v hΔ hd he hvD hvT).1.1
+    exact (chart_data literal E env v hΔ hd he hvD hvT).1.1
   · intro v
-    simp only [rule, signedMap, signedScaleExpr, len, absE, r, α, β, leading, discriminant, τ, quad,
-      binomial, x, a, b, c, d, e, neg, root, add, sub, mul, div, WrittenConic.sq]
-    read_rule
-    norm_num [w, R, B, H, τ₀, a₀, b₀, c₀, d₀, e₀, signed, signedScale, distance,
-      CubicNormalization.center, height, anchor, CubicNormalization.quad, linear, div_eq_mul_inv,
-      sub_eq_add_neg, Function.update]
-    rfl
+    cases literal <;> simp only [ruleFor, signedMap, signedScaleExpr, len, absE, r, centerFor, heightFor,
+      leadFor, anchorQuad, discriminantFor, α, β, leading, discriminant, τ, quad, binomial, x, a, b, c, d, e,
+      neg, root, add, sub, mul, div, WrittenConic.sq, Bool.false_eq_true, ite_false, ite_true] <;> read_rule <;>
+      norm_num [w, R, B, H, τ₀, a₀, b₀, c₀, d₀, e₀, middle, signed, signedScale, distance,
+        CubicNormalization.center, height, anchor, CubicNormalization.quad, linear, div_eq_mul_inv,
+        sub_eq_add_neg, Function.update] <;> rfl
   · rw [← hw.map_nhds_eq hw₀]
     exact hF.mono fun v hv => let ⟨hvD, hvT⟩ := data v hv
-      (chart_data E env v hΔ hd he hvD hvT).2.1.1
-  · simp only [rule]
-    rw [(unweighted_source_reading E env t).2, (chart_data E env t hΔ hd he hD hT).2.1.2]
+      (chart_data literal E env v hΔ hd he hvD hvT).2.1.1
+  · change exprValue _ _ (Function.update env "x" t) (WrittenConic.unweightedIntegrandFor literal x q) =
+      f₀ * (exprValue _ _ (Function.update env "x" (w t)) (residual literal) * w')
+    rw [(source_reading_for literal E env t).2, (chart_data literal E env t hΔ hd he hD hT).2.1.2]
     have h := source_half_orders (f := 1) (m := 0) (j := 0) hlead hΔ hD (by norm_num) hj hk
     simp only [Real.rpow_zero, one_mul, Int.mul_zero, zpow_zero, zpow_one, mul_one] at h
     rw [h]
@@ -200,12 +275,21 @@ theorem rule_holds_real : CalculusRule.HoldsForAllExponentsWithHeads [] rule .re
     rw [hFactor, hKer]
     ring
   · exact Filter.Eventually.of_forall fun v Z => by
-      have h := (chart_data E env t hΔ hd he hD hT).2.2 v
+      have h := (chart_data literal E env t hΔ hd he hD hT).2.2 v
       have hEq := h.2
       have hDef := h.1
       -- The coefficient contains no integration variable or residual value.
-      simp only [rule, prefactor, gain, len, leading, r, α, β, τ, quad, discriminant, absE, neg, root,
-        a, b, c, d, e, add, sub, mul, div, WrittenConic.sq] at hEq hDef ⊢
-      read_rule at hEq hDef ⊢
-      simpa only [true_and, and_true] using And.intro hDef (congrArg (fun z => z * Z "I1" (w v)) hEq)
+      cases literal <;>
+        simp only [ruleFor, prefactor, gain, len, leadFor, centerFor, heightFor, anchorQuad, discriminantFor,
+          leading, r, α, β, τ, quad, discriminant, absE, neg, root, a, b, c, d, e, add, sub, mul, div,
+          WrittenConic.sq, Bool.false_eq_true, ite_false, ite_true] at hEq hDef ⊢ <;>
+        read_rule at hEq hDef ⊢ <;>
+        simpa only [true_and, and_true] using And.intro hDef (congrArg (fun z => z * Z "I1" (w v)) hEq)
+
+theorem rule_holds_real : CalculusRule.HoldsForAllExponentsWithHeads [] rule .real :=
+  rule_for_holds_real false
+
+theorem literal_rule_holds_real : CalculusRule.HoldsForAllExponentsWithHeads [] literalRule .real :=
+  rule_for_holds_real true
+
 end OSR.RubiExtension.Trinomials.WrittenCubic.SignedUnweighted

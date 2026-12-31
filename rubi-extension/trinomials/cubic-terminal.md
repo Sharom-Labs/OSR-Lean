@@ -285,3 +285,23 @@ denote the two normalized primitives at `w`, the result is
 zero. The numerical replay evaluates the written terminal expressions
 on both sides and at zero; it supplies the checked correction above and
 does not claim that Rubi selects a shared reduction rule.
+
+### Literal quartic in the signed pole rule
+
+`SignedLiteralSimplePoleReal` handles `a+c*x^4` without an optional
+quadratic term. It specializes the same signed chart with `b=0` and
+retains the original regular center. For work problem 37893, use
+`a=9,c=16,d=1,e=±1` in the plus-sign convention of the rule. Then
+`len=3/5`, `k=(5+3*e)/10` and `s=5*e/3`. The replay matches the literal
+normalization and checks the resulting kernel against the exact written
+pole pattern and guard. It differentiates the written terminal after
+pullback on both sides of zero and at zero. No Hermite step is required
+for this quotient.
+
+The order, `d!=0`, and `e!=0` witnesses just above already have `b=0`.
+For the literal discriminant guard take `a=d=e=1,c=-1,x=0`. The original
+quotient is regular but `a+c*(-d/e)^2=0`, so its proposed chart is undefined.
+For `FreeQ`, replace `a=9,c=16` by `a=9*(1+x^2),c=16*(1+x^2)` in the
+positive-`e` instance. The chart coordinate, modulus and pole do not
+change, but the outside factor acquires `(1+x^2)^(-1/2)`. Differentiating
+that factor introduces a nonzero term on a punctured interval near zero.

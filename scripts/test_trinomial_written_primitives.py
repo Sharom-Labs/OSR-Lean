@@ -112,6 +112,46 @@ class CubicTerminals(unittest.TestCase):
             for x in map(mp.mpf, ('-2', '-0.5', '0', '0.5', '2')):
                 self.close(mp.diff(primitive, x), mp.sqrt((1+x*x)*(1+x**4)))
 
+    def test_literal_work_37893_reaches_the_written_pole_terminals(self):
+        key = 'integration.rubiExtension01_02_02_03SignedLiteralSimplePoleReal'
+        rule = next(r for r in read_rules() if r.id == key)
+
+        def rational_root(body):
+            if isinstance(body, (int, Fraction)) and body >= 0:
+                a, b = isqrt(body.numerator), isqrt(body.denominator)
+                if Fraction(a*a, b*b) == body:
+                    return Fraction(a, b)
+            return ('Sqrt', body)
+
+        def no_residual(body):
+            self.fail(f'unresolved Legendre kernel: {body}')
+
+        poles = [self.rules['Pole'+name] for name in ('MinusOne', 'PlusOne', 'Negative', 'Positive')]
+        for e, name in ((-1, 'Negative'), (1, 'Positive')):
+            with self.subTest(e=e), mp.workdps(60):
+                source = eval_term(freeze(term('(1+e*x^2)^(1/2)*(9+16*x^4)^(-1/2)')), {'e': e})
+                trace = Counter()
+                utilities = {'Sqrt': rational_root, 'Abs': abs}
+                result = Downvalues([rule], trace, utilities=utilities).solve(source, no_residual)
+                [pull] = [a for a in result[1:] if isinstance(a, tuple) and a[0] == 'Subst']
+                scale = [a for a in result[1:] if a != pull]
+                _, (_, kernel, binder), _, value = pull
+                self.assertEqual(binder, 'x')
+                # Check the instantiated pattern exactly: the evaluator has
+                # already collapsed -4*k to a single rational coefficient.
+                k, s = Fraction(5+3*e, 10), Fraction(5*e, 3)
+                bindings = {'k': k, 's': s, 'x': 'x', **utilities}
+                blanks = bindings | {'k_.': k, 's_': s, 'x_': 'x'}
+                matches = [r for r in poles
+                           if eval_term(freeze(r.pattern[1]), blanks) == kernel
+                           and eval_term(freeze(r.guards), bindings)]
+                self.assertEqual([r.id for r in matches], [self.rules['Pole'+name].id])
+                self.assertEqual(trace, {key: 1})
+                primitive = eval_term(freeze(matches[0].result), bindings)
+                pullback = ('Multiply', *scale, ('Subst', primitive, binder, value))
+                for x in map(mp.mpf, ('-0.7', '-0.3', '0', '0.3', '0.7')):
+                    self.close(mp.diff(lambda v: numeric(pullback, {'x': v}), x), numeric(source, {'x': x}))
+
     def test_unsplit_work_37902_keeps_the_quadratic_branch_whole(self):
         with mp.workdps(60):
             q = -1 / mp.sqrt(2)

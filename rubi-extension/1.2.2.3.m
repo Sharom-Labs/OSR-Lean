@@ -201,6 +201,25 @@ Int[(d_.+e_.*x_^2)^q_.*(a_.+c_.*x_^4)^p_, x_Symbol] :=
 (* A radical quotient with only a simple pole in the cubic coordinate.
    The signed chart is regular at x = 0 when d is positive. *)
 
+(* integration.rubiExtension01_02_02_03SignedLiteralSimplePoleReal *)
+Int[(d_.+e_.*x_^2)^q_.*(a_.+c_.*x_^4)^p_, x_Symbol] :=
+  With[{t = (-d)/e},
+    With[{a0 = a+c*t^2},
+      With[{lead = (-d)*a0},
+        With[{r = e/d},
+          With[{al = (-(2*c*t))/(2*a0)},
+            With[{be = Sqrt[4*a*c]/(2*a0)},
+              With[{len = Sqrt[(r-al)^2+be^2]},
+                With[{dir = lead/Abs[lead]},
+                  With[{h = dir*len},
+                    With[{g = Sqrt[Abs[lead]*(len^2*len)]},
+                      With[{k = (1-(dir*(r-al))/len)/2},
+                        With[{s = (-r)/h},
+                          Dist[(-e)/(2*g),
+                            Subst[Int[2/((x^2-s)*Sqrt[(1+x^2)^2-4*k*x^2]),x],
+                              x,(Sqrt[e^2/(Abs[d]*len)]*x)/Sqrt[d+e*x^2]],x]]]]]]]]]]]]] /;
+  FreeQ[{a,c,d,e,p,q},x] && GtQ[4*a*c,0] && NeQ[d,0] && NeQ[e,0] && EqQ[q,1/2] && EqQ[p,-(1/2)]
+
 (* integration.rubiExtension01_02_02_03SignedSimplePoleReal *)
 Int[(d_.+e_.*x_^2)^q_.*(a_.+b_.*x_^2+c_.*x_^4)^p_, x_Symbol] :=
   With[{t = (-d)/e},
