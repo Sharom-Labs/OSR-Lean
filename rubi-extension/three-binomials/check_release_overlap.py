@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""Check a release overlap and the two fallback insertion anchors.
+
+This checks patterns and guards on one literal overlap; it does not model
+Rubi downvalue order or read a benchmark corpus.
+"""
+import csv
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'scripts'))
+from check_rubi_extension import read_rules
+from rubi_extension_match import eval_term, freeze, match
+from rubi_status.rule_lists import parse_full_form
+
+with (ROOT / 'data/rubi-release-rules.tsv').open() as table:
+    rows = list(csv.DictReader(table, delimiter='\t'))
+
+
+def section(number):
+    return sorted((r for r in rows if f'/1.1.2.{number} (' in r['section']),
+                  key=lambda r: int(r['rule']))
+
+
+for number, last in ((5, 40), (6, 20)):
+    release = section(number)
+    expected = set(range(1, last + 1)) - ({20} if number == 5 else set())
+    assert {int(r["rule"]) for r in release} == expected
+    assert len(release) == len(expected)
+    refusal = release[-1]
+    assert parse_full_form(refusal['result'])[0] == 'Unintegrable'
+    assert [h[0] for h in parse_full_form(refusal['conditions'])[1:]] == ['FreeQ']
+    assert all(parse_full_form(r['result'])[0] != 'Unintegrable' for r in release[:-1])
+
+
+# Literal mixed-sign overlap: 1/((1+x²)√(1−x²)√(1+2x²)).
+# Keep the scalar 1 and the grouped reciprocal as written in both rules.
+x2 = ('Power', 'x', 2)
+subject = ('Multiply', 1, ('Power', ('Multiply', ('Add', 1, x2),
+           ('Sqrt', ('Add', 1, ('Multiply', -1, x2))),
+           ('Sqrt', ('Add', 1, ('Multiply', 2, x2)))), -1))
+
+
+def numeric_comparisons(t):
+    # This witness uses exact rational arguments in every comparison.
+    if not isinstance(t, tuple):
+        return t
+    head, *args = t
+    args = tuple(map(numeric_comparisons, args))
+    if head in ('GeQ', 'LeQ'):
+        return ('Not', ('LtQ' if head == 'GeQ' else 'GtQ', *args))
+    return (head, *args)
+
+
+def applicable(pattern, guards):
+    return any(eval_term(numeric_comparisons(guards), e) is True
+               for e in match(pattern, subject, {'x': 'x'}))
+
+
+released_pi = section(5)[16]
+# The release table spells an optional blank `b.` rather than `b_.`.
+pattern = freeze(parse_full_form(re.sub(r'\b([a-z])\.', r'\1_.', released_pi['pattern'])))[1]
+guards = ('And', *freeze(parse_full_form(released_pi['conditions']))[1:])
+assert 'EllipticPi' in released_pi['result']
+
+assert applicable(pattern, guards)
+new_pi = next(r for r in read_rules() if r.id.endswith('TwoBinomialFinitePole'))
+assert applicable(freeze(new_pi.pattern[1]), freeze(new_pi.guards))
+print('Release overlap: §1.1.2.5 #17 and TwoBinomialFinitePole both match; '
+      'terminal insertion anchors are #40 and §1.1.2.6 #20')

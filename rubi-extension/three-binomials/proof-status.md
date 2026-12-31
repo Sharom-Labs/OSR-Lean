@@ -302,8 +302,12 @@ The check differentiates the complete specialization in both fields;
 it does not replay the released dispatcher on the symbolic row.
 
 The released two-root Pi terminals must be tried first (notably §5
-#17 and the equivalent pole residuals of #19). Agreement and derivative
-checks do not yet verify automatic release precedence.
+#17 and the equivalent pole residuals of #19).
+`check_release_overlap.py` matches both the released #17 terminal and
+`TwoBinomialFinitePole` on `1/((1+x²)√(1−x²)√(1+2x²))`, using both sets
+of written guards. It verifies that the insertion anchors in the release
+inventory are the refusal rules §5 #40 and §6 #20, not productive rules.
+This is a static overlap check, not a run of Rubi downvalue dispatch.
 
 ## Finite-pole composition and the slope conic chart
 
