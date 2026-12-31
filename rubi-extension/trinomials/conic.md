@@ -54,7 +54,10 @@ charts. For 38134 with `a=d=e=1,c=-1`, the finite-chart residual is
 
 The replay checks its exact partial fractions, leaves `1+z²` whole, and
 matches the released elementary rules on the centered terms before
-checking the pulled-back derivative. The zero weights use §1.2.2.3.
+checking the pulled-back derivative. The finite-chart replay also reaches
+released elementary terminals for this specialization of all fifteen
+orders, including Laurent terms at zero and linear poles at `z=±1`.
+The zero weights use §1.2.2.3.
 
 The coefficient witnesses above already have the literal shape. For
 `FreeQ`, set `f=1+x²` and `m=2` in a chart with nonzero source:

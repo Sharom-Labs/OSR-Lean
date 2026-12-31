@@ -86,6 +86,8 @@ def numeric(tree, env):
         'EllipticE': mp.ellipe, 'EllipticPi': mp.ellippi, 'AppellF1': mp.appellf1,
     }
     values = [numeric(a, env) for a in args]
+    if head == 'Log' and env.get('_real_log'):
+        return mp.log(abs(values[0]))
     if head in ('Add', 'Multiply'):
         return operators[head](values)
     return operators[head](*values)
@@ -283,7 +285,17 @@ def center_euler_fractions(split):
     for piece in sp.Add.make_args(split):
         num, den = sp.fraction(piece)
         unit, factors = sp.factor_list(den, Z)
+        if not factors or factors[0][0] == Z:
+            centered[0].extend(read_rational(coeff * Z**degree / den)
+                               for (degree,), coeff in sp.Poly(num, Z).terms())
+            continue
         [(factor, order)] = factors
+        if sp.degree(factor, Z) == 1:
+            offset = factor.subs(Z, 0)
+            num = sp.Poly(num.subs(Z, Z-offset) / unit, Z)
+            centered[offset].extend(read_rational(coeff * Z**(degree-order))
+                                    for (degree,), coeff in num.terms())
+            continue
         offset = {Z**2 + 2*Z - 1: 1, Z**2 - 2*Z - 1: -1, Z**2 + 1: 0}[factor]
         num = sp.Poly(num.subs(Z, Z-offset) * (-1 if offset else 1)**order / unit, Z)
         for (degree,), coeff in num.terms():
@@ -295,6 +307,7 @@ class ReleasedRationalTerminal(unittest.TestCase):
     def euler_terminals(self):
         rules = [release_rule(section, number) for section, number in (
             ('1.1.2.1', 9), ('1.1.2.2', 2), ('1.1.2.1', 10), ('1.1.2.1', 13),
+            ('1.1.1.1', 16), ('1.1.1.1', 30), ('1.1.1.1', 15),
         )]
         trace = Counter()
 
@@ -322,9 +335,10 @@ class ReleasedRationalTerminal(unittest.TestCase):
         self.assertEqual(trace, {key: 1})
         _, (_, residual, binder), _, value = pullback
         self.assertEqual(binder, 'x')
-        self.check_euler_primitive(source, residual, value, 1, expected_rules)
+        self.check_euler_primitive(source, residual, value, 1, expected_rules,
+                                   include_center=weight is None or weight >= 0)
 
-    def check_euler_primitive(self, source, residual, value, scale, expected_rules):
+    def check_euler_primitive(self, source, residual, value, scale, expected_rules, include_center=True):
         split = rational_split(residual)
         centered = center_euler_fractions(split)
         rebuilt = sum(rational_expression(body).subs(Z, Z+offset) for offset, body in centered.items())
@@ -332,14 +346,19 @@ class ReleasedRationalTerminal(unittest.TestCase):
 
         rules, trace, solver, no_residual = self.euler_terminals()
         parts = {offset: solver.solve(body, no_residual) for offset, body in centered.items()}
-        self.assertEqual(trace, {rules[i].id: count for i, count in expected_rules.items()})
+        if expected_rules is not None:
+            self.assertEqual(trace, {rules[i].id: count for i, count in expected_rules.items()})
+        self.assertTrue(trace)
 
         def primitive(x):
             z = numeric(value, {'x': x})
-            return numeric(scale, {'x': x}) * sum(numeric(part, {'x': z+offset}) for offset, part in parts.items())
+            return numeric(scale, {'x': x}) * sum(numeric(part, {'x': z+offset, '_real_log': True})
+                                                     for offset, part in parts.items())
 
         with mp.workdps(60):
             for x in map(mp.mpf, ('-0.8', '-0.3', '0', '0.3', '0.8')):
+                if x == 0 and not include_center:
+                    continue
                 got, want = mp.diff(primitive, x), numeric(source, {'x': x})
                 self.assertLessEqual(abs(got-want), mp.mpf('1e-44') * max(1, abs(want)))
 
@@ -376,6 +395,12 @@ class ReleasedRationalTerminal(unittest.TestCase):
 
     def test_work_38134_from_weighted_literal_conic_to_released_terminals(self):
         self.check_conic_work('-1/2', {0: 4, 1: 1, 2: 1, 3: 1}, weight=2)
+
+    def test_finite_conic_work_reaches_released_terminals(self):
+        for origin, q, lowest in ((38135, '-1/2', -4), (38143, '-3/2', -2)):
+            for weight in range(lowest, 11, 2):
+                with self.subTest(problem=origin-weight//2):
+                    self.check_conic_work(q, None, weight=weight or None)
 
     def test_weighted_literal_conic_normalizes_the_weighted_work_orders(self):
         shapes = [(38135 - m//2, m, '-1/2') for m in range(-4, 11, 2) if m]
