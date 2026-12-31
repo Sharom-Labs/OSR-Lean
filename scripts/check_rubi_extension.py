@@ -19,6 +19,7 @@ import rubi_extension_harmonics as harmonics
 import rubi_extension_lambert as lambert
 import rubi_extension_reciprocal as reciprocal
 from rubi_extension_forms import ANGLES, DEFAULT
+from rubi_extension_conditional import has_conditional
 import rubi_extension_logarithms as logarithms
 import rubi_extension_three_binomials as three_binomials
 import rubi_extension_trinomials as trinomials
@@ -363,6 +364,31 @@ def check_lambert(index, rule, row):
             raise ValueError(f'{rule.id}: Lambert W kernel statement differs: {name}')
 
 
+def check_conditional(index, rule, row, schema):
+    if schema is None:
+        raise ValueError(f'{rule.id}: no typed translation for the written conditional result')
+    schema.check_written(rule)
+    for name, expected in schema.definitions.items():
+        if name not in index:
+            raise ValueError(f'{rule.id}: missing conditional chart definition {name}')
+        source, decl = index[name]
+        actual = without_lean_comments(source.text[decl.at+len(decl.short):decl.end])
+        if decl.kind != 'def' or compact(actual) != compact(expected):
+            raise ValueError(f'{rule.id}: conditional chart definition differs: {name}')
+    for domain in ('real', 'complex'):
+        name = row['lean_' + domain]
+        expected = schema.statements.get(domain)
+        if expected is None:
+            if name:
+                raise ValueError(f'{rule.id}: no conditional statement for the {domain} domain')
+            continue
+        if name != expected[0] or name not in index:
+            raise ValueError(f'{rule.id}: expected the {domain} conditional theorem {expected[0]}')
+        source, decl = index[name]
+        if decl.kind != 'theorem' or compact(exponential_signature(source, decl)) != compact(expected[1]):
+            raise ValueError(f'{rule.id}: conditional theorem statement differs: {name}')
+
+
 def check_statement(index, rule, data, row, root=ROOT):
     if is_exponential(rule, row):
         check_exponential(index, rule, row)
@@ -372,6 +398,11 @@ def check_statement(index, rule, data, row, root=ROOT):
         return
     form = FORMS.get(rule.path.name, DEFAULT)
     typed = TYPED_RULES.get(rule.id)
+    if not typed and (conditional := form.conditional(rule)) is not None:
+        check_conditional(index, rule, row, conditional)
+        return
+    if not typed and has_conditional(rule.result):
+        check_conditional(index, rule, row, None)
     schema = match_schema(rule) if data is None and not typed else None
     if typed:
         if row['lean_real']:
@@ -448,6 +479,8 @@ def check(root, write=False):
             data = None
         elif r.id in TYPED_RULES:
             TYPED_RULES[r.id].check_rubi(r)
+            data = None
+        elif has_conditional(r.result) or FORMS.get(r.path.name, DEFAULT).conditional(r) is not None:
             data = None
         else:
             data = None if match_schema(r) else translate_rule(r, pattern_domain=FORMS.get(r.path.name, DEFAULT).pattern_domain)
