@@ -2,10 +2,14 @@ module
 
 public import OSR.Rubi.Chapter08.Section08_08.StatedRules002To026
 public import OSR.Toolkit.VariantCoverage
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+
 import OSR.FractionalPower.PrincipalValues.Refutations
 import OSR.FractionalPower.RealCounterexample
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.JumpNoAntiderivative
+
 import OSR.Toolkit.PolyLog
 import OSR.Toolkit.UndefinedWrittenResult
 
@@ -272,5 +276,142 @@ theorem rubi08_08Rule016XPowerTimesPolylogOfLinearPowerReductionAsPrinted_covere
   · obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning HeadSemantics.complex rubi08_08Rule016XPowerTimesPolylogOfLinearPowerReductionAsPrinted.heads
       (by simp [AllHeadsHaveMeaning, rubi08_08Rule016XPowerTimesPolylogOfLinearPowerReductionAsPrinted.heads, Heads.polyLog])
     exact ⟨E, zeroInterceptSample, 1, hE, polylog_zero_intercept_source_complex E hE⟩
+
+private def spikeSample {K : Type} [Ring K] (s : String) : K :=
+  if s = "a" then -1 else if s = "n" then 0 else 1
+
+private def spikeHead {K : Type} [Ring K] [DecidableEq K] (E : HeadInterpretation K) : HeadInterpretation K :=
+  { E with fn := fun _ xs => if xs = [2] then 1 else 0, fnDefined := fun _ _ => True }
+
+local notation "R₁₀" => rubi08_08Rule010PowerOfLogOfXPowerTimesPolylogOfXPowerOverXReductionAsPrinted
+
+private theorem spike_source_real {E : HeadInterpretation ℝ}
+    (hE : E.Admits HeadSemantics.real rubi08_08Rule010PowerOfLogOfXPowerTimesPolylogOfXPowerOverXReductionAsPrinted.heads) {y : ℝ} (hy : 1 < y) :
+    (CoverageReading.real (spikeHead E)).defined R₁₀ (Function.update spikeSample "x" y) (R₁₀).body ∧
+    evalWithPowers (FieldInterpretation.real.withHeadInterpretation (spikeHead E))
+      (PowerExtension.realWithHeads (spikeHead E)) (Function.update spikeSample "x" y) (R₁₀).body =
+      (if y = 2 then (-2 / 3 : ℝ) else -1 / 2) * Real.log y / y := by
+  have pl := PolyLogDerivativeLaws.real hE
+  have hpos : 0 < y := by linarith
+  have hl := Real.log_pos hy
+  have hD1 := (pl.dom 0 (-1)).2 (show (-1 : ℝ) < 1 by norm_num)
+  have hD2 := (pl.dom 0 (-2)).2 (show (-2 : ℝ) < 1 by norm_num)
+  have hV1 := (pl.head 0 (-1)).trans (Heads.realPolyLog_zero_left (by norm_num))
+  have hV2 := (pl.head 0 (-2)).trans (Heads.realPolyLog_zero_left (by norm_num))
+  change E.headDefined _ _ at hD1 hD2
+  change E.head _ _ = _ at hV1 hV2
+  rcases eq_or_ne y 2 with rfl | hy2
+  · poly_defined [CoverageReading.real, rubi08_08Rule010PowerOfLogOfXPowerTimesPolylogOfXPowerOverXReductionAsPrinted, rubi08_08Rule010PowerOfLogOfXPowerTimesPolylogOfXPowerOverXReduction,
+      spikeHead, spikeSample, hD2, hV2, hl, div_eq_mul_inv, mul_comm]
+  · poly_defined [CoverageReading.real, rubi08_08Rule010PowerOfLogOfXPowerTimesPolylogOfXPowerOverXReductionAsPrinted, rubi08_08Rule010PowerOfLogOfXPowerTimesPolylogOfXPowerOverXReduction,
+      spikeHead, spikeSample, hy2, hpos, hpos.ne', hl, hD1, hV1, div_eq_mul_inv, mul_comm]
+
+private theorem spike_source_complex {E : HeadInterpretation ℂ}
+    (hE : E.Admits HeadSemantics.complex rubi08_08Rule010PowerOfLogOfXPowerTimesPolylogOfXPowerOverXReductionAsPrinted.heads) {y : ℂ} (hy : 1 < y.re) :
+    (CoverageReading.complex (spikeHead E)).defined R₁₀ (Function.update spikeSample "x" y) (R₁₀).body ∧
+    evalWithPowers (FieldInterpretation.complex.withHeadInterpretation (spikeHead E))
+      (PowerExtension.complexWithHeads (spikeHead E)) (Function.update spikeSample "x" y) (R₁₀).body =
+      (if y = 2 then (-2 / 3 : ℂ) else -1 / 2) * Complex.log y / y := by
+  have pl := PolyLogDerivativeLaws.complex hE
+  have hslit : y ∈ Complex.slitPlane := Or.inl (by linarith)
+  have hy0 := Complex.slitPlane_ne_zero hslit
+  have hl : Complex.log y ≠ 0 := by
+    intro he
+    have hh := Complex.exp_log hy0
+    rw [he, Complex.exp_zero] at hh
+    simp [← hh] at hy
+  have hInt : ∃ k : ℤ, (1 : ℂ) = ↑k := ⟨1, by norm_num⟩
+  have hneg1 : (-1 : ℂ) ∈ Heads.polyLogPlane := Or.inr (by norm_num)
+  have hneg2 : (-2 : ℂ) ∈ Heads.polyLogPlane := Or.inr (by norm_num)
+  have hD1 := (pl.dom 0 (-1)).2 hneg1
+  have hD2 := (pl.dom 0 (-2)).2 hneg2
+  have hV1 := (pl.head 0 (-1)).trans (Heads.complexPolyLog_zero_left hneg1)
+  have hV2 := (pl.head 0 (-2)).trans (Heads.complexPolyLog_zero_left hneg2)
+  change E.headDefined _ _ at hD1 hD2
+  change E.head _ _ = _ at hV1 hV2
+  rcases eq_or_ne y 2 with rfl | hy2
+  · poly_defined [CoverageReading.complex, rubi08_08Rule010PowerOfLogOfXPowerTimesPolylogOfXPowerOverXReductionAsPrinted, rubi08_08Rule010PowerOfLogOfXPowerTimesPolylogOfXPowerOverXReduction,
+      spikeHead, spikeSample, hD2, hV2, hl, hInt, Complex.mem_slitPlane_iff, div_eq_mul_inv, mul_comm]
+  · poly_defined [CoverageReading.complex, rubi08_08Rule010PowerOfLogOfXPowerTimesPolylogOfXPowerOverXReductionAsPrinted, rubi08_08Rule010PowerOfLogOfXPowerTimesPolylogOfXPowerOverXReduction,
+      spikeHead, spikeSample, hy2, hslit, hy0, hl, hInt, hD1, hV1, div_eq_mul_inv, mul_comm]
+
+/-- On a regular written real source the unrestricted function `p` can change
+one value of the integrand, making a local antiderivative impossible. -/
+theorem rubi08_08Rule010PowerOfLogOfXPowerTimesPolylogOfXPowerOverXReductionAsPrinted_no_local_antiderivative_real :
+    ∃ (E : HeadInterpretation ℝ) (env : String → ℝ) (t : ℝ),
+      E.Admits HeadSemantics.real rubi08_08Rule010PowerOfLogOfXPowerTimesPolylogOfXPowerOverXReductionAsPrinted.heads ∧
+      (CoverageReading.real E).SourceAt R₁₀ env t ∧
+      ¬∃ F : ℝ → ℝ, ∀ᶠ v in 𝓝 t, HasDerivAt F
+        (evalWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E)
+          (Function.update env "x" v) (R₁₀).body) v := by
+  obtain ⟨E₀, hE₀⟩ := exists_admits_of_allHeadsHaveMeaning HeadSemantics.real
+    rubi08_08Rule010PowerOfLogOfXPowerTimesPolylogOfXPowerOverXReductionAsPrinted.heads polyLog_allHeadsHaveMeaning_real
+  let E := spikeHead E₀
+  let f := fun v : ℝ => evalWithPowers (FieldInterpretation.real.withHeadInterpretation E)
+    (PowerExtension.realWithHeads E) (Function.update spikeSample "x" v) (R₁₀).body
+  have hn : ∀ᶠ v : ℝ in 𝓝 2, 1 < v := Ioi_mem_nhds (by norm_num)
+  refine ⟨E, spikeSample, 2, hE₀, ⟨?_, hn.mono fun _ hv => (spike_source_real hE₀ hv).1⟩, ?_⟩
+  · intro c hc
+    obtain rfl := List.mem_singleton.1 hc
+    poly_defined [CoverageReading.real, spikeSample]
+  · rintro ⟨F, hF⟩
+    let g := fun v : ℝ => (-1 / 2 : ℝ) * Real.log v / v
+    have hG : ∀ᶠ v : ℝ in 𝓝 2, HasDerivAt (fun v => (-1 / 4 : ℝ) * Real.log v ^ 2) (g v) v := by
+      filter_upwards [hn] with v hv
+      have hv0 : v ≠ 0 := by linarith
+      refine (((Real.hasDerivAt_log hv0).pow 2).const_mul (-1 / 4)).congr_deriv ?_
+      simp [g, div_eq_mul_inv]
+      ring
+    have hfg : f =ᶠ[𝓝[>] (2 : ℝ)] g := by
+      have hgt : ∀ᶠ v : ℝ in 𝓝[>] 2, 2 < v := self_mem_nhdsWithin
+      filter_upwards [hn.filter_mono nhdsWithin_le_nhds, hgt] with v hv hgt
+      simpa [g, hgt.ne'] using (spike_source_real hE₀ hv).2
+    have he := eq_derivative_of_agree_right_real (f := f) hF hG hfg
+    dsimp only [f, E] at he
+
+    rw [(spike_source_real hE₀ (y := 2) (by norm_num)).2] at he
+    norm_num [g, div_eq_mul_inv] at he
+
+/-- The complex source has the same obstruction, without approaching any cut. -/
+theorem rubi08_08Rule010PowerOfLogOfXPowerTimesPolylogOfXPowerOverXReductionAsPrinted_no_local_antiderivative_complex :
+    ∃ (E : HeadInterpretation ℂ) (env : String → ℂ) (t : ℂ),
+      E.Admits HeadSemantics.complex rubi08_08Rule010PowerOfLogOfXPowerTimesPolylogOfXPowerOverXReductionAsPrinted.heads ∧
+      (CoverageReading.complex E).SourceAt R₁₀ env t ∧
+      ¬∃ F : ℂ → ℂ, ∀ᶠ v in 𝓝 t, HasDerivAt F
+        (evalWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
+          (Function.update env "x" v) (R₁₀).body) v := by
+  obtain ⟨E₀, hE₀⟩ := exists_admits_of_allHeadsHaveMeaning HeadSemantics.complex
+    rubi08_08Rule010PowerOfLogOfXPowerTimesPolylogOfXPowerOverXReductionAsPrinted.heads polyLog_allHeadsHaveMeaning_complex
+  let E := spikeHead E₀
+  let f := fun v : ℂ => evalWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
+    (PowerExtension.complexWithHeads E) (Function.update spikeSample "x" v) (R₁₀).body
+  have h2 : 1 < (2 : ℂ).re := by norm_num
+  have hn : ∀ᶠ v : ℂ in 𝓝 2, 1 < v.re := Complex.continuous_re.continuousAt.eventually (Ioi_mem_nhds h2)
+  refine ⟨E, spikeSample, 2, hE₀, ⟨?_, hn.mono fun _ hv => (spike_source_complex hE₀ hv).1⟩, ?_⟩
+  · intro c hc
+    obtain rfl := List.mem_singleton.1 hc
+    poly_defined [CoverageReading.complex, spikeSample]
+  · rintro ⟨F, hF⟩
+    let g := fun v : ℂ => (-1 / 2 : ℂ) * Complex.log v / v
+    have hgc : ContinuousAt g 2 := by
+      have hh := (Complex.hasDerivAt_log (z := 2) (Or.inl (by norm_num))).continuousAt
+      exact ((continuousAt_const.mul hh).div continuousAt_id (by norm_num) : ContinuousAt g 2)
+    have hfg : f =ᶠ[𝓝[≠] (2 : ℂ)] g := by
+      have hne : ∀ᶠ v : ℂ in 𝓝[≠] 2, v ≠ 2 := self_mem_nhdsWithin
+      filter_upwards [hn.filter_mono nhdsWithin_le_nhds, hne] with v hv hne
+      simpa [g, hne] using (spike_source_complex hE₀ hv).2
+    have hf := continuousAt_of_antiderivative (f := f) hF
+    have he := tendsto_nhds_unique (hf.continuousWithinAt.congr' hfg) hgc.continuousWithinAt
+    dsimp only [f, E] at he
+
+    rw [(spike_source_complex hE₀ h2).2] at he
+    have hl : Complex.log (2 : ℂ) ≠ 0 := by
+      intro he
+      have hh := Complex.exp_log (show (2 : ℂ) ≠ 0 by norm_num)
+      rw [he, Complex.exp_zero] at hh
+      norm_num at hh
+    have hm : (-2 / 3 : ℂ) * Complex.log 2 = (-1 / 2 : ℂ) * Complex.log 2 := by
+      simpa [g] using he
+    exact (by norm_num : (-2 / 3 : ℂ) ≠ -1 / 2) (mul_right_cancel₀ hl hm)
 
 end OSR.Rubi
