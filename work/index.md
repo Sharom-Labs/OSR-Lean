@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `4fe45ef7`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `39f801cc`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 [Good first proofs and condition reviews](good-first-proofs.md)
 
@@ -83,11 +83,11 @@ Generated from the status at `4fe45ef7`. One row per unit of work (a `Proofs<k>`
 | [Chapter01.Section01_02_01_01.ProofsReductions](units/Chapter01.Section01_02_01_01.ProofsReductions.md) | 1.2.1.1 (a+b x+c x^2)^p | 0 | 4 | 0 / 4 / 0 | open |
 | [Chapter01.Section01_02_01_01.ProofsRootSubstitutions](units/Chapter01.Section01_02_01_01.ProofsRootSubstitutions.md) | 1.2.1.1 (a+b x+c x^2)^p | 0 | 2 | 2 / 0 / 0 | open |
 | [Chapter01.Section01_02_01_02.ProofsClosedForms](units/Chapter01.Section01_02_01_02.ProofsClosedForms.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 0 | 14 | 0 / 14 / 0 | open |
-| [Chapter01.Section01_02_01_02.ProofsFactoredQuadratic](units/Chapter01.Section01_02_01_02.ProofsFactoredQuadratic.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 0 | 3 | 0 / 3 / 0 | open |
+| [Chapter01.Section01_02_01_02.ProofsFactoredQuadratic](units/Chapter01.Section01_02_01_02.ProofsFactoredQuadratic.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 0 | 3 | 0 / 2 / 1 | open |
 | [Chapter01.Section01_02_01_02.ProofsLinearShift](units/Chapter01.Section01_02_01_02.ProofsLinearShift.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 0 | 1 | 0 / 1 / 0 | open |
 | [Chapter01.Section01_02_01_02.ProofsLocallyConstantFactorVersion4_16Rule088LinearPowerOverSqrtQuadraticRewriting](units/Chapter01.Section01_02_01_02.ProofsLocallyConstantFactorVersion4_16Rule088LinearPowerOverSqrtQuadraticRewriting.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 0 | 1 | 0 / 1 / 0 | open |
 | [Chapter01.Section01_02_01_02.ProofsLocallyConstantFactorVersion4_16Rules018To047OfQuadraticPowerByRewriting](units/Chapter01.Section01_02_01_02.ProofsLocallyConstantFactorVersion4_16Rules018To047OfQuadraticPowerByRewriting.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 0 | 4 | 0 / 4 / 0 | open |
-| [Chapter01.Section01_02_01_02.ProofsReciprocalQuadratic](units/Chapter01.Section01_02_01_02.ProofsReciprocalQuadratic.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 0 | 2 | 0 / 2 / 0 | open |
+| [Chapter01.Section01_02_01_02.ProofsReciprocalQuadratic](units/Chapter01.Section01_02_01_02.ProofsReciprocalQuadratic.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 0 | 2 | 0 / 1 / 1 | open |
 | [Chapter01.Section01_02_01_02.ProofsReductionsEquationVersion4_16Rules001To025OfQuadraticPower](units/Chapter01.Section01_02_01_02.ProofsReductionsEquationVersion4_16Rules001To025OfQuadraticPower.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 0 | 6 | 0 / 6 / 0 | open |
 | [Chapter01.Section01_02_01_02.ProofsReductionsEquationVersion4_16Rules035To044OfLinearPowerByReduction](units/Chapter01.Section01_02_01_02.ProofsReductionsEquationVersion4_16Rules035To044OfLinearPowerByReduction.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 0 | 12 | 10 / 2 / 0 | open |
 | [Chapter01.Section01_02_01_02.ProofsReductionsEquationVersion4_16Rules045To094WithPowersOfLinear](units/Chapter01.Section01_02_01_02.ProofsReductionsEquationVersion4_16Rules045To094WithPowersOfLinear.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 0 | 12 | 8 / 4 / 0 | open |

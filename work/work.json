@@ -1,5 +1,5 @@
 {
- "commit": "4fe45ef7",
+ "commit": "39f801cc",
  "units": {
   "Chapter01.Section01_01_01_01.ProofsRules009To013OfFunctionByRewriting": {
    "unit": "Chapter01.Section01_01_01_01.ProofsRules009To013OfFunctionByRewriting",
@@ -10814,49 +10814,6 @@
    "items": [
     {
      "kind": "condition",
-     "rule": "1.2.1.2 #87",
-     "numbering": "release",
-     "id": "integration.rubi01_02_01_02Rule087LinearPowerTimesQuadraticPowerSubstitution",
-     "declaration": "OSR.Rubi.rubi01_02_01_02Rule087LinearPowerTimesQuadraticPowerSubstitution",
-     "domain": "real",
-     "open": [
-      "R"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.642,
-     "similar": {
-      "rule": "1.2.1.2 #80",
-      "id": "integration.rubi01_02_01_02Rule080LinearPowerOverSqrtQuadraticSubstitution",
-      "theorem": "OSR.Rubi.rubi01_02_01_02Rule080LinearPowerOverSqrtQuadraticSubstitution_holds_real",
-      "module": "OSR.Rubi.Chapter01.Section01_02_01_02.ProofsHalfRoot",
-      "condition": [
-       "GtQ[0, c]",
-       "GtQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]",
-       "NeQ[Add[Multiply[2, c, d], Multiply[-1, b, e], Multiply[-1, e, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]], 0]",
-       "Or[IntegerQ[m], GtQ[0, Add[Multiply[2, c, d], Multiply[-1, b, e], Multiply[-1, e, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]]]]"
-      ],
-      "range_reason": "Over ℂ see the variant off the branch cuts.",
-      "similarity": 0.72,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]",
-      "NeQ[e, 0]",
-      "NeQ[c, 0]",
-      "Or[IntegerQ[p], GtQ[0, c]]",
-      "Or[IntegerQ[p], GtQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]]",
-      "Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]"
-     ],
-     "range_hint": "For the other parameters see the variants with absolute values and off the branch cuts.",
-     "current_proof": "OSR.Rubi.rubi01_02_01_02Rule087LinearPowerTimesQuadraticPowerSubstitution_holds_real",
-     "pattern": "Int[Multiply[Power[Add[d., Multiply[e., x_]], m_], Power[Add[a., Multiply[b., x_], Multiply[c., Power[x_, 2]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, m, p}, x]}",
-     "result": "With[{Set[q, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]}, Star[Multiply[Power[Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]], p], Power[Multiply[e, Power[Add[1, Multiply[-1, Add[d, Multiply[e, x]], Power[Add[d, Multiply[-1, e, Add[b, Multiply[-1, q]], Power[Multiply[2, c], -1]]], -1]]], p], Power[Add[1, Multiply[-1, Add[d, Multiply[e, x]], Power[Add[d, Multiply[-1, e, Add[b, q], Power[Multiply[2, c], -1]]], -1]]], p]], -1]], Subst[Int[Multiply[Power[x, m], Power[Simp[Add[1, Multiply[-1, x, Power[Add[d, Multiply[-1, e, Add[b, Multiply[-1, q]], Power[Multiply[2, c], -1]]], -1]]], x], p], Power[Simp[Add[1, Multiply[-1, x, Power[Add[d, Multiply[-1, e, Add[b, q], Power[Multiply[2, c], -1]]], -1]]], x], p]], x], x, Add[d, Multiply[e, x]]]]]"
-    },
-    {
-     "kind": "condition",
      "rule": "1.2.1.2 #137",
      "numbering": "later list",
      "id": "integration.rubi01_02_01_02UnreleasedRule137LinearPowerTimesQuadraticBinomialPowerSubstitution",
@@ -10911,19 +10868,19 @@
      "task": "make the condition exact",
      "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
      "difficulty": "medium",
-     "score": 0.677,
+     "score": 0.667,
      "similar": {
-      "rule": "1.2.1.2 #80",
-      "id": "integration.rubi01_02_01_02Rule080LinearPowerOverSqrtQuadraticSubstitution",
-      "theorem": "OSR.Rubi.rubi01_02_01_02Rule080LinearPowerOverSqrtQuadraticSubstitution_holds_real",
-      "module": "OSR.Rubi.Chapter01.Section01_02_01_02.ProofsHalfRoot",
+      "rule": "1.2.1.2 #60",
+      "id": "integration.rubi01_02_01_02Version4_16Rule060LinearPowerTimesQuadraticPowerReduction",
+      "theorem": "OSR.Rubi.rubi01_02_01_02Version4_16Rule060LinearPowerTimesQuadraticPowerReduction_holds_real",
+      "module": "OSR.Rubi.Chapter01.Section01_02_01_02.ProofsVersion4_16Rules057To067OfLinearPower",
       "condition": [
-       "GtQ[0, c]",
-       "GtQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]",
-       "NeQ[Add[Multiply[2, c, d], Multiply[-1, b, e], Multiply[-1, e, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]], 0]",
-       "Or[IntegerQ[m], GtQ[0, Add[Multiply[2, c, d], Multiply[-1, b, e], Multiply[-1, e, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]]]]"
+       "EqQ[Add[Multiply[Multiply[2, c], d], Multiply[Multiply[-1, b], e]], 0]",
+       "NeQ[c, 0]",
+       "NeQ[Add[p, 1], 0]",
+       "NeQ[Add[Power[b, 2], Multiply[Multiply[Multiply[-1, 4], a], c]], 0]"
       ],
-      "range_reason": "Over ℂ see the variant off the branch cuts.",
+      "range_reason": "",
       "similarity": 0.65,
       "same_family": false
      },
@@ -10940,6 +10897,49 @@
      "pattern": "Int[Multiply[Power[Add[d., Multiply[e., x_]], m_], Power[Add[a., Multiply[b., x_], Multiply[c., Power[x_, 2]]], p_]], x_symbol]",
      "conditions": "{FreeQ[{a, b, c, d, e, m, p}, x], NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0], NeQ[Add[Multiply[2, c, d], Multiply[-1, b, e]], 0], Not[IntegerQ[p]]}",
      "result": "With[{Set[q, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]}, Multiply[Power[Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]], p], Power[Multiply[e, Power[Add[1, Multiply[-1, Add[d, Multiply[e, x]], Power[Add[d, Multiply[-1, e, Add[b, Multiply[-1, q]], Power[Multiply[2, c], -1]]], -1]]], p], Power[Add[1, Multiply[-1, Add[d, Multiply[e, x]], Power[Add[d, Multiply[-1, e, Add[b, q], Power[Multiply[2, c], -1]]], -1]]], p]], -1], Subst[Int[Multiply[Power[x, m], Power[Simp[Add[1, Multiply[-1, x, Power[Add[d, Multiply[-1, e, Add[b, Multiply[-1, q]], Power[Multiply[2, c], -1]]], -1]]], x], p], Power[Simp[Add[1, Multiply[-1, x, Power[Add[d, Multiply[-1, e, Add[b, q], Power[Multiply[2, c], -1]]], -1]]], x], p]], x], x, Add[d, Multiply[e, x]]]]]"
+    },
+    {
+     "kind": "condition",
+     "rule": "1.2.1.2 #87",
+     "numbering": "release",
+     "id": "integration.rubi01_02_01_02Rule087LinearPowerTimesQuadraticPowerSubstitution",
+     "declaration": "OSR.Rubi.rubi01_02_01_02Rule087LinearPowerTimesQuadraticPowerSubstitution",
+     "domain": "real",
+     "open": [
+      "R"
+     ],
+     "task": "make the condition exact",
+     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
+     "difficulty": "hard",
+     "score": 1.724,
+     "similar": {
+      "rule": "1.2.1.2 #60",
+      "id": "integration.rubi01_02_01_02Version4_16Rule060LinearPowerTimesQuadraticPowerReduction",
+      "theorem": "OSR.Rubi.rubi01_02_01_02Version4_16Rule060LinearPowerTimesQuadraticPowerReduction_holds_real",
+      "module": "OSR.Rubi.Chapter01.Section01_02_01_02.ProofsVersion4_16Rules057To067OfLinearPower",
+      "condition": [
+       "EqQ[Add[Multiply[Multiply[2, c], d], Multiply[Multiply[-1, b], e]], 0]",
+       "NeQ[c, 0]",
+       "NeQ[Add[p, 1], 0]",
+       "NeQ[Add[Power[b, 2], Multiply[Multiply[Multiply[-1, 4], a], c]], 0]"
+      ],
+      "range_reason": "",
+      "similarity": 0.53,
+      "same_family": false
+     },
+     "conditions_under_review": [
+      "NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]",
+      "NeQ[e, 0]",
+      "NeQ[c, 0]",
+      "Or[IntegerQ[p], GtQ[0, c]]",
+      "Or[IntegerQ[p], GtQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]]",
+      "Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]"
+     ],
+     "range_hint": "For the other parameters see the variants with absolute values and off the branch cuts.",
+     "current_proof": "OSR.Rubi.rubi01_02_01_02Rule087LinearPowerTimesQuadraticPowerSubstitution_holds_real",
+     "pattern": "Int[Multiply[Power[Add[d., Multiply[e., x_]], m_], Power[Add[a., Multiply[b., x_], Multiply[c., Power[x_, 2]]], p_]], x_symbol]",
+     "conditions": "{FreeQ[{a, b, c, d, e, m, p}, x]}",
+     "result": "With[{Set[q, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]}, Star[Multiply[Power[Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]], p], Power[Multiply[e, Power[Add[1, Multiply[-1, Add[d, Multiply[e, x]], Power[Add[d, Multiply[-1, e, Add[b, Multiply[-1, q]], Power[Multiply[2, c], -1]]], -1]]], p], Power[Add[1, Multiply[-1, Add[d, Multiply[e, x]], Power[Add[d, Multiply[-1, e, Add[b, q], Power[Multiply[2, c], -1]]], -1]]], p]], -1]], Subst[Int[Multiply[Power[x, m], Power[Simp[Add[1, Multiply[-1, x, Power[Add[d, Multiply[-1, e, Add[b, Multiply[-1, q]], Power[Multiply[2, c], -1]]], -1]]], x], p], Power[Simp[Add[1, Multiply[-1, x, Power[Add[d, Multiply[-1, e, Add[b, q], Power[Multiply[2, c], -1]]], -1]]], x], p]], x], x, Add[d, Multiply[e, x]]]]]"
     }
    ],
    "claimed_by": "",
@@ -10947,7 +10947,8 @@
     "condition": 3
    },
    "counts": {
-    "medium": 3
+    "medium": 2,
+    "hard": 1
    }
   },
   "Chapter01.Section01_02_01_02.ProofsLinearShift": {
@@ -11244,50 +11245,6 @@
    "items": [
     {
      "kind": "condition",
-     "rule": "1.2.1.2 #86",
-     "numbering": "release",
-     "id": "integration.rubi01_02_01_02Rule086LinearPowerTimesQuadraticPowerSubstitution",
-     "declaration": "OSR.Rubi.rubi01_02_01_02Rule086LinearPowerTimesQuadraticPowerSubstitution",
-     "domain": "real",
-     "open": [
-      "R"
-     ],
-     "task": "make the condition exact",
-     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
-     "difficulty": "medium",
-     "score": 0.618,
-     "similar": {
-      "rule": "1.2.1.2 #80",
-      "id": "integration.rubi01_02_01_02Rule080LinearPowerOverSqrtQuadraticSubstitution",
-      "theorem": "OSR.Rubi.rubi01_02_01_02Rule080LinearPowerOverSqrtQuadraticSubstitution_holds_real",
-      "module": "OSR.Rubi.Chapter01.Section01_02_01_02.ProofsHalfRoot",
-      "condition": [
-       "GtQ[0, c]",
-       "GtQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]",
-       "NeQ[Add[Multiply[2, c, d], Multiply[-1, b, e], Multiply[-1, e, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]], 0]",
-       "Or[IntegerQ[m], GtQ[0, Add[Multiply[2, c, d], Multiply[-1, b, e], Multiply[-1, e, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]]]]"
-      ],
-      "range_reason": "Over ℂ see the variant off the branch cuts.",
-      "similarity": 0.76,
-      "same_family": false
-     },
-     "conditions_under_review": [
-      "IntegerQ[m]",
-      "NeQ[e, 0]",
-      "NeQ[c, 0]",
-      "Or[IntegerQ[p], GtQ[c, 0]]",
-      "Or[IntegerQ[p], GtQ[0, Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]]]]",
-      "IntegerQ[Multiply[2, p]]",
-      "Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]"
-     ],
-     "range_hint": "For the other parameters see the variants with absolute values and off the branch cuts.",
-     "current_proof": "OSR.Rubi.rubi01_02_01_02Rule086LinearPowerTimesQuadraticPowerSubstitution_holds_real",
-     "pattern": "Int[Multiply[Power[Add[d., Multiply[e., x_]], m_], Power[Add[a., Multiply[b., x_], Multiply[c., Power[x_, 2]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, p}, x], ILtQ[m, 0]}",
-     "result": "With[{Set[q, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]}, Star[Multiply[-1, Power[Multiply[1, Power[Add[d, Multiply[e, x]], -1]], Multiply[2, p]], Power[Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]], p], Power[Multiply[e, Power[Multiply[e, Add[b, Multiply[-1, q], Multiply[2, c, x]], Power[Multiply[2, c, Add[d, Multiply[e, x]]], -1]], p], Power[Multiply[e, Add[b, q, Multiply[2, c, x]], Power[Multiply[2, c, Add[d, Multiply[e, x]]], -1]], p]], -1]], Subst[Int[Multiply[Power[x, Add[Multiply[-1, m], Multiply[-1, 2, Add[p, 1]]]], Power[Simp[Add[1, Multiply[-1, Add[d, Multiply[-1, e, Add[b, Multiply[-1, q]], Power[Multiply[2, c], -1]]], x]], x], p], Power[Simp[Add[1, Multiply[-1, Add[d, Multiply[-1, e, Add[b, q], Power[Multiply[2, c], -1]]], x]], x], p]], x], x, Multiply[1, Power[Add[d, Multiply[e, x]], -1]]]]]"
-    },
-    {
-     "kind": "condition",
      "rule": "1.2.1.2 #135",
      "numbering": "later list",
      "id": "integration.rubi01_02_01_02UnreleasedRule135LinearPowerTimesQuadraticPowerSubstitution",
@@ -11299,20 +11256,20 @@
      "task": "make the condition exact",
      "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
      "difficulty": "medium",
-     "score": 0.655,
+     "score": 0.682,
      "similar": {
-      "rule": "1.2.1.2 #80",
-      "id": "integration.rubi01_02_01_02Rule080LinearPowerOverSqrtQuadraticSubstitution",
-      "theorem": "OSR.Rubi.rubi01_02_01_02Rule080LinearPowerOverSqrtQuadraticSubstitution_holds_real",
-      "module": "OSR.Rubi.Chapter01.Section01_02_01_02.ProofsHalfRoot",
+      "rule": "1.2.1.2 #60",
+      "id": "integration.rubi01_02_01_02Version4_16Rule060LinearPowerTimesQuadraticPowerReduction",
+      "theorem": "OSR.Rubi.rubi01_02_01_02Version4_16Rule060LinearPowerTimesQuadraticPowerReduction_holds_real",
+      "module": "OSR.Rubi.Chapter01.Section01_02_01_02.ProofsVersion4_16Rules057To067OfLinearPower",
       "condition": [
-       "GtQ[0, c]",
-       "GtQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]",
-       "NeQ[Add[Multiply[2, c, d], Multiply[-1, b, e], Multiply[-1, e, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]], 0]",
-       "Or[IntegerQ[m], GtQ[0, Add[Multiply[2, c, d], Multiply[-1, b, e], Multiply[-1, e, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]]]]"
+       "EqQ[Add[Multiply[Multiply[2, c], d], Multiply[Multiply[-1, b], e]], 0]",
+       "NeQ[c, 0]",
+       "NeQ[Add[p, 1], 0]",
+       "NeQ[Add[Power[b, 2], Multiply[Multiply[Multiply[-1, 4], a], c]], 0]"
       ],
-      "range_reason": "Over ℂ see the variant off the branch cuts.",
-      "similarity": 0.69,
+      "range_reason": "",
+      "similarity": 0.62,
       "same_family": false
      },
      "conditions_under_review": [
@@ -11329,6 +11286,50 @@
      "pattern": "Int[Multiply[Power[Add[d., Multiply[e., x_]], m_], Power[Add[a., Multiply[b., x_], Multiply[c., Power[x_, 2]]], p_]], x_symbol]",
      "conditions": "{FreeQ[{a, b, c, d, e, p}, x], NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0], NeQ[Add[Multiply[2, c, d], Multiply[-1, b, e]], 0], Not[IntegerQ[p]], ILtQ[m, 0]}",
      "result": "With[{Set[q, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]}, Multiply[-1, Power[Multiply[1, Power[Add[d, Multiply[e, x]], -1]], Multiply[2, p]], Power[Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]], p], Power[Multiply[e, Power[Multiply[e, Add[b, Multiply[-1, q], Multiply[2, c, x]], Power[Multiply[2, c, Add[d, Multiply[e, x]]], -1]], p], Power[Multiply[e, Add[b, q, Multiply[2, c, x]], Power[Multiply[2, c, Add[d, Multiply[e, x]]], -1]], p]], -1], Subst[Int[Multiply[Power[x, Add[Multiply[-1, m], Multiply[-1, 2, Add[p, 1]]]], Power[Simp[Add[1, Multiply[-1, Add[d, Multiply[-1, e, Add[b, Multiply[-1, q]], Power[Multiply[2, c], -1]]], x]], x], p], Power[Simp[Add[1, Multiply[-1, Add[d, Multiply[-1, e, Add[b, q], Power[Multiply[2, c], -1]]], x]], x], p]], x], x, Multiply[1, Power[Add[d, Multiply[e, x]], -1]]]]]"
+    },
+    {
+     "kind": "condition",
+     "rule": "1.2.1.2 #86",
+     "numbering": "release",
+     "id": "integration.rubi01_02_01_02Rule086LinearPowerTimesQuadraticPowerSubstitution",
+     "declaration": "OSR.Rubi.rubi01_02_01_02Rule086LinearPowerTimesQuadraticPowerSubstitution",
+     "domain": "real",
+     "open": [
+      "R"
+     ],
+     "task": "make the condition exact",
+     "done": "Prove the written rule without the condition, or give exact parameters and a point satisfying Rubi’s tests that refute the written rule and prove the widest surviving variant. If the condition is necessary, explain why throughout the excluded domain. One failing point does not make a range exact.",
+     "difficulty": "hard",
+     "score": 1.738,
+     "similar": {
+      "rule": "1.2.1.2 #60",
+      "id": "integration.rubi01_02_01_02Version4_16Rule060LinearPowerTimesQuadraticPowerReduction",
+      "theorem": "OSR.Rubi.rubi01_02_01_02Version4_16Rule060LinearPowerTimesQuadraticPowerReduction_holds_real",
+      "module": "OSR.Rubi.Chapter01.Section01_02_01_02.ProofsVersion4_16Rules057To067OfLinearPower",
+      "condition": [
+       "EqQ[Add[Multiply[Multiply[2, c], d], Multiply[Multiply[-1, b], e]], 0]",
+       "NeQ[c, 0]",
+       "NeQ[Add[p, 1], 0]",
+       "NeQ[Add[Power[b, 2], Multiply[Multiply[Multiply[-1, 4], a], c]], 0]"
+      ],
+      "range_reason": "",
+      "similarity": 0.5,
+      "same_family": false
+     },
+     "conditions_under_review": [
+      "IntegerQ[m]",
+      "NeQ[e, 0]",
+      "NeQ[c, 0]",
+      "Or[IntegerQ[p], GtQ[c, 0]]",
+      "Or[IntegerQ[p], GtQ[0, Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]]]]",
+      "IntegerQ[Multiply[2, p]]",
+      "Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]"
+     ],
+     "range_hint": "For the other parameters see the variants with absolute values and off the branch cuts.",
+     "current_proof": "OSR.Rubi.rubi01_02_01_02Rule086LinearPowerTimesQuadraticPowerSubstitution_holds_real",
+     "pattern": "Int[Multiply[Power[Add[d., Multiply[e., x_]], m_], Power[Add[a., Multiply[b., x_], Multiply[c., Power[x_, 2]]], p_]], x_symbol]",
+     "conditions": "{FreeQ[{a, b, c, d, e, p}, x], ILtQ[m, 0]}",
+     "result": "With[{Set[q, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]}, Star[Multiply[-1, Power[Multiply[1, Power[Add[d, Multiply[e, x]], -1]], Multiply[2, p]], Power[Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]], p], Power[Multiply[e, Power[Multiply[e, Add[b, Multiply[-1, q], Multiply[2, c, x]], Power[Multiply[2, c, Add[d, Multiply[e, x]]], -1]], p], Power[Multiply[e, Add[b, q, Multiply[2, c, x]], Power[Multiply[2, c, Add[d, Multiply[e, x]]], -1]], p]], -1]], Subst[Int[Multiply[Power[x, Add[Multiply[-1, m], Multiply[-1, 2, Add[p, 1]]]], Power[Simp[Add[1, Multiply[-1, Add[d, Multiply[-1, e, Add[b, Multiply[-1, q]], Power[Multiply[2, c], -1]]], x]], x], p], Power[Simp[Add[1, Multiply[-1, Add[d, Multiply[-1, e, Add[b, q], Power[Multiply[2, c], -1]]], x]], x], p]], x], x, Multiply[1, Power[Add[d, Multiply[e, x]], -1]]]]]"
     }
    ],
    "claimed_by": "",
@@ -11336,7 +11337,8 @@
     "condition": 2
    },
    "counts": {
-    "medium": 2
+    "medium": 1,
+    "hard": 1
    }
   },
   "Chapter01.Section01_02_01_02.ProofsReductionsEquationVersion4_16Rules001To025OfQuadraticPower": {
