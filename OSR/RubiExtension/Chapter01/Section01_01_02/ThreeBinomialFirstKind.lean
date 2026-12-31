@@ -5,10 +5,8 @@ public import OSR.Heads.EllipticF
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.RubiExtension.Toolkit.ThreeRadicalDomains
 import OSR.Toolkit.InverseTangentSubstitution
-import OSR.Toolkit.Elliptic
-import OSR.Toolkit.SqrtRatioCut
 import OSR.Toolkit.SlitRoots
-import Mathlib.Tactic.FieldSimp
+import OSR.Toolkit.SqrtRatioCut
 
 @[expose] public section
 
@@ -27,9 +25,9 @@ abbrev pwr := Expr.pow
 abbrev sq (t : Expr) := pwr t (i 2)
 abbrev inv (t : Expr) := pwr t (i (-1))
 abbrev x := v "x"
-abbrev U := add (v "a") (mul (v "b") (sq x))
-abbrev V := add (v "c") (mul (v "d") (sq x))
-abbrev W := add (v "e") (mul (v "f") (sq x))
+abbrev quadU := add (v "a") (mul (v "b") (sq x))
+abbrev quadV := add (v "c") (mul (v "d") (sq x))
+abbrev quadW := add (v "e") (mul (v "f") (sq x))
 abbrev α := mul (v "b") (inv (v "a"))
 abbrev β := mul (v "d") (inv (v "c"))
 abbrev γ := mul (v "f") (inv (v "e"))
@@ -37,7 +35,7 @@ abbrev gap := sub γ α
 abbrev parameter := mul (sub γ β) (inv gap)
 abbrev amplitude := Expr.app1 .arcsin (mul (mul (root gap) x) (inv (root (add (i 1) (mul γ (sq x))))))
 abbrev scale := mul (mul (mul (root gap) (root (v "a"))) (root (v "c"))) (root (v "e"))
-abbrev body := inv (mul (mul (root U) (root V)) (root W))
+abbrev body := inv (mul (mul (root quadU) (root quadV)) (root quadW))
 abbrev ellipticF (φ k : Expr) := Expr.head ⟨"rubi1", "EllipticF"⟩ (.args [φ, k])
 abbrev result := mul (ellipticF amplitude parameter) (inv scale)
 abbrev conditions : List Condition := [.gt (v "a") (i 0), .gt (v "c") (i 0), .gt (v "e") (i 0),

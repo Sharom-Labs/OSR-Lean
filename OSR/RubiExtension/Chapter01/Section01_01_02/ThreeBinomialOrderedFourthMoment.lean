@@ -1,15 +1,13 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Heads.EllipticPi
 public import OSR.Heads.EllipticE
+public import OSR.Heads.EllipticPi
 import OSR.RubiExtension.Toolkit.ThreeRadicalOrderedFourth
-import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.EllipticPi
 import OSR.Toolkit.Elliptic
-import OSR.Toolkit.LinearCombination
-import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.EllipticPi
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.InverseTangentSubstitution
 
 @[expose] public section
 
@@ -28,32 +26,32 @@ abbrev pwr := Expr.pow
 abbrev sq (t : Expr) := pwr t (i 2)
 abbrev inv (t : Expr) := pwr t (i (-1))
 abbrev root (t : Expr) := Expr.app2 .root t (i 2)
-abbrev U := add (v "a") (mul (v "b") (sq x))
-abbrev V := add (v "c") (mul (v "d") (sq x))
-abbrev W := add (v "e") (mul (v "f") (sq x))
+abbrev quadU := add (v "a") (mul (v "b") (sq x))
+abbrev quadV := add (v "c") (mul (v "d") (sq x))
+abbrev quadW := add (v "e") (mul (v "f") (sq x))
 abbrev delta := sub (mul (v "a") (v "f")) (mul (v "b") (v "e"))
 abbrev theta := sub (mul (v "b") (v "c")) (mul (v "a") (v "d"))
 abbrev gamma := sub (mul (v "c") (v "f")) (mul (v "d") (v "e"))
 abbrev ell := mul theta (inv gamma)
 abbrev characteristic := mul (v "b") (inv (mul (v "f") ell))
 abbrev parameter := mul (v "a") (inv (mul (v "e") ell))
-abbrev amplitude := Expr.app1 .arcsin (mul (mul (root ell) (root W)) (inv (root U)))
+abbrev amplitude := Expr.app1 .arcsin (mul (mul (root ell) (root quadW)) (inv (root quadU)))
 abbrev scale := root (mul (mul (i (-1)) (v "e")) theta)
-abbrev Y := mul (mul (root U) (root V)) (root W)
+abbrev sheetY := mul (mul (root quadU) (root quadV)) (root quadW)
 abbrev minusHalf := mul (i (-1)) (inv (i 2))
-abbrev body := mul (mul (mul (pwr x (i 4)) (pwr U minusHalf)) (pwr V minusHalf)) (pwr W minusHalf)
+abbrev body := mul (mul (mul (pwr x (i 4)) (pwr quadU minusHalf)) (pwr quadV minusHalf)) (pwr quadW minusHalf)
 abbrev ellipticF (φ k : Expr) := Expr.head ⟨"rubi1", "EllipticF"⟩ (.args [φ, k])
 abbrev ellipticE (φ k : Expr) := Expr.head ⟨"rubi1", "EllipticE"⟩ (.args [φ, k])
 abbrev ellipticPi (n φ k : Expr) := Expr.head ⟨"rubi1", "EllipticPi"⟩ (.args [n, φ, k])
 abbrev signX := mul x (inv (root (sq x)))
-abbrev F0 := mul (mul signX (ellipticF amplitude parameter)) (inv scale)
-abbrev P2 := mul (mul signX (sub (mul (mul delta (inv (v "f"))) (ellipticPi characteristic amplitude parameter))
+abbrev firstKindMoment := mul (mul signX (ellipticF amplitude parameter)) (inv scale)
+abbrev thirdKindMoment := mul (mul signX (sub (mul (mul delta (inv (v "f"))) (ellipticPi characteristic amplitude parameter))
   (mul (v "a") (ellipticF amplitude parameter)))) (inv (mul (v "b") scale))
-abbrev E2 := mul (mul signX (ellipticE amplitude parameter)) (inv (mul (mul delta (inv (mul (i (-1)) (v "e")))) scale))
+abbrev secondKindMoment := mul (mul signX (ellipticE amplitude parameter)) (inv (mul (mul delta (inv (mul (i (-1)) (v "e")))) scale))
 abbrev c0 := mul (mul (v "b") (v "c")) (v "e")
 abbrev c2 := add (mul (v "b") (add (mul (v "c") (v "f")) (mul (v "d") (v "e")))) (mul (mul (v "a") (v "d")) (v "f"))
-abbrev result := mul (sub (sub (sub (mul (v "b") (mul (mul x Y) (inv U))) (mul c0 F0))
-  (mul c2 P2)) (mul (mul delta theta) E2)) (inv (mul (mul (mul (i 2) (v "b")) (v "d")) (v "f")))
+abbrev result := mul (sub (sub (sub (mul (v "b") (mul (mul x sheetY) (inv quadU))) (mul c0 firstKindMoment))
+  (mul c2 thirdKindMoment)) (mul (mul delta theta) secondKindMoment)) (inv (mul (mul (mul (i 2) (v "b")) (v "d")) (v "f")))
 abbrev conditions : List Condition := [.gt (i 0) (v "e"), .ne (v "b") (i 0), .ne (v "d") (i 0), .gt delta (i 0), .gt theta (i 0)]
 
 def rubiExtension01_01_02ThreeBinomialOrderedFourthMoment : CalculusRule where
@@ -138,7 +136,7 @@ theorem rubiExtension01_01_02ThreeBinomialOrderedFourthMoment_holds_real :
     have na := hU.ne'
     have nD := hD'.ne'
     simp [a,b,c,d,e,f,div_eq_mul_inv] at harg hPi hg hEd na nD hd' hU₀ nU hW' hV' hL₀ nL hS nS nG nl nf ne hb'
-    simp [result, Y, signX, F0, E2, P2, c0,c2, amplitude, scale, parameter, characteristic, delta, theta, gamma, ell, TermIsDefined, exprValue,
+    simp [result, sheetY, signX, firstKindMoment, secondKindMoment, thirdKindMoment, c0,c2, amplitude, scale, parameter, characteristic, delta, theta, gamma, ell, TermIsDefined, exprValue,
       Function.update, L.pow.pow_two, L.pow.pow_neg_one, DefinedWithPowers, DefinedArgumentsWithPowers,
       evalWithPowers, evalArgumentsWithPowers, piDom, fDom, eDom, a,b,c,d,e,f, hW',hV',hU₀,nU,hL₀,nL,hS,nS,nG,nl,nf,ne,hb',
       nx,sq_nonneg z,harg,hPi,hg,hEd,na,nD,hd',intValue_real_two,FieldInterpretation.real,FieldInterpretation.withHeadInterpretation]
@@ -149,7 +147,7 @@ theorem rubiExtension01_01_02ThreeBinomialOrderedFourthMoment_holds_real :
     simp only [FieldInterpretation.withHeadInterpretation] at piVal fVal eVal
     convert hd using 1
     · funext z
-      simp [result, Y, signX, F0,E2,P2,c0,c2, characteristic, amplitude, parameter, scale, delta,theta,gamma,ell, evalWithPowers,
+      simp [result, sheetY, signX, firstKindMoment,secondKindMoment,thirdKindMoment,c0,c2, characteristic, amplitude, parameter, scale, delta,theta,gamma,ell, evalWithPowers,
         evalArgumentsWithPowers, Function.update, L.pow.pow_two,L.pow.pow_neg_one,piVal,fVal,eVal,a,b,c,d,e,f,div_eq_mul_inv,FieldInterpretation.real,FieldInterpretation.withHeadInterpretation]
     · obtain ⟨⟨hu,hv⟩,hw⟩ := hpow t hF.self_of_nhds
       have hp (u : ℝ) (h : 0 < u) :

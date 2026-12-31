@@ -1,10 +1,10 @@
 module
 
-public import OSR.RubiExtension.Toolkit.AlgebraicCharts
-public import OSR.RubiExtension.Toolkit.RealCubicCharts
-import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Tactic.Ring
+import Mathlib.Tactic.TypeStar
+import OSR.RubiExtension.Toolkit.AlgebraicCharts
+import OSR.RubiExtension.Toolkit.RealCubicCharts
 
 @[expose] public section
 

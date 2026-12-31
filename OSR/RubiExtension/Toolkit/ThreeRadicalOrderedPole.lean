@@ -1,12 +1,10 @@
 module
 
-public import OSR.Heads.EllipticPi
 public import OSR.Heads.EllipticE
-import OSR.RubiExtension.Toolkit.RealBinomialNormalization
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+public import OSR.Heads.EllipticPi
 import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+import OSR.RubiExtension.Toolkit.RealBinomialNormalization
 
 @[expose] public section
 
@@ -249,5 +247,57 @@ theorem negative_intercepts_ordered_pole_binding (a b : Fin 3 → ℝ) {x : ℝ}
   refine ⟨i,j,k,hji,hik,ha k,(ai i).ne',δ i k hik,?_⟩
   have h := δ j i hji
   rwa [mul_comm (a j),mul_comm (b j)] at h
+
+/-- In any real sign pattern with a negative intercept, choose the largest
+positive branch endpoint. The other two source bases are positive at that
+endpoint. Their order can then be chosen to make the remaining determinant
+positive, without requiring the slopes to have the same sign. -/
+theorem exterior_ordered_chart_binding (a b : Fin 3 → ℝ) {x : ℝ}
+    (ha : ∃ k, a k < 0) (hb : ∀ i, b i ≠ 0) (hpos : ∀ i, 0 < a i+b i*x^2)
+    (hρ : Function.Injective (fun i => -a i/b i)) :
+    ∃ i j k : Fin 3, i ≠ j ∧ i ≠ k ∧ j ≠ k ∧
+      a k < 0 ∧ 0 < a i*b k-b i*a k ∧ 0 < b i*a j-a i*b j := by
+  classical
+  let ρ (i : Fin 3) := -a i/b i
+  let s : Finset (Fin 3) := Finset.univ.filter (fun k => a k < 0)
+  have hs : s.Nonempty := by obtain ⟨k,hk⟩ := ha; exact ⟨k,by simp [s,hk]⟩
+  obtain ⟨k,hk,hmax⟩ := Finset.exists_max_image s ρ hs
+  have hk' : a k < 0 := (Finset.mem_filter.mp hk).2
+  have posSlope (i : Fin 3) (hi : a i < 0) : 0 < b i := pos_of_mul_pos_left
+    (show 0 < b i*x^2 by linarith only [hi,hpos i]) (sq_nonneg x)
+  have bk := posSlope k hk'
+  have zero (i : Fin 3) : a i+b i*ρ i = 0 := by dsimp [ρ]; field_simp [hb i]; ring
+  have rk : 0 < ρ k := div_pos (neg_pos.mpr hk') bk
+  have rkx : ρ k < x^2 := by
+    by_contra hn
+    have hh := mul_le_mul_of_nonneg_left (le_of_not_gt hn) bk.le
+    linarith only [zero k,hpos k,hh]
+  have endpoint (i : Fin 3) (hik : i ≠ k) : 0 < a i+b i*ρ k := by
+    by_cases hi : a i < 0
+    · have hle := hmax i (by simp [s,hi])
+      have hlt : ρ i < ρ k := lt_of_le_of_ne hle (fun h => hik (hρ h))
+      linarith only [zero i,mul_lt_mul_of_pos_left hlt (posSlope i hi)]
+    · rcases lt_or_gt_of_ne (hb i) with h | h
+      · linarith only [hpos i,mul_lt_mul_of_neg_left rkx h]
+      · exact add_pos_of_nonneg_of_pos (le_of_not_gt hi) (mul_pos h rk)
+  have δ (i : Fin 3) (hik : i ≠ k) : 0 < a i*b k-b i*a k := by
+    have eq : b k*(a i+b i*ρ k) = a i*b k-b i*a k := by
+      linear_combination (b i)*zero k
+    rw [← eq]
+    exact mul_pos bk (endpoint i hik)
+  have others : ∃ i j : Fin 3, i ≠ j ∧ i ≠ k ∧ j ≠ k := by
+    fin_cases k
+    · exact ⟨1,2,by decide,by decide,by decide⟩
+    · exact ⟨0,2,by decide,by decide,by decide⟩
+    · exact ⟨0,1,by decide,by decide,by decide⟩
+  obtain ⟨i,j,hij,hik,hjk⟩ := others
+  have nT : b i*a j-a i*b j ≠ 0 := by
+    intro h
+    apply hij (hρ ?_)
+    field_simp [hb i,hb j]
+    linarith only [h]
+  rcases lt_or_gt_of_ne nT with h | h
+  · exact ⟨j,i,k,hij.symm,hjk,hik,hk',δ j hjk,by linarith only [h]⟩
+  · exact ⟨i,j,k,hij,hik,hjk,hk',δ i hik,h⟩
 
 end OSR.RubiExtension.Toolkit

@@ -7,10 +7,8 @@ import OSR.RubiExtension.Toolkit.ThreeRadicalFinitePole
 import OSR.Toolkit.EllipticPi
 import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.InverseTangentSubstitution
-import OSR.Toolkit.Elliptic
-import OSR.Toolkit.SqrtRatioCut
 import OSR.Toolkit.SlitRoots
-import Mathlib.Tactic.FieldSimp
+import OSR.Toolkit.SqrtRatioCut
 
 @[expose] public section
 
@@ -29,9 +27,9 @@ abbrev pwr := Expr.pow
 abbrev sq (t : Expr) := pwr t (i 2)
 abbrev inv (t : Expr) := pwr t (i (-1))
 abbrev x := v "x"
-abbrev U := add (v "a") (mul (v "b") (sq x))
-abbrev V := add (v "c") (mul (v "d") (sq x))
-abbrev W := add (v "e") (mul (v "f") (sq x))
+abbrev quadU := add (v "a") (mul (v "b") (sq x))
+abbrev quadV := add (v "c") (mul (v "d") (sq x))
+abbrev quadW := add (v "e") (mul (v "f") (sq x))
 abbrev α := mul (v "b") (inv (v "a"))
 abbrev γ := mul (v "d") (inv (v "c"))
 abbrev δ := mul (v "f") (inv (v "e"))
@@ -40,7 +38,7 @@ abbrev difference := sub γ δ
 abbrev parameter := mul γ (inv gap)
 abbrev amplitude := Expr.app1 .arcsin (mul (mul (root gap) x) (inv (root (add (i 1) (mul γ (sq x))))))
 abbrev scale := mul (mul (mul (root gap) (root (v "a"))) (root (v "c"))) (v "e")
-abbrev body := inv (mul W (mul (root U) (root V)))
+abbrev body := inv (mul quadW (mul (root quadU) (root quadV)))
 abbrev ellipticF (φ k : Expr) := Expr.head ⟨"rubi1", "EllipticF"⟩ (.args [φ, k])
 abbrev characteristic := mul difference (inv gap)
 abbrev ellipticPi (n φ k : Expr) := Expr.head ⟨"rubi1", "EllipticPi"⟩ (.args [n, φ, k])

@@ -1,13 +1,11 @@
 module
 
+public import OSR.Heads.EllipticE
 public import OSR.RubiExtension.Toolkit.ComplexThreeRadicals
 import OSR.SymbolicDerivative.ComplexInverseFunctions
 import OSR.Toolkit.ComplexSquareRoots
-import Mathlib.Topology.Order.IntermediateValue
 import OSR.Toolkit.EllipticRoot
 import OSR.Toolkit.UniqueSquareRoots
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
 
 @[expose] public section
 

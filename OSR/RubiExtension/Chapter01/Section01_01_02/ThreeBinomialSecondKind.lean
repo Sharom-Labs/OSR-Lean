@@ -4,13 +4,10 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Heads.EllipticE
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.RubiExtension.Toolkit.ThreeRadicalDomains
-import OSR.Toolkit.InverseTangentSubstitution
-import OSR.Toolkit.Elliptic
-import OSR.Toolkit.SqrtRatioCut
-import OSR.Toolkit.SlitRoots
 import OSR.SymbolicDerivative.ComplexInverseFunctions
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.SlitRoots
+import OSR.Toolkit.SqrtRatioCut
 
 @[expose] public section
 
@@ -29,9 +26,9 @@ abbrev pwr := Expr.pow
 abbrev sq (t : Expr) := pwr t (i 2)
 abbrev inv (t : Expr) := pwr t (i (-1))
 abbrev x := v "x"
-abbrev U := add (v "a") (mul (v "b") (sq x))
-abbrev V := add (v "c") (mul (v "d") (sq x))
-abbrev W := add (v "e") (mul (v "f") (sq x))
+abbrev quadU := add (v "a") (mul (v "b") (sq x))
+abbrev quadV := add (v "c") (mul (v "d") (sq x))
+abbrev quadW := add (v "e") (mul (v "f") (sq x))
 abbrev α := mul (v "b") (inv (v "a"))
 abbrev β := mul (v "d") (inv (v "c"))
 abbrev γ := mul (v "f") (inv (v "e"))
@@ -42,7 +39,7 @@ abbrev scale := mul (mul (mul (root gap) (root (v "a"))) (root (v "c"))) (root (
 abbrev half := inv (i 2)
 abbrev minusHalf := mul (i (-1)) half
 abbrev minusThreeHalves := mul (i (-3)) half
-abbrev body := mul (mul (pwr U minusHalf) (pwr V half)) (pwr W minusThreeHalves)
+abbrev body := mul (mul (pwr quadU minusHalf) (pwr quadV half)) (pwr quadW minusThreeHalves)
 abbrev ellipticE (φ k : Expr) := Expr.head ⟨"rubi1", "EllipticE"⟩ (.args [φ, k])
 abbrev ratio := mul (v "c") (inv (v "e"))
 abbrev result := mul ratio (mul (ellipticE amplitude parameter) (inv scale))

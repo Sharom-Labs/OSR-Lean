@@ -1,11 +1,10 @@
 module
 
 public import OSR.RubiExtension.Toolkit.RealSplitCubicIntegral
-public import OSR.RubiExtension.Toolkit.SplitQuartic
-public import OSR.RubiExtension.Toolkit.ReciprocalRational
+import Mathlib.Tactic.TypeStar
+import OSR.RubiExtension.Toolkit.ReciprocalRational
+import OSR.RubiExtension.Toolkit.SplitQuartic
 import OSR.RubiExtension.Toolkit.SquareNormalization
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
 
 @[expose] public section
 

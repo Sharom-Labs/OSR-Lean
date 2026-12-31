@@ -1,9 +1,11 @@
 module
 
+public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Analysis.Calculus.Deriv.Polynomial
+public import Mathlib.Analysis.Normed.Field.Basic
+import Mathlib.Analysis.Normed.Field.Lemmas
+import Mathlib.Tactic.TypeStar
 import Mathlib.Topology.Algebra.Polynomial
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
 
 @[expose] public section
 
@@ -24,7 +26,7 @@ namespace RationalGerm
 
 variable {f g : K → K}
 
-theorem ofQuotient (N D : Polynomial K) (hD : D.eval x ≠ 0) :
+theorem of_quotient (N D : Polynomial K) (hD : D.eval x ≠ 0) :
     RationalGerm x (fun t => N.eval t/D.eval t) := ⟨N,D,hD,.of_forall fun _ => rfl⟩
 
 theorem ofPolynomial (N : Polynomial K) : RationalGerm x N.eval :=
@@ -36,9 +38,9 @@ theorem constant (c : K) : RationalGerm x (fun _ => c) := by
 theorem pow (n : ℕ) : RationalGerm x (fun t => t^n) := by
   simpa using (ofPolynomial (x := x) (X^n))
 
-theorem poleTerm (N G : Polynomial K) (hG : G.eval x ≠ 0) (n : ℕ) :
+theorem pole_term (N G : Polynomial K) (hG : G.eval x ≠ 0) (n : ℕ) :
     RationalGerm x (fun t => N.eval t/G.eval t^n) := by
-  simpa using ofQuotient N (G^n) (by simpa using pow_ne_zero n hG)
+  simpa using of_quotient N (G^n) (by simpa using pow_ne_zero n hG)
 
 theorem add (hf : RationalGerm x f) (hg : RationalGerm x g) : RationalGerm x (fun t => f t+g t) := by
   obtain ⟨N,D,hD,hf⟩ := hf

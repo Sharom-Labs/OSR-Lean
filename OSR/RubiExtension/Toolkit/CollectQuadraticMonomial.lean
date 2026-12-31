@@ -1,9 +1,7 @@
 module
 
-public import OSR.Toolkit.LinearCombination
-public import OSR.FractionalPower.PrincipalValues.Statement
-import OSR.FractionalPower.PrincipalValues.Transfer
-import Mathlib.Tactic.Ring
+public import OSR.FractionalPower.Semantics
+import OSR.Toolkit.LinearCombination
 
 @[expose] public section
 
@@ -24,11 +22,11 @@ abbrev pwr := Expr.pow
 abbrev i := Expr.int
 abbrev two := i 2
 abbrev xx := pwr x two
-abbrev V := add (v "c") (mul (v "d") xx)
-abbrev W := add (v "e") (mul (v "f") xx)
+abbrev quadV := add (v "c") (mul (v "d") xx)
+abbrev quadW := add (v "e") (mul (v "f") xx)
 abbrev body := mul (mul (mul (pwr x (v "m")) (pwr (mul (v "b") xx) (v "p")))
-  (pwr V (v "q"))) (pwr W (v "r"))
-abbrev residual := mul (mul (pwr x (add (v "m") (mul two (v "p")))) (pwr V (v "q"))) (pwr W (v "r"))
+  (pwr quadV (v "q"))) (pwr quadW (v "r"))
+abbrev residual := mul (mul (pwr x (add (v "m") (mul two (v "p")))) (pwr quadV (v "q"))) (pwr quadW (v "r"))
 abbrev result := mul (pwr (v "b") (v "p")) (v "I1")
 abbrev conditions : List Condition := [.int (v "p")]
 

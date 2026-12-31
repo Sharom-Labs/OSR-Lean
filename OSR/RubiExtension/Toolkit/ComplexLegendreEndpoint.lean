@@ -1,15 +1,15 @@
 module
 
-public import OSR.RubiExtension.Toolkit.LegendreSplitHermite
-public import OSR.RubiExtension.Toolkit.LegendreComplex
-import OSR.RubiExtension.Toolkit.SquareNormalization
-import OSR.Toolkit.ComplexSquareRoots
-import OSR.SymbolicDerivative.ComplexInverseFunctions
-import Mathlib.Analysis.Calculus.Deriv.Add
+public import OSR.Heads.EllipticE
+public import OSR.Heads.EllipticPi
+public import OSR.RubiExtension.Toolkit.RationalGerm
+import Mathlib.Tactic.TypeStar
 import Mathlib.Topology.Algebra.Polynomial
-
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+import OSR.RubiExtension.Toolkit.LegendreComplex
+import OSR.RubiExtension.Toolkit.LegendreSplitHermite
+import OSR.RubiExtension.Toolkit.SquareNormalization
+import OSR.SymbolicDerivative.ComplexInverseFunctions
+import OSR.Toolkit.ComplexSquareRoots
 
 @[expose] public section
 

@@ -145,14 +145,20 @@ released partial-fraction utility or of overall rule priority.
 ## Unweighted single conic: work problem 37791
 
 The unweighted pattern is written separately in §1.2.2.3, without a
-monomial placeholder. `real_unweighted_single_conic_normalizes` and
-`complex_unweighted_single_conic_normalizes` check the same complete
-chart selection for nonzero `d,e`. The real and complex
-`unweighted_single_conic_covered_*` theorems certify the written variants
-against this same inhabited source domain. The guard witnesses above apply
+monomial placeholder. The literal variants match `a+c*x^4` directly;
+they do not require the matcher to supply a missing `b*x^2` term.
+`real_unweighted_single_conic_normalizes_for` and
+`complex_unweighted_single_conic_normalizes_for` cover both spellings for
+nonzero `d,e`. The real and complex `unweighted_single_conic_covered_*`
+theorems certify the corresponding written variants, including an
+inhabited source domain. The guard witnesses above apply
 without the monomial. In particular taking `p=1/3` introduces a cubic
 root at a simple quartic zero, and taking `q=1/3` introduces a sixth root
 after extracting the binomial radical. Neither is a rational residual.
+For `FreeQ`, take `e=x²` near `x=1` with `a=c=d=1`, `p=-2` and `q=-1/2`.
+Both displayed substitutions have an extra derivative term from `e'`.
+The inverse identities at the point still hold, but the frozen-coefficient
+Jacobian used in the residual is no longer the derivative.
 
 For `a=c=d=e=1` in the printed problem the source is
 `(1+x²)^(5/2)/(1-x⁴)²`. Use `z=x/(1+Sqrt[1+x²])`. With
@@ -166,7 +172,12 @@ finite-chart residual is
 Each quadratic splits into two real simple roots; the shared rational
 simple- and double-pole terminals give the primitive of this expansion.
 `RationalHandoff.lean` checks the resulting pullback on every regular
-real interval. To see the infinity charts apply at the same work
+real interval. A separate test matches the literal finite-chart rule,
+checks that rational split exactly, then runs released §1.1.2.1 rules
+9 and 13 and §1.1.2.2 rule 2 on the centered terms. It differentiates
+the resulting real primitive on `-1<x<1`; on that interval both translated
+`ArcTanh` arguments stay in `(-1,1)`. The test supplies the partial fractions
+and does not claim that the full released matcher selects the prefix. To see the infinity charts apply at the same work
 orders, take `a=2,c=-1,d=-1,e=1,x=2` for the real chart, and
 `a=2,c=-1,d=1,e=-1,x=0` for the complex chart; in the latter `Sqrt[e]=i`
 is constant. These are rule witnesses, not priority claims about

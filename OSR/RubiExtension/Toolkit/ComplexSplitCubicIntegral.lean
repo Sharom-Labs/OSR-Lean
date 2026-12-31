@@ -1,11 +1,11 @@
 module
 
-public import OSR.RubiExtension.Toolkit.ComplexLegendreReduction
+public import OSR.RubiExtension.Toolkit.LegendreComplex
+public import OSR.RubiExtension.Toolkit.RationalGerm
+import Mathlib.Tactic.TypeStar
+import OSR.RubiExtension.Toolkit.ComplexLegendreReduction
 import OSR.RubiExtension.Toolkit.SquareNormalization
 import OSR.SymbolicDerivative.ComplexInverseFunctions
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
 
 @[expose] public section
 

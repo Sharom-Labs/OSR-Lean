@@ -1,13 +1,11 @@
 module
 
-public import OSR.RubiExtension.Toolkit.LowDegreeIntegral
 public import OSR.RubiExtension.Toolkit.SquareNormalization
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Tactic.TypeStar
+import OSR.RubiExtension.Toolkit.LowDegreeIntegral
 import OSR.RubiExtension.Toolkit.RealBinomialNormalization
 import OSR.SymbolicDerivative.ComplexInverseFunctions
-import OSR.Toolkit.ComplexSquareRoots
-import Mathlib.Algebra.Polynomial.Degree.SmallDegree
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Tactic.Ring
 
 @[expose] public section
 

@@ -1,14 +1,10 @@
 module
 
-public import OSR.RubiExtension.Toolkit.LegendreComplex
-import OSR.FractionalPower.InverseFunctions
+public import OSR.Heads.EllipticE
+public import OSR.Heads.EllipticPi
 import OSR.SymbolicDerivative.ComplexInverseFunctions
-import OSR.Toolkit.Hypergeometric3F2Calc
 import OSR.Toolkit.EllipticPiComplex
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+import OSR.Toolkit.Hypergeometric3F2Calc
 
 @[expose] public section
 

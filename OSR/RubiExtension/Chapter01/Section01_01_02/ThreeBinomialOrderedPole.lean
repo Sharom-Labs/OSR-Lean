@@ -3,12 +3,10 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Heads.EllipticPi
 import OSR.RubiExtension.Toolkit.ThreeRadicalOrderedPole
-import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.EllipticPi
 import OSR.Toolkit.Elliptic
-import OSR.Toolkit.LinearCombination
-import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.EllipticPi
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.InverseTangentSubstitution
 
 @[expose] public section
 
@@ -27,18 +25,18 @@ abbrev pwr := Expr.pow
 abbrev sq (t : Expr) := pwr t (i 2)
 abbrev inv (t : Expr) := pwr t (i (-1))
 abbrev root (t : Expr) := Expr.app2 .root t (i 2)
-abbrev U := add (v "a") (mul (v "b") (sq x))
-abbrev V := add (v "c") (mul (v "d") (sq x))
-abbrev W := add (v "e") (mul (v "f") (sq x))
+abbrev quadU := add (v "a") (mul (v "b") (sq x))
+abbrev quadV := add (v "c") (mul (v "d") (sq x))
+abbrev quadW := add (v "e") (mul (v "f") (sq x))
 abbrev delta := sub (mul (v "a") (v "f")) (mul (v "b") (v "e"))
 abbrev theta := sub (mul (v "b") (v "c")) (mul (v "a") (v "d"))
 abbrev gamma := sub (mul (v "c") (v "f")) (mul (v "d") (v "e"))
 abbrev ell := mul theta (inv gamma)
 abbrev characteristic := mul (v "b") (inv (mul (v "f") ell))
 abbrev parameter := mul (v "a") (inv (mul (v "e") ell))
-abbrev amplitude := Expr.app1 .arcsin (mul (mul (root ell) (root W)) (inv (root U)))
+abbrev amplitude := Expr.app1 .arcsin (mul (mul (root ell) (root quadW)) (inv (root quadU)))
 abbrev scale := mul (v "b") (root (mul (mul (i (-1)) (v "e")) theta))
-abbrev body := mul (sq x) (inv (mul (mul (root U) (root V)) (root W)))
+abbrev body := mul (sq x) (inv (mul (mul (root quadU) (root quadV)) (root quadW)))
 abbrev ellipticF (φ k : Expr) := Expr.head ⟨"rubi1", "EllipticF"⟩ (.args [φ, k])
 abbrev ellipticPi (n φ k : Expr) := Expr.head ⟨"rubi1", "EllipticPi"⟩ (.args [n, φ, k])
 abbrev result := mul (mul (mul x (inv (root (sq x))))

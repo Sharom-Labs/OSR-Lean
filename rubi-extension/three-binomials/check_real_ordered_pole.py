@@ -156,3 +156,24 @@ for x in map(mp.mpf, ('-3.1', '-2.2', '2.2', '3.1')):
     u, v, w = radicands(x, *args)
     assert abs(mp.diff(mixed_half_orders, x)-mp.sqrt(v)/(u*mp.sqrt(u)*mp.sqrt(w))) < mp.mpf('1e-55')
 print('Mixed half-orders: binomial steps and all resulting even moments checked')
+
+
+# One and two negative intercepts; in both examples there is also an
+# upper endpoint from a negative slope. List the factors out of order.
+for factors in (((-4, 1), (9, -1), (1, 1)), ((-4, 1), (9, -1), (-2, 1))):
+    edge = max((factor for factor in factors if factor[0] < 0), key=lambda p: -p[0]/p[1])
+    u, v = (factor for factor in factors if factor != edge)
+    if u[1]*v[0]-u[0]*v[1] < 0:
+        u, v = v, u
+    mixed = tuple(map(mp.mpf, (*u, *v, *edge)))
+    assert all(fourth_guards(*mixed))
+    for x in map(mp.mpf, ('-2.8', '-2.1', '2.1', '2.8')):
+        assert min(radicands(x, *mixed)) > 0
+        for formula, target in (
+            (first_kind, source(x, *mixed)/x**2),
+            (primitive, source(x, *mixed)),
+            (second_kind, source(x, *mixed)/radicands(x, *mixed)[0]),
+            (fourth_moment, x**2*source(x, *mixed)),
+        ):
+            assert abs(mp.diff(lambda z: formula(z, *mixed), x)-target) < mp.mpf('1e-55')
+print('Mixed intercept and slope signs: endpoint binding and all exterior terminal derivatives checked')

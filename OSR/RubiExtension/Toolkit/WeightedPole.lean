@@ -2,9 +2,6 @@ module
 
 public import OSR.Toolkit.Hypergeometric2F1Calc
 import OSR.FractionalPower.WithExt
-import Mathlib.Analysis.Calculus.Deriv.ZPow
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
 
 @[expose] public section
 

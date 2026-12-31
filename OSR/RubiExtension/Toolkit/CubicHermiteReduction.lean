@@ -1,12 +1,13 @@
 module
 
-public import OSR.RubiExtension.Toolkit.FiniteHermite
-public import OSR.RubiExtension.Toolkit.PolynomialHermite
-import Mathlib.Algebra.Polynomial.PartialFractions
+public import Mathlib.Algebra.Squarefree.Basic
+public import OSR.RubiExtension.Toolkit.RationalGerm
 import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Algebra.Polynomial.PartialFractions
 import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+import Mathlib.Tactic.TypeStar
+import OSR.RubiExtension.Toolkit.FiniteHermite
+import OSR.RubiExtension.Toolkit.PolynomialHermite
 
 @[expose] public section
 

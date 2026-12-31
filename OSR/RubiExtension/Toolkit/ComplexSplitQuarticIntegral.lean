@@ -1,10 +1,9 @@
 module
 
 public import OSR.RubiExtension.Toolkit.ComplexSplitCubicIntegral
-public import OSR.RubiExtension.Toolkit.SplitQuartic
-public import OSR.RubiExtension.Toolkit.ReciprocalRational
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+import Mathlib.Tactic.TypeStar
+import OSR.RubiExtension.Toolkit.ReciprocalRational
+import OSR.RubiExtension.Toolkit.SplitQuartic
 
 @[expose] public section
 

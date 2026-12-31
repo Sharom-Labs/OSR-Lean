@@ -161,3 +161,43 @@ terminal. The theorem proves coverage by the mathematical steps for
 this real subfamily, not actual released downvalue dispatch. It does
 not handle coincident roots, other sign patterns, mixed integer/half
 orders, or odd monomial weights.
+
+### Mixed intercepts and slopes
+
+`exterior_ordered_chart_binding` extends the binding proof to **any** real
+sign pattern with at least one negative intercept, provided the slopes
+are nonzero and the three roots in `x²` are distinct. A negative-intercept
+factor necessarily has a positive slope on the regular source domain.
+Choose the largest of its positive branch endpoints as the root of `W`.
+The other two factors are positive there: each lower endpoint is smaller,
+and each upper endpoint is beyond the current `x²`. Their endpoint
+values give `D>0` and `G>0`. Interchange those two labels if necessary
+so that `T>0`; distinct roots rule out equality. In particular, no
+assumption that all slopes have the same sign is needed.
+
+With nonzero intercepts (needed for the negative-weight recurrence),
+`real_three_half_orders` now proves the entire even-weight,
+three-odd-half-order subfamily on these exterior components, not just
+when every intercept is negative. The derivative fixture includes both
+one and two negative intercepts and a negative slope in each case. No
+new written rule or new downvalue precedence is asserted here.
+
+### Positive intercepts
+
+`ThreeRadicalPositiveMoments.lean` closes the other nonzero-intercept
+sign patterns using the written positive-intercept first kind, infinity
+pole and second kind. Bind any two factors with different normalized
+slopes as `U` and `W`, with `b/a < f/e`. Use the existing fourth-moment
+step with algebraic part `f*x*Y/W`: the last residual is `V/(W*Y)`,
+exactly the second-kind terminal in this labeling. The proof reuses the
+same algebraic boundary derivative as the exterior quartic step, with
+`U` and `W` interchanged.
+
+`real_three_half_orders` selects between these sets of written
+terminals. It covers the real even weights and all three odd half-orders
+for distinct nonzero roots, including `x=0` for nonnegative monomial
+orders. The binomial steps preserve nonnegative monomial orders, as
+does the upper moment recurrence, so at zero no negative power of `x`
+is introduced. `check_positive_moments.py` checks the quartic,
+inverse-square, and mixed half-order compositions for both positive
+and mixed slopes, including a nonzero derivative at zero.

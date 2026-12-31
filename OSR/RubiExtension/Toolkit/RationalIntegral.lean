@@ -1,12 +1,10 @@
 module
 
-public import OSR.RubiExtension.Toolkit.RationalTerminal
-public import Mathlib.Algebra.Polynomial.FieldDivision
+public import Mathlib.Analysis.Complex.Basic
 public import OSR.RubiExtension.Toolkit.RationalGerm
-import OSR.RubiExtension.Toolkit.CubicHermiteReduction
+public import OSR.RubiExtension.Toolkit.RationalTerminal
 import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.Tactic.LinearCombination
+import OSR.RubiExtension.Toolkit.CubicHermiteReduction
 
 @[expose] public section
 

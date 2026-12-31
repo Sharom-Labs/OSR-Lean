@@ -1,12 +1,11 @@
 module
 
-public import OSR.Heads.EllipticPi
 public import OSR.Heads.EllipticE
-import OSR.Toolkit.EllipticPiComplex
+public import OSR.Heads.EllipticPi
+import Mathlib.Tactic.TypeStar
 import OSR.FractionalPower.InverseFunctions
 import OSR.SymbolicDerivative.ComplexInverseFunctions
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+import OSR.Toolkit.EllipticPiComplex
 
 @[expose] public section
 

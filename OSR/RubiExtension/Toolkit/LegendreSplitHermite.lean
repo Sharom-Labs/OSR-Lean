@@ -1,12 +1,11 @@
 module
 
-public import OSR.RubiExtension.Toolkit.CubicHermiteReduction
-public import OSR.RubiExtension.Toolkit.LegendrePolynomial
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.RingTheory.PrincipalIdealDomain
+public import OSR.RubiExtension.Toolkit.RationalGerm
 import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+import Mathlib.Algebra.Polynomial.FieldDivision
+import Mathlib.Tactic.TypeStar
+import OSR.RubiExtension.Toolkit.CubicHermiteReduction
+import OSR.RubiExtension.Toolkit.LegendrePolynomial
 
 @[expose] public section
 

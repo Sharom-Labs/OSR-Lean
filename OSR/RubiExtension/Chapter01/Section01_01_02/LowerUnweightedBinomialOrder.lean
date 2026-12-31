@@ -3,7 +3,6 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LinearCombination
-import Mathlib.Tactic.Ring
 
 @[expose] public section
 
@@ -21,12 +20,12 @@ abbrev mul := Expr.app2 .mul
 abbrev pwr := Expr.pow
 abbrev two := i 2
 abbrev xx := pwr x two
-abbrev U := add (v "a") (mul (v "b") xx)
-abbrev V := add (v "c") (mul (v "d") xx)
-abbrev W := add (v "e") (mul (v "f") xx)
+abbrev quadU := add (v "a") (mul (v "b") xx)
+abbrev quadV := add (v "c") (mul (v "d") xx)
+abbrev quadW := add (v "e") (mul (v "f") xx)
 abbrev p := v "p"
 abbrev shifted := sub p (i 1)
-abbrev product (s : Expr) := mul (mul (pwr U s) (pwr V (v "q"))) (pwr W (v "r"))
+abbrev product (s : Expr) := mul (mul (pwr quadU s) (pwr quadV (v "q"))) (pwr quadW (v "r"))
 abbrev body := product p
 abbrev leftResidual := product shifted
 abbrev rightResidual := mul xx (product shifted)
@@ -64,7 +63,7 @@ private theorem extension_holds {K : Type} [RCLike K] {I : FieldInterpretation K
   have hw := hF.2
   have hkey : P.pow u pp = P.pow u (pp-1)*u := by
     rw [L.pow.pow_sub_one pp (L.pow.ne_zero _ _ hp), div_mul_cancel₀ _ (L.pow.ne_zero _ _ hp)]
-  have hs : TermIsDefined I P (Function.update env "x" t) (pwr U shifted) := by
+  have hs : TermIsDefined I P (Function.update env "x" t) (pwr quadU shifted) := by
     simpa [TermIsDefined, Expr.closed, exprValue, Function.update, L.pow.pow_two, u,a,b,pp] using hS
   have hprod : TermIsDefined I P (Function.update env "x" t) (product shifted) :=
     ⟨⟨hs, hv⟩, hw⟩

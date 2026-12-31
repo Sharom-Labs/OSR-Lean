@@ -4,8 +4,6 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.QuadraticToolkit
 import OSR.Toolkit.ReductionGivenDerivative
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
 
 @[expose] public section
 
@@ -22,10 +20,10 @@ abbrev mul := Expr.app2 .mul
 abbrev pwr := Expr.pow
 abbrev shift (j : Expr) := add j (i 1)
 abbrev xx := pwr x (i 2)
-abbrev U := add (v "a") (mul (v "b") xx)
-abbrev V := add (v "c") (mul (v "d") xx)
-abbrev W := add (v "e") (mul (v "f") xx)
-abbrev product (m p q r : Expr) := mul (mul (mul (pwr x m) (pwr U p)) (pwr V q)) (pwr W r)
+abbrev quadU := add (v "a") (mul (v "b") xx)
+abbrev quadV := add (v "c") (mul (v "d") xx)
+abbrev quadW := add (v "e") (mul (v "f") xx)
+abbrev product (m p q r : Expr) := mul (mul (mul (pwr x m) (pwr quadU p)) (pwr quadV q)) (pwr quadW r)
 abbrev body := product (v "m") (v "p") (v "q") (v "r")
 abbrev h := add (v "m") (i (-5))
 abbrev halfShift (p : Expr) := mul (i 2) (shift p)

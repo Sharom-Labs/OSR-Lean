@@ -1,12 +1,11 @@
 module
 
-public import OSR.RubiExtension.Toolkit.CubicHermite
+public import Mathlib.Algebra.Polynomial.Div
+public import Mathlib.Algebra.Squarefree.Basic
 public import OSR.RubiExtension.Toolkit.RationalGerm
 import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Polynomial
-import Mathlib.Tactic.Ring
 import Mathlib.FieldTheory.Separable
-import Mathlib.Tactic.FieldSimp
+import OSR.RubiExtension.Toolkit.CubicHermite
 
 @[expose] public section
 
@@ -45,7 +44,7 @@ theorem hermite_remove_branch_orders_rational_uniform {G S : Polynomial K}
     refine ⟨fun t => H.eval t / G.eval t ^ (n+1) + B t, R, ?_⟩
     intro x hg
     obtain ⟨hBr,hB⟩ := hBR hg
-    refine ⟨(RationalGerm.poleTerm H G hg (n+1)).add hBr, ?_⟩
+    refine ⟨(RationalGerm.pole_term H G hg (n+1)).add hBr, ?_⟩
     intro Y hy hs hdy
     have hV : V.eval x = W.eval x-S.eval x*H.derivative.eval x-S.derivative.eval x*H.eval x/2 := by
       simp [V, div_eq_mul_inv]; ring
@@ -87,7 +86,7 @@ theorem hermite_remove_nonbranch_orders_rational_uniform {P G : Polynomial K}
     refine ⟨fun t => H.eval t / G.eval t ^ (n+1) + B t, R, ?_⟩
     intro x hg
     obtain ⟨hBr,hB⟩ := hBR hg
-    refine ⟨(RationalGerm.poleTerm H G hg (n+1)).add hBr, ?_⟩
+    refine ⟨(RationalGerm.pole_term H G hg (n+1)).add hBr, ?_⟩
     intro Y hy hs hdy
     have hV : V.eval x = W.eval x-P.eval x*H.derivative.eval x-P.derivative.eval x*H.eval x/2 := by
       simp [V, div_eq_mul_inv]; ring

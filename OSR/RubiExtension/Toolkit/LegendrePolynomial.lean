@@ -1,9 +1,10 @@
 module
 
-public import Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.RingTheory.PrincipalIdealDomain
+public import Mathlib.Algebra.Polynomial.Basic
 public import Mathlib.Algebra.Squarefree.Basic
+import Mathlib.Algebra.Polynomial.FieldDivision
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.TypeStar
 
 @[expose] public section
 

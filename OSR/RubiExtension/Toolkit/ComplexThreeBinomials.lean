@@ -1,18 +1,14 @@
 module
 
-public import OSR.RubiExtension.Toolkit.ComplexSplitQuarticIntegral
 public import OSR.RubiExtension.Toolkit.ComplexLegendreEndpoint
-import OSR.RubiExtension.Toolkit.SquareNormalization
-import OSR.RubiExtension.Toolkit.RealBinomialNormalization
+public import OSR.RubiExtension.Toolkit.ComplexSplitCubicIntegral
 import OSR.RubiExtension.Toolkit.CollectedCubicIntegral
+import OSR.RubiExtension.Toolkit.ComplexSplitQuarticIntegral
+import OSR.RubiExtension.Toolkit.RealBinomialNormalization
+import OSR.RubiExtension.Toolkit.SquareNormalization
 import OSR.SymbolicDerivative.ComplexInverseFunctions
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.Hypergeometric3F2Calc
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
 
 @[expose] public section
 

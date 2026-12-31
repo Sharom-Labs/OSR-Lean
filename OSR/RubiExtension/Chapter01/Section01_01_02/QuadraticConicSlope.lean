@@ -1,18 +1,10 @@
 module
 
-public import OSR.Toolkit.LinearCombination
 public import OSR.FractionalPower.PrincipalValues.Statement
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.RubiExtension.Toolkit.SquareNormalization
 import OSR.RubiExtension.Toolkit.EvenConic
-import OSR.SymbolicDerivative.ComplexInverseFunctions
-import OSR.Toolkit.EllipticRoot
-import OSR.Toolkit.UniqueSquareRoots
+import OSR.RubiExtension.Toolkit.SquareNormalization
 import OSR.Toolkit.InverseTangentSubstitution
-import OSR.Toolkit.SqrtRatioCut
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
 
 @[expose] public section
 
@@ -33,15 +25,15 @@ abbrev inverse (t : Expr) := pwr t (i (-1))
 abbrev half := inverse two
 abbrev root (t : Expr) := Expr.app2 .root t two
 abbrev xx (t : Expr) := pwr t two
-abbrev U (t : Expr) := add (v "a") (mul (v "b") (xx t))
-abbrev V (t : Expr) := add (v "c") (mul (v "d") (xx t))
-abbrev W (t : Expr) := add (v "e") (mul (v "f") (xx t))
+abbrev quadU (t : Expr) := add (v "a") (mul (v "b") (xx t))
+abbrev quadV (t : Expr) := add (v "c") (mul (v "d") (xx t))
+abbrev quadW (t : Expr) := add (v "e") (mul (v "f") (xx t))
 abbrev pHalf := add (v "p") half
 abbrev beta := root (v "b")
 abbrev den := mul beta x
-abbrev chart := add (root (U x)) (mul beta x)
+abbrev chart := add (root (quadU x)) (mul beta x)
 abbrev back := mul (sub x (mul (v "a") (inverse x))) (inverse (mul two beta))
-abbrev product (t p : Expr) := mul (mul (mul (pwr t (v "m")) (pwr (U t) p)) (pwr (V t) (v "q"))) (pwr (W t) (v "r"))
+abbrev product (t p : Expr) := mul (mul (mul (pwr t (v "m")) (pwr (quadU t) p)) (pwr (quadV t) (v "q"))) (pwr (quadW t) (v "r"))
 abbrev body := product x (v "p")
 abbrev residual := mul (inverse den) (product back pHalf)
 abbrev result := v "I1"
@@ -97,7 +89,7 @@ private theorem extension_holds {K : Type} [RCLike K] {I : FieldInterpretation K
   have hchart (z : K) : exprValue I P (Function.update env "x" z) chart = g z := by
     simp [chart, exprValue, Function.update, L.pow.pow_two, L.pow.pow_neg_one, div_eq_mul_inv, g,Y,β,u,a,b]
   have hres (z : K) : exprValue I P (Function.update env "x" z) residual = R (X z)/D z := by
-    simp only [residual, product, back, den, xx, U, V, W, root, beta, pHalf, half, inverse, x, two, i, v, add, sub, mul, pwr,
+    simp only [residual, product, back, den, xx, quadU, quadV, quadW, root, beta, pHalf, half, inverse, x, two, i, v, add, sub, mul, pwr,
       exprValue, Function.update, L.pow.pow_two, L.pow.pow_neg_one]
     simp [R, X, D, div_eq_mul_inv, β,u,w₁,w₂,a,b,c,d,e,f,m,p,q,r]
     ring

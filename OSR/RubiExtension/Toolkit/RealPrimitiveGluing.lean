@@ -2,7 +2,6 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Extend
-import Mathlib.Analysis.Calculus.MeanValue
 
 @[expose] public section
 

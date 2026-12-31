@@ -1,13 +1,9 @@
 module
 
-public import OSR.Toolkit.LinearCombination
 public import OSR.FractionalPower.PrincipalValues.Statement
-import OSR.Toolkit.ReductionGivenDerivative
-import OSR.Toolkit.BinomialPowerRecurrences
-import OSR.FractionalPower.QuadraticToolkit
 import OSR.FractionalPower.PrincipalValues.Transfer
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+import OSR.FractionalPower.QuadraticToolkit
+import OSR.Toolkit.ReductionGivenDerivative
 
 @[expose] public section
 
@@ -27,20 +23,20 @@ abbrev one := i 1
 abbrev two := i 2
 abbrev shift (p : Expr) := add p one
 abbrev xx := pwr x two
-abbrev U := add (v "a") (mul (v "b") xx)
-abbrev V := add (v "c") (mul (v "d") xx)
-abbrev W := add (v "e") (mul (v "f") xx)
+abbrev quadU := add (v "a") (mul (v "b") xx)
+abbrev quadV := add (v "c") (mul (v "d") xx)
+abbrev quadW := add (v "e") (mul (v "f") xx)
 abbrev denom := mul (mul (mul (shift (v "m")) (v "a")) (v "c")) (v "e")
 abbrev invDenom := pwr denom (i (-1))
 abbrev residualFactor := mul (i (-1)) invDenom
-abbrev product (m p q r : Expr) := mul (mul (mul (pwr x m) (pwr U p)) (pwr V q)) (pwr W r)
+abbrev product (m p q r : Expr) := mul (mul (mul (pwr x m) (pwr quadU p)) (pwr quadV q)) (pwr quadW r)
 abbrev body := product (v "m") (v "p") (v "q") (v "r")
 abbrev boundary := mul invDenom (product (shift (v "m")) (shift (v "p")) (shift (v "q")) (shift (v "r")))
 abbrev weight := add
-  (mul (shift (v "m")) (add (add (mul (mul (v "b") V) W)
-    (mul (mul (v "a") (v "d")) W)) (mul (mul (v "a") (v "c")) (v "f"))))
-  (mul two (add (add (mul (mul (mul (v "b") (shift (v "p"))) V) W)
-    (mul (mul (mul (v "d") (shift (v "q"))) U) W)) (mul (mul (mul (v "f") (shift (v "r"))) U) V)))
+  (mul (shift (v "m")) (add (add (mul (mul (v "b") quadV) quadW)
+    (mul (mul (v "a") (v "d")) quadW)) (mul (mul (v "a") (v "c")) (v "f"))))
+  (mul two (add (add (mul (mul (mul (v "b") (shift (v "p"))) quadV) quadW)
+    (mul (mul (mul (v "d") (shift (v "q"))) quadU) quadW)) (mul (mul (mul (v "f") (shift (v "r"))) quadU) quadV)))
 abbrev residual := mul weight (product (add (v "m") two) (v "p") (v "q") (v "r"))
 abbrev conditions : List Condition :=
   [.gt (i (-1)) (v "m"), .ne (v "a") (i 0), .ne (v "c") (i 0), .ne (v "e") (i 0)]

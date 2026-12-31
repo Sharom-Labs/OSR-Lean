@@ -1,12 +1,11 @@
 module
 
-public import OSR.RubiExtension.Toolkit.RationalGerm
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.RingTheory.PrincipalIdealDomain
+public import Mathlib.Algebra.Polynomial.Degree.Defs
+public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Algebra.Squarefree.Basic
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Topology.Algebra.Polynomial
+public import Mathlib.Analysis.Calculus.FDeriv.Defs
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
+import OSR.Toolkit.MathlibImports
 
 @[expose] public section
 

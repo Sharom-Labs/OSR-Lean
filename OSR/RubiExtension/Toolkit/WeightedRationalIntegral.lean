@@ -1,11 +1,11 @@
 module
 
-public import OSR.RubiExtension.Toolkit.WeightedPole
-public import OSR.RubiExtension.Toolkit.CubicHermiteReduction
-public import OSR.RubiExtension.Toolkit.RealBinomialNormalization
+public import OSR.Toolkit.Hypergeometric2F1Calc
+import Mathlib.Tactic.TypeStar
 import OSR.FractionalPower.WithExt
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+import OSR.RubiExtension.Toolkit.CubicHermiteReduction
+import OSR.RubiExtension.Toolkit.RealBinomialNormalization
+import OSR.RubiExtension.Toolkit.WeightedPole
 
 @[expose] public section
 

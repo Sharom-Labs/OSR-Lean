@@ -1,8 +1,10 @@
 module
 
-public import OSR.RubiExtension.Toolkit.LegendreSplitHermite
-public import OSR.RubiExtension.Toolkit.RealChartTerminal
-import Mathlib.Tactic.Ring
+public import OSR.RubiExtension.Toolkit.LegendreReal
+public import OSR.RubiExtension.Toolkit.RationalGerm
+import Mathlib.Tactic.TypeStar
+import OSR.RubiExtension.Toolkit.LegendreSplitHermite
+import OSR.RubiExtension.Toolkit.RealChartTerminal
 
 @[expose] public section
 

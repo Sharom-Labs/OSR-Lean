@@ -2,10 +2,8 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.LinearCombination
 import OSR.RubiExtension.Toolkit.ProportionalPowers
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+import OSR.Toolkit.LinearCombination
 
 @[expose] public section
 
@@ -23,17 +21,17 @@ abbrev mul := Expr.app2 .mul
 abbrev pwr := Expr.pow
 abbrev inv (z : Expr) := pwr z (i (-1))
 abbrev xx := pwr x (i 2)
-abbrev U := add (v "a") (mul (v "b") xx)
-abbrev V := add (v "c") (mul (v "d") xx)
-abbrev W := add (v "e") (mul (v "f") xx)
+abbrev quadU := add (v "a") (mul (v "b") xx)
+abbrev quadV := add (v "c") (mul (v "d") xx)
+abbrev quadW := add (v "e") (mul (v "f") xx)
 abbrev p := v "p"
 abbrev q := v "q"
 abbrev r := v "r"
 abbrev ratio := mul (v "b") (inv (v "d"))
 abbrev det := sub (mul (v "b") (v "c")) (mul (v "a") (v "d"))
 abbrev weight := pwr (mul (v "g") x) (v "m")
-abbrev body := mul weight (mul (pwr U p) (mul (pwr V q) (pwr W r)))
-abbrev residual := mul weight (mul (pwr V (add q p)) (pwr W r))
+abbrev body := mul weight (mul (pwr quadU p) (mul (pwr quadV q) (pwr quadW r)))
+abbrev residual := mul weight (mul (pwr quadV (add q p)) (pwr quadW r))
 abbrev result := mul (pwr ratio p) (v "I1")
 abbrev conditions : List Condition := [.ne (v "d") (i 0), .or (.int p) (.gt ratio (i 0)), .eq det (i 0)]
 
@@ -78,7 +76,7 @@ private theorem extension_holds {K : Type} [RCLike K] {I : FieldInterpretation K
     · exact Or.inl h.2
     · exact Or.inr (by simpa [exprValue,L.pow.pow_neg_one,k,b,d] using h.2.2)
   obtain ⟨hkpow, hw, hout⟩ := collect hh (heq ▸ hu) hv
-  have hvp : TermIsDefined I P (Function.update env "x" t) (pwr V (add q p)) := by
+  have hvp : TermIsDefined I P (Function.update env "x" t) (pwr quadV (add q p)) := by
     simpa [TermIsDefined, exprValue, Expr.closed, Function.update, L.pow.pow_two,w,c,d,pp,qq] using hw
   refine ⟨⟨⟨hF.1, hvp, h.2.2⟩, trivial⟩, ?_, ?_⟩
   · simp [TermIsDefined, exprValue, Expr.closed, assignmentWithIntegrals,L.pow.pow_neg_one,k,b,d,pp,hd,hkpow]

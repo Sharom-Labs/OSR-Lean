@@ -1,11 +1,9 @@
 module
 
 public import OSR.RubiExtension.Toolkit.ThreeRadicalEvenMoments
-import OSR.RubiExtension.Chapter01.Section01_01_02.RaiseQuadraticPole
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.Calculus.Deriv.ZPow
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+import OSR.RubiExtension.Chapter01.Section01_01_02.RaiseQuadraticPole
+import OSR.RubiExtension.Toolkit.ThreeRadicalPositiveMoments
 
 @[expose] public section
 
@@ -22,7 +20,7 @@ noncomputable def halfOrderKernel (U V W : ℝ) (x : ℝ) (m p q r : ℤ) : ℝ 
 private theorem halfOrder_shift (p : ℤ) : halfOrder (p+1) = halfOrder p+1 := by
   simp [halfOrder]; ring
 
-private theorem halfOrder_step (m p q r : ℤ) {a b c d e f x : ℝ} (hx : x ≠ 0)
+private theorem halfOrder_step (m p q r : ℤ) {a b c d e f x : ℝ} (hx : x ≠ 0 ∨ 0 ≤ m)
     (hU : 0 < a+b*x^2) (hV : 0 < c+d*x^2) (hW : 0 < e+f*x^2) :
     let U := momentRadicand a b
     let V := momentRadicand c d
@@ -42,10 +40,12 @@ private theorem halfOrder_step (m p q r : ℤ) {a b c d e f x : ℝ} (hx : x ≠
   have dU := (Real.hasDerivAt_rpow_const (p := A) (Or.inl hU.ne')).comp x (line a b)
   have dV := (Real.hasDerivAt_rpow_const (p := B) (Or.inl hV.ne')).comp x (line c d)
   have dW := (Real.hasDerivAt_rpow_const (p := C) (Or.inl hW.ne')).comp x (line e f)
-  refine ((((hasDerivAt_zpow j x (Or.inl hx)).fun_mul dU).fun_mul dV).fun_mul dW).congr_deriv ?_
+  refine ((((hasDerivAt_zpow j x (hx.imp_right (by dsimp [j]; omega))).fun_mul dU).fun_mul dV).fun_mul dW).congr_deriv ?_
   dsimp only [Function.comp_apply,halfOrderKernel]
   have ej : j-1 = 2*m := by dsimp [j]; omega
-  have ex : x^j = x^(2*m)*x := zpow_add_one₀ hx (2*m)
+  have ex : x^j = x^(2*m)*x := by
+    change x^(2*m+1) = _
+    rw [zpow_add' (hx.imp_right (fun hm => Or.inl (by omega))), zpow_one]
   rw [ej,ex]
   dsimp only [A,B,C]
   rw [halfOrder_shift,halfOrder_shift,halfOrder_shift,add_sub_cancel_right,add_sub_cancel_right,add_sub_cancel_right]
@@ -56,7 +56,7 @@ private theorem halfOrder_step (m p q r : ℤ) {a b c d e f x : ℝ} (hx : x ≠
 
 /-- Expand just the polynomial multiplier of the published pole-raising
 rule in `x²`. Its three children differ only in their even monomial power. -/
-theorem half_order_raise_boundary (m p q r : ℤ) {a b c d e f x : ℝ} (hx : x ≠ 0)
+theorem half_order_raise_boundary (m p q r : ℤ) {a b c d e f x : ℝ} (hx : x ≠ 0 ∨ 0 ≤ m)
     (hU : 0 < a+b*x^2) (hV : 0 < c+d*x^2) (hW : 0 < e+f*x^2) :
     let U := momentRadicand a b
     let V := momentRadicand c d
@@ -96,7 +96,10 @@ theorem half_order_raise_boundary (m p q r : ℤ) {a b c d e f x : ℝ} (hx : x 
     ring
   have h2 (i : ℤ) (n : ℕ) (hi : 2*(i-m) = n) : F i (p+1) q r = x^n*F m (p+1) q r := by
     have hz : x^(2*i) = x^(2*m)*x^n := by
-      rw [← zpow_natCast, ← zpow_add₀ hx]
+      by_cases hn : n = 0
+      · have h : i = m := by omega
+        simp [hn,h]
+      rw [← zpow_natCast, ← zpow_add' (m := 2*m) (hx.imp_right (fun hm => Or.inl (by omega)))]
       congr 1
       omega
     dsimp only [F,halfOrderKernel,U,V,W,momentRadicand]
@@ -146,17 +149,18 @@ private theorem HasMomentPrimitive.scale {S : Submodule ℝ (ℝ → ℝ)} {x v 
 half-order index to zero. The monomial order may change but remains even.
 The other two binomial exponents do not change in any residual. -/
 theorem reduce_one_half_order {S : Submodule ℝ (ℝ → ℝ)} {a b c d e f x : ℝ}
-    (hx : x ≠ 0) (ha : a ≠ 0) (hδ : b*c-a*d ≠ 0) (hγ : b*e-a*f ≠ 0)
+    (ha : a ≠ 0) (hδ : b*c-a*d ≠ 0) (hγ : b*e-a*f ≠ 0)
     (hU : 0 < a+b*x^2) (hV : 0 < c+d*x^2) (hW : 0 < e+f*x^2)
     (q r : ℤ)
     (hAlg : ∀ (j p : ℤ), (fun t => t^j*(momentRadicand a b t)^(halfOrder p)*
       (momentRadicand c d t)^(halfOrder (q+1))*(momentRadicand e f t)^(halfOrder (r+1))) ∈ S)
-    (hBase : ∀ m, HasMomentPrimitive S x (halfOrderKernel (a+b*x^2) (c+d*x^2) (e+f*x^2) x m 0 q r))
-    (m p : ℤ) : HasMomentPrimitive S x (halfOrderKernel (a+b*x^2) (c+d*x^2) (e+f*x^2) x m p q r) := by
+    (hBase : ∀ m, (x ≠ 0 ∨ 0 ≤ m) → HasMomentPrimitive S x (halfOrderKernel (a+b*x^2) (c+d*x^2) (e+f*x^2) x m 0 q r))
+    (m p : ℤ) (hx : x ≠ 0 ∨ 0 ≤ m) : HasMomentPrimitive S x (halfOrderKernel (a+b*x^2) (c+d*x^2) (e+f*x^2) x m p q r) := by
   let F (m p : ℤ) := halfOrderKernel (a+b*x^2) (c+d*x^2) (e+f*x^2) x m p q r
   change HasMomentPrimitive S x (F m p)
-  refine half_order_induction (fun m p => HasMomentPrimitive S x (F m p)) hBase ?_ ?_ m p
-  · intro m p hp h₀ h₁ h₂
+  refine half_order_induction (fun m p => (x ≠ 0 ∨ 0 ≤ m) → HasMomentPrimitive S x (F m p))
+    hBase ?_ ?_ m p hx
+  · intro m p hp h₀ h₁ h₂ hx
     let A := halfOrder (p+1)
     let B := halfOrder (q+1)
     let C := halfOrder (r+1)
@@ -179,31 +183,32 @@ theorem reduce_one_half_order {S : Submodule ℝ (ℝ → ℝ)} {a b c d e f x :
     have H : HasMomentPrimitive S x (K*F m p + R₀*F m (p+1) + R₁*F (m+1) (p+1) + R₂*F (m+2) (p+1)) :=
       ⟨_,S.smul_mem (b^2) (hAlg j (p+1)),dH⟩
     have H' : HasMomentPrimitive S x (K*F m p) := by
-      simpa only [add_sub_cancel_right] using ((H.sub (h₂.scale R₂)).sub (h₁.scale R₁)).sub (h₀.scale R₀)
+      simpa only [add_sub_cancel_right] using ((H.sub ((h₂ (hx.imp_right (by omega))).scale R₂)).sub
+        ((h₁ (hx.imp_right (by omega))).scale R₁)).sub ((h₀ hx).scale R₀)
     simpa only [← mul_assoc,inv_mul_cancel₀ nK,one_mul] using H'.scale K⁻¹
-  · intro m p hp h₀ h₁
+  · intro m p hp h₀ h₁ hx
     have eqp : halfOrder p = halfOrder (p-1)+1 := by rw [← halfOrder_shift]; congr 1; omega
     have eqx : x^(2*(m+1)) = x^(2*m)*x^2 := by
-      rw [← zpow_natCast, ← zpow_add₀ hx]
+      rw [← zpow_natCast, ← zpow_add' (m := 2*m) (hx.imp_right (fun hm => Or.inl (by omega)))]
       congr 1
       omega
     have eqF : F m p = a*F m (p-1)+b*F (m+1) (p-1) := by
       dsimp only [F,halfOrderKernel]
       rw [eqp, Real.rpow_add_one hU.ne',eqx]
       ring
-    exact eqF ▸ (h₀.scale a).add (h₁.scale b)
+    exact eqF ▸ ((h₀ hx).scale a).add ((h₁ (hx.imp_right (by omega))).scale b)
 
 /-- Apply the single-factor reduction in each cyclic binding. It is valid
 for any regular real source with distinct, nonzero quadratic roots, once
 the three reciprocal radicals with even monomial weights are covered. -/
 theorem reduce_three_half_orders {S : Submodule ℝ (ℝ → ℝ)} {a b c d e f x : ℝ}
-    (hx : x ≠ 0) (ha : a ≠ 0) (hc : c ≠ 0) (he : e ≠ 0)
+    (ha : a ≠ 0) (hc : c ≠ 0) (he : e ≠ 0)
     (hδ : b*c-a*d ≠ 0) (hγ : b*e-a*f ≠ 0) (hθ : d*e-c*f ≠ 0)
     (hU : 0 < a+b*x^2) (hV : 0 < c+d*x^2) (hW : 0 < e+f*x^2)
     (hAlg : ∀ (j p q r : ℤ), (fun t => t^j*(momentRadicand a b t)^(halfOrder p)*
       (momentRadicand c d t)^(halfOrder q)*(momentRadicand e f t)^(halfOrder r)) ∈ S)
-    (hBase : ∀ m, HasMomentPrimitive S x (halfOrderKernel (a+b*x^2) (c+d*x^2) (e+f*x^2) x m 0 0 0))
-    (m p q r : ℤ) : HasMomentPrimitive S x (halfOrderKernel (a+b*x^2) (c+d*x^2) (e+f*x^2) x m p q r) := by
+    (hBase : ∀ m, (x ≠ 0 ∨ 0 ≤ m) → HasMomentPrimitive S x (halfOrderKernel (a+b*x^2) (c+d*x^2) (e+f*x^2) x m 0 0 0))
+    (m p q r : ℤ) (hx : x ≠ 0 ∨ 0 ≤ m) : HasMomentPrimitive S x (halfOrderKernel (a+b*x^2) (c+d*x^2) (e+f*x^2) x m p q r) := by
   have nδ : d*a-c*b ≠ 0 := by convert neg_ne_zero.mpr hδ using 1; ring
   have nγ : f*a-e*b ≠ 0 := by convert neg_ne_zero.mpr hγ using 1; ring
   have nθ : f*c-e*d ≠ 0 := by convert neg_ne_zero.mpr hθ using 1; ring
@@ -211,65 +216,67 @@ theorem reduce_three_half_orders {S : Submodule ℝ (ℝ → ℝ)} {a b c d e f 
       halfOrderKernel u v w x m p q r = halfOrderKernel v w u x m q r p := by
     unfold halfOrderKernel
     ac_rfl
-  refine reduce_one_half_order hx ha hδ hγ hU hV hW q r (fun j p => hAlg j p (q+1) (r+1)) ?_ m p
-  intro m
+  refine reduce_one_half_order ha hδ hγ hU hV hW q r (fun j p => hAlg j p (q+1) (r+1)) ?_ m p hx
+  intro m hx
   rw [rotate]
-  refine reduce_one_half_order hx hc hθ nδ hV hW hU r 0 ?_ ?_ m q
+  refine reduce_one_half_order hc hθ nδ hV hW hU r 0 ?_ ?_ m q hx
   · intro j s
     convert hAlg j 1 s (r+1) using 1
     funext t
     ac_rfl
-  intro m
+  intro m hx
   rw [rotate]
-  refine reduce_one_half_order hx he nγ nθ hW hU hV 0 0 ?_ ?_ m r
+  refine reduce_one_half_order he nγ nθ hW hU hV 0 0 ?_ ?_ m r hx
   · intro j s
     convert hAlg j 1 1 s using 1
     funext t
     ac_rfl
-  intro m
+  intro m hx
   rw [rotate]
-  exact hBase m
+  exact hBase m hx
 
 open scoped BigOperators in
-/-- Coverage for the all-negative-intercept real subfamily with distinct
-roots, even monomial weight, and arbitrary odd half-integer binomial
-orders. The span only uses the three ordered elliptic primitives and the
-algebraic boundary terms of the written reductions. -/
-theorem negative_intercept_three_half_orders (a b : Fin 3 → ℝ) {x : ℝ}
-    (ha : ∀ i, a i < 0) (hp : ∀ i, 0 < a i+b i*x^2)
-    (hρ : Function.Injective (fun i => -a i/b i)) :
+/-- Every sign pattern with distinct nonzero roots admits
+the written real reductions for even weights and odd half-integer orders.
+Use the positive-intercept terminals if all intercepts are positive and
+the ordered exterior terminals otherwise. -/
+theorem real_three_half_orders (a b : Fin 3 → ℝ) {x : ℝ}
+    (ha0 : ∀ i, a i ≠ 0) (hb : ∀ i, b i ≠ 0)
+    (hp : ∀ i, 0 < a i+b i*x^2) (hρ : Function.Injective (fun i => -a i/b i)) :
     let U (t : ℝ) := a 0+b 0*t^2
     let V (t : ℝ) := a 1+b 1*t^2
     let W (t : ℝ) := a 2+b 2*t^2
     let Y (t : ℝ) := ∏ i : Fin 3, Real.sqrt (a i+b i*t^2)
     ∃ F₀ F₂ F₄ : ℝ → ℝ,
       HasDerivAt F₀ (Y x)⁻¹ x ∧ HasDerivAt F₂ (x^2/Y x) x ∧ HasDerivAt F₄ (x^4/Y x) x ∧
-      ∀ m p q r : ℤ, HasMomentPrimitive
+      ∀ m p q r : ℤ, (x ≠ 0 ∨ 0 ≤ m) → HasMomentPrimitive
         (Submodule.span ℝ (({F₀,F₂,F₄} ∪ Set.range (fun h : ℤ => fun t => t^h*Y t)) ∪
           Set.range (fun v : ℤ × ℤ × ℤ × ℤ => fun t =>
             t^v.1*(U t)^(halfOrder v.2.1)*(V t)^(halfOrder v.2.2.1)*(W t)^(halfOrder v.2.2.2))))
         x (halfOrderKernel (U x) (V x) (W x) x m p q r) := by
   intro U V W Y
-  obtain ⟨F₀,F₂,F₄,hF,hP,hQ,hSeed⟩ := negative_intercept_even_three_radical_moments a b ha hp hρ
-  have hx : x ≠ 0 := by
-    intro h
-    have h1 := hp 0
-    rw [h] at h1
-    simp at h1
-    exact (lt_asymm (ha 0) h1)
-  have bs (i : Fin 3) : 0 < b i := pos_of_mul_pos_left
-    (show 0 < b i*x^2 by linarith only [ha i,hp i]) (sq_nonneg x)
+  have seeds : ∃ F₀ F₂ F₄ : ℝ → ℝ,
+      HasDerivAt F₀ (Y x)⁻¹ x ∧ HasDerivAt F₂ (x^2/Y x) x ∧ HasDerivAt F₄ (x^4/Y x) x ∧
+      ∀ j : ℤ, (x ≠ 0 ∨ 0 ≤ j) →
+        ∃ H ∈ Submodule.span ℝ ({F₀,F₂,F₄} ∪ Set.range (fun h : ℤ => fun t => t^h*Y t)),
+        HasDerivAt H (x^(2*j)/Y x) x := by
+    by_cases h : ∃ i, a i < 0
+    · obtain ⟨F₀,F₂,F₄,hF,hP,hQ,hSeed⟩ := exterior_even_three_radical_moments a b h ha0 hb hp hρ
+      exact ⟨F₀,F₂,F₄,hF,hP,hQ, fun j _ => hSeed j⟩
+    · exact positive_even_three_radical_binding a b
+        (fun i => lt_of_le_of_ne (le_of_not_gt (fun hi => h ⟨i,hi⟩)) (ha0 i).symm) hb hp hρ
+  obtain ⟨F₀,F₂,F₄,hF,hP,hQ,hSeed⟩ := seeds
   have det (i j : Fin 3) (h : i ≠ j) : b i*a j-a i*b j ≠ 0 := by
     intro hd
     apply h (hρ ?_)
-    field_simp [(bs i).ne',(bs j).ne']
+    field_simp [hb i,hb j]
     linarith only [hd]
   refine ⟨F₀,F₂,F₄,hF,hP,hQ,?_⟩
-  refine reduce_three_half_orders hx (ha 0).ne (ha 1).ne (ha 2).ne
+  refine reduce_three_half_orders (ha0 0) (ha0 1) (ha0 2)
     (det 0 1 (by decide)) (det 0 2 (by decide)) (det 1 2 (by decide)) (hp 0) (hp 1) (hp 2) ?_ ?_
   · exact fun j p q r => Submodule.subset_span (Or.inr ⟨(j,p,q,r),rfl⟩)
-  · intro m
-    obtain ⟨H,hH,dH⟩ := hSeed m
+  · intro m hx
+    obtain ⟨H,hH,dH⟩ := hSeed m hx
     refine ⟨H, Submodule.span_mono (fun _ h => Or.inl h) hH, ?_⟩
     refine dH.congr_deriv ?_
     have hs (u : ℝ) (hu : 0 < u) : u^(halfOrder 0) = (Real.sqrt u)⁻¹ := by

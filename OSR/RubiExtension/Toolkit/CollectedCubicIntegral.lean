@@ -1,10 +1,10 @@
 module
 
-public import OSR.RubiExtension.Toolkit.RealSplitCubicIntegral
 public import OSR.RubiExtension.Toolkit.ComplexSplitCubicIntegral
-public import OSR.RubiExtension.Toolkit.RealBinomialNormalization
+public import OSR.RubiExtension.Toolkit.RealSplitCubicIntegral
+import Mathlib.Tactic.TypeStar
+import OSR.RubiExtension.Toolkit.RealBinomialNormalization
 import OSR.RubiExtension.Toolkit.SquareNormalization
-import Mathlib.Tactic.Ring
 
 @[expose] public section
 

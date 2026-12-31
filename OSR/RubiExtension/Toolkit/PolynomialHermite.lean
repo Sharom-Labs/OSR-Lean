@@ -1,10 +1,8 @@
 module
 
-public import OSR.RubiExtension.Toolkit.CubicHermite
 public import OSR.RubiExtension.Toolkit.RationalGerm
 import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+import OSR.RubiExtension.Toolkit.CubicHermite
 
 @[expose] public section
 

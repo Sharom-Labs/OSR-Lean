@@ -3,11 +3,9 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Heads.EllipticPi
 import OSR.RubiExtension.Toolkit.ThreeRadicalExteriorPole
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.EllipticPi
-import OSR.Toolkit.LinearCombination
-import OSR.Toolkit.InverseTangentSubstitution
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.InverseTangentSubstitution
 
 @[expose] public section
 
@@ -26,16 +24,16 @@ abbrev pwr := Expr.pow
 abbrev sq (t : Expr) := pwr t (i 2)
 abbrev inv (t : Expr) := pwr t (i (-1))
 abbrev root (t : Expr) := Expr.app2 .root t (i 2)
-abbrev U := add (v "a") (mul (v "b") (sq x))
-abbrev V := add (v "c") (mul (v "d") (sq x))
-abbrev W := add (v "e") (mul (v "f") (sq x))
+abbrev quadU := add (v "a") (mul (v "b") (sq x))
+abbrev quadV := add (v "c") (mul (v "d") (sq x))
+abbrev quadW := add (v "e") (mul (v "f") (sq x))
 abbrev leftScale := sub (v "f") (mul (v "e") (mul (v "b") (inv (v "a"))))
 abbrev rightScale := sub (mul (v "c") (v "f")) (mul (v "e") (v "d"))
 abbrev characteristic := mul leftScale (inv (v "f"))
 abbrev parameter := mul (mul (v "c") leftScale) (inv rightScale)
-abbrev amplitude := Expr.app1 .arcsin (mul (root W) (inv (mul (root leftScale) x)))
+abbrev amplitude := Expr.app1 .arcsin (mul (root quadW) (inv (mul (root leftScale) x)))
 abbrev scale := mul (root (v "a")) (root rightScale)
-abbrev body := mul (sq x) (inv (mul (mul (root U) (root V)) (root W)))
+abbrev body := mul (sq x) (inv (mul (mul (root quadU) (root quadV)) (root quadW)))
 abbrev ellipticPi (n φ k : Expr) := Expr.head ⟨"rubi1", "EllipticPi"⟩ (.args [n, φ, k])
 abbrev result := mul (mul (mul (mul (i (-1)) (v "e")) (inv (v "f")))
   (ellipticPi characteristic amplitude parameter)) (inv scale)

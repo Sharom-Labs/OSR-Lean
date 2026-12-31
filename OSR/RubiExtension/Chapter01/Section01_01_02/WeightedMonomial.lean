@@ -2,10 +2,7 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.InverseTangentSubstitution
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
 
 @[expose] public section
 

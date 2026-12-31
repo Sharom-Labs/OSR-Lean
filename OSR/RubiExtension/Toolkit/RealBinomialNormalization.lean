@@ -1,12 +1,7 @@
 module
 
-public import Mathlib.Algebra.Polynomial.Eval.Degree
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.List.Sort
-import Mathlib.Data.List.FinRange
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.TypeStar
 
 @[expose] public section
 

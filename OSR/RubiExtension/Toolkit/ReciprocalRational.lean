@@ -1,11 +1,8 @@
 module
 
-public import Mathlib.Algebra.Polynomial.Eval.Degree
-public import Mathlib.Data.Finset.Option
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.LinearCombination
+public import Mathlib.Algebra.Polynomial.Degree.Defs
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+import OSR.Toolkit.MathlibImports
 
 @[expose] public section
 

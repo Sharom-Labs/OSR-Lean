@@ -1,11 +1,11 @@
 module
 
-public import OSR.RubiExtension.Toolkit.ConicIntegral
+public import Mathlib.Algebra.Squarefree.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import OSR.RubiExtension.Toolkit.RationalGerm
 public import OSR.RubiExtension.Toolkit.SquarefreeSheet
+import OSR.RubiExtension.Toolkit.ConicIntegral
 import OSR.RubiExtension.Toolkit.SquareNormalization
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
 
 @[expose] public section
 

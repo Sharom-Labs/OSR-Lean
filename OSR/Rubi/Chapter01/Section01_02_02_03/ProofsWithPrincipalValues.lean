@@ -7,6 +7,7 @@ public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRule016AndUnreleasedRu
 public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules015To081AndUnreleasedRule094
 public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules028To063OfQuadraticBinomialTimesOrOverSqrtQuartic
 public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules077To087OfOneOverProductOfQuadraticBinomialAndSqrtQuartic
+public import OSR.Toolkit.WrittenReciprocalCharts
 import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
 import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsReductions
 import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsRule016AndUnreleasedRule095ByExpansion
@@ -16,6 +17,7 @@ import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsRules026To050OfQuadraticBinom
 import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsRules051To060WithPowersOfQuadraticBinomial
 import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsRules081To098ByExpansion
 import OSR.Toolkit.ComplexSquareRoots
+import OSR.Toolkit.UndefinedWrittenResult
 
 @[expose] public section
 
@@ -195,5 +197,89 @@ theorem rubi01_02_02_03Rule026QuadraticBinomialPowerOverQuarticTrinomialExpansio
     Expr.variesWith, intValue?_eq_some_iff, FieldInterpretation.complex, complex_sqrt_eq_zero] at hc ⊢
   norm_num [Expr.varList, complex_sqrt_eq_zero] at hc ⊢
   tauto
+
+section WrittenReciprocalSelectors
+
+open OSR.Toolkit.WrittenReciprocalCharts
+open scoped OSR.Toolkit.WrittenReciprocalCharts
+open OSR.Toolkit.AffineDegreeDropReciprocal (discriminant hasDiscriminant)
+
+local notation "v" => Expr.var
+local notation "z" => Expr.int
+local infixl:70 " *ₑ " => Expr.app2 BinaryOperation.mul
+local infixl:65 " +ₑ " => Expr.app2 BinaryOperation.add
+local notation "sqₑ" => fun u => Expr.pow u (z 2)
+
+/-- The nested-root result on the published source selectors. -/
+def rubi01_02_02_03Rule021QuadraticBinomialOverQuarticTrinomialExpansionAsPrinted : CalculusRule :=
+  { rubi01_02_02_03Rule021QuadraticBinomialOverQuarticTrinomialExpansion with
+    id := rubi01_02_02_03Rule021QuadraticBinomialOverQuarticTrinomialExpansion.id ++ "AsPrinted"
+    conditions := [hasDiscriminant, .ne (v "c" *ₑ sqₑ (v "d") +ₑ z (-1) *ₑ v "b" *ₑ v "d" *ₑ v "e" +ₑ v "a" *ₑ sqₑ (v "e")) (z 0),
+      .gt (z 0) discriminant] }
+
+private theorem sample_3 : (CoverageReading.complex .none).SourceAt rubi01_02_02_03Rule021QuadraticBinomialOverQuarticTrinomialExpansionAsPrinted degreeDropWitness 1 := by
+  constructor
+  · intro test ht
+    simp only [rubi01_02_02_03Rule021QuadraticBinomialOverQuarticTrinomialExpansionAsPrinted, List.mem_cons, List.mem_nil_iff, or_false] at ht
+    rcases ht with rfl | rfl | rfl <;> read_written_reciprocal_quartic [and_true]
+    intro h
+    have hr := congrArg Complex.re h
+    norm_num at hr
+  · filter_upwards [quadratic_source_near] with t ht
+    read_written_reciprocal_quartic [rubi01_02_02_03Rule021QuadraticBinomialOverQuarticTrinomialExpansionAsPrinted, rubi01_02_02_03Rule021QuadraticBinomialOverQuarticTrinomialExpansion, ht]
+
+/-- The result's nested roots are undefined at a locally regular quadratic source. -/
+theorem rubi01_02_02_03Rule021QuadraticBinomialOverQuarticTrinomialExpansionAsPrinted_not_holds_complex :
+    ¬ rubi01_02_02_03Rule021QuadraticBinomialOverQuarticTrinomialExpansionAsPrinted.HoldsForAllExponents .complex := by
+  refine not_holdsOnDomain_of_reduction_result_undefined (r := rubi01_02_02_03Rule021QuadraticBinomialOverQuarticTrinomialExpansionAsPrinted) rfl ?_
+    degreeDropWitness 1 sample_3.1 sample_3.2 ?_
+  · intro i hi
+    simp [rubi01_02_02_03Rule021QuadraticBinomialOverQuarticTrinomialExpansionAsPrinted, rubi01_02_02_03Rule021QuadraticBinomialOverQuarticTrinomialExpansion] at hi
+    rcases hi with rfl | rfl <;> rfl
+  · intro Φ
+    read_written_reciprocal_quartic [rubi01_02_02_03Rule021QuadraticBinomialOverQuarticTrinomialExpansionAsPrinted, rubi01_02_02_03Rule021QuadraticBinomialOverQuarticTrinomialExpansion]
+
+def rubi01_02_02_03Rule021QuadraticBinomialOverQuarticTrinomialExpansionByCompletingSquare : CalculusRule :=
+  chart rubi01_02_02_03Rule021QuadraticBinomialOverQuarticTrinomialExpansionAsPrinted "integration.rubi01_02_02_03Rule021QuadraticBinomialOverQuarticTrinomialExpansionByCompletingSquare" quadraticWeight true
+
+theorem rubi01_02_02_03Rule021QuadraticBinomialOverQuarticTrinomialExpansionByCompletingSquare_holds_complex :
+    rubi01_02_02_03Rule021QuadraticBinomialOverQuarticTrinomialExpansionByCompletingSquare.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_turned (by decide) fun _ h0 h1 =>
+    CompletedSquareReciprocal.quartic_reduction (InterpretationLaws.turned_of_pos _ h0 h1) quadraticWeight
+
+def rubi01_02_02_03Rule021QuadraticBinomialOverQuarticTrinomialExpansionByDegreeDrop : CalculusRule :=
+  chart rubi01_02_02_03Rule021QuadraticBinomialOverQuarticTrinomialExpansionAsPrinted "integration.rubi01_02_02_03Rule021QuadraticBinomialOverQuarticTrinomialExpansionByDegreeDrop" quadraticWeight false
+
+theorem rubi01_02_02_03Rule021QuadraticBinomialOverQuarticTrinomialExpansionByDegreeDrop_holds_complex :
+    rubi01_02_02_03Rule021QuadraticBinomialOverQuarticTrinomialExpansionByDegreeDrop.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_turned (by decide) fun _ h0 h1 =>
+    AffineDegreeDropReciprocal.lower (InterpretationLaws.turned_of_pos _ h0 h1)
+      quadraticWeight CompletedSquareReciprocal.quarticY CompletedSquareReciprocal.quarticY₂
+
+theorem rubi01_02_02_03Rule021QuadraticBinomialOverQuarticTrinomialExpansionAsPrinted_covered_by_variants_complex :
+    rubi01_02_02_03Rule021QuadraticBinomialOverQuarticTrinomialExpansionAsPrinted.CoveredByVariants [] [rubi01_02_02_03Rule021QuadraticBinomialOverQuarticTrinomialExpansionByCompletingSquare, rubi01_02_02_03Rule021QuadraticBinomialOverQuarticTrinomialExpansionByDegreeDrop] .complex :=
+  covers (by simp [rubi01_02_02_03Rule021QuadraticBinomialOverQuarticTrinomialExpansionAsPrinted]) rfl (fun _ _ h => h) ⟨rfl, rfl⟩ sample_3
+
+/-- The published negative product supplies the extra square-root condition. -/
+def rubi01_02_02_03Rule017QuadraticBinomialOverQuarticBinomialExpansionAsPrinted : CalculusRule :=
+  { rubi01_02_02_03Rule017QuadraticBinomialOverQuarticBinomialExpansion with
+    id := rubi01_02_02_03Rule017QuadraticBinomialOverQuarticBinomialExpansion.id ++ "AsPrinted"
+    conditions := [.eq (v "c" *ₑ sqₑ (v "d") +ₑ (z (-1) *ₑ v "a" *ₑ sqₑ (v "e"))) (z 0),
+      .gt (z 0) (v "d" *ₑ v "e")] }
+
+/-- The written quartic expansion holds on the complex principal-value source. -/
+theorem rubi01_02_02_03Rule017QuadraticBinomialOverQuarticBinomialExpansionAsPrinted_holds_complex :
+    rubi01_02_02_03Rule017QuadraticBinomialOverQuarticBinomialExpansionAsPrinted.HoldsForAllExponents .complex := by
+  refine reduction_under_written_tests (r := rubi01_02_02_03Rule017QuadraticBinomialOverQuarticBinomialExpansion)
+    (cs := rubi01_02_02_03Rule017QuadraticBinomialOverQuarticBinomialExpansionAsPrinted.conditions)
+    rfl (fun env hs cond hm => ?_) rubi01_02_02_03Rule017QuadraticBinomialOverQuarticBinomialExpansion_holds_complex
+  simp only [rubi01_02_02_03Rule017QuadraticBinomialOverQuarticBinomialExpansion, List.mem_cons, List.not_mem_nil, or_false] at hm
+  rcases hm with rfl | rfl
+  · apply root_guard_of_product env "d" "e" (-2) (by norm_num)
+    have hn := hs (.gt (z 0) (v "d" *ₑ v "e")) (by simp [rubi01_02_02_03Rule017QuadraticBinomialOverQuarticBinomialExpansionAsPrinted])
+    simpa only [evalWithPowers, Int.cast_zero] using hn.2.2
+  · exact hs _ (by simp [rubi01_02_02_03Rule017QuadraticBinomialOverQuarticBinomialExpansionAsPrinted])
+
+end WrittenReciprocalSelectors
 
 end OSR.Rubi

@@ -1,12 +1,9 @@
 module
 
-public import OSR.RubiExtension.Toolkit.RationalTerminal
+public import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+import Mathlib.Analysis.Calculus.Deriv.Mul
 
 @[expose] public section
 

@@ -1,14 +1,10 @@
 module
 
-public import OSR.Toolkit.LinearCombination
 public import OSR.FractionalPower.PrincipalValues.Statement
+import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.FractionalPower.QuadraticToolkit
 import OSR.RubiExtension.Chapter01.Section01_01_02.RaiseQuadraticPole
 import OSR.Toolkit.ReductionGivenDerivative
-import OSR.Toolkit.BinomialPowerRecurrences
-import OSR.FractionalPower.QuadraticToolkit
-import OSR.FractionalPower.PrincipalValues.Transfer
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
 
 @[expose] public section
 
@@ -33,26 +29,26 @@ abbrev one := i 1
 abbrev two := i 2
 abbrev shift (p : Expr) := add p one
 abbrev xx := pwr x two
-abbrev U := add (v "a") (mul (v "b") xx)
-abbrev V := add (v "c") (mul (v "d") xx)
-abbrev W := add (v "e") (mul (v "f") xx)
+abbrev quadU := add (v "a") (mul (v "b") xx)
+abbrev quadV := add (v "c") (mul (v "d") xx)
+abbrev quadW := add (v "e") (mul (v "f") xx)
 abbrev Δ := sub (mul (v "b") (v "c")) (mul (v "a") (v "d"))
 abbrev Γ := sub (mul (v "b") (v "e")) (mul (v "a") (v "f"))
-abbrev M := add Δ (mul (v "d") U)
-abbrev N := add Γ (mul (v "f") U)
+abbrev shiftedV := add Δ (mul (v "d") quadU)
+abbrev shiftedW := add Γ (mul (v "f") quadU)
 abbrev denom := mul (mul (mul (mul (i (-2)) (v "a")) (shift (v "p"))) Δ) Γ
 abbrev invDenom := pwr denom (i (-1))
 abbrev factor := mul (pwr (v "b") two) invDenom
 abbrev residualFactor := mul (i (-1)) invDenom
-abbrev product (p q r : Expr) := mul (mul (pwr U p) (pwr V q)) (pwr W r)
+abbrev product (p q r : Expr) := mul (mul (pwr quadU p) (pwr quadV q)) (pwr quadW r)
 abbrev body := product (v "p") (v "q") (v "r")
 abbrev boundary := mul factor (mul x (product (shift (v "p")) (shift (v "q")) (shift (v "r"))))
 abbrev weight := add
-  (sub (mul (add one (mul two (shift (v "p")))) (mul M N))
+  (sub (mul (add one (mul two (shift (v "p")))) (mul shiftedV shiftedW))
     (mul (mul (mul two (v "a")) (shift (v "p")))
-      (add (add (mul (v "d") Γ) (mul (v "f") Δ)) (mul (mul (v "d") (v "f")) U))))
-  (mul (mul two (sub U (v "a")))
-    (add (mul (mul (v "d") (shift (v "q"))) N) (mul (mul (v "f") (shift (v "r"))) M)))
+      (add (add (mul (v "d") Γ) (mul (v "f") Δ)) (mul (mul (v "d") (v "f")) quadU))))
+  (mul (mul two (sub quadU (v "a")))
+    (add (mul (mul (v "d") (shift (v "q"))) shiftedW) (mul (mul (v "f") (shift (v "r"))) shiftedV)))
 abbrev residual := mul weight (product (shift (v "p")) (v "q") (v "r"))
 abbrev conditions : List Condition :=
   [.gt (i (-1)) (v "p"), .ne (v "b") (i 0), .ne (v "a") (i 0), .ne Δ (i 0), .ne Γ (i 0)]

@@ -1,16 +1,12 @@
 module
 
-public import Mathlib.Analysis.Calculus.Deriv.Inv
-public import Mathlib.Analysis.Calculus.Deriv.Pow
-public import Mathlib.Analysis.Calculus.Deriv.Mul
-public import Mathlib.RingTheory.Coprime.Basic
+public import Mathlib.Algebra.Polynomial.Derivative
 public import Mathlib.Algebra.Polynomial.Div
 public import Mathlib.Algebra.Squarefree.Basic
-public import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.FieldTheory.Perfect
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+import OSR.Toolkit.MathlibImports
 
 @[expose] public section
 
@@ -187,6 +183,98 @@ theorem quadratic_remainder_norm_pos {a b u v : ℝ} (hab : b^2 < 4*a)
     simpa using sq_pos_of_ne_zero (hm.resolve_right (not_not.mpr hv))
   · have h := mul_pos (sub_pos.mpr hab) (sq_pos_of_ne_zero hv)
     nlinarith [sq_nonneg (2*u-b*v)]
+
+/-- Compute the Hermite numerator using a single remainder modulo the
+whole quadratic. `u` and `v` are the coefficients of the remainder of
+`M`, including the scalar from the order being lowered. -/
+theorem quadratic_hermite_certificate {a b u v : K} {M N T : Polynomial K}
+    (hM : M = Polynomial.C u + Polynomial.C v * Polynomial.X +
+      (Polynomial.X^2 + Polynomial.C b * Polynomial.X + Polynomial.C a) * T)
+    (hn : u^2-b*u*v+a*v^2 ≠ 0) :
+    let G : Polynomial K := Polynomial.X^2 + Polynomial.C b * Polynomial.X + Polynomial.C a
+    let A := Polynomial.C ((u^2-b*u*v+a*v^2)⁻¹) *
+      (Polynomial.C u - Polynomial.C b * Polynomial.C v - Polynomial.C v * Polynomial.X)
+    let H := (A*N) %ₘ G
+    ∃ W : Polynomial K, N - M*H = G*W := by
+  dsimp only
+  let G : Polynomial K := Polynomial.X^2 + Polynomial.C b * Polynomial.X + Polynomial.C a
+  let L : Polynomial K := Polynomial.C u - Polynomial.C b * Polynomial.C v -
+    Polynomial.C v * Polynomial.X
+  let d := u^2-b*u*v+a*v^2
+  let A := Polynomial.C d⁻¹ * L
+  change ∃ W : Polynomial K, N - M*((A*N) %ₘ G) = G*W
+  have hadj : (Polynomial.C u + Polynomial.C v * Polynomial.X) * L =
+      Polynomial.C d - Polynomial.C v ^ 2 * G := by
+    dsimp [L,G,d]
+    simp only [map_sub, map_add, map_mul, map_pow]
+    ring
+  have ha : M*A = 1 + G*(Polynomial.C d⁻¹ * (T*L-Polynomial.C v^2)) := by
+    have hd : Polynomial.C d⁻¹ * (Polynomial.C d : Polynomial K) = 1 := by
+      rw [← map_mul, inv_mul_cancel₀ hn, map_one]
+    change M = _ + G*T at hM
+    rw [hM, show A = Polynomial.C d⁻¹ * L from rfl]
+    linear_combination Polynomial.C d⁻¹ * hadj + hd
+  refine ⟨M*((A*N) /ₘ G) - Polynomial.C d⁻¹*(T*L-Polynomial.C v^2)*N, ?_⟩
+  linear_combination -M * (Polynomial.modByMonic_add_div (A*N) G) - N*ha
+
+/-- Apply the quadratic remainder formula to the branch-pole recurrence. -/
+theorem hermite_quadratic_branch_step {Y : K → K} {a b u v x : K}
+    {S N T : Polynomial K} (n : ℕ)
+    {G : Polynomial K}
+    (hG : G = Polynomial.X^2 + Polynomial.C b * Polynomial.X + Polynomial.C a)
+    (hM : Polynomial.C (1/2-(n+1 : ℕ) : K) * (S*G.derivative) =
+      Polynomial.C u + Polynomial.C v * Polynomial.X + G*T)
+    (hn : u^2-b*u*v+a*v^2 ≠ 0) (hg : G.eval x ≠ 0) (hy : Y x ≠ 0)
+    (hs : Y x ^ 2 = (G*S).eval x)
+    (hdy : HasDerivAt Y ((G*S).derivative.eval x / (2*Y x)) x) :
+    let A := Polynomial.C ((u^2-b*u*v+a*v^2)⁻¹) *
+      (Polynomial.C u - Polynomial.C b * Polynomial.C v - Polynomial.C v * Polynomial.X)
+    let H := (A*N) %ₘ G
+    ∃ R : Polynomial K, HasDerivAt (fun t => H.eval t / G.eval t ^ (n+1) * Y t)
+      (N.eval x / G.eval x ^ (n+1) / Y x - R.eval x / G.eval x ^ n / Y x) x := by
+  subst G
+  obtain ⟨W, hW⟩ := quadratic_hermite_certificate (N := N) hM hn
+  dsimp only at hW ⊢
+  let H := (Polynomial.C ((u^2-b*u*v+a*v^2)⁻¹) *
+      (Polynomial.C u - Polynomial.C b * Polynomial.C v - Polynomial.C v * Polynomial.X)*N) %ₘ
+    (Polynomial.X^2 + Polynomial.C b * Polynomial.X + Polynomial.C a)
+  refine ⟨W - S*H.derivative - Polynomial.C (1/2 : K)*S.derivative*H, ?_⟩
+  refine (hermite_branch_step n hg hy hs hdy hW).congr_deriv ?_
+  simp only [Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_C]
+  change N.eval x / _ / Y x - (W.eval x - S.eval x*H.derivative.eval x -
+    S.derivative.eval x*H.eval x/2) / _ / Y x = _
+  ring
+
+/-- With an irreducible real quadratic, the adjugate norm is nonzero
+for any nonzero cofactor of degree at most one. -/
+theorem real_linear_quadratic_hermite_norm {a b d e k : ℝ}
+    (hab : b^2 < 4*a) (hS : d ≠ 0 ∨ e ≠ 0) (hk : k ≠ 0) :
+    let u := k*(d*b-2*e*a)
+    let v := k*(2*d-e*b)
+    0 < u^2-b*u*v+a*v^2 := by
+  intro u v
+  apply quadratic_remainder_norm_pos hab
+  by_contra h
+  push Not at h
+  have hu := (mul_eq_zero.mp h.1).resolve_left hk
+  have hv := (mul_eq_zero.mp h.2).resolve_left hk
+  have h' : e*(b^2-4*a) = 0 := by linear_combination 2*hu - b*hv
+  have he : e = 0 := (mul_eq_zero.mp h').resolve_right (sub_ne_zero.mpr hab.ne)
+  have hd : d = 0 := by rw [he] at hv; linarith only [hv]
+  exact hS.elim (fun h => h hd) (fun h => h he)
+
+/-- Remainder of the top multiplier at the whole quadratic branch. -/
+theorem linear_quadratic_hermite_remainder {a b d e k : K} :
+    let G : Polynomial K := Polynomial.X^2 + Polynomial.C b * Polynomial.X + Polynomial.C a
+    let S : Polynomial K := Polynomial.C d + Polynomial.C e * Polynomial.X
+    Polynomial.C k * (S*G.derivative) =
+      Polynomial.C (k*(d*b-2*e*a)) + Polynomial.C (k*(2*d-e*b))*Polynomial.X +
+        G*Polynomial.C (2*k*e) := by
+  dsimp only
+  simp only [Polynomial.derivative_add, Polynomial.derivative_pow, Polynomial.derivative_X,
+    Polynomial.derivative_C_mul, Polynomial.derivative_C, zero_add, add_zero, mul_one,
+    pow_one, map_mul, map_sub, map_natCast, map_ofNat]
+  ring
 
 theorem hermite_nonbranch_certificate {P G N : Polynomial K} (n : ℕ)
     (hn : n ≠ 0) (hG : G.Monic) (hSq : Squarefree G) (hP : IsCoprime P G) :

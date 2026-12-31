@@ -1,11 +1,11 @@
 module
 
-public import OSR.RubiExtension.Toolkit.LegendreSplitHermite
 public import OSR.RubiExtension.Toolkit.LegendreComplex
-import OSR.Toolkit.ComplexSquareRoots
+public import OSR.RubiExtension.Toolkit.RationalGerm
+import Mathlib.Tactic.TypeStar
+import OSR.RubiExtension.Toolkit.LegendreSplitHermite
 import OSR.SymbolicDerivative.ComplexInverseFunctions
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+import OSR.Toolkit.ComplexSquareRoots
 
 @[expose] public section
 

@@ -1,17 +1,12 @@
 module
 
 public import OSR.RubiExtension.Toolkit.RealSplitCubicIntegral
-import OSR.RubiExtension.Toolkit.RealBinomialNormalization
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Tactic.TypeStar
 import OSR.RubiExtension.Toolkit.CollectedCubicIntegral
+import OSR.RubiExtension.Toolkit.RealBinomialNormalization
 import OSR.RubiExtension.Toolkit.RealSquareEndpoint
 import OSR.RubiExtension.Toolkit.SquareNormalization
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FinCases
-
-import Mathlib.Tactic.Ring
 
 @[expose] public section
 

@@ -1,10 +1,9 @@
 module
 
 public import OSR.RubiExtension.Toolkit.RealSplitCubicIntegral
-public import OSR.RubiExtension.Toolkit.RealPrimitiveGluing
+import Mathlib.Tactic.TypeStar
+import OSR.RubiExtension.Toolkit.RealPrimitiveGluing
 import OSR.RubiExtension.Toolkit.SquareNormalization
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Tactic.Ring
 
 @[expose] public section
 

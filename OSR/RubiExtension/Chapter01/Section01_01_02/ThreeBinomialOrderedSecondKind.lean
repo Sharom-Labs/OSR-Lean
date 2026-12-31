@@ -3,11 +3,9 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Heads.EllipticE
 import OSR.RubiExtension.Toolkit.ThreeRadicalOrderedPole
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.Elliptic
-import OSR.Toolkit.LinearCombination
-import OSR.Toolkit.InverseTangentSubstitution
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.InverseTangentSubstitution
 
 @[expose] public section
 
@@ -26,21 +24,21 @@ abbrev pwr := Expr.pow
 abbrev sq (t : Expr) := pwr t (i 2)
 abbrev inv (t : Expr) := pwr t (i (-1))
 abbrev root (t : Expr) := Expr.app2 .root t (i 2)
-abbrev U := add (v "a") (mul (v "b") (sq x))
-abbrev V := add (v "c") (mul (v "d") (sq x))
-abbrev W := add (v "e") (mul (v "f") (sq x))
+abbrev quadU := add (v "a") (mul (v "b") (sq x))
+abbrev quadV := add (v "c") (mul (v "d") (sq x))
+abbrev quadW := add (v "e") (mul (v "f") (sq x))
 abbrev delta := sub (mul (v "a") (v "f")) (mul (v "b") (v "e"))
 abbrev theta := sub (mul (v "b") (v "c")) (mul (v "a") (v "d"))
 abbrev gamma := sub (mul (v "c") (v "f")) (mul (v "d") (v "e"))
 abbrev ell := mul theta (inv gamma)
 abbrev parameter := mul (v "a") (inv (mul (v "e") ell))
-abbrev amplitude := Expr.app1 .arcsin (mul (mul (root ell) (root W)) (inv (root U)))
+abbrev amplitude := Expr.app1 .arcsin (mul (mul (root ell) (root quadW)) (inv (root quadU)))
 abbrev scale := mul (mul delta (inv (mul (i (-1)) (v "e"))))
   (root (mul (mul (i (-1)) (v "e")) theta))
 abbrev half := inv (i 2)
 abbrev minusHalf := mul (i (-1)) half
 abbrev minusThreeHalves := mul (i (-3)) half
-abbrev body := mul (mul (mul (sq x) (pwr U minusThreeHalves)) (pwr V minusHalf)) (pwr W minusHalf)
+abbrev body := mul (mul (mul (sq x) (pwr quadU minusThreeHalves)) (pwr quadV minusHalf)) (pwr quadW minusHalf)
 abbrev ellipticE (φ k : Expr) := Expr.head ⟨"rubi1", "EllipticE"⟩ (.args [φ, k])
 abbrev result := mul (mul (mul x (inv (root (sq x)))) (ellipticE amplitude parameter)) (inv scale)
 abbrev conditions : List Condition := [.gt (i 0) (v "e"), .gt delta (i 0), .gt theta (i 0)]

@@ -1,11 +1,9 @@
 module
 
+public import OSR.RubiExtension.Toolkit.LegendreReal
 public import OSR.RubiExtension.Toolkit.RealChartTerminal
 public import OSR.RubiExtension.Toolkit.RealCubicCharts
-import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
 
 @[expose] public section
 

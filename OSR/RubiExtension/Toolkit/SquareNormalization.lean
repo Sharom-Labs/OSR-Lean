@@ -1,10 +1,6 @@
 module
 
 public import OSR.Toolkit.LinearCombination
-import OSR.FractionalPower.QuadraticToolkit
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import Mathlib.Analysis.Calculus.Deriv.Pow
 
 @[expose] public section
 

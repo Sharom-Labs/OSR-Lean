@@ -3,8 +3,6 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LinearCombination
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
 
 @[expose] public section
 
@@ -21,13 +19,13 @@ abbrev sub := Expr.app2 .sub
 abbrev mul := Expr.app2 .mul
 abbrev pwr := Expr.pow
 abbrev quad (a b : Expr) := add a (mul b (pwr x (i 2)))
-abbrev U := quad (v "a") (v "b")
-abbrev V := quad (v "c") (v "d")
-abbrev W := quad (v "e") (v "f")
-abbrev weight := mul (pwr (mul (v "g") x) (v "m")) (pwr W (v "r"))
+abbrev quadU := quad (v "a") (v "b")
+abbrev quadV := quad (v "c") (v "d")
+abbrev quadW := quad (v "e") (v "f")
+abbrev weight := mul (pwr (mul (v "g") x) (v "m")) (pwr quadW (v "r"))
 abbrev p := v "p"
 abbrev q := v "q"
-abbrev product (s t : Expr) := mul (mul weight (pwr U s)) (pwr V t)
+abbrev product (s t : Expr) := mul (mul weight (pwr quadU s)) (pwr quadV t)
 abbrev body := product p q
 abbrev leftResidual := product (add p (i 1)) q
 abbrev rightResidual := product p (add q (i 1))

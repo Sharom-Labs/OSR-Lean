@@ -3,8 +3,6 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LinearCombination
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
 
 @[expose] public section
 
@@ -23,17 +21,17 @@ abbrev pwr := Expr.pow
 abbrev inv (a : Expr) := pwr a (i (-1))
 abbrev two := i 2
 abbrev xx := pwr x two
-abbrev U := add (v "a") (mul (v "b") xx)
-abbrev V := add (v "c") (mul (v "d") xx)
-abbrev W := add (v "e") (mul (v "f") xx)
+abbrev quadU := add (v "a") (mul (v "b") xx)
+abbrev quadV := add (v "c") (mul (v "d") xx)
+abbrev quadW := add (v "e") (mul (v "f") xx)
 abbrev m := v "m"
 abbrev p := v "p"
 abbrev nextOrder := add p (i 1)
 abbrev shifted := add m two
-abbrev rest := mul (pwr V (v "q")) (pwr W (v "r"))
-abbrev body := mul (mul (pwr x m) (pwr U p)) rest
-abbrev lowerOrder := mul (pwr x m) (mul (pwr U nextOrder) rest)
-abbrev sameOrder := mul (mul (pwr x shifted) (pwr U p)) rest
+abbrev rest := mul (pwr quadV (v "q")) (pwr quadW (v "r"))
+abbrev body := mul (mul (pwr x m) (pwr quadU p)) rest
+abbrev lowerOrder := mul (pwr x m) (mul (pwr quadU nextOrder) rest)
+abbrev sameOrder := mul (mul (pwr x shifted) (pwr quadU p)) rest
 abbrev result := mul (inv (v "a")) (sub (v "I1") (mul (v "b") (v "I2")))
 abbrev conditions : List Condition := [.ge (i (-2)) m, .ne (v "a") (i 0), .ge (i (-1)) p]
 
@@ -63,7 +61,7 @@ private theorem extension_holds {K : Type} [RCLike K] {I : FieldInterpretation K
   have hk : a ≠ 0 := by simpa [exprValue,a] using hc.2.1.2.2
   have hu : P.powDefined u pp := by
     simpa [exprValue, Expr.closed, Function.update, L.pow.pow_two,u,a,b,pp] using hF.1.2.2.2
-  have hnext : TermIsDefined I P (Function.update env "x" t) (pwr U nextOrder) := by
+  have hnext : TermIsDefined I P (Function.update env "x" t) (pwr quadU nextOrder) := by
     simpa [TermIsDefined, exprValue, Expr.closed, Function.update, L.pow.pow_two,u,a,b,pp] using L.pow.defined_add_one hu
   have hm : P.powDefined t mm := by
     simpa [exprValue, Expr.closed, Function.update, mm] using hF.1.1.2.2

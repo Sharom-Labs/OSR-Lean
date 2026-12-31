@@ -3,11 +3,8 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.QuadraticToolkit
-import OSR.Toolkit.ReductionGivenDerivative
-import OSR.Toolkit.BinomialPowerRecurrences
 import OSR.RubiExtension.Toolkit.WeightedPole
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+import OSR.Toolkit.ReductionGivenDerivative
 
 @[expose] public section
 
@@ -23,9 +20,9 @@ abbrev add := Expr.app2 .add
 abbrev mul := Expr.app2 .mul
 abbrev pwr := Expr.pow
 abbrev shift (t : Expr) := add t (i 1)
-abbrev U := add (v "a") (mul (v "b") (pwr x (i 2)))
+abbrev quadU := add (v "a") (mul (v "b") (pwr x (i 2)))
 abbrev monomial := pwr (mul (v "g") x) (v "m")
-abbrev product (p : Expr) := mul monomial (pwr U p)
+abbrev product (p : Expr) := mul monomial (pwr quadU p)
 abbrev body := product (v "p")
 abbrev residual := product (shift (v "p"))
 abbrev denominator := mul (mul (i (-2)) (v "a")) (shift (v "p"))

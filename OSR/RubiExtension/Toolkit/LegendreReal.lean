@@ -1,11 +1,9 @@
 module
 
-public import OSR.Heads.EllipticPi
 public import OSR.Heads.EllipticE
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+public import OSR.Heads.EllipticPi
 import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 
 @[expose] public section
 

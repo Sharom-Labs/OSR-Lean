@@ -77,6 +77,29 @@ Int[(d_.+e_.*x_^2)*(a_.+c_.*x_^4)^p_, x_Symbol] :=
 (* Real conic charts. Use the finite chart when d is positive; otherwise
    the infinity chart covers the real locus with a nonzero radicand. *)
 
+(* integration.rubiExtension01_02_02_03ConicLiteralFiniteReal *)
+Int[(d_.+e_.*x_^2)^q_.*(a_.+c_.*x_^4)^p_, x_Symbol] :=
+  With[{u = ((2*Sqrt[d])*x)/(e-x^2)},
+    Subst[Int[(2*((d+e*u^2)^(q+1/2)*(a+c*u^4)^p))/(e-x^2),x],
+      x,(e*x)/(Sqrt[d+e*x^2]+Sqrt[d])]] /;
+  FreeQ[{a,c,d,e,p,q}, x] && IntegerQ[p] && IntegerQ[q+1/2] && GtQ[d,0] && NeQ[e,0]
+
+(* integration.rubiExtension01_02_02_03ConicLiteralInfinityReal *)
+Int[(d_.+e_.*x_^2)^q_.*(a_.+c_.*x_^4)^p_, x_Symbol] :=
+  With[{u = (x-d/x)/(2*Sqrt[e])},
+    Subst[Int[((d+e*u^2)^(q+1/2)*(a+c*u^4)^p)/(Sqrt[e]*x),x],
+      x,Sqrt[d+e*x^2]+Sqrt[e]*x]] /;
+  FreeQ[{a,c,d,e,p,q}, x] && IntegerQ[p] && IntegerQ[q+1/2] && NeQ[d,0] && GtQ[e,0]
+
+(* Principal complex conic chart; the coefficient Sqrt[e] is constant. *)
+
+(* integration.rubiExtension01_02_02_03ConicLiteralInfinityComplex *)
+Int[(d_.+e_.*x_^2)^q_.*(a_.+c_.*x_^4)^p_, x_Symbol] :=
+  With[{u = (x-d/x)/(2*Sqrt[e])},
+    Subst[Int[((d+e*u^2)^(q+1/2)*(a+c*u^4)^p)/(Sqrt[e]*x),x],
+      x,Sqrt[d+e*x^2]+Sqrt[e]*x]] /;
+  FreeQ[{a,c,d,e,p,q}, x] && IntegerQ[p] && IntegerQ[q+1/2] && NeQ[d,0] && NeQ[e,0]
+
 (* integration.rubiExtension01_02_02_03ConicFiniteReal *)
 Int[(d_.+e_.*x_^2)^q_.*(a_.+b_.*x_^2+c_.*x_^4)^p_, x_Symbol] :=
   With[{u = ((2*Sqrt[d])*x)/(e-x^2)},

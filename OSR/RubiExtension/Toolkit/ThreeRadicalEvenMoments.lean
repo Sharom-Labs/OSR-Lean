@@ -1,11 +1,9 @@
 module
 
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Topology.Algebra.Module.ModuleTopology
 public import OSR.RubiExtension.Toolkit.ThreeRadicalOrderedFourth
-public import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.Analysis.Calculus.Deriv.ZPow
 import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
 
 @[expose] public section
 
@@ -48,7 +46,7 @@ noncomputable def momentSheet (a b c d e f t : ℝ) : ℝ :=
 
 /-- One boundary derivative gives both published polynomial remainders:
 `h = m+1` for raising at zero and `h = m-5` for lowering at infinity. -/
-private theorem moment_boundary {a b c d e f x : ℝ} (h : ℤ) (hx : x ≠ 0)
+private theorem moment_boundary {a b c d e f x : ℝ} (h : ℤ) (hx : x ≠ 0 ∨ 1 ≤ h)
     (hU : 0 < momentRadicand a b x) (hV : 0 < momentRadicand c d x) (hW : 0 < momentRadicand e f x) :
     let Y := momentSheet a b c d e f
     let A := (h : ℝ)*(a*c*e)
@@ -71,34 +69,37 @@ private theorem moment_boundary {a b c d e f x : ℝ} (h : ℤ) (hx : x ≠ 0)
   have nU := (Real.sqrt_pos.mpr hU).ne'
   have nV := (Real.sqrt_pos.mpr hV).ne'
   have nW := (Real.sqrt_pos.mpr hW).ne'
-  refine ((hasDerivAt_zpow h x (Or.inl hx)).fun_mul ((dU.fun_mul dV).fun_mul dW)).congr_deriv ?_
-  rw [show x^h = x^(h-1)*x by rw [← zpow_add_one₀ hx]; congr 1; omega,
-    show x^(h+1) = x^(h-1)*x^2 by rw [← zpow_ofNat, ← zpow_add₀ hx]; congr 1; omega,
-    show x^(h+3) = x^(h-1)*x^4 by rw [← zpow_ofNat, ← zpow_add₀ hx]; congr 1; omega,
-    show x^(h+5) = x^(h-1)*x^6 by rw [← zpow_ofNat, ← zpow_add₀ hx]; congr 1; omega]
+  refine ((hasDerivAt_zpow h x (hx.imp_right (by omega))).fun_mul
+    ((dU.fun_mul dV).fun_mul dW)).congr_deriv ?_
+  have fact (j : ℤ) (n : ℕ) (hn : 0 < n) (hj : h-1+n = j) : x^j = x^(h-1)*x^n := by
+    rw [← hj, ← zpow_natCast]
+    exact zpow_add' (hx.imp_right (fun hh => Or.inl (by omega)))
+  rw [fact h 1 (by decide) (by omega), pow_one,
+    fact (h+1) 2 (by decide) (by omega), fact (h+3) 4 (by decide) (by omega),
+    fact (h+5) 6 (by decide) (by omega)]
   dsimp only [Y, momentSheet, Function.comp_apply]
   generalize Real.sqrt (momentRadicand a b x) = u at sU nU ⊢
   generalize Real.sqrt (momentRadicand c d x) = v at sV nV ⊢
   generalize Real.sqrt (momentRadicand e f x) = w at sW nW ⊢
-  field_simp [nU,nV,nW,zpow_ne_zero _ hx]
+  field_simp [nU,nV,nW]
   dsimp [A,B,C,D,momentRadicand] at sU sV sW ⊢
   -- Reduce the numerator using the three square-root identities.
   simp only [← mul_assoc] at *
-  linear_combination (h : ℝ) * (v^2*w^2*sU+(a+b*x^2)*w^2*sV+
+  linear_combination x^(h-1) * ((h : ℝ) * (v^2*w^2*sU+(a+b*x^2)*w^2*sV+
     (a+b*x^2)*(c+d*x^2)*sW) + x^2*
     (b*(w^2*sV+(c+d*x^2)*sW)+d*(w^2*sU+(a+b*x^2)*sW)+
-     f*(v^2*sU+(a+b*x^2)*sV))
+     f*(v^2*sU+(a+b*x^2)*sV)))
 
 /-- The written monomial steps close the entire even-order family whenever
 all three terminal moments are available in the same chart. In particular,
 no order-sum resonance occurs in the lowering range. -/
 theorem even_moments_of_three_terminals {a b c d e f x : ℝ}
-    (hx : x ≠ 0) (hU : 0 < momentRadicand a b x) (hV : 0 < momentRadicand c d x)
+    (hU : 0 < momentRadicand a b x) (hV : 0 < momentRadicand c d x)
     (hW : 0 < momentRadicand e f x) (hAce : a*c*e ≠ 0) (hBdf : b*d*f ≠ 0)
     (S : Submodule ℝ (ℝ → ℝ))
     (hAlg : ∀ h : ℤ, (fun t => t^h*momentSheet a b c d e f t) ∈ S)
     (hSeed : ∀ i : Fin 3, ∃ H ∈ S, HasDerivAt H (x^(2*(i : ℤ))/momentSheet a b c d e f x) x)
-    (j : ℤ) : ∃ H ∈ S, HasDerivAt H (x^(2*j)/momentSheet a b c d e f x) x := by
+    (j : ℤ) (hx : x ≠ 0 ∨ 0 ≤ j) : ∃ H ∈ S, HasDerivAt H (x^(2*j)/momentSheet a b c d e f x) x := by
   let Y := momentSheet a b c d e f
   let P (v : ℝ) := ∃ H ∈ S, HasDerivAt H v x
   have addP {u v : ℝ} : P u → P v → P (u+v) := by
@@ -110,11 +111,11 @@ theorem even_moments_of_three_terminals {a b c d e f x : ℝ}
   have smulP (c : ℝ) {u : ℝ} : P u → P (c*u) := by
     rintro ⟨F,hF,dF⟩
     exact ⟨c • F,S.smul_mem c hF,dF.const_mul c⟩
-  have step (h : ℤ) : P ((h : ℝ)*(a*c*e)*(x^(h-1)/Y x)+
+  have step (h : ℤ) (hh : x ≠ 0 ∨ 1 ≤ h) : P ((h : ℝ)*(a*c*e)*(x^(h-1)/Y x)+
       ((h : ℝ)+1)*(b*c*e+a*d*e+a*c*f)*(x^(h+1)/Y x)+
       ((h : ℝ)+2)*(b*d*e+b*c*f+a*d*f)*(x^(h+3)/Y x)+
       ((h : ℝ)+3)*(b*d*f)*(x^(h+5)/Y x)) :=
-    ⟨_,hAlg h,moment_boundary h hx hU hV hW⟩
+    ⟨_,hAlg h,moment_boundary h hh hU hV hW⟩
   change P (x^(2*j)/Y x)
   induction evenMomentDerives j with
   | zero => exact hSeed 0
@@ -129,11 +130,12 @@ theorem even_moments_of_three_terminals {a b c d e f x : ℝ}
     have h0 : h ≠ 0 := by dsimp [h]; omega
     let A := (h : ℝ)*(a*c*e)
     have nA : A ≠ 0 := mul_ne_zero (Int.cast_ne_zero.mpr h0) hAce
-    have st := step h
+    have hx₀ : x ≠ 0 := hx.resolve_right (by omega)
+    have st := step h (Or.inl hx₀)
     rw [eq₀,eq₁,eq₂,eq₃] at st
-    have hdiff := subP (subP (subP st (smulP (((h : ℝ)+3)*(b*d*f)) p₃))
-      (smulP (((h : ℝ)+2)*(b*d*e+b*c*f+a*d*f)) p₂))
-      (smulP (((h : ℝ)+1)*(b*c*e+a*d*e+a*c*f)) p₁)
+    have hdiff := subP (subP (subP st (smulP (((h : ℝ)+3)*(b*d*f)) (p₃ (Or.inl hx₀))))
+      (smulP (((h : ℝ)+2)*(b*d*e+b*c*f+a*d*f)) (p₂ (Or.inl hx₀))))
+      (smulP (((h : ℝ)+1)*(b*c*e+a*d*e+a*c*f)) (p₁ (Or.inl hx₀)))
     have hmain : P (A*(x^(2*j)/Y x)) := by
       simpa only [add_sub_cancel_right] using hdiff
     simpa only [← mul_assoc, inv_mul_cancel₀ nA, one_mul] using smulP A⁻¹ hmain
@@ -147,11 +149,11 @@ theorem even_moments_of_three_terminals {a b c d e f x : ℝ}
     have nD : D ≠ 0 := mul_ne_zero (by
       have hi : 0 < h+3 := by dsimp [h]; omega
       exact (show 0 < (h : ℝ)+3 by exact_mod_cast hi).ne') hBdf
-    have st := step h
+    have st := step h (Or.inr (by dsimp [h]; omega))
     rw [eq₀,eq₁,eq₂,eq₃] at st
-    have hdiff := subP st (addP (addP (smulP ((h : ℝ)*(a*c*e)) p₁)
-      (smulP (((h : ℝ)+1)*(b*c*e+a*d*e+a*c*f)) p₂))
-      (smulP (((h : ℝ)+2)*(b*d*e+b*c*f+a*d*f)) p₃))
+    have hdiff := subP st (addP (addP (smulP ((h : ℝ)*(a*c*e)) (p₁ (Or.inr (by omega))))
+      (smulP (((h : ℝ)+1)*(b*c*e+a*d*e+a*c*f)) (p₂ (Or.inr (by omega)))))
+      (smulP (((h : ℝ)+2)*(b*d*e+b*c*f+a*d*f)) (p₃ (Or.inr (by omega)))))
     have hmain : P (D*(x^(2*j)/Y x)) := by
       simpa only [add_sub_cancel_left] using hdiff
     simpa only [← mul_assoc, inv_mul_cancel₀ nD, one_mul] using smulP D⁻¹ hmain
@@ -175,7 +177,9 @@ theorem ordered_even_three_radical_moments {a b c d e f x : ℝ}
   have hP : HasDerivAt _ (x^2/Y x) x := dP hb
   have hQ : HasDerivAt _ (x^4/Y x) x := dQ
   refine ⟨_,_,_,hF,hP,hQ,?_⟩
-  apply even_moments_of_three_terminals hx hU hV hW hAce (mul_ne_zero (mul_ne_zero hb hd) hf.ne')
+  intro j
+  refine even_moments_of_three_terminals hU hV hW hAce (mul_ne_zero (mul_ne_zero hb hd) hf.ne')
+    _ ?_ ?_ j (Or.inl hx)
   · exact fun h => Submodule.subset_span (Or.inr ⟨h,rfl⟩)
   · intro i
     let primitiveOf {H : ℝ → ℝ} {v : ℝ} (_ : HasDerivAt H v x) := H
@@ -184,32 +188,28 @@ theorem ordered_even_three_radical_moments {a b c d e f x : ℝ}
     · exact ⟨primitiveOf hP,Submodule.subset_span (Or.inl (Set.mem_insert_of_mem _ (Set.mem_insert _ _))),by simpa [primitiveOf,Y] using hP⟩
     · exact ⟨primitiveOf hQ,Submodule.subset_span (Or.inl (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ (Set.mem_singleton _)))),by simpa [primitiveOf,Y] using hQ⟩
 
+
 open scoped BigOperators in
-/-- Distinct negative intercepts on the regular real source domain admit an
+/-- Distinct nonzero roots and at least one negative intercept admit an
 ordered binding for all even weights, with no change to the product of the
 three source roots. This is coverage by mathematical rule applications,
 not a claim about the released dispatcher's choice of downvalue. -/
-theorem negative_intercept_even_three_radical_moments (a b : Fin 3 → ℝ) {x : ℝ}
-    (ha : ∀ i, a i < 0) (hp : ∀ i, 0 < a i+b i*x^2)
-    (hρ : Function.Injective (fun i => -a i/b i)) :
+theorem exterior_even_three_radical_moments (a b : Fin 3 → ℝ) {x : ℝ}
+    (ha : ∃ i, a i < 0) (ha0 : ∀ i, a i ≠ 0) (hb : ∀ i, b i ≠ 0)
+    (hp : ∀ i, 0 < a i+b i*x^2) (hρ : Function.Injective (fun i => -a i/b i)) :
     let Y (t : ℝ) := ∏ i : Fin 3, Real.sqrt (a i+b i*t^2)
     ∃ F₀ F₂ F₄ : ℝ → ℝ,
       HasDerivAt F₀ (Y x)⁻¹ x ∧ HasDerivAt F₂ (x^2/Y x) x ∧ HasDerivAt F₄ (x^4/Y x) x ∧
       ∀ j : ℤ, ∃ H ∈ Submodule.span ℝ ({F₀,F₂,F₄} ∪ Set.range (fun h : ℤ => fun t => t^h*Y t)),
         HasDerivAt H (x^(2*j)/Y x) x := by
   intro Y
-  obtain ⟨i,j,k,hji,hik,he,hb,hD,hT⟩ := negative_intercepts_ordered_pole_binding a b ha hp hρ
-  have bd : 0 < b j := pos_of_mul_pos_left
-    (show 0 < b j*x^2 by linarith only [ha j,hp j]) (sq_nonneg x)
-  have hij : i ≠ j := by rintro rfl; exact (lt_irrefl _ hji)
-  have hjk : j ≠ k := by rintro rfl; exact (lt_irrefl _ (hji.trans hik))
-  have hik' : i ≠ k := by rintro rfl; exact (lt_irrefl _ hik)
+  obtain ⟨i,j,k,hij,hik,hjk,he,hD,hT⟩ := exterior_ordered_chart_binding a b ha hb hp hρ
   have hY : momentSheet (a i) (b i) (a j) (b j) (a k) (b k) = Y := by
     funext t
     simp only [momentSheet,momentRadicand,Y,Fin.prod_univ_three]
     fin_cases i <;> fin_cases j <;> fin_cases k <;> first | contradiction | ac_rfl
   have H := ordered_even_three_radical_moments he hT hD
-    (mul_ne_zero (mul_ne_zero (ha i).ne (ha j).ne) (ha k).ne) hb bd.ne'
+    (mul_ne_zero (mul_ne_zero (ha0 i) (ha0 j)) (ha0 k)) (hb i) (hb j)
     (hp i) (hp j) (hp k)
   dsimp only at H
   rw [hY] at H

@@ -1,11 +1,6 @@
 module
 
-public import OSR.RubiExtension.Toolkit.SplitQuartic
 public import OSR.RubiExtension.Toolkit.LegendreReal
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Tactic.FieldSimp
 import OSR.Toolkit.Hypergeometric3F2Calc
 
 @[expose] public section

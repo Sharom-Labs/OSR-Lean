@@ -1,9 +1,10 @@
 module
 
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Complex.Basic
 public import OSR.RubiExtension.Toolkit.RationalIntegral
 import OSR.RubiExtension.Toolkit.SquareNormalization
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
 
 @[expose] public section
 
