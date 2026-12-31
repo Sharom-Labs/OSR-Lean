@@ -332,6 +332,15 @@ def rational_expression(tree):
     return {'Add': sp.Add, 'Multiply': sp.Mul, 'Power': sp.Pow}[head](*values)
 
 
+def rational_weight(body, binder):
+    if binder != 'x':
+        return False
+    try:
+        return bool(rational_expression(body).is_rational_function(Z))
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
 def rational_split(body):
     # In this replay, use exact partial fractions over Q for the rational
     # part of ExpandIntegrand. This does not model Rubi's choice to expand.
@@ -503,6 +512,50 @@ class ReleasedRationalTerminal(unittest.TestCase):
                 got = numeric(residual, {'x': z}) * mp.diff(lambda v: numeric(value, {'x': v}), x)
                 want = numeric(source, {'x': x})
                 self.assertLessEqual(abs(got-want), mp.mpf('1e-44') * max(1, abs(want)))
+
+    def test_general_quadratic_conic_reaches_released_arctangent(self):
+        rules = {r.id: r for r in read_rules()}
+        release = release_rule('1.1.2.1', 10)
+        source = eval_term(freeze(term('x^(-1)*(-1+3*x+x^2)^(-1/2)')), {})
+        for domain in ('Real', 'Complex'):
+            with self.subTest(domain=domain), mp.workdps(60):
+                key = 'integration.rubiExtension01_02_02_04LinearQuadraticConic' + domain
+                trace = Counter()
+                def root(arg, degree=2):
+                    return 1 if (arg, degree) == (1, 2) else ('Sqrt', arg)
+
+                solver = Downvalues([rules[key], release], trace,
+                                    utilities={'Sqrt': root, 'Rt': root, 'PosQ': lambda a: a > 0,
+                                               'RationalFunctionQ': rational_weight, 'GeQ': lambda a, b: a >= b})
+                _, (_, kernel, binder), _, value = solver.solve(source, self.fail)
+                self.assertEqual(binder, 'x')
+                # Cancel the exact rational residual in the replay only.
+                reduced = sp.cancel(rational_expression(kernel))
+                self.assertEqual(reduced, 2/(1+Z**2))
+                terminal = solver.solve(read_rational(reduced), self.fail)
+                self.assertEqual(trace, {key: 1, release.id: 1})
+                primitive = ('Subst', terminal, binder, value)
+                point = mp.mpf(1) if domain == 'Real' else mp.mpc('1.1', '0.2')
+                got = mp.diff(lambda v: numeric(primitive, {'x': v}), point)
+                want = numeric(source, {'x': point})
+                self.assertLessEqual(abs(got-want), mp.mpf('1e-44') * max(1, abs(want)))
+
+    def test_general_quadratic_conic_with_a_nonmonomial_weight(self):
+        rules = {r.id: r for r in read_rules()}
+        for domain, c, point in (('Real', 1, '1.1'), ('Complex', -1, '0.2')):
+            with self.subTest(domain=domain), mp.workdps(60):
+                key = 'integration.rubiExtension01_02_02_04LinearQuadraticConic' + domain
+                for weight in ('(1+2*x)/(3+x^2)', '1'):
+                    source = eval_term(freeze(term(f'({weight})*(1+3*x+({c})*x^2)^(-1/2)')), {})
+                    trace = Counter()
+                    _, (_, kernel, binder), _, value = Downvalues([rules[key]], trace,
+                        utilities={'RationalFunctionQ': rational_weight, 'GeQ': lambda a, b: a >= b}).solve(source, self.fail)
+                    self.assertEqual((binder, trace), ('x', {key: 1}))
+                    t = mp.mpf(point) if domain == 'Real' else mp.mpc(point, '0.1')
+                    image = numeric(value, {'x': t})
+                    got = numeric(kernel, {'x': image}) * mp.diff(lambda v: numeric(value, {'x': v}), t)
+                    want = numeric(source, {'x': t})
+                    self.assertLessEqual(abs(got-want), mp.mpf('1e-44') * max(1, abs(want)))
 
     def test_work_38659_specialization_reaches_released_elementary_results(self):
         # Match the released substitution before expanding the rational

@@ -285,17 +285,17 @@ Int[1/((x_-v_)*Sqrt[(lead_*(x_-r_))*((x_-al_)^2+be_^2)]), x_Symbol] :=
    Rationalize before dispatching to the ordinary rational terminal. *)
 
 (* integration.rubiExtension01_02_02_04LinearQuadraticConicReal *)
-Int[x_^m_.*(a_.+b_.*x_+c_.*x_^2)^p_, x_Symbol] :=
+Int[r_.*(a_.+b_.*x_+c_.*x_^2)^p_, x_Symbol] :=
   With[{rho = Sqrt[c]},
     With[{den = b+2*rho*x},
       With[{u = (x^2-a)/den},
-        Subst[Int[(2*(u^m*(a+b*u+c*u^2)^(p+1/2)))/den,x],x,rho*x+Sqrt[a+b*x+c*x^2]]]]] /;
-  FreeQ[{a,b,c,m,p},x] && IntegerQ[m] && IntegerQ[p+1/2] && NeQ[b^2-4*a*c,0] && GeQ[c,0]
+        Subst[Int[(2*(ReplaceAll[r,Rule[x,u]]*(a+b*u+c*u^2)^(p+1/2)))/den,x],x,rho*x+Sqrt[a+b*x+c*x^2]]]]] /;
+  FreeQ[{a,b,c,p},x] && RationalFunctionQ[r,x] && IntegerQ[p+1/2] && NeQ[b^2-4*a*c,0] && GeQ[c,0]
 
 (* integration.rubiExtension01_02_02_04LinearQuadraticConicComplex *)
-Int[x_^m_.*(a_.+b_.*x_+c_.*x_^2)^p_, x_Symbol] :=
+Int[r_.*(a_.+b_.*x_+c_.*x_^2)^p_, x_Symbol] :=
   With[{rho = Sqrt[c]},
     With[{den = b+2*rho*x},
       With[{u = (x^2-a)/den},
-        Subst[Int[(2*(u^m*(a+b*u+c*u^2)^(p+1/2)))/den,x],x,rho*x+Sqrt[a+b*x+c*x^2]]]]] /;
-  FreeQ[{a,b,c,m,p},x] && IntegerQ[m] && IntegerQ[p+1/2] && NeQ[b^2-4*a*c,0]
+        Subst[Int[(2*(ReplaceAll[r,Rule[x,u]]*(a+b*u+c*u^2)^(p+1/2)))/den,x],x,rho*x+Sqrt[a+b*x+c*x^2]]]]] /;
+  FreeQ[{a,b,c,p},x] && RationalFunctionQ[r,x] && IntegerQ[p+1/2] && NeQ[b^2-4*a*c,0]

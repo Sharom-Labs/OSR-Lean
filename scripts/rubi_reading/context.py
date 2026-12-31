@@ -119,7 +119,7 @@ class ReadingTools(Shapes):
         if not isinstance(v, str):
             return False
         atoms = {s for s in walk(self.pattern) if isinstance(s, str) and name(s) == v}
-        return atoms <= {v + "_", v + "."} and bool(atoms) and v not in self.freeq()
+        return atoms <= {v + "_", v + ".", v + "_."} and bool(atoms) and v not in self.freeq()
 
     def parameter(self, wanted: str, *conditions) -> str:
         """A new constant of the pattern; `conditions` are functions of it."""

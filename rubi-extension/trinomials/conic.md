@@ -122,7 +122,13 @@ use only the literal coefficients as well.
 For `Q(u)=a+b*u+c*u²`, put `rho=Sqrt[c]`, `z=rho*u+Sqrt[Q(u)]`,
 `D(z)=b+2*rho*z`, and `U(z)=(z²-a)/D(z)`. On the source sheet,
 `D(z)` cannot vanish when `b²-4*a*c != 0` and `U(z(u))=u`. The
-residual for `u^m Q(u)^p` is `2 U(z)^m Q(U(z))^(p+1/2)/D(z)`.
+rule matches `r(u)*Q(u)^p` with `RationalFunctionQ[r,u]` and
+`IntegerQ[p+1/2]`. Set `R(u)=r(u)*Q(u)^(p+1/2)`; the residual is
+`2 R(U(z))/D(z)`. Keeping `p` in the pattern also matches all the old
+integer-monomial cases directly, including `r=1`.
+`LinearQuadraticConic.monomial_weight` checks the quotient representation
+at every point of the old monomial's domain. The checker reads the
+rational-function test as a quotient of two polynomial metavariables.
 The square root of the leading coefficient is constant; the moving
 root stays on the source half-power sheet. In the real unsplit case a
 positive source radicand forces `c>0`, so the leading-coefficient chart
@@ -135,15 +141,20 @@ For example, on `x != 0` the zero-intercept rule takes
 `(x/Abs[x])/2 * Log[1+2*(x²+Sqrt[1+x²+x⁴])]`. This uses the usual simple
 rational pole, not a second rational terminal. The complex rule applies
 at `u=1/2` to `Q(u)=1+u-u²`, `m=0`, `p=-1/2`, with `rho=i` and
-`D(z)=i*Sqrt[5]`.
+`D(z)=i*Sqrt[5]`. The same written rule accepts a nonmonomial weight,
+for example `r(u)=(1+2*u)/(3+u²)` at `u=1` with `Q(u)=1+3*u+u²`.
+For an end-to-end elementary example, `1/(u*Sqrt[-1+3*u+u²])` at
+`u=1` leaves `2/(z²+1)`, by exact cancellation. The released arctangent
+rule in §1.1.2.1 #10 integrates it on both charts.
 
 - Without the discriminant guard take `Q=u²` at `u=-1`: the source is
   regular for `p=-1/2`, but `z=0` and `D(z)=0`.
 - Without the real leading-sign guard, the complex example has a regular
   real source but no real `rho`.
-- Without integral `m`, use `Q=1+u+u²`, `m=1/3`, `p=-1/2`, at `u=1`.
+- Without the rational-weight guard, use `Q=1+u+u²`, `r(u)=u^(1/3)`,
+  `p=-1/2`, at `u=1`.
   `U(z)` has a simple zero at `z=1`, so the residual is not rational.
-- Without integral `p+1/2`, use the same `Q` with `m=0`, `p=0` at `u=1`.
+- Without integral `p+1/2`, use the same `Q` with `r=1`, `p=0` at `u=1`.
   The identity `Q(U(z))=(z-U(z))²` shows that in this *particular* chart
   the resulting `1/2` order can cancel. Instead take `p=1/3`: the two
   simple zeros of `z-U(z)=(z²+z+1)/(1+2z)` leave order `5/3`, which
