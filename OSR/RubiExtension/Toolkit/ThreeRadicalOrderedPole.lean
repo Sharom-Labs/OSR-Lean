@@ -14,12 +14,10 @@ namespace OSR.RubiExtension.Toolkit
 open OSR.Heads Filter Topology
 open scoped BigOperators
 
-/-- Exterior third-kind moment using two ordered branch differences.
-Unlike the chart anchored by a positive intercept, this one includes
-three negative intercepts. The sign of the original variable is carried
-outside the two elliptic terms. -/
-theorem real_three_radical_ordered_pole {a b c d e f x : ℝ}
-    (he : e < 0) (hb : b ≠ 0) (hD : 0 < a*f-b*e) (hT : 0 < b*c-a*d)
+/-- First and third kinds in the ordered exterior chart. The first-kind
+formula does not require a nonzero slope of the denominator radical. -/
+theorem real_three_radical_ordered_chart {a b c d e f x : ℝ}
+    (he : e < 0) (hD : 0 < a*f-b*e) (hT : 0 < b*c-a*d)
     (hU : 0 < a+b*x^2) (hV : 0 < c+d*x^2) (hW : 0 < e+f*x^2) :
     let D := a*f-b*e
     let T := b*c-a*d
@@ -30,10 +28,13 @@ theorem real_three_radical_ordered_pole {a b c d e f x : ℝ}
     let w (t : ℝ) := Real.sqrt L*Real.sqrt (e+f*t^2)/Real.sqrt (a+b*t^2)
     0 < G ∧ 0 < L ∧ 0 < f ∧ x ≠ 0 ∧ -1 < w x ∧ w x < 1 ∧
       RealEllipticPiDomain n (Real.arcsin (w x)) k ∧
-      HasDerivAt (fun t => (t/Real.sqrt (t^2))*
+      HasDerivAt (fun t => (t/Real.sqrt (t^2))*realEllipticF (Real.arcsin (w t)) k /
+        Real.sqrt ((-e)*T))
+        (Real.sqrt (a+b*x^2)*Real.sqrt (c+d*x^2)*Real.sqrt (e+f*x^2))⁻¹ x ∧
+      (b ≠ 0 → HasDerivAt (fun t => (t/Real.sqrt (t^2))*
         ((D/f)*realEllipticPi n (Real.arcsin (w t)) k - a*realEllipticF (Real.arcsin (w t)) k)/
           (b*Real.sqrt ((-e)*T)))
-        (x^2/(Real.sqrt (a+b*x^2)*Real.sqrt (c+d*x^2)*Real.sqrt (e+f*x^2))) x := by
+        (x^2/(Real.sqrt (a+b*x^2)*Real.sqrt (c+d*x^2)*Real.sqrt (e+f*x^2))) x) := by
   intro D T G L k n w
   let U := a+b*x^2
   let V := c+d*x^2
@@ -143,7 +144,18 @@ theorem real_three_radical_ordered_pole {a b c d e f x : ℝ}
       simp [s,Real.sqrt_sq_eq_abs,abs_of_neg ht,abs_of_neg hn,ht.ne,hx,div_neg_eq_neg_div]
     · filter_upwards [lt_mem_nhds hp] with t ht
       simp [s,Real.sqrt_sq_eq_abs,abs_of_pos ht,abs_of_pos hp,ht.ne',hx]
-  refine ⟨hG,hL,hf,hx,hw.1,hw.2,hdom,?_⟩
+  have hsign₂ : (x/|x|)^2 = 1 := by rw [div_pow,sq_abs,div_self hx₂.ne']
+  refine ⟨hG,hL,hf,hx,hw.1,hw.2,hdom,?_,?_⟩
+  · refine (((hF.const_mul (x/|x|)).div_const S).congr_of_eventuallyEq ?_).congr_deriv ?_
+    · filter_upwards [hsign] with t ht
+      dsimp only [s] at ht
+      rw [ht]
+    change (x/|x|)*g/S = Y⁻¹
+    dsimp only [g]
+    calc
+      _ = (x/|x|)^2 * Y⁻¹ := by field_simp [nS,nY,nax]
+      _ = _ := by rw [hsign₂,one_mul]
+  intro hb
   refine (((((hPi.const_mul (D/f)).fun_sub (hF.const_mul a)).const_mul (x/|x|)).div_const
     (b*S)).congr_of_eventuallyEq ?_).congr_deriv ?_
   · filter_upwards [hsign] with t ht
@@ -151,7 +163,6 @@ theorem real_three_radical_ordered_pole {a b c d e f x : ℝ}
     rw [ht]
   change ((x/|x|)*((D/f)*(g/(1-n*w x^2))-a*g))/(b*S) = x^2/Y
   rw [h₃]
-  have hsign₂ : (x/|x|)^2 = 1 := by rw [div_pow,sq_abs,div_self hx₂.ne']
   calc
     _ = (x/|x|)^2*((U-a)/(b*Y)) := by
       dsimp only [g]
@@ -159,6 +170,31 @@ theorem real_three_radical_ordered_pole {a b c d e f x : ℝ}
         field_simp [hD.ne',hf.ne',hU.ne',nY,nax]]
       field_simp [hb,nS,nY,nax]
     _ = _ := by rw [hsign₂,one_mul,show U-a = b*x^2 by dsimp [U]; ring]; field_simp [hb,nY]
+
+/-- Exterior third-kind moment using two ordered branch differences.
+Unlike the chart anchored by a positive intercept, this one includes
+three negative intercepts. The sign of the original variable is carried
+outside the two elliptic terms. -/
+theorem real_three_radical_ordered_pole {a b c d e f x : ℝ}
+    (he : e < 0) (hb : b ≠ 0) (hD : 0 < a*f-b*e) (hT : 0 < b*c-a*d)
+    (hU : 0 < a+b*x^2) (hV : 0 < c+d*x^2) (hW : 0 < e+f*x^2) :
+    let D := a*f-b*e
+    let T := b*c-a*d
+    let G := c*f-d*e
+    let L := T/G
+    let k := a/(e*L)
+    let n := b/(f*L)
+    let w (t : ℝ) := Real.sqrt L*Real.sqrt (e+f*t^2)/Real.sqrt (a+b*t^2)
+    0 < G ∧ 0 < L ∧ 0 < f ∧ x ≠ 0 ∧ -1 < w x ∧ w x < 1 ∧
+      RealEllipticPiDomain n (Real.arcsin (w x)) k ∧
+      HasDerivAt (fun t => (t/Real.sqrt (t^2))*
+        ((D/f)*realEllipticPi n (Real.arcsin (w t)) k - a*realEllipticF (Real.arcsin (w t)) k)/
+          (b*Real.sqrt ((-e)*T)))
+        (x^2/(Real.sqrt (a+b*x^2)*Real.sqrt (c+d*x^2)*Real.sqrt (e+f*x^2))) x := by
+  intro D T G L k n w
+  obtain ⟨hG,hL,hf,hx,hlo,hhi,hdom,_,hd⟩ :=
+    real_three_radical_ordered_chart he hD hT hU hV hW
+  exact ⟨hG,hL,hf,hx,hlo,hhi,hdom,hd hb⟩
 
 /-- Three distinct negative-intercept radicals always admit a binding of
 the ordered moment rule on the regular real source domain. -/

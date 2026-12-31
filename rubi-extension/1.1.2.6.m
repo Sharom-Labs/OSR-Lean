@@ -61,6 +61,15 @@ Int[1/(Sqrt[a_+b_.*x_^2]*Sqrt[c_+d_.*x_^2]*Sqrt[e_+f_.*x_^2]),x_Symbol] :=
       (Sqrt[gamma-alpha]*Sqrt[a]*Sqrt[c]*Sqrt[e])] /;
   FreeQ[{a,b,c,d,e,f},x] && GtQ[a,0] && GtQ[c,0] && GtQ[e,0] && GtQ[f/e,b/a] && (GtQ[d/c,0] || LeQ[d/c,0])
 
+(* First kind on an ordered real exterior component. *)
+(* integration.rubiExtension01_01_02ThreeBinomialOrderedFirstKind *)
+Int[1/(Sqrt[a_+b_.*x_^2]*Sqrt[c_+d_.*x_^2]*Sqrt[e_+f_.*x_^2]),x_Symbol] :=
+  With[{theta=b*c-a*d,gamma=c*f-d*e},
+    With[{ell=theta/gamma},
+      (x/Sqrt[x^2])*EllipticF[ArcSin[Sqrt[ell]*Sqrt[e+f*x^2]/Sqrt[a+b*x^2]],a/(e*ell)]/
+        Sqrt[(-e)*theta]]] /;
+  FreeQ[{a,b,c,d,e,f},x] && LtQ[e,0] && GtQ[a*f-b*e,0] && GtQ[b*c-a*d,0]
+
 (* A second-kind residual, written without dividing by the elliptic parameter. *)
 (* integration.rubiExtension01_01_02ThreeBinomialSecondKind *)
 Int[(a_+b_.*x_^2)^(-1/2)*(c_+d_.*x_^2)^(1/2)*(e_+f_.*x_^2)^(-3/2),x_Symbol] :=

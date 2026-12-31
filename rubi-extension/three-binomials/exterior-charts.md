@@ -47,3 +47,25 @@ This chart does not extend to the general complex principal domain:
 `−2−x²,−5−2x²,−1−x²` are positive at `x=2i` and satisfy the four parameter
 guards, but `Sqrt[x²]` is on its cut. No real part or additional special
 function is required for the real proof.
+
+## First kind in the same ordered chart
+
+The derivative of `EllipticF[φ,k]` above gives a second terminal:
+
+```text
+(x/Sqrt[x²]) * EllipticF[φ,k] / S
+```
+
+The derivative is `1/(√U√V√W)` on both real components because the
+locally constant factor `x/Sqrt[x²]` squares to one. This formula does not
+need `b≠0`: the same test also checks `U=1,V=5−x²,W=x²−1` at `x=2.1`.
+The three rows for `e<0`, `D>0` and `T>0` in the table also witness
+necessity for this rule: respectively `S=0`, the chart is at its singular
+double-root endpoint, or `ell=0` and the parameter is undefined. The
+variable-coefficient and complex-cut witnesses above apply unchanged.
+
+The first-kind rule is written alongside the first-kind terminal in
+§1.1.2.6. The literal-pattern check also finds the released §1.1.2.5
+rule 33 on the same kernel. If that rule runs first, its two-radical
+residual must be handled downstream; the new terminal makes no claim
+of superseding that substitution or proving full dispatch.

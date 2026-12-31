@@ -92,3 +92,17 @@ assert applicable(freeze(ordered.pattern[1]), freeze(ordered.guards), ordered_su
 assert not applicable(freeze(exterior.pattern[1]), freeze(exterior.guards), ordered_subject)
 assert not applicable(freeze(interior.pattern[1]), freeze(interior.guards), ordered_subject)
 print('Three negative intercepts: ordered terminal matches; the positive-intercept charts do not')
+
+# The first-kind kernel matches the new §6 terminal but also has an
+# unconditional released substitution in §5. Do not infer that the new
+# terminal runs when dispatcher order gives the §5 substitution precedence.
+first_subject = ('Multiply', 1, ordered_subject[2])
+first = next(r for r in rules if r.id.endswith('ThreeBinomialOrderedFirstKind'))
+positive_first = next(r for r in rules if r.id.endswith('ThreeBinomialFirstKind'))
+assert applicable(freeze(first.pattern[1]), freeze(first.guards), first_subject)
+assert not applicable(freeze(positive_first.pattern[1]), freeze(positive_first.guards), first_subject)
+released_first = next(r for r in section(5) if int(r['rule']) == 33)
+released_pattern = freeze(parse_full_form(re.sub(r'\b([a-z])\.', r'\1_.', released_first['pattern'])))[1]
+released_guards = ('And', *freeze(parse_full_form(released_first['conditions']))[1:])
+assert applicable(released_pattern, released_guards, first_subject)
+print('Ordered first-kind kernel: §6 fallback and released §5 #33 both match')
