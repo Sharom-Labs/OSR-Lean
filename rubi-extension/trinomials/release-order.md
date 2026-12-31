@@ -16,8 +16,13 @@ these source-level overlaps are not safe places to insert an extension:
 | Cubic moment and pole selector | These match normalized residuals, not the original quartic. They follow the shared cubic reduction and keep any released terminal for the normalized input ahead of the extension. |
 
 The terminal `Unintegrable` rules are #113–114 in §1.2.2.3 and
-#108–109 in §1.2.2.4. The original-shape fallbacks go before those
-terminal rules. A released rule that produces a different residual
+#108–109 in §1.2.2.4. The original-shape fallbacks go immediately before #113 and #108,
+respectively, without moving any constructive rule.
+`TrinomialReleasePlacement` checks these anchors against the release
+table. It also checks a direct overlap: `√(1+2x²)/√(9+3x²+16x⁴)` matches
+both released §1.2.2.3 #101 (which hands off to factors) and the signed
+simple-pole fallback. The released handoff must get the first attempt;
+the existence of a terminal for the fallback does not supersede it. A released rule that produces a different residual
 expression is not classified as inert merely because its residual is
 not a closed form.
 

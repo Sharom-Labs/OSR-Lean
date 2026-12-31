@@ -1,11 +1,9 @@
 module
 
 public import OSR.RubiExtension.Chapter01.Section01_02_02_03.ConicRules
-public import OSR.RubiExtension.Chapter01.Section01_02_02_04.CubicReductionRule
+public import OSR.RubiExtension.Chapter01.Section01_02_02_04.SignedSimplePoleRule
 public import OSR.RubiExtension.Chapter01.Section01_02_02_04.Factor
-public import OSR.Toolkit.VariantCoverage
 import OSR.Toolkit.IntegerLiterals
-
 import OSR.Toolkit.RealPowers
 import OSR.Toolkit.SubstitutionDomain
 
@@ -343,6 +341,28 @@ theorem complex_unweighted_single_conic_normalizes_for (literal : Bool) (E : Hea
   · have hh : (PowerExtension.complexWithHeads E).pow (2 : ℂ) (-1 : ℂ) = (2 : ℂ)⁻¹ := L.pow.pow_neg_one _
     push_cast
     simpa [hh, div_eq_mul_inv] using hk
+
+/-- The signed simple-pole row applies at every regular real source point
+on its unsplit locus, including the origin. -/
+theorem real_unweighted_simple_pole_normalizes (literal : Bool) (E : HeadInterpretation ℝ)
+    (env : String → ℝ) (t : ℝ)
+    (hΔ : WrittenCubic.SignedUnweighted.middle literal env ^ 2 < 4 * env "a" * env "c")
+    (hd : env "d" ≠ 0) (he : env "e" ≠ 0) (hq : env "q" = 1 / 2) (hp : env "p" = -1 / 2)
+    (h : ∀ᶠ v in 𝓝 t, (CoverageReading.real E).defined (WrittenCubic.SignedUnweighted.ruleFor literal)
+      (Function.update env "x" v) (WrittenConic.unweightedIntegrandFor literal WrittenConic.x WrittenConic.q)) :
+    (CoverageReading.real E).AppliesAt (WrittenCubic.SignedUnweighted.ruleFor literal) env t := by
+  refine ⟨?_, h⟩
+  have hc := (WrittenCubic.SignedUnweighted.conditions_iff literal E env).2 ⟨hΔ, hd, he, hq, hp⟩
+  have each (cs : List Condition) (hall : AllConditionsHold (WrittenCubic.realField E)
+      (WrittenCubic.realPowers E) env cs) : ∀ c ∈ cs, (CoverageReading.real E).condition env c := by
+    induction cs with
+    | nil => simp
+    | cons c cs ih =>
+      intro k hk
+      rcases List.mem_cons.mp hk with rfl | hk
+      · exact ((InterpretationLaws.realWithHeads E).conditionHoldsWithPowers_iff_conditionHolds env k).2 hall.1
+      · exact ih hall.2 k hk
+  exact each _ hc
 
 /-- For zero intercept the real square substitution needs no coefficient
 sign guard: the nonzero local source radical already forces `e > 0`. -/

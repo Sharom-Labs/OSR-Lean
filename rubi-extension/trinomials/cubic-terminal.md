@@ -296,7 +296,10 @@ retains the original regular center. For work problem 37893, use
 chart has `s²=1+(c/a)*(d/e)²` by
 `CubicNormalization.reciprocal_literal_pole_magnitude`. Thus only the
 strict positive and negative rules can occur on this chart; the two
-unit-pole rules are still needed for general trinomials. The replay matches the literal
+unit-pole rules are still needed for general trinomials.
+`SignedUnweighted.terminal_conditions` proves that the normalized residual
+and the written pole body have the same value at the image and that
+exactly one terminal guard holds. The replay matches the literal
 normalization and checks the resulting kernel against the exact written
 pole pattern and guard. It differentiates the written terminal after
 pullback on both sides of zero and at zero. No Hermite step is required

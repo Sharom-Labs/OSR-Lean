@@ -37,6 +37,33 @@ def release_rule(section, number):
                        term(row['result']), ['And', *term(row['conditions'])[1:]])
 
 
+class TrinomialReleasePlacement(unittest.TestCase):
+    def test_insertion_follows_every_constructive_rule_in_both_sections(self):
+        with RELEASE.open(newline='') as file:
+            rows = list(csv.DictReader(file, delimiter='\t'))
+        for section, anchor, omissions in (('1.2.2.3', 113, {55, 56, 57, 58, 65}),
+                                           ('1.2.2.4', 108, {1, 2})):
+            with self.subTest(section=section):
+                entries = {int(r['rule']): r for r in rows if f'/{section} ' in r['section']}
+                self.assertEqual(set(entries), set(range(1, anchor + 2)) - omissions)
+                refusals = [n for n, r in entries.items() if term(r['result'])[0] == 'Unintegrable']
+                self.assertEqual(sorted(refusals), [anchor, anchor + 1])
+
+    def test_released_factor_handoff_overlaps_the_signed_pole_normalization(self):
+        # b != 0 keeps the release pattern's quadratic term visible.
+        raw = '(1+2*x^2)^(1/2)*(9+3*x^2+16*x^4)^(-1/2)'
+        radical = 'Sqrt[1+2*x^2]/Sqrt[9+3*x^2+16*x^4]'
+        release = release_rule('1.2.2.3', 101)
+        signed = next(r for r in read_rules() if r.id.endswith('03SignedSimplePoleReal'))
+        for rule, source in ((release, radical), (signed, raw)):
+            with self.subTest(rule=rule.id):
+                subject = eval_term(freeze(term(source)), {})
+                self.assertTrue(any(eval_term(freeze(rule.guards), bindings) is True
+                                    for bindings in match(freeze(rule.pattern[1]), subject, {'x': 'x'})))
+        self.assertEqual(release.result[0], 'With')
+        self.assertIn('Int', repr(release.result))
+
+
 def numeric(tree, env):
     if isinstance(tree, (int, Fraction)):
         return mp.mpf(tree.numerator) / tree.denominator

@@ -1,6 +1,6 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Toolkit.VariantCoverage
 import OSR.FractionalPower.PrincipalValues.VaryingCuts
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.AbsoluteRatios
@@ -9,7 +9,6 @@ import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.SquareRootCalc
 import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.SubstitutionPowers
-public import OSR.Toolkit.VariantCoverage
 
 @[expose] public section
 
