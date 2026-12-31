@@ -1,6 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules065To103OfXPowerWithFurtherReductions
+public import OSR.Toolkit.VariantCoverage
 public import OSR.Toolkit.WeightedDegreeReductions
 import Mathlib.Tactic.TypeStar
 
@@ -60,36 +61,21 @@ private theorem lookup_printed (i : String × Expr) (hi : i ∈ weightedQuotient
     rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansion] at hi
   rcases hi with rfl | rfl <;> rfl
 
-/-- With `d=0`, `m=-1`, `n2=2` and all other coefficients and orders one,
-`x=1` is an interior source point but the displayed coefficient divides by `d e=0`. -/
-theorem rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted_not_holds_real :
-    ¬ rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted.HoldsForAllExponentsWithHeads
-      rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted.heads .real := by
-  intro h
-  have hOn := h.2 (HeadInterpretation.none : HeadInterpretation ℝ) (by simp [HeadInterpretation.Admits,
-    rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted.heads])
-  refine not_holdsOnDomain_of_reduction_result_undefined (r := weightedQuotientPrinted) rfl lookup_printed
-    (sample "d") 1 ?_ ?_ ?_ hOn
+private theorem sample_real :
+    (CoverageReading.real .none).SourceAt weightedQuotientPrinted (sample "d") 1 := by
+  constructor
   · have hi : ∃ k : ℤ, (1 : ℝ) = k := ⟨1, by norm_num⟩
-    read_quotient_real [hi]
+    read_quotient_real [CoverageReading.real, hi]
   · filter_upwards [Ioi_mem_nhds (by norm_num : (0 : ℝ) < 1)] with x hx
     change 0 < x at hx
     have hq : 0 < 1+x^2 := by positivity
-    read_quotient_real [hx, hq]
-  · intro Φ
-    read_quotient_real [HeadInterpretation.none]
+    read_quotient_real [CoverageReading.real, hx, hq]
 
-/-- The same assignment has a regular complex source neighborhood at `x=1`. -/
-theorem rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted_not_holds_complex :
-    ¬ rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted.HoldsForAllExponentsWithHeads
-      rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted.heads .complex := by
-  intro h
-  have hOn := (h.2 (HeadInterpretation.none : HeadInterpretation ℂ) (by simp [HeadInterpretation.Admits,
-    rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted.heads])).2.2
-  refine not_holdsOnDomain_of_reduction_result_undefined (r := weightedQuotientPrinted) rfl lookup_printed
-    (sample "d") 1 ?_ ?_ ?_ hOn
+private theorem sample_complex :
+    (CoverageReading.complex .none).SourceAt weightedQuotientPrinted (sample "d") 1 := by
+  constructor
   · have hi : ∃ k : ℤ, (1 : ℂ) = k := ⟨1, by norm_num⟩
-    read_quotient_complex [hi]
+    read_quotient_complex [CoverageReading.complex, hi]
   · have hx : ∀ᶠ x : ℂ in 𝓝 1, x ∈ Complex.slitPlane := Complex.isOpen_slitPlane.mem_nhds (by simp)
     have hq : ∀ᶠ x : ℂ in 𝓝 1, 1+x^2 ∈ Complex.slitPlane :=
       (show ContinuousAt (fun x : ℂ => 1+x^2) 1 by fun_prop).eventually_mem
@@ -100,9 +86,32 @@ theorem rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPri
     have hqn := Complex.slitPlane_ne_zero hq
     have h1 : ∃ k : ℤ, (-1 : ℂ) = k := ⟨-1, by norm_num⟩
     have hp : ∃ k : ℤ, (1 : ℂ) = k := ⟨1, by norm_num⟩
-    read_quotient_complex [hx, hs, hxn, hq, hqn, h1, hp]
-  · intro Φ
-    read_quotient_complex [HeadInterpretation.none]
+    read_quotient_complex [CoverageReading.complex, hx, hs, hxn, hq, hqn, h1, hp]
+
+/-- With `d=0`, `m=-1`, `n2=2` and all other coefficients and orders one,
+`x=1` is an interior source point but the displayed coefficient divides by `d e=0`. -/
+theorem rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted_not_holds_real :
+    ¬ rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted.HoldsForAllExponentsWithHeads
+      rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted.heads .real := by
+  intro h
+  have hOn := h.2 (HeadInterpretation.none : HeadInterpretation ℝ) (by simp [HeadInterpretation.Admits,
+    rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted.heads])
+  refine not_holdsOnDomain_of_reduction_result_undefined (r := weightedQuotientPrinted) rfl lookup_printed
+    (sample "d") 1 sample_real.1 sample_real.2 ?_ hOn
+  intro Φ
+  read_quotient_real [CoverageReading.real, HeadInterpretation.none]
+
+/-- The same assignment has a regular complex source neighborhood at `x=1`. -/
+theorem rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted_not_holds_complex :
+    ¬ rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted.HoldsForAllExponentsWithHeads
+      rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted.heads .complex := by
+  intro h
+  have hOn := (h.2 (HeadInterpretation.none : HeadInterpretation ℂ) (by simp [HeadInterpretation.Admits,
+    rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted.heads])).2.2
+  refine not_holdsOnDomain_of_reduction_result_undefined (r := weightedQuotientPrinted) rfl lookup_printed
+    (sample "d") 1 sample_complex.1 sample_complex.2 ?_ hOn
+  intro Φ
+  read_quotient_complex [CoverageReading.complex, HeadInterpretation.none]
 
 abbrev weightedQuotientX := Expr.pow (.var "x") (.var "n2")
 abbrev weightedQuotientSlot : ProductContext := .left
@@ -132,5 +141,25 @@ theorem rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionByBin
       rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionByBinomialOrderSplitting.heads .complex :=
   splitOrder_holds_complex (r := weightedQuotientPrinted) (C := weightedQuotientSlot) (X := weightedQuotientX) (Q := .var "p")
     (c := "a") (d := "c") ⟨rfl, rfl⟩ rfl rfl rfl rfl (by decide) (by decide)
+
+theorem rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted_covered_by_variants_real :
+    rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted.CoveredByVariants [] [rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionByBinomialOrderSplitting] .real := by
+  refine ⟨by simp, ?_, ?_, ?_⟩
+  · simp only [List.mem_singleton]
+    rintro _ rfl
+    exact ⟨rfl, rfl, rfl⟩
+  · refine ⟨.none, sample "d", 1, by simp [HeadInterpretation.Admits], sample_real⟩
+  · intro E _ env x h
+    exact ⟨rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionByBinomialOrderSplitting, by simp, h.1, h.2⟩
+
+theorem rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted_covered_by_variants_complex :
+    rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted.CoveredByVariants [] [rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionByBinomialOrderSplitting] .complex := by
+  refine ⟨by simp, ?_, ?_, ?_⟩
+  · simp only [List.mem_singleton]
+    rintro _ rfl
+    exact ⟨rfl, rfl, rfl⟩
+  · refine ⟨.none, sample "d", 1, by simp [HeadInterpretation.Admits], sample_complex⟩
+  · intro E _ env x h
+    exact ⟨rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionByBinomialOrderSplitting, by simp, h.1, h.2⟩
 
 end OSR.Rubi

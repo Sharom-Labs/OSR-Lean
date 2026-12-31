@@ -431,3 +431,6 @@ integration.rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionAsPrinte
 integration.rubi03_05Rule017LogOfSumOfXAndSqrtQuadraticBinomialReductionListCopyAsPrinted
 # Keep the rational quotient inside the same principal power.
 integration.rubi01_02_03_03Rule056TwoBinomialPowersRewritingAsPrinted
+
+# Split the weighted quotient numerator without its printed scalar divisor.
+integration.rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionAsPrinted
