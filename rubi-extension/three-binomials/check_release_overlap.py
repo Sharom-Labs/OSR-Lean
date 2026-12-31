@@ -4,6 +4,7 @@
 The literal pattern and guard checks do not model Rubi downvalue order.
 """
 import csv
+from fractions import Fraction
 import re
 import sys
 from pathlib import Path
@@ -106,3 +107,21 @@ released_pattern = freeze(parse_full_form(re.sub(r'\b([a-z])\.', r'\1_.', releas
 released_guards = ('And', *freeze(parse_full_form(released_first['conditions']))[1:])
 assert applicable(released_pattern, released_guards, first_subject)
 print('Ordered first-kind kernel: §6 fallback and released §5 #33 both match')
+
+# Both extension matches are present; the terminal belongs before the
+# general raising step in the written §6 fallbacks.
+second = next(r for r in rules if r.id.endswith('ThreeBinomialOrderedSecondKind'))
+raise_pole = next(r for r in rules if r.id.endswith('01_02RaiseQuadraticPole'))
+negative_half = ('Multiply', ('Multiply', -1, 1), ('Power', 2, -1))
+negative_three_halves = ('Multiply', ('Multiply', -1, 3), ('Power', 2, -1))
+second_subject = ('Multiply', x2,
+                  ('Power', ('Add', -2, x2), negative_three_halves),
+                  ('Power', ('Add', -1, x2), negative_half),
+                  ('Power', ('Add', -4, x2), negative_half))
+assert applicable(freeze(second.pattern[1]), freeze(second.guards), second_subject)
+numeric_subject = (*second_subject[:2],
+                   *(('Power', base, Fraction(-3 if exp == negative_three_halves else -1, 2))
+                     for _, base, exp in second_subject[2:]))
+assert applicable(freeze(raise_pole.pattern[1]), freeze(raise_pole.guards), numeric_subject)
+assert rules.index(second) < rules.index(raise_pole)
+print('Ordered second-kind kernel: both §6 fallbacks match, terminal written first')

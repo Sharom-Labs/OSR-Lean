@@ -10,6 +10,15 @@ Int[(g_.*x_)^m_.*(a_.+b_.*x_^2)^p_.*(c_.+d_.*x_^2)^q_.*(e_.+f_.*x_^2)^r_.,x_Symb
   FreeQ[{a,b,c,d,e,f,g,m,p,q,r},x] &&
   NeQ[d,0] && (IntegerQ[p] || GtQ[b/d,0]) && EqQ[b*c-a*d,0]
 
+(* Second kind on an ordered real exterior component, before pole raising. *)
+(* integration.rubiExtension01_01_02ThreeBinomialOrderedSecondKind *)
+Int[x_^2*(a_+b_.*x_^2)^(-3/2)*(c_+d_.*x_^2)^(-1/2)*(e_+f_.*x_^2)^(-1/2),x_Symbol] :=
+  With[{delta=a*f-b*e,theta=b*c-a*d,gamma=c*f-d*e},
+    With[{ell=theta/gamma},
+      (x/Sqrt[x^2])*EllipticE[ArcSin[Sqrt[ell]*Sqrt[e+f*x^2]/Sqrt[a+b*x^2]],a/(e*ell)]/
+        ((delta/(-e))*Sqrt[(-e)*theta])]] /;
+  FreeQ[{a,b,c,d,e,f},x] && LtQ[e,0] && GtQ[a*f-b*e,0] && GtQ[b*c-a*d,0]
+
 (* Reduce a negative monomial order at a binomial pole. *)
 (* integration.rubiExtension01_01_02RaiseWeightAtBinomialPole *)
 Int[x_^m_*(a_.+b_.*x_^2)^p_*(c_.+d_.*x_^2)^q_.*(e_.+f_.*x_^2)^r_.,x_Symbol] :=

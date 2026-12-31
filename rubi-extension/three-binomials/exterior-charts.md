@@ -69,3 +69,26 @@ The first-kind rule is written alongside the first-kind terminal in
 rule 33 on the same kernel. If that rule runs first, its two-radical
 residual must be handled downstream; the new terminal makes no claim
 of superseding that substitution or proving full dispatch.
+
+## Second kind in the same ordered chart
+
+The derivative of `EllipticE[φ,k]` is the derivative of `EllipticF[φ,k]`
+multiplied by `1−k w²`. The chart identity for that factor therefore gives
+
+```text
+Int[x²/(U √U √V √W), x] = (x/Sqrt[x²]) * EllipticE[φ,k] / ((D/(-e))*S).
+```
+
+There are no residual integrals. With `a≠0`, this kernel and the first kind
+also span the simple branch pole at `U=0`: `1/U = (1−b*x²/U)/a`.
+The conditions are the same as for the ordered first kind. In the guard
+witnesses, dropping `e<0` admits `e=0` in the scale and parameter;
+dropping `D>0` admits the zero multiplier `D/(-e)` in the denominator;
+dropping `T>0` admits `ell=0` in the parameter and `S=0` in the scale.
+The derivative check uses both real components, including a constant `U`,
+and verifies failure if `b` is allowed to vary. The same complex example
+as above puts `x²` on the cut although all three source bases are positive.
+
+The written §1.1.2.6 terminal precedes the extension pole raiser, which
+also matches this kernel. Neither written fallback supersedes a released
+rule. The literal overlap check is not a downvalue replay.

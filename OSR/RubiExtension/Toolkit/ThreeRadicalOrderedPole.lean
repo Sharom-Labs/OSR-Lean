@@ -1,6 +1,7 @@
 module
 
 public import OSR.Heads.EllipticPi
+public import OSR.Heads.EllipticE
 import OSR.RubiExtension.Toolkit.RealBinomialNormalization
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
@@ -14,7 +15,7 @@ namespace OSR.RubiExtension.Toolkit
 open OSR.Heads Filter Topology
 open scoped BigOperators
 
-/-- First and third kinds in the ordered exterior chart. The first-kind
+/-- The three Legendre kinds in the ordered exterior chart. The first-kind
 formula does not require a nonzero slope of the denominator radical. -/
 theorem real_three_radical_ordered_chart {a b c d e f x : ℝ}
     (he : e < 0) (hD : 0 < a*f-b*e) (hT : 0 < b*c-a*d)
@@ -31,6 +32,9 @@ theorem real_three_radical_ordered_chart {a b c d e f x : ℝ}
       HasDerivAt (fun t => (t/Real.sqrt (t^2))*realEllipticF (Real.arcsin (w t)) k /
         Real.sqrt ((-e)*T))
         (Real.sqrt (a+b*x^2)*Real.sqrt (c+d*x^2)*Real.sqrt (e+f*x^2))⁻¹ x ∧
+      HasDerivAt (fun t => (t/Real.sqrt (t^2))*realEllipticE (Real.arcsin (w t)) k /
+        ((D/(-e))*Real.sqrt ((-e)*T)))
+        (x^2/(a+b*x^2)/(Real.sqrt (a+b*x^2)*Real.sqrt (c+d*x^2)*Real.sqrt (e+f*x^2))) x ∧
       (b ≠ 0 → HasDerivAt (fun t => (t/Real.sqrt (t^2))*
         ((D/f)*realEllipticPi n (Real.arcsin (w t)) k - a*realEllipticF (Real.arcsin (w t)) k)/
           (b*Real.sqrt ((-e)*T)))
@@ -134,6 +138,19 @@ theorem real_three_radical_ordered_chart {a b c d e f x : ℝ}
   have hF : HasDerivAt (fun t => realEllipticF (Real.arcsin (w t)) k) g x := by
     refine ((hasDerivAt_realEllipticF hdom.1).comp x dφ).congr_deriv ?_
     rw [hs]; exact deriv_eq
+  let q := 1-k*w x^2
+  have hq : 0 < q := by
+    dsimp only [q]
+    rw [h₂]
+    exact mul_pos (div_pos hD he') (div_pos hx₂ hU)
+  have hE : HasDerivAt (fun t => realEllipticE (Real.arcsin (w t)) k) (q*g) x := by
+    refine ((hasDerivAt_realEllipticE (Real.arcsin (w x)) k).comp x dφ).congr_deriv ?_
+    rw [hs]
+    let y := 1/s (1-w x^2)*(s L*D*x/(s W*(s U)^3))
+    change s q*y = q*g
+    calc
+      _ = (s q)^2*((s q)⁻¹*y) := by field_simp [ns _ hq]
+      _ = _ := by rw [Real.sq_sqrt hq.le, deriv_eq]
   have hPi : HasDerivAt (fun t => realEllipticPi n (Real.arcsin (w t)) k) (g/(1-n*w x^2)) x := by
     refine ((hasDerivAt_realEllipticPi hdom).comp x dφ).congr_deriv ?_
     rw [hs,mul_inv,mul_assoc,deriv_eq]
@@ -145,7 +162,7 @@ theorem real_three_radical_ordered_chart {a b c d e f x : ℝ}
     · filter_upwards [lt_mem_nhds hp] with t ht
       simp [s,Real.sqrt_sq_eq_abs,abs_of_pos ht,abs_of_pos hp,ht.ne',hx]
   have hsign₂ : (x/|x|)^2 = 1 := by rw [div_pow,sq_abs,div_self hx₂.ne']
-  refine ⟨hG,hL,hf,hx,hw.1,hw.2,hdom,?_,?_⟩
+  refine ⟨hG,hL,hf,hx,hw.1,hw.2,hdom,?_,?_,?_⟩
   · refine (((hF.const_mul (x/|x|)).div_const S).congr_of_eventuallyEq ?_).congr_deriv ?_
     · filter_upwards [hsign] with t ht
       dsimp only [s] at ht
@@ -154,6 +171,16 @@ theorem real_three_radical_ordered_chart {a b c d e f x : ℝ}
     dsimp only [g]
     calc
       _ = (x/|x|)^2 * Y⁻¹ := by field_simp [nS,nY,nax]
+      _ = _ := by rw [hsign₂,one_mul]
+  · refine (((hE.const_mul (x/|x|)).div_const ((D/(-e))*S)).congr_of_eventuallyEq ?_).congr_deriv ?_
+    · filter_upwards [hsign] with t ht
+      dsimp only [s] at ht
+      rw [ht]
+    change (x/|x|)*(q*g)/((D/(-e))*S) = x^2/U/Y
+    dsimp only [q, g]
+    rw [h₂]
+    calc
+      _ = (x/|x|)^2*(x^2/U/Y) := by field_simp [nS,nY,nax,hD.ne',he.ne,hU.ne']
       _ = _ := by rw [hsign₂,one_mul]
   intro hb
   refine (((((hPi.const_mul (D/f)).fun_sub (hF.const_mul a)).const_mul (x/|x|)).div_const
@@ -192,7 +219,7 @@ theorem real_three_radical_ordered_pole {a b c d e f x : ℝ}
           (b*Real.sqrt ((-e)*T)))
         (x^2/(Real.sqrt (a+b*x^2)*Real.sqrt (c+d*x^2)*Real.sqrt (e+f*x^2))) x := by
   intro D T G L k n w
-  obtain ⟨hG,hL,hf,hx,hlo,hhi,hdom,_,hd⟩ :=
+  obtain ⟨hG,hL,hf,hx,hlo,hhi,hdom,_,_,hd⟩ :=
     real_three_radical_ordered_chart he hD hT hU hV hW
   exact ⟨hG,hL,hf,hx,hlo,hhi,hdom,hd hb⟩
 

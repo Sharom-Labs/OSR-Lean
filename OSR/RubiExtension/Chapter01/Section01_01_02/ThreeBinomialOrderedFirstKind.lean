@@ -83,7 +83,7 @@ theorem rubiExtension01_01_02ThreeBinomialOrderedFirstKind_holds_real :
       he' hD' hT' hU (pos _ (right_ne_zero_of_mul (left_ne_zero_of_mul hn))) hW))
   let hFMeaning := EllipticFHeadHasItsMeaning.real hE
   refine ⟨?_, ?_⟩
-  · filter_upwards [heach] with z ⟨hU,hW,hG,hL,_,hz,hw₀,hw₁,hPi,_,_⟩
+  · filter_upwards [heach] with z ⟨hU,hW,hG,hL,_,hz,hw₀,hw₁,hPi,_,_,_⟩
     apply (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.2
     have harg := And.intro hw₀.le hw₁.le
     have fDom := hFMeaning.dom
@@ -103,7 +103,7 @@ theorem rubiExtension01_01_02ThreeBinomialOrderedFirstKind_holds_real :
       Function.update, L.pow.pow_two, L.pow.pow_neg_one, DefinedWithPowers, DefinedArgumentsWithPowers,
       evalWithPowers, evalArgumentsWithPowers, fDom, a,b,c,d,e,f, hW',hU₀,nU,hL₀,nL,hS,nS,nG,nl,ne,
       nx,sq_nonneg z,harg,hg,intValue_real_two,FieldInterpretation.real,FieldInterpretation.withHeadInterpretation]
-  · obtain ⟨_,_,_,_,_,_,_,_,_,hd,_⟩ := heach.self_of_nhds
+  · obtain ⟨_,_,_,_,_,_,_,_,_,hd,_,_⟩ := heach.self_of_nhds
     have fVal := hFMeaning.val
     simp only [FieldInterpretation.withHeadInterpretation] at fVal
     convert hd using 1
