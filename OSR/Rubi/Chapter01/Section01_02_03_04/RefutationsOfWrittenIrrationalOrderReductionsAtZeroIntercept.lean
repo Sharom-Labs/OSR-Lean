@@ -7,6 +7,7 @@ import Mathlib.Tactic.TypeStar
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.UndefinedWrittenResult
+import OSR.Toolkit.WithoutHeads
 
 @[expose] public section
 
@@ -220,7 +221,7 @@ end OSR.Rubi.WrittenIrrationalOrderReductionsAtZeroIntercept
 
 namespace OSR.Rubi
 
-open OSR.FractionalPower OSR.Calculus WeightedReductionsUnderIrrationalOrderSelectors WrittenIrrationalOrderReductionsAtZeroIntercept
+open OSR.Toolkit OSR.FractionalPower OSR.Calculus WeightedReductionsUnderIrrationalOrderSelectors WrittenIrrationalOrderReductionsAtZeroIntercept
 
 /-- The release's trinomial reduction has an unguarded intercept divisor. -/
 def rubi01_02_03_04Rule091XPowerTimesBinomialTimesTrinomialPowerReductionAsPrinted : OSR.Calculus.CalculusRule := asPrinted true

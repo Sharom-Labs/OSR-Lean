@@ -115,7 +115,7 @@ theorem rubi01_02_03_03Rule056TwoBinomialPowersRewritingAsPrinted_not_holds_comp
   refine not_holdsOnDomain_of_reduction_residual_undefined (r := rubi01_02_03_03Rule056TwoBinomialPowersRewritingAsPrinted) rfl
     cutPointEnv (-1) reciprocal_cut_source.1 reciprocal_cut_source.2 (rubi01_02_03_03Rule056TwoBinomialPowersRewritingAsPrinted.integrals.head!)
     (by simp [rubi01_02_03_03Rule056TwoBinomialPowersRewritingAsPrinted, rubi01_02_03_03Rule056TwoBinomialPowersRewriting]) ?_
-    (h.2 cutIntegerPart (by simp [HeadInterpretation.Admits])).2.2
+    (h.2 cutIntegerPart (by simp [HeadInterpretation.Admits, rubi01_02_03_03Rule056TwoBinomialPowersRewritingAsPrinted.heads])).2.2
   read_reciprocal_cut [Complex.slitPlane]
   intro j hj
   exact (not_int_half ⟨-j, by push_cast; linear_combination -hj⟩).elim
