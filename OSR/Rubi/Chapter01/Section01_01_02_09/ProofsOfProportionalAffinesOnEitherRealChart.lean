@@ -113,9 +113,9 @@ theorem rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritin
 
 /-- The split does not need a sign test or an order test on the written source. -/
 theorem rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritingAsPrinted_covered_by_variants_real :
-    CalculusRule.CoveredByVariants rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritingAsPrinted rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritingAsPrinted.heads [rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritingAsPrintedByBinomialOrderSplitting] .real := by
+    CalculusRule.CoveredByVariants rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritingAsPrinted [] [rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritingAsPrintedByBinomialOrderSplitting] .real := by
   let E : HeadInterpretation ℝ := .none
-  refine ⟨by simp, ?_, ⟨E, env, 1, by simp [HeadInterpretation.Admits, rubi01_01_02_09Rule004TwoLinearPowersTimesQuadraticBinomialPowerRewritingAsPrinted.heads], ?_, ?_⟩, ?_⟩
+  refine ⟨by simp, ?_, ⟨E, env, 1, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
   · intro w hw
     obtain rfl := List.mem_singleton.1 hw
     exact ⟨rfl, rfl, rfl⟩
