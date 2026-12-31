@@ -124,3 +124,16 @@ def sixth_moment(x):
 for x in map(mp.mpf, ('-3.1', '-2.2', '2.2', '3.1')):
     assert abs(mp.diff(sixth_moment, x)-x**4*source(x, *args)) < mp.mpf('1e-55')
 print('Degree-six recurrence: all three children closed on the ordered specialization')
+
+
+# The first negative even moment must cross zero in the recurrence; its
+# nonzero children have orders two and four on this specialization.
+def inverse_square_moment(x):
+    u, v, w = radicands(x, *args)
+    y = mp.sqrt(u)*mp.sqrt(v)*mp.sqrt(w)
+    return (y/x + 7*primitive(x, *args) - 2*fourth_moment(x, *args))/8
+
+
+for x in map(mp.mpf, ('-3.1', '-2.2', '2.2', '3.1')):
+    assert abs(mp.diff(inverse_square_moment, x)-source(x, *args)/x**4) < mp.mpf('1e-55')
+print('Inverse-square recurrence: both nonzero children closed on the ordered specialization')

@@ -118,3 +118,24 @@ For `U=x²−2,V=x²−1,W=x²−4`, this closes the degree-six recurrence:
 its children are the zeroth, second, and fourth moments, and the linear
 combination of their primitives is checked on both components. This
 is not evidence of release dispatcher precedence on that integrand.
+
+## All even powers of the monomial on this exterior component
+
+`ThreeRadicalEvenMoments.lean` proves termination and closure for
+`x^(2j)/Y` with integral `j`. At `j<0`, `RaiseMonomialPole` leaves
+indices `j+1,j+2,j+3`. It can cross zero, but only to a terminal index
+`0,1,2`. At `j≥3`, `LowerMonomialDegree` leaves `j−3,j−2,j−1`, and its
+order-sum divisor is proportional to `2j−2`, never zero in that range.
+The rank is `2−j` for negative `j` and `j` otherwise. Both derivative
+identities are obtained from the boundary `x^h Y`, with `h=2j+1` and
+`h=2j−5` respectively. On the all-negative-intercept real domain the
+raising divisor is also nonzero. Sorting distinct roots proves that the
+needed ordered binding always exists and preserves the source product.
+The resulting primitive lies in the span of the three terminal primitives
+and the algebraic boundaries.
+
+The derivative check also closes the `x^(−2)/Y` recurrence on both real
+components for `U=x²−2,V=x²−1,W=x²−4`. This theorem covers mathematical
+composition of the monomial steps at the three reciprocal square-root
+orders; it neither covers arbitrary binomial orders by itself nor
+verifies full Rubi dispatch.
