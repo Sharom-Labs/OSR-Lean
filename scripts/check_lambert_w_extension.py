@@ -260,7 +260,9 @@ def evaluate(t, env):
     a = [evaluate(s, env) for s in xs]
     return dict(Add=lambda *s: mp.fsum(s), Multiply=lambda *s: mp.fprod(s), Power=mp.power,
                 ProductLog=mp.lambertw, Log=mp.log, Exp=mp.exp, Arg=mp.arg, Abs=abs,
-                Sqrt=mp.sqrt, HypergeometricPFQ=mp.hyper, List=lambda *s: list(s),
+                Sqrt=mp.sqrt, AppellF1=mp.appellf1, HypergeometricPFQ=mp.hyper,
+                Atan=mp.atan, Cos=mp.cos, Sin=mp.sin, EllipticF=mp.ellipf,
+                EllipticE=mp.ellipe, EllipticPi=mp.ellippi, List=lambda *s: list(s),
                 Unequal=lambda x, y: x != y, Less=lambda x, y: x < y,
                 LessEqual=lambda x, y: x.real <= y.real, Not=lambda a: not a)[h](*a)
 

@@ -179,10 +179,6 @@ end OSR.RubiExtension.Exponentials
                                 row | {'lean_real': NS + 'normalize_two_angle_orders'}, root)
 
 
-if __name__ == '__main__':
-    unittest.main()
-
-
 class ConditionalAdapterTest(unittest.TestCase):
     def test_wrong_open_condition_or_chart_is_rejected(self):
         from dataclasses import replace
@@ -231,3 +227,7 @@ end Fixture
                 p.write_text(fixture.replace(old, new))
                 with self.subTest(field=field), self.assertRaisesRegex(ValueError, field):
                     check_conditional(declarations(root), rule, row, schema)
+
+
+if __name__ == '__main__':
+    unittest.main()
