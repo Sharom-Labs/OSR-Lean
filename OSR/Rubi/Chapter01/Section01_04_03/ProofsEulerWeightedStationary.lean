@@ -1,21 +1,16 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_04_03.ProofsEulerWeightedParts
 public import OSR.Rubi.Chapter01.Section01_04_03.ProofsEulerSubstitutionAtConstantSource
+public import OSR.Rubi.Chapter01.Section01_04_03.ProofsEulerWeightedParts
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.FractionalPower.QuadraticToolkit
+import OSR.FractionalPower.WithExt
 import OSR.Toolkit.ConstantPrimitive
 import OSR.Toolkit.EulerWeightedParts
-import OSR.Toolkit.PiecewiseLinear
 import OSR.Toolkit.LocallyConstantFactor
+import OSR.Toolkit.PiecewiseLinear
 import OSR.Toolkit.PrincipalListedCuts
-
-import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.FractionalPower.WithExt
-import OSR.FractionalPower.QuadraticToolkit
-
-
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-
 
 @[expose] public section
 

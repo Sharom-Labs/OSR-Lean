@@ -1,7 +1,6 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_04_03.ProofsEulerWeightedRealCoverage
-public import OSR.Rubi.Chapter01.Section01_04_03.ProofsEulerWeightedComplexParts
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.RepeatedEulerWitness
 

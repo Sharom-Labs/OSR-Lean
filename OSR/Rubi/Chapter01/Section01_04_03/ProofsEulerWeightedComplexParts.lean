@@ -1,10 +1,10 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_04_03.ProofsEulerWeightedParts
-import OSR.FractionalPower.WithExt
-import OSR.Toolkit.EulerWeightedParts
-import OSR.Toolkit.EulerComplexParts
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.EulerComplexParts
+import OSR.Toolkit.EulerWeightedParts
 
 @[expose] public section
 

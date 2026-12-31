@@ -1,8 +1,8 @@
 module
 
 public import OSR.FractionalPower.Toolkit
-import OSR.Toolkit.ClippedAffineBranches
 import OSR.FractionalPower.QuadraticToolkit
+import OSR.Toolkit.ClippedAffineBranches
 
 @[expose] public section
 

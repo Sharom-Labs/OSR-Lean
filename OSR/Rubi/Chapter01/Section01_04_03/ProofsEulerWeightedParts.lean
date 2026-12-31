@@ -1,8 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_04_03.ProofsAtRepeatedEulerRoots
 public import OSR.Rubi.Chapter01.Section01_04_03.ProofsEulerSubstitutionByFoldParts
-public import OSR.Toolkit.ClippedAffineBranches
 import OSR.Toolkit.EulerWeightedParts
 import OSR.Toolkit.PiecewiseLinear
 
