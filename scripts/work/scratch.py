@@ -3,7 +3,7 @@
 
     python3 scripts/work/scratch.py integration.rubi01_01_01_02Rule006TwoLinearPowersReduction [real|complex] [v1|fractional|v2|v2fractional]
 
-The resident checker re-elaborates the whole file it is given, so checking a
+The first check of a file runs all of it, so checking a
 proof inside a 25-rule `Proofs<k>` module costs every proof in it. A scratch
 file holds one theorem with the imports of the rule's unit, so each check is
 about the cost of that one proof. Iterate there, then paste the finished
@@ -103,7 +103,7 @@ def render(p, domain: str, form: str) -> tuple[str, str]:
 @[expose] public section
 
 /-! Scratch proof of `{p.rule_declaration}` ({p.id}) over {domain}, {form} statement.
-Unit: `{p.path}`. Check with `just check-file {{this file}} --resident`; when it passes,
+Unit: `{p.path}`. Check with `just check-file {{this file}}`; when it passes,
 paste the theorem into the unit's module. This file is never committed. -/
 
 namespace {namespace}
@@ -142,7 +142,7 @@ def main(argv: list[str]) -> int:
     path = OUT / f"{name}.lean"
     if path.exists() and not force:
         print(f"scratch: {p.id}: {path.relative_to(ROOT)} already exists; "
-              f"run `just check-file {path.relative_to(ROOT)} --resident` to check it. "
+              f"run `just check-file {path.relative_to(ROOT)}` to check it. "
               "Use --force only to replace your edits.", file=sys.stderr)
         return 1
     path.write_text(text)

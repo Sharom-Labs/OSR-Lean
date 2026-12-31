@@ -23,7 +23,8 @@ import mpmath as mp
 from check_rubi_extension import ROOT, read_rules
 from rubi_extension_lambert import FILE, PREFIX
 from rubi_extension_match import (Number, add, at, eval_term, expand_linear, free_of,
-                                  freeze, integer, match, mul, power)
+                                  freeze, integer, match, mul, power, WrittenConditionExcluded,
+                                  check_with_redispatch)
 from rubi_restated import term
 from rubi_status.rule_lists import parse_full_form
 
@@ -243,7 +244,7 @@ def evaluate(t, env):
     h, *xs = t
     if h == 'ConditionalExpression':
         if not evaluate(xs[1], env):
-            raise OpenCase('point excluded by a written condition')
+            raise WrittenConditionExcluded(xs[1])
         return evaluate(xs[0], env)
     if h == 'IfZero':
         return evaluate(xs[1] if evaluate(xs[0], env) == 0 else xs[2], env)
@@ -267,11 +268,45 @@ def evaluate(t, env):
 def check_derivative(body, result, env):
     x = env['x']
     want = evaluate(body, env)
+    evaluate(result.expr, env)  # A derivative probe need not sample its center.
     got = mp.diff(lambda t: evaluate(result.expr, env | {'x': t}), x)
     error = abs(got - want) / max(1, abs(want))
     if not mp.isfinite(error) or error > mp.mpf('1e-35'):
         raise AssertionError(f'derivative error {mp.nstr(error)} with {env}: {result.rules}')
     return error
+
+
+def exact_excluded_order(condition, parameters):
+    """Recognize the written 1F1 exclusion, not arbitrary failed domains."""
+    clauses = condition[1:] if at(condition, 'And') else (condition,)
+    for guard in clauses:
+        if not at(guard, 'Not') or len(guard) != 2 or not at(guard[1], 'And') or len(guard[1]) != 3:
+            continue
+        integer_guard, nonpositive = guard[1][1:]
+        if not at(integer_guard, 'Element') or len(integer_guard) != 3 or integer_guard[2] != 'Integers':
+            continue
+        order = integer_guard[1]
+        if nonpositive != ('LessEqual', order, 0):
+            continue
+        exact = normalize(eval_term(order, parameters))
+        if integer(exact) and exact <= 0:
+            return exact
+    return None
+
+
+def check_probe(body, result, sign, env, exact_parameters):
+    # Keep the original source and evaluation point. Only redispatch the
+    # integral using exact supplied orders; don't round a numeric probe or
+    # attempt to cross a failed source/coordinate cut.
+    pars = {k: v for k, v in exact_parameters.items() if k in ('m', 'n', 'p')
+            and isinstance(v, Number)}
+
+    def alternative(condition):
+        if exact_excluded_order(condition, pars) is not None:
+            return select(body, sign, pars)
+        return None
+
+    return check_with_redispatch(result, lambda candidate: check_derivative(body, candidate, env), alternative)
 
 
 def source_parameters(body, sign):
@@ -348,7 +383,11 @@ def check_case(row):
         result = select(source, sign)
         routes.update(result.rules)
         for env in sample_points(source, sign, {k: evaluate(v, {}) for k, v in BASE.items()}, full=True):
-            worst = max(worst, check_derivative(source, result, env))
+            error, specialized = check_probe(source, result, sign, env, BASE)
+            worst = max(worst, error)
+            if specialized is not None:
+                routes.update(specialized.rules)
+                details['resonance redispatch'] += 1
             points += 1
             details['written'] += 1
         if any(not free_of(source, v) for v in ('m', 'n', 'p')):
@@ -404,7 +443,7 @@ def main():
         for case in cases:
             try:
                 results.append(check_case(case))
-            except (OpenCase, AssertionError) as e:
+            except (OpenCase, WrittenConditionExcluded, AssertionError) as e:
                 results.append(case | {'open': str(e)})
     print(json.dumps(results, indent=2))
 

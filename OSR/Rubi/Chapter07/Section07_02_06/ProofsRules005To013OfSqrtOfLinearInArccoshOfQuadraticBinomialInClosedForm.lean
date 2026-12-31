@@ -5,6 +5,7 @@ public import OSR.Expr
 public import OSR.Registry
 public import OSR.Rubi.Chapter07.Section07_02_06.StatedRules005To013
 public import OSR.Toolkit.MathlibImports
+import OSR.Rubi.Chapter07.Section07_02_06.ProofsArccoshWithNegativeRealScale -- shake: keep (export discovers coverage here)
 import OSR.Rubi.Chapter07.Section07_02_06.ProofsAtNegativeRootScale -- shake: keep (export discovers these proofs here)
 import OSR.Rubi.Chapter07.Section07_02_06.ProofsWithPrincipalValuesByRotation -- shake: keep (export discovers these proofs here)
 

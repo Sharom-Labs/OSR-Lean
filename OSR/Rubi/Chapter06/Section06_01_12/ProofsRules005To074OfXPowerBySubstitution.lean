@@ -10,6 +10,7 @@ public import OSR.Toolkit.RootSubstitution
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
+import OSR.Rubi.Chapter06.Section06_01_12.ProofsAgainstCoshIntegralAtNegativeArgument -- shake: keep (export discovers this refutation here)
 import OSR.Rubi.Chapter06.Section06_01_12.ProofsRule029XPowerTimesSinhOfBinomialReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter06.Section06_01_12.ProofsRule030XPowerTimesCoshOfBinomialReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter06.Section06_01_12.ProofsRule038XPowerTimesPowerOfCoshOfBinomialReduction -- shake: keep (proof discovery)
