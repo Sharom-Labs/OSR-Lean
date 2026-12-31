@@ -36,3 +36,39 @@ regular point in that disk. The two proved expressions supply local
 primitives; a dispatch claiming that scope needs to represent the chart
 or the evaluation point explicitly. The released direct rule is not
 replaced.
+
+## Written reciprocal candidate
+
+The existing Rubi extension convention in `4.7.m` writes a local Gauss
+condition in the result, not in the `Int` selectors. The same form is
+available here; no program or new special-function head is needed to
+write the candidate. Use the released direct rule wherever its result is
+valid; the candidate is for the remaining reciprocal local domain.
+
+```mathematica
+Int[(g_.*x_)^m_.*(a_+b_.*x_^2)^p_,x_Symbol] :=
+  With[{j=1+2*p},
+    With[{q=-(m+j)/2,z=-a/(b*x^2)},
+      ConditionalExpression[
+        b^p*(x^j*(g*x)^m*Hypergeometric2F1[-p,q,q+1,z]/(m+j)),
+        Not[Element[q,Integers] && LessEqual[q,0]] &&
+          (Unequal[Arg[z],0] || Less[Abs[z],1])]]] /;
+  FreeQ[{g,m,a,b,p},x] && ILtQ[p,0] && NeQ[b,0]
+```
+
+`WeightedReciprocalChart.lean` proves this formula in the original
+coefficients, separately for the real and complex Gauss domains, with
+`p=−k`. The written `Arg`/`Abs` test excludes the ray `[1,∞)`; for real
+arguments this is precisely `z<1`. The occurrence of `(g*x)^m` on both
+sides retains its original domain and phase. For example, with
+`a=1,b=−1,g=1,m=1/2,p=−1`, the reciprocal formula is valid at `x=3/2`
+and off domain at `x=1/2`. Taking `m=1` instead gives `q=0` and a
+logarithmic primitive, not the displayed Gauss formula. Setting `b=0`
+leaves a regular weighted monomial but removes the reciprocal argument.
+The negative-integer pattern is the pole case of the proof; polynomial
+terms are left to the existing monomial and expansion rules.
+
+This is a candidate, not another installed downvalue. In particular,
+placing a conditional result in a fallback list alone does not prove
+that a preceding released downvalue with an off-domain result will
+allow the fallback to run.

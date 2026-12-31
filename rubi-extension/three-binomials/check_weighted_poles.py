@@ -199,3 +199,20 @@ for q in range(1, 4):
                   for (side, j), coef in s.items())
     assert sp.expand((cleared-num).subs(c, (a*d-D)/b)) == 0
 print('B5: exact recurrence and independent pole coefficients for all three unspecialized work rows passed')
+
+# Reciprocal in the written binomial, including a negative slope and
+# a scaled source power whose principal branch must not be distributed.
+for a, b, g, m, k, x0 in (
+    (1, -1, 1, mp.mpf('0.5'), 1, mp.mpf('1.5')),
+    (mp.mpc(1, 1), mp.mpc(-2, 1), mp.mpc(1, -1), mp.mpc('0.3', '0.2'), 2,
+     mp.mpc('1.5', '0.4')),
+):
+    j = 1 - 2*k
+    q = -(m+j)/2
+    z = lambda x: -a/(b*x*x)
+    assert mp.im(z(x0)) != 0 or mp.re(z(x0)) < 1
+    check(lambda x: b**(-k)*(x**j*(g*x)**m*mp.hyp2f1(k, q, q+1, z(x))/(m+j)),
+          lambda x: (g*x)**m*(a+b*x*x)**(-k), [x0])
+assert 1/mp.mpf('0.5')**2 > 1 > 1/mp.mpf('1.5')**2
+assert -(1+(1-2*1))/2 == 0
+print('B5 written reciprocal candidate: original-variable derivatives and chart/resonance witnesses passed')
