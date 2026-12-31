@@ -137,3 +137,22 @@ def inverse_square_moment(x):
 for x in map(mp.mpf, ('-3.1', '-2.2', '2.2', '3.1')):
     assert abs(mp.diff(inverse_square_moment, x)-source(x, *args)/x**4) < mp.mpf('1e-55')
 print('Inverse-square recurrence: both nonzero children closed on the ordered specialization')
+
+
+# Raise the U pole and lower the positive V order before the monomial
+# recurrences. On this specialization the raise coefficients are
+# K=4 and R=6-15*x²+4*x⁴; the V numerator gives -J_m+J_(m+2).
+def mixed_half_orders(x):
+    u, v, w = radicands(x, *args)
+    j0 = first_kind(x, *args)
+    j2 = primitive(x, *args)
+    j4 = fourth_moment(x, *args)
+    j6 = sixth_moment(x)
+    boundary = x*mp.sqrt(v*w)*v/mp.sqrt(u)
+    return (boundary - 6*(-j0+j2) + 15*(-j2+j4) - 4*(-j4+j6))/4
+
+
+for x in map(mp.mpf, ('-3.1', '-2.2', '2.2', '3.1')):
+    u, v, w = radicands(x, *args)
+    assert abs(mp.diff(mixed_half_orders, x)-mp.sqrt(v)/(u*mp.sqrt(u)*mp.sqrt(w))) < mp.mpf('1e-55')
+print('Mixed half-orders: binomial steps and all resulting even moments checked')

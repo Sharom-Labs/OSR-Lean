@@ -139,3 +139,25 @@ components for `U=x²−2,V=x²−1,W=x²−4`. This theorem covers mathematical
 composition of the monomial steps at the three reciprocal square-root
 orders; it neither covers arbitrary binomial orders by itself nor
 verifies full Rubi dispatch.
+
+## Arbitrary odd half-integer orders on this real subfamily
+
+`ThreeRadicalHalfOrders.lean` composes the original-variable binomial
+rules with the even-moment theorem. At an exponent `p−1/2` with integer
+index `p<0`, the written pole-raising identity leaves three coefficients
+of a polynomial in `x²`. Each child has index `p+1`, even monomial weight,
+and the other two binomial orders unchanged. For `p>0`, transferring
+one factor into the monomial leaves index `p−1` in both children. Thus
+`|p|` decreases regardless of the monomial weight. Apply this to each
+factor in turn, then use the moment rank. Distinct nonzero roots and
+positive slopes supply the pole-raising guards, and the half-order
+lattice excludes exponent `−1`. The resulting primitive belongs to
+the span of the ordered terminals and the algebraic boundaries.
+
+The derivative fixture on `x²−2,x²−1,x²−4` also closes the orders
+`(−3/2,+1/2,−1/2)` at weight zero. This composes both binomial steps
+and the monomial reductions, not just a final derivative at one
+terminal. The theorem proves coverage by the mathematical steps for
+this real subfamily, not actual released downvalue dispatch. It does
+not handle coincident roots, other sign patterns, mixed integer/half
+orders, or odd monomial weights.
