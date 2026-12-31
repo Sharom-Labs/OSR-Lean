@@ -33,7 +33,7 @@ def harmonicRate (m j : ℕ) : ℂ := I * ((m : ℂ) - 2 * j)
 /-- All residuals keep the original angular head and its source domain. -/
 def DifferentSlopeHarmonics : Prop :=
   ∀ (sine : Bool) (g : AngleHead) (u a b c d x : ℂ) (m n : ℕ) (J : ℕ → ℂ → ℂ),
-    (g = .sec ∨ g = .csc ∨ g = .tan) → 0 < m → 0 < n →
+    (g = .sec ∨ g = .csc ∨ g = .tan ∨ g = .cot) → 0 < m → 0 < n →
     b ≠ 0 → d ≠ 0 → d ≠ b → d ≠ -b → circularComplex.HeadRegular g (c+d*x) →
     (∀ j ∈ range (m+1), HasDerivAt (J j)
       (Complex.exp (harmonicRate m j*b*x) * circularComplex.head g (c+d*x)^n) x) →

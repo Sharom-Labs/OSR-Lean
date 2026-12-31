@@ -1,6 +1,7 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Toolkit.LinearCombination
 import Aesop.Frontend.Tactic
 import Aesop.Main
 import OSR.FractionalPower.PrincipalValues.Transfer
@@ -56,7 +57,8 @@ theorem quadratic_pullback (a b c d e x : ℝ) (he : e ≠ 0) (hL : d+e*x ≠ 0)
     let t := 1 + -1*(d*e⁻¹*u)
     a*u^2 + b*u*t + c*t^2 = u^2*(a+b*x+c*x^2) := by
   dsimp
-  field_simp <;> ring
+  field_simp
+  ring
 
 /-- The Jacobian uses the square of the reciprocal coordinate. -/
 theorem coordinate_deriv {d e x : ℝ} (hL : d+e*x ≠ 0) :
@@ -68,8 +70,8 @@ theorem coordinate_deriv {d e x : ℝ} (hL : d+e*x ≠ 0) :
 
 /-- The local sign factor is the only branch information needed in
 the prefactor. The quadratic power never changes branch. -/
-theorem balanced_jacobian {L U e quadraticExpr m p S : ℝ} (hL : L ≠ 0) (he : e ≠ 0)
-    (hU : U = e*L⁻¹) (hQ : 0 < quadraticExpr) (hm : m+2*p+2=0)
+theorem balanced_jacobian_of_defined {L U e quadraticExpr m p S : ℝ} (hL : L ≠ 0) (he : e ≠ 0)
+    (hU : U = e*L⁻¹) (hQ : 0 < quadraticExpr ∨ ∃ n : ℤ, p = n) (hm : m+2*p+2=0)
     (hs : L^m = S * |L|^m) :
     L^m * quadraticExpr^p = (-(|e|^m*S)) * ((U^2*quadraticExpr)^p * (-(U^2))) := by
   have hU0 : U ≠ 0 := by rw [hU]; exact mul_ne_zero he (inv_ne_zero hL)
@@ -82,7 +84,11 @@ theorem balanced_jacobian {L U e quadraticExpr m p S : ℝ} (hL : L ≠ 0) (he :
     rw [← Real.mul_rpow A.le B.le, hproduct]
   have hsq : U^2 = |U|^2 := (sq_abs U).symm
   have hpow : (U^2*quadraticExpr)^p = |U|^(2*p)*quadraticExpr^p := by
-    rw [hsq, Real.mul_rpow (sq_nonneg _) hQ.le, ← Real.rpow_natCast, ← Real.rpow_mul B.le]
+    have E : (U^2*quadraticExpr)^p = (U^2)^p*quadraticExpr^p := by
+      rcases hQ with h | ⟨n, rfl⟩
+      · exact Real.mul_rpow (sq_nonneg _) h.le
+      · simp only [Real.rpow_intCast, mul_zpow]
+    rw [E, hsq, ← Real.rpow_natCast, ← Real.rpow_mul B.le]
     norm_num
   have hpow2 : |U|^(2*p)*U^2 = (|U|^m)⁻¹ := by
     rw [hsq, ← Real.rpow_natCast, ← Real.rpow_add B, show 2*p+(2:ℕ) = -m by push_cast; linarith,
@@ -91,8 +97,14 @@ theorem balanced_jacobian {L U e quadraticExpr m p S : ℝ} (hL : L ≠ 0) (he :
   calc
     _ = S * |L|^m * quadraticExpr^p := rfl
     _ = (|L|^m * |U|^m * S) * quadraticExpr^p * (|U|^m)⁻¹ := by
-      field_simp [(Real.rpow_pos_of_pos B _).ne'] <;> ring
+      field_simp [(Real.rpow_pos_of_pos B _).ne']
     _ = _ := by rw [← hpow2]; ring
+
+theorem balanced_jacobian {L U e quadraticExpr m p S : ℝ} (hL : L ≠ 0) (he : e ≠ 0)
+    (hU : U = e*L⁻¹) (hQ : 0 < quadraticExpr) (hm : m+2*p+2=0)
+    (hs : L^m = S * |L|^m) :
+    L^m * quadraticExpr^p = (-(|e|^m*S)) * ((U^2*quadraticExpr)^p * (-(U^2))) :=
+  balanced_jacobian_of_defined hL he hU (.inl hQ) hm hs
 
 /-- Moving affine factor: the quadratic residual carries no discriminant guard. -/
 def movingRule (r : CalculusRule) (full : Bool) : CalculusRule :=
@@ -108,9 +120,11 @@ def stationaryRule (r : CalculusRule) (full : Bool) : CalculusRule :=
     result := mul (power (v "d") (v "m")) (v "I1"), integrals := [("I1", power (quadraticExpr full) (v "p"))],
     substs := [], offCutReal := [], offCutComplex := [], excluded := []}
 
-theorem movingRule_holds_real (r : CalculusRule) (full : Bool)
-    (hx : r.x = "x") (hb : r.body = source full) :
-    (movingRule r full).HoldsForAllExponents .real := by
+theorem movingRule_holds_real_of_conditions (r : CalculusRule) (full : Bool) {cs : List Condition}
+    (hx : r.x = "x") (hb : r.body = source full)
+    (tests : ∀ env, AllConditionsHold FieldInterpretation.real PowerExtension.real env cs →
+      env "m" + 2 * env "p" + 2 = 0 ∧ env "e" ≠ 0) :
+    { movingRule r full with conditions := cs }.HoldsForAllExponents .real := by
   apply CalculusRule.HoldsForAllExponents.of_off_all_cuts_real
   simp only [movingRule, CalculusRule.HoldsOffAllCuts, hx, hb]
   let laws := InterpretationLaws.real
@@ -123,9 +137,7 @@ theorem movingRule_holds_real (r : CalculusRule) (full : Bool)
   let U (x : ℝ) := env "e"*(L x)⁻¹
   let m := env "m"
   let p := env "p"
-  have hm : m+2*p+2 = 0 := by simpa [exprValue, m, p] using hc.1.2.2
-  have hp : ¬ ∃ z : ℤ, p = z := hc.2.1.2
-  have he : env "e" ≠ 0 := by simpa [exprValue] using hc.2.2.1.2.2
+  obtain ⟨hm, he⟩ := tests env hc
   have ds : ∀ᶠ x in 𝓝 t, PowerExtension.real.powDefined (L x) m ∧
       PowerExtension.real.powDefined (R x) p := by
     filter_upwards [ht] with x hx
@@ -136,12 +148,13 @@ theorem movingRule_holds_real (r : CalculusRule) (full : Bool)
     (show ContinuousAt L t by dsimp [L]; fun_prop) ((real_pow_defined_iff _ _).1 ds.self_of_nhds.1)
   refine ⟨-(|env "e"|^m*S), fun x => -(U x)^2, ?_⟩
   filter_upwards [ds, hS] with x ⟨dL, dR⟩ ⟨hL, hS⟩
-  have hR : 0 < R x := ((real_pow_defined_iff _ _).1 dR).resolve_right (fun h => hp h.2)
+  have hR := (real_pow_defined_iff _ _).1 dR
   have hU : U x ≠ 0 := mul_ne_zero he (inv_ne_zero hL)
   have hD := coordinate_deriv (d := env "d") (e := env "e") hL
   have hq := quadratic_pullback (env "a") B (env "c") (env "d") (env "e") x he hL
   have hP : PowerExtension.real.powDefined ((U x)^2*R x) p :=
-    (real_pow_defined_iff _ _).2 (.inl (mul_pos (sq_pos_of_ne_zero hU) hR))
+    (real_pow_defined_iff _ _).2 (hR.imp (mul_pos (sq_pos_of_ne_zero hU))
+      (fun ⟨hz, hi⟩ => ⟨mul_ne_zero (pow_ne_zero 2 hU) hz, hi⟩))
   have eAbs := abs_pos.2 he
   have lAbs := abs_pos.2 hL
   have dE : PowerExtension.real.powDefined |env "e"| m := (real_pow_defined_iff _ _).2 (.inl eAbs)
@@ -149,7 +162,7 @@ theorem movingRule_holds_real (r : CalculusRule) (full : Bool)
   have hF : -( |env "e"|^m * ((L x)^m * (|L x|^m)⁻¹)) = -(|env "e"|^m*S) := by
     rw [hS]
     field_simp [(Real.rpow_pos_of_pos lAbs m).ne']
-  have hJ := balanced_jacobian hL he (show U x = env "e"*(L x)⁻¹ by rfl) hR hm hS
+  have hJ := balanced_jacobian_of_defined hL he (show U x = env "e"*(L x)⁻¹ by rfl) (hR.imp id And.right) hm hS
   cases full <;> simp only [factor, coordinate, radicand, linearImage, source, quadraticExpr, linear, absE,
     neg, inv, power, v, z, mul, add, squareExpr, Bool.false_eq_true, ite_false, ite_true] <;> read_rule
   all_goals
@@ -162,6 +175,12 @@ theorem movingRule_holds_real (r : CalculusRule) (full : Bool)
     rw [hq]
     exact ⟨⟨hL, hD, neg_ne_zero.mpr (pow_ne_zero _ hU)⟩,
       ⟨⟨dE, dL, dA, (Real.rpow_pos_of_pos lAbs m).ne'⟩, hF⟩, ⟨by aesop, by simpa [R, B, p] using hP⟩, by simpa [L, R, B, m, p] using hJ⟩
+
+theorem movingRule_holds_real (r : CalculusRule) (full : Bool)
+    (hx : r.x = "x") (hb : r.body = source full) :
+    (movingRule r full).HoldsForAllExponents .real :=
+  movingRule_holds_real_of_conditions r full hx hb (fun _ hc => ⟨by simpa [exprValue] using hc.1.2.2,
+    by simpa [exprValue] using hc.2.2.1.2.2⟩)
 
 theorem stationaryRule_holds_real (r : CalculusRule) (full : Bool)
     (hx : r.x = "x") (hb : r.body = source full) :

@@ -3,7 +3,9 @@
 For two nonstationary circular angles with `d ≠ ±b`, the new downvalue in
 [`4.7.m`](../4.7.m) expands an integer power of sine or cosine while leaving
 the other angle's positive integer power of secant, cosecant or tangent
-unchanged. A bare head binds its optional exponent to 1. There are `m+1`
+unchanged in the frozen run. The post-holdout rule also accepts positive
+integer powers of cotangent, with the same proof and the sine-nonzero source
+domain. A bare head binds its optional exponent to 1. There are `m+1`
 harmonics before collecting; each residual has one angular factor, so it
 cannot call the new rule again. The zero harmonic has no exponential.
 Try released constructive routes first, including §4.7.9 #43 and #46 for
@@ -59,7 +61,7 @@ is only for checking the derivative of an already written terminal.
 
 | Released rules | Literal scope and conditions |
 |---|---|
-| §4.7.7 #11–12 | Integer tangent/cotangent powers. #11 matches both tangent work cases. Its `ExpandIntegrand` expands the two affine binomials in the common exponential. The resulting terms close by §2.3 #1 (nonzero exponential rate) and #58 (Gauss chart, not an unconditional terminal). #12 has the opposite pole sign and is not reached by these work inputs. |
+| §4.7.7 #11–12 | Integer tangent/cotangent powers. #11 matches both tangent work cases. Its `ExpandIntegrand` expands the two affine binomials in the common exponential. The resulting terms close by §2.3 #1 (nonzero exponential rate) and #58 (Gauss chart, not an unconditional terminal). #12 has the opposite pole sign and is not reached by these work inputs; it closes the nonzero cotangent modes in the post-freeze regression. |
 | §4.7.7 #17–18 | Lower positive secant/cosecant order by two for `n>2` and `λ²+(n−2)²*d²≠0`, with exponential rate `λ`. Terminal #15–16 handles equality in that test for `n>2`. The literal paths on the symbolic work inputs take #17–18 where applicable. |
 | §4.7.7 #21, #23 | Shifted forms with explicit quarter-period shifts. Not needed for the work rows; the phase factor and argument absorb the same `k*Pi`, so they do not furnish a reciprocal chart. |
 | §4.7.7 #22, #24 | Secant and cosecant terminals at integer residual order `N`. Require `d≠0`, `α=N/2+λ/(2*I*d)` not a nonpositive integer, and respectively `-E^(2*I*V)` or `E^(2*I*V)` off `[1,+∞)`. In particular `2*I*d*α` cannot vanish. These are conditions of the **written result**, not all tested by the released Rubi selectors. |
