@@ -7478,6 +7478,8 @@
 =59e327ee32	corrected: divide both auxiliary radicands by the moving positive source radicand instead of by their intercepts; the coordinate needs only a nonzero intercept.
 =6ecd8e3c91	corrected: use a linear scaling when the first radicand is a monomial, preserving the original radical weights.
 =691bbfb88c	strengthened: retain the printed formula under the release selectors alone.
+=655665492d	corrected: retain the actual affine radicand in the residual instead of dividing it by the endpoint scale.
+=cbd3908a1b	strengthened: retain only the printed negative ratio and positive intercept.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -27422,3 +27424,7 @@ integration.rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstituti
 integration.rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionWithMonomialRadicalScale	=6ecd8e3c91
 integration.rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionAtZeroRadicand	corrected: the source is identically zero on its original domain when the numerator radicand vanishes.
 integration.rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitutionWithMonomialRadicalScale	=6ecd8e3c91
+integration.rubi01_01_02_07Rule059SqrtLinearOverSqrtQuadraticBinomialSubstitutionAsPrinted	=cbd3908a1b
+integration.rubi01_01_02_07Rule059SqrtLinearOverSqrtQuadraticBinomialSubstitutionWithActualLinearRadicand	=655665492d
+integration.rubi01_01_02_07Rule062OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialSubstitutionAsPrinted	=cbd3908a1b
+integration.rubi01_01_02_07Rule062OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialSubstitutionWithActualLinearRadicand	=655665492d

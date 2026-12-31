@@ -253,7 +253,7 @@ theorem balanced_quadratic_gauss_prefactor_and_head_domain
 
 /-- The weighted order split covers the same source without calling Gauss. -/
 theorem rubi01_01_02_03Rule014TwoQuadraticBinomialPowersClosedFormOnWrittenSelectors_covered_by_variants_real :
-    CalculusRule.CoveredByVariants rubi01_01_02_03Rule014TwoQuadraticBinomialPowersClosedFormOnWrittenSelectors rubi01_01_02_03Rule014TwoQuadraticBinomialPowersClosedForm.heads [rubi01_01_02_03Rule014TwoQuadraticBinomialPowersClosedFormOnWrittenSelectorsByBinomialOrderSplitting] .real := by
+    CalculusRule.CoveredByVariants rubi01_01_02_03Rule014TwoQuadraticBinomialPowersClosedFormOnWrittenSelectors rubi01_01_02_03Rule014TwoQuadraticBinomialPowersClosedFormOnWrittenSelectors.heads [rubi01_01_02_03Rule014TwoQuadraticBinomialPowersClosedFormOnWrittenSelectorsByBinomialOrderSplitting] .real := by
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _
     (show AllHeadsHaveMeaning HeadSemantics.real rubi01_01_02_03Rule014TwoQuadraticBinomialPowersClosedForm.heads from hypergeometric2F1_allHeadsHaveMeaning_real)
   refine ⟨by simp, ?_, ⟨E, sample, 1, hE, ?_, ?_⟩, ?_⟩
@@ -274,7 +274,7 @@ theorem rubi01_01_02_03Rule014TwoQuadraticBinomialPowersClosedFormOnWrittenSelec
 
 /-- The weighted order split covers the same source without calling Gauss. -/
 theorem rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedFormOnWrittenSelectors_covered_by_variants_real :
-    CalculusRule.CoveredByVariants rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedFormOnWrittenSelectors rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedForm.heads [rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedFormOnWrittenSelectorsByBinomialOrderSplitting] .real := by
+    CalculusRule.CoveredByVariants rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedFormOnWrittenSelectors rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedFormOnWrittenSelectors.heads [rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedFormOnWrittenSelectorsByBinomialOrderSplitting] .real := by
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _
     (show AllHeadsHaveMeaning HeadSemantics.real rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedForm.heads from hypergeometric2F1_allHeadsHaveMeaning_real)
   refine ⟨by simp, ?_, ⟨E, sample, 1, hE, ?_, ?_⟩, ?_⟩

@@ -46,7 +46,7 @@ abbrev rootE := root (scaledQuad "e" "f")
 abbrev asPrinted (r : CalculusRule) : CalculusRule :=
   { r with id := r.id ++ "AsPrinted", conditions := written, offCutComplex := [] }
 
-abbrev withMovingScale (r : CalculusRule) (residual : Expr) : CalculusRule :=
+abbrev movingScaleRule (r : CalculusRule) (residual : Expr) : CalculusRule :=
   { r with
     id := r.id ++ "WithMovingRadicalScale"
     conditions := [nz "a"]
@@ -172,13 +172,13 @@ theorem rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitutionAsPrinted_
       FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads]
 
 def rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitutionWithMovingRadicalScale : CalculusRule :=
-  withMovingScale rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitution (inv (mul rootC rootE))
+  movingScaleRule rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitution (inv (mul rootC rootE))
 
 def rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionWithMovingRadicalScale : CalculusRule :=
-  withMovingScale rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitution (inv (mul (mul inverseMovingQuad rootC) rootE))
+  movingScaleRule rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitution (inv (mul (mul inverseMovingQuad rootC) rootE))
 
 def rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitutionWithMovingRadicalScale : CalculusRule :=
-  withMovingScale rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitution (mul rootC (inv rootE))
+  movingScaleRule rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitution (mul rootC (inv rootE))
 
 local notation "w33" => rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitutionWithMovingRadicalScale
 local notation "w34" => rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionWithMovingRadicalScale
@@ -200,7 +200,7 @@ theorem rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitutionWi
   refine L.substitution_holds_with_locally_constant_factor (fun _ => True) (by decide)
     (fun ρ h => ⟨(L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 h, trivial⟩)
     (fun ρ => (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).1) fun env hc t hF => ?_
-  simp only [rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitutionWithMovingRadicalScale, withMovingScale, rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitution, nz, v, inv, mul, root, squareExpr, add, scaledQuad, rootC, rootE,
+  simp only [rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitutionWithMovingRadicalScale, movingScaleRule, rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitution, nz, v, inv, mul, root, squareExpr, add, scaledQuad, rootC, rootE,
     inverseMovingQuad] at hc hF ⊢
   read_rule at hc hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f at hc hF ⊢
@@ -251,7 +251,7 @@ theorem rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomi
   refine L.substitution_holds_with_locally_constant_factor (fun _ => True) (by decide)
     (fun ρ h => ⟨(L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 h, trivial⟩)
     (fun ρ => (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).1) fun env hc t hF => ?_
-  simp only [rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionWithMovingRadicalScale, withMovingScale, rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitution, nz, v, inv, mul, root, squareExpr, add, scaledQuad, rootC, rootE,
+  simp only [rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionWithMovingRadicalScale, movingScaleRule, rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitution, nz, v, inv, mul, root, squareExpr, add, scaledQuad, rootC, rootE,
     inverseMovingQuad] at hc hF ⊢
   read_rule at hc hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f at hc hF ⊢
@@ -302,7 +302,7 @@ theorem rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitutionWithMoving
   refine L.substitution_holds_with_locally_constant_factor (fun _ => True) (by decide)
     (fun ρ h => ⟨(L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 h, trivial⟩)
     (fun ρ => (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).1) fun env hc t hF => ?_
-  simp only [rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitutionWithMovingRadicalScale, withMovingScale, rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitution, nz, v, inv, mul, root, squareExpr, add, scaledQuad, rootC, rootE,
+  simp only [rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitutionWithMovingRadicalScale, movingScaleRule, rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitution, nz, v, inv, mul, root, squareExpr, add, scaledQuad, rootC, rootE,
     inverseMovingQuad] at hc hF ⊢
   read_rule at hc hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f at hc hF ⊢

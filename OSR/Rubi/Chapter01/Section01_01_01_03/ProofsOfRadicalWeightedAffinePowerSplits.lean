@@ -72,10 +72,12 @@ theorem rubi01_01_01_03Rule056LinearPowerOverTwoCubeRootsOfLinearReductionOnWrit
   splitOrder_holds_real (r := rubi01_01_01_03Rule056LinearPowerOverTwoCubeRootsOfLinearReductionOnWrittenSelectors) (C := cubeRootWeight)
     (c := "a") (d := "b") (X := x) (Q := v "m") (by decide) (by decide) (by decide) (by decide) rfl (by decide)
 
+def rubi01_01_01_03Rule056LinearPowerOverTwoCubeRootsOfLinearReductionOnWrittenSelectors.heads : List HeadSemantics := []
+
 theorem rubi01_01_01_03Rule056LinearPowerOverTwoCubeRootsOfLinearReductionOnWrittenSelectors_covered_by_variants_real :
-    CalculusRule.CoveredByVariants rubi01_01_01_03Rule056LinearPowerOverTwoCubeRootsOfLinearReductionOnWrittenSelectors [] [rubi01_01_01_03Rule056LinearPowerOverTwoCubeRootsOfLinearReductionOnWrittenSelectorsByBinomialOrderSplitting] .real := by
+    CalculusRule.CoveredByVariants rubi01_01_01_03Rule056LinearPowerOverTwoCubeRootsOfLinearReductionOnWrittenSelectors rubi01_01_01_03Rule056LinearPowerOverTwoCubeRootsOfLinearReductionOnWrittenSelectors.heads [rubi01_01_01_03Rule056LinearPowerOverTwoCubeRootsOfLinearReductionOnWrittenSelectorsByBinomialOrderSplitting] .real := by
   let E : HeadInterpretation ℝ := .none
-  refine ⟨by simp, ?_, ⟨E, sample, 0, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
+  refine ⟨by simp, ?_, ⟨E, sample, 0, by simp [HeadInterpretation.Admits, rubi01_01_01_03Rule056LinearPowerOverTwoCubeRootsOfLinearReductionOnWrittenSelectors.heads], ?_, ?_⟩, ?_⟩
   · intro w hw
     obtain rfl := List.mem_singleton.1 hw
     exact ⟨rfl, rfl, rfl⟩

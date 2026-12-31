@@ -214,9 +214,11 @@ theorem rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPri
     rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPrintedOnWrittenSelectorsByBinomialOrderSplitting.HoldsForAllExponentsWithHeads rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPrintedOnWrittenSelectorsByBinomialOrderSplitting.heads .real :=
   splitOrder_holds_real ⟨rfl, rfl⟩ rfl rfl rfl rfl (by decide)
 
+def rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPrintedOnWrittenSelectors.heads : List HeadSemantics := []
+
 /-- The determinant-free reduction covers the full written source. -/
 theorem rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPrintedOnWrittenSelectors_covered_by_variants_real :
-    CalculusRule.CoveredByVariants rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPrintedOnWrittenSelectors [] [rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPrintedOnWrittenSelectorsByBinomialOrderSplitting] .real := by
+    CalculusRule.CoveredByVariants rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPrintedOnWrittenSelectors rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPrintedOnWrittenSelectors.heads [rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPrintedOnWrittenSelectorsByBinomialOrderSplitting] .real := by
   let r := rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPrintedOnWrittenSelectors
   let E : HeadInterpretation ℝ := .none
   let env : String → ℝ := fun s => if s = "p" then (1 / 2) else 1
@@ -224,7 +226,7 @@ theorem rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPri
   · intro w hw
     obtain rfl := List.mem_singleton.1 hw
     exact ⟨rfl, rfl, rfl⟩
-  · simp [HeadInterpretation.Admits]
+  · simp [HeadInterpretation.Admits, rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPrintedOnWrittenSelectors.heads]
   · simp only [CoverageReading.real]
     real_defined [r, rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPrintedOnWrittenSelectors, rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPrinted, rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansion, env, FieldInterpretation.real, PowerExtension.real, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, intValue?_eq_some_iff, E]
     refine ⟨⟨(1 / 2 : ℚ), by norm_num⟩, ?_⟩
@@ -244,7 +246,7 @@ theorem rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPri
 
 /-- The determinant-free reduction covers the full written source. -/
 theorem rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPrintedOnWrittenSelectors_covered_by_variants_complex :
-    CalculusRule.CoveredByVariants rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPrintedOnWrittenSelectors [] [rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPrintedOnWrittenSelectorsByBinomialOrderSplitting] .complex := by
+    CalculusRule.CoveredByVariants rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPrintedOnWrittenSelectors rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPrintedOnWrittenSelectors.heads [rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPrintedOnWrittenSelectorsByBinomialOrderSplitting] .complex := by
   let r := rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPrintedOnWrittenSelectors
   let E : HeadInterpretation ℂ := .none
   let env : String → ℂ := fun s => if s = "p" then (1 / 2) else 1
@@ -252,7 +254,7 @@ theorem rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPri
   · intro w hw
     obtain rfl := List.mem_singleton.1 hw
     exact ⟨rfl, rfl, rfl⟩
-  · simp [HeadInterpretation.Admits]
+  · simp [HeadInterpretation.Admits, rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPrintedOnWrittenSelectors.heads]
   · simp only [CoverageReading.complex]
     complex_defined [r, rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPrintedOnWrittenSelectors, rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansionAsPrinted, rubi01_01_02_09Rule088QuadraticBinomialPowerOverTwoLinearsExpansion, env, intValue?_eq_some_iff, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads, E]
     refine ⟨⟨(1 / 2 : ℚ), by norm_num⟩, ?_⟩
@@ -332,9 +334,11 @@ theorem rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearEx
     rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansionAsPrintedOnWrittenSelectorsByBinomialOrderSplitting.HoldsForAllExponentsWithHeads rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansionAsPrintedOnWrittenSelectorsByBinomialOrderSplitting.heads .real :=
   splitOrder_holds_real ⟨rfl, rfl⟩ rfl rfl rfl rfl (by decide)
 
+def rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansionAsPrintedOnWrittenSelectors.heads : List HeadSemantics := []
+
 /-- The determinant-free reduction covers the full written source. -/
 theorem rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansionAsPrintedOnWrittenSelectors_covered_by_variants_real :
-    CalculusRule.CoveredByVariants rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansionAsPrintedOnWrittenSelectors [] [rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansionAsPrintedOnWrittenSelectorsByBinomialOrderSplitting] .real := by
+    CalculusRule.CoveredByVariants rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansionAsPrintedOnWrittenSelectors rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansionAsPrintedOnWrittenSelectors.heads [rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansionAsPrintedOnWrittenSelectorsByBinomialOrderSplitting] .real := by
   let r := rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansionAsPrintedOnWrittenSelectors
   let E : HeadInterpretation ℝ := .none
   let env : String → ℝ := fun s => if s = "p" then (1 / 2) else if s = "n" then (-3 / 2) else 1
@@ -342,7 +346,7 @@ theorem rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearEx
   · intro w hw
     obtain rfl := List.mem_singleton.1 hw
     exact ⟨rfl, rfl, rfl⟩
-  · simp [HeadInterpretation.Admits]
+  · simp [HeadInterpretation.Admits, rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansionAsPrintedOnWrittenSelectors.heads]
   · simp only [CoverageReading.real]
     real_defined [r, rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansionAsPrintedOnWrittenSelectors, rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansionAsPrinted, rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansion, env, FieldInterpretation.real, PowerExtension.real, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, intValue?_eq_some_iff, E]
     constructor
@@ -366,7 +370,7 @@ theorem rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearEx
 
 /-- The determinant-free reduction covers the full written source. -/
 theorem rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansionAsPrintedOnWrittenSelectors_covered_by_variants_complex :
-    CalculusRule.CoveredByVariants rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansionAsPrintedOnWrittenSelectors [] [rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansionAsPrintedOnWrittenSelectorsByBinomialOrderSplitting] .complex := by
+    CalculusRule.CoveredByVariants rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansionAsPrintedOnWrittenSelectors rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansionAsPrintedOnWrittenSelectors.heads [rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansionAsPrintedOnWrittenSelectorsByBinomialOrderSplitting] .complex := by
   let r := rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansionAsPrintedOnWrittenSelectors
   let E : HeadInterpretation ℂ := .none
   let env : String → ℂ := fun s => if s = "p" then (1 / 2) else if s = "n" then (-3 / 2) else 1
@@ -374,7 +378,7 @@ theorem rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearEx
   · intro w hw
     obtain rfl := List.mem_singleton.1 hw
     exact ⟨rfl, rfl, rfl⟩
-  · simp [HeadInterpretation.Admits]
+  · simp [HeadInterpretation.Admits, rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansionAsPrintedOnWrittenSelectors.heads]
   · simp only [CoverageReading.complex]
     complex_defined [r, rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansionAsPrintedOnWrittenSelectors, rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansionAsPrinted, rubi01_01_02_09Rule108LinearPowerTimesQuadraticBinomialPowerOverLinearExpansion, env, intValue?_eq_some_iff, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads, E]
     constructor

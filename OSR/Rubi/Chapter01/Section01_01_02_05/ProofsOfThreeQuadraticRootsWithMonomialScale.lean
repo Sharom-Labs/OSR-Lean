@@ -225,7 +225,7 @@ theorem rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitutionAs
       simpa [CoverageReading.real, rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitutionWithMonomialRadicalScale, monomialChart, v,
         ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] using ha
     · refine ⟨rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitutionWithMovingRadicalScale, by simp, ?_, h.2⟩
-      simpa [CoverageReading.real, rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitutionWithMovingRadicalScale, withMovingScale, nz, v,
+      simpa [CoverageReading.real, rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitutionWithMovingRadicalScale, movingScaleRule, nz, v,
         ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] using ha
 
 /-- The source needs no sign tests on its intercepts. -/
@@ -256,7 +256,7 @@ theorem rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomi
         simpa [CoverageReading.real, rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionWithMonomialRadicalScale, monomialChart, nz, v,
           ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] using And.intro ha hb
     · refine ⟨rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionWithMovingRadicalScale, by simp, ?_, h.2⟩
-      simpa [CoverageReading.real, rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionWithMovingRadicalScale, withMovingScale, nz, v,
+      simpa [CoverageReading.real, rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionWithMovingRadicalScale, movingScaleRule, nz, v,
         ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] using ha
 
 /-- The source needs no sign tests on its intercepts. -/
@@ -283,7 +283,7 @@ theorem rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitutionAsPrinted_
       simpa [CoverageReading.real, rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitutionWithMonomialRadicalScale, monomialChart, v,
         ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] using ha
     · refine ⟨rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitutionWithMovingRadicalScale, by simp, ?_, h.2⟩
-      simpa [CoverageReading.real, rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitutionWithMovingRadicalScale, withMovingScale, nz, v,
+      simpa [CoverageReading.real, rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitutionWithMovingRadicalScale, movingScaleRule, nz, v,
         ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] using ha
 
 end OSR.Rubi
