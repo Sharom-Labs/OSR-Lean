@@ -101,6 +101,20 @@ theorem poly_comp (hf : RationalGerm x f) (P : Polynomial K) :
   rw [he]
   exact sum fun i _ => (hp i).const_mul (P.coeff i)
 
+/-- Composition preserves rationality and regularity when the outer
+coefficient is regular at the image of the anchor. -/
+theorem comp (hf : RationalGerm (g x) f) (hg : RationalGerm x g) :
+    RationalGerm x (fun t => f (g t)) := by
+  obtain ⟨N,D,hD,he⟩ := hf
+  have hg' := hg
+  obtain ⟨Ng,Dg,hDg,hgEq⟩ := hg'
+  have hgEq' : g =ᶠ[𝓝 x] (fun t => Ng.eval t/Dg.eval t) := hgEq
+  have hgc : ContinuousAt g x := ((Polynomial.continuousAt Ng).div (Polynomial.continuousAt Dg) hDg).congr hgEq'.symm
+  have hcomp := (hg.poly_comp N).div (hg.poly_comp D) hD
+  obtain ⟨M,E,hE,hEq⟩ := hcomp
+  have hfg : (fun t => f (g t)) =ᶠ[𝓝 x] (fun t => N.eval (g t)/D.eval (g t)) := hgc.eventually he
+  exact ⟨M,E,hE,hfg.trans hEq⟩
+
 /-- Negative orders require a nonzero value; nonnegative orders do not.
 This is useful when the even powers sit in a rational coefficient and
 some integer-order numerator bases vanish at the evaluation point. -/

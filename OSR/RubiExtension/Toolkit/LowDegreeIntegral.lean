@@ -4,6 +4,8 @@ public import Mathlib.Algebra.Squarefree.Basic
 public import Mathlib.Analysis.Complex.Basic
 public import OSR.RubiExtension.Toolkit.RationalGerm
 public import OSR.RubiExtension.Toolkit.SquarefreeSheet
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
+import Mathlib.Topology.Algebra.Polynomial
 import OSR.RubiExtension.Toolkit.ConicIntegral
 import OSR.RubiExtension.Toolkit.SquareNormalization
 
@@ -103,6 +105,79 @@ theorem complex_low_degree_integral {x : ℂ} {Y : ℂ → ℂ} {P S Q : Polynom
   refine low_degree_terminal hP hQ hdeg hY hYd hs N D hD (fun N D h => complex_rational_integral N D h) ?_
   intro a b c Z hd hz hdZ hsq N' D' hD'
   obtain ⟨s,t,F,_,_,hF⟩ := complex_conic_rational_integral (p₀ := c) (p₂ := a) (by simpa only [mul_comm c, mul_assoc, mul_left_comm] using hd) hz hdZ hsq N' D' hD'
+  exact ⟨_,hF⟩
+
+private theorem low_degree_terminal_near {K : Type} [RCLike K] {x : K}
+    {Y : K → K} {P S Q : Polynomial K} (hP : P = S^2*Q) (hQ : Squarefree Q)
+    (hdeg : Q.natDegree ≤ 2) (hY : Y x ≠ 0) (hYd : ∀ᶠ t in 𝓝 x, DifferentiableAt K Y t)
+    (hs : (fun t => Y t^2) =ᶠ[𝓝 x] P.eval) (N D : Polynomial K) (hD : D.eval x ≠ 0)
+    (rational : ∀ N D : Polynomial K, D.eval x ≠ 0 →
+      ∃ F : K → K, ∀ᶠ t in 𝓝 x, HasDerivAt F (N.eval t/D.eval t) t)
+    (conic : ∀ {a b c : K} {Z : K → K}, b^2-4*a*c ≠ 0 → Z x ≠ 0 →
+      (∀ᶠ t in 𝓝 x, DifferentiableAt K Z t) →
+      (fun t => Z t^2) =ᶠ[𝓝 x] (fun t => c+b*t+a*t^2) →
+      ∀ N D : Polynomial K, D.eval x ≠ 0 →
+        ∃ F : K → K, ∀ᶠ t in 𝓝 x, HasDerivAt F (N.eval t/D.eval t/Z t) t) :
+    ∃ F : K → K, ∀ᶠ t in 𝓝 x, HasDerivAt F (N.eval t/D.eval t/Y t) t := by
+  let Z (t : K) := Y t/S.eval t
+  obtain ⟨hS,hZ,hZd,hZsq⟩ := normalize_polynomial_sheet hY hYd.self_of_nhds hs hP
+  have hSnear := (Polynomial.continuousAt S).eventually_ne hS
+  have hD' : (D*S).eval x ≠ 0 := by rw [eval_mul]; exact mul_ne_zero hD hS
+  have hTerminal : ∃ F : K → K, ∀ᶠ t in 𝓝 x, HasDerivAt F (N.eval t/(D*S).eval t/Z t) t := by
+    by_cases h₀ : Q.natDegree = 0
+    · have hnot : Z x ≠ -Z x := by
+        intro he
+        apply mul_ne_zero two_ne_zero hZ
+        linear_combination he
+      have he : ∀ᶠ t in 𝓝 x, Z t = Z x := by
+        have hh : ContinuousAt Z x := hZd.continuousAt
+        have hQ' (t : K) : Q.eval t = Q.eval x := by rw [eq_C_of_natDegree_eq_zero h₀]; simp
+        filter_upwards [hZsq,hh.eventually_ne hnot] with t hsq hne
+        exact ((sq_eq_sq_iff_eq_or_eq_neg).mp (hsq.trans ((hQ' t).trans hZsq.self_of_nhds.symm))).resolve_right hne
+      obtain ⟨F,hF⟩ := rational N (D*S) hD'
+      refine ⟨fun t => F t/Z x,?_⟩
+      filter_upwards [he,hF] with t ht hf
+      rw [ht]
+      exact hf.div_const _
+    · obtain ⟨a,b,c,hdisc,he⟩ := squarefree_conic_shape hQ h₀ hdeg
+      have hZd' : ∀ᶠ t in 𝓝 x, DifferentiableAt K Z t := by
+        filter_upwards [hSnear,hYd] with t ht hd
+        exact hd.div (S.hasDerivAt t).differentiableAt ht
+      exact conic hdisc hZ hZd' (hZsq.trans (.of_forall he)) N (D*S) hD'
+  obtain ⟨F,hF⟩ := hTerminal
+  refine ⟨F,?_⟩
+  filter_upwards [hF,hSnear,(Polynomial.continuousAt D).eventually_ne hD,
+    hYd.self_of_nhds.continuousAt.eventually_ne hY] with t hf hn hd hy
+  refine hf.congr_deriv ?_
+  dsimp [Z]
+  rw [eval_mul]
+  field_simp [hn,hd,hy]
+
+/-- A single real rational or conic primitive works on a neighborhood
+after square extraction. The normalized constant sheet cannot change sign
+at the anchor. -/
+theorem real_low_degree_integral_near {x : ℝ} {Y : ℝ → ℝ} {P S Q : Polynomial ℝ}
+    (hP : P = S^2*Q) (hQ : Squarefree Q) (hdeg : Q.natDegree ≤ 2)
+    (hY : Y x ≠ 0) (hYd : ∀ᶠ t in 𝓝 x, DifferentiableAt ℝ Y t)
+    (hs : (fun t => Y t^2) =ᶠ[𝓝 x] P.eval) (N D : Polynomial ℝ) (hD : D.eval x ≠ 0) :
+    ∃ F : ℝ → ℝ, ∀ᶠ t in 𝓝 x, HasDerivAt F (N.eval t/D.eval t/Y t) t := by
+  refine low_degree_terminal_near hP hQ hdeg hY hYd hs N D hD (fun N D h => real_rational_integral_near N D h) ?_
+  intro a b c Z hd hz hdZ hsq N' D' hD'
+  obtain ⟨s,t,F,_,_,hF⟩ := real_conic_rational_integral_near (p₀ := c) (p₂ := a)
+    (by simpa only [mul_comm c, mul_assoc, mul_left_comm] using hd) hz hdZ hsq N' D' hD'
+  exact ⟨_,hF⟩
+
+/-- Complex B4 on a fixed neighborhood, without taking a new principal
+root of the reduced polynomial. -/
+theorem complex_low_degree_integral_near {x : ℂ} {Y : ℂ → ℂ} {P S Q : Polynomial ℂ}
+    (hP : P = S^2*Q) (hQ : Squarefree Q) (hdeg : Q.natDegree ≤ 2)
+    (hY : Y x ≠ 0) (hYd : ∀ᶠ t in 𝓝 x, DifferentiableAt ℂ Y t)
+    (hs : (fun t => Y t^2) =ᶠ[𝓝 x] P.eval) (N D : Polynomial ℂ) (hD : D.eval x ≠ 0) :
+    ∃ F : ℂ → ℂ, ∀ᶠ t in 𝓝 x, HasDerivAt F (N.eval t/D.eval t/Y t) t := by
+  refine low_degree_terminal_near hP hQ hdeg hY hYd hs N D hD (fun N D h => complex_rational_integral_near N D h) ?_
+  intro a b c Z hd hz hdZ hsq N' D' hD'
+  obtain ⟨s,t,F,_,_,hF⟩ := complex_conic_rational_integral_near (p₀ := c) (p₂ := a)
+    (by simpa only [mul_comm c, mul_assoc, mul_left_comm] using hd) hz hdZ hsq N' D' hD'
   exact ⟨_,hF⟩
 
 private theorem square_pullback_low_degree {K : Type} [RCLike K]

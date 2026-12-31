@@ -201,3 +201,22 @@ does the upper moment recurrence, so at zero no negative power of `x`
 is introduced. `check_positive_moments.py` checks the quartic,
 inverse-square, and mixed half-order compositions for both positive
 and mixed slopes, including a nonzero derivative at zero.
+
+## Unweighted simple branch pole
+
+`ThreeBinomialOrderedBranchPole` closes `1/(U Y)`, where
+`Y=√U√V√W`, in §1.1.2.5. The formula is `(F₀−b E₂)/a`, with `F₀`
+and `E₂` the ordered first- and second-kind primitives above. Its
+numerator differentiates to `(1−b*x²/U)/Y=a/(U Y)`. This uses no Π
+term and no residual integral. The first three numerical guard
+witnesses for the ordered first kind apply here too. The additional
+`a≠0` guard excludes `U=x²,V=1+x²,W=x²−1`: all three bases are
+positive at `x=2.1` and the other guards hold, but division by `a`
+is undefined. The shared variable-coefficient and complex-cut
+witnesses apply. The test also checks the primitive on both real
+components with a constant `U`.
+
+This terminal precedes the extension `SplitThreeBinomialSecondKind`
+on the same written kernel. It does not move ahead of any released
+rule. The literal overlap check verifies the two extension bindings,
+not precedence among the release's downvalues.

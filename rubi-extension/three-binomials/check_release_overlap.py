@@ -136,3 +136,16 @@ assert applicable(freeze(fourth.pattern[1]), freeze(fourth.guards), fourth_subje
 assert applicable(freeze(general_fourth.pattern[1]), freeze(general_fourth.guards), fourth_subject)
 assert rules.index(fourth) < rules.index(general_fourth)
 print('Ordered quartic kernel: both §6 fallbacks match, terminal written first')
+
+# The ordered simple branch pole matches the existing split into an F
+# residual and a V/W residual. Only the new terminal closes this binding
+# in the exterior chart without needing the latter residual.
+branch_subject = ('Multiply', ('Power', ('Add', -2, x2), negative_three_halves),
+                  ('Power', ('Add', -1, x2), negative_half),
+                  ('Power', ('Add', -4, x2), negative_half))
+branch = next(r for r in rules if r.id.endswith('ThreeBinomialOrderedBranchPole'))
+split_branch = next(r for r in rules if r.id.endswith('SplitThreeBinomialSecondKind'))
+assert applicable(freeze(branch.pattern[1]), freeze(branch.guards), branch_subject)
+assert applicable(freeze(split_branch.pattern[1]), freeze(split_branch.guards), branch_subject)
+assert rules.index(branch) < rules.index(split_branch)
+print('Ordered unweighted branch pole: both §5 fallbacks match, terminal written first')

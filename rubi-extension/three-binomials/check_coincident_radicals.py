@@ -36,6 +36,17 @@ for x in map(mp.mpf, ('-2.2', '-0.6', '0.6', '2.2')):
 # Subtract the opposite constants on the two sides of the pole of the
 # secant coordinate. The complementary arctangents evaluate this joined
 # formula without a division by x, even at zero.
+# In the original variable the degree-six radicand loses a whole
+# quadratic square, not just a pair of roots in the t-chart.
+u = sp.symbols('u')
+original_rad = (1+u*u)*(4+4*u*u)*(9-u*u)
+assert sp.expand(original_rad-(1+u*u)**2*(4*(9-u*u))) == 0
+# After x/√(9−x²)=v, dx/√(9−x²)=dv/(1+v²).
+T_joined = 9*v*v/(1+v*v)
+assert sp.cancel(T_joined/(2*(1+T_joined)*(1+v*v))
+                 - (1/(1+v*v)-1/(1+10*v*v))/2) == 0
+
+
 def joined(x):
     y = x/mp.sqrt(9-x*x)
     s = mp.sqrt(10)
@@ -115,3 +126,23 @@ for x in (mp.mpf('-0.6'), mp.mpf(0), mp.mpf('0.6')):
     want = abs(x)*(1+x**2)/2
     assert abs(mp.diff(joined, x)-want) < mp.mpf('1e-38')
 print('Zero intercept: joined primitive differentiates on both sides and at zero')
+
+# Odd weights use t=x² first. A constant third radical leaves a conic,
+# and a proportional pair leaves a linear radicand after square removal.
+assert sp.expand((1+t)*(4+4*t)*(9-t) - (1+t)**2*4*(9-t)) == 0
+
+
+def odd_conic(x):
+    return mp.log(mp.sqrt(1+x*x)+mp.sqrt(4+x*x))/3
+
+
+def odd_collision(x):
+    z = mp.sqrt(10)
+    return -mp.atanh(mp.sqrt(9-x*x)/z)/(2*z)
+
+
+for x in (mp.mpf(0), mp.mpf('-0.6'), mp.mpc('0.6', '0.2')):
+    root = mp.sqrt(1+x*x)
+    assert abs(mp.diff(odd_conic, x)-x/(3*root*mp.sqrt(4+x*x))) < mp.mpf('1e-55')
+    assert abs(mp.diff(odd_collision, x)-x/(root*mp.sqrt(4+4*x*x)*mp.sqrt(9-x*x))) < mp.mpf('1e-55')
+print('Odd-weight B4: constant and proportional radical cases at real and complex points')

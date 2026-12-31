@@ -16,11 +16,11 @@ algebra lemmas in `OSR/RubiExtension/Toolkit/`:
 | `LegendreComplex.lean` | Complex first-, second- and third-kind terminal derivatives on the common principal chart. These use a supplied analytic square root for the amplitude variable, not elliptic curve re-centering. |
 | `WeightedPole.lean` | Both hypergeometric arguments for symbolic monomial order, absence of parameter resonance at nonintegral order, and complementarity of their local cut tests. |
 
-Open: state the remaining Rubi patterns and dispatch, prove the family
-coverage theorem (including degenerate factors and regular points with a
-vanishing source base), verify preservation of released-rule dispatch, and
-run held-out validation once the rules are frozen. No held-out cases were
-opened. Complex re-centering has not been started.
+The complex re-centering coverage lemma and its exact scope are recorded
+in [local-coverage.md](local-coverage.md#one-complex-re-centering-at-regular-points).
+This does not complete the family-wide Rubi dispatch proof or the audit
+of cancellations at all vanishing source bases. No held-out cases have
+been opened.
 
 ## Monomial pole rule (B2)
 
@@ -239,7 +239,13 @@ the recurrence down to single poles and checks the final primitive on a
 real and a complex input. The existing `r=1` specializations remain
 covered. The three- and two-factor guards and right-hand sides are checked against
 the real and complex Lean rules. The fallback stays after productive
-released rules; the check does not run the released matcher.
+released rules; the check does not run the released matcher. The agreement check reads each written rule by its
+identifier, checks that every label has one downvalue, and compares the
+printed guards rather than the optional/default restrictions inferred
+from literal Mathematica patterns.
+
+The [symbolic work-row check](symbolic-work.md) verifies all coefficients
+without specializing the parameters.
 
 For the work rows 12474, 12481, and 12488, specialize to `g=2`, `m=1/2`,
 `N=1+2*x²`, `U=1+x²`, `V=2+x²`. The coefficients of
@@ -766,6 +772,8 @@ This does not add a dispatch rule for arbitrary radicand factorizations.
 verifies the quartic-to-conic square extraction and the rational secant
 split exactly, then differentiates the primitive on both real intervals
 and at two nonreal points.
+
+The degree-six proportional case is in [local coverage](local-coverage.md).
 
 ### Joining real primitives at zero
 

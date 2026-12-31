@@ -19,6 +19,15 @@ Int[1/((e_.+f_.*x_^2)*Sqrt[a_+b_.*x_^2]*Sqrt[c_+d_.*x_^2]),x_Symbol] :=
   FreeQ[{a,b,c,d,e,f},x] && GtQ[a,0] && GtQ[c,0] && GtQ[d/c,b/a] && NeQ[d/c,f/e] &&
     (GeQ[f/e,b/a] || GeQ[f/e,0]) && (GeQ[d/c,f/e] || LeQ[f/e,0])
 
+(* Close a simple branch pole directly on the ordered exterior chart. *)
+(* integration.rubiExtension01_01_02ThreeBinomialOrderedBranchPole *)
+Int[(a_.+b_.*x_^2)^(-3/2)*(c_.+d_.*x_^2)^(-1/2)*(e_.+f_.*x_^2)^(-1/2),x_Symbol] :=
+  With[{delta=a*f-b*e,theta=b*c-a*d,gamma=c*f-d*e,sgn=x/Sqrt[x^2]},
+    With[{ell=theta/gamma,sc=Sqrt[(-e)*theta]},
+      With[{phi=ArcSin[Sqrt[ell]*Sqrt[e+f*x^2]/Sqrt[a+b*x^2]],k=a/(e*ell)},
+        (sgn*EllipticF[phi,k]/sc-b*(sgn*EllipticE[phi,k]/((delta/(-e))*sc)))/a]]] /;
+  FreeQ[{a,b,c,d,e,f},x] && LtQ[e,0] && GtQ[a*f-b*e,0] && GtQ[b*c-a*d,0] && NeQ[a,0]
+
 (* Split an unweighted pole of order three halves into first and second kind. *)
 (* integration.rubiExtension01_01_02SplitThreeBinomialSecondKind *)
 Int[(a_.+b_.*x_^2)^(-1/2)*(c_.+d_.*x_^2)^(-1/2)*(e_.+f_.*x_^2)^(-3/2),x_Symbol] :=

@@ -48,7 +48,7 @@ def rubi(s):
 
     assert guard[0] == 'And'
     return translate(ff(restore(lhs)), ff(['List', *guard[1:]]), ff(result),
-                     v2=True, nonzero=True, numerical_checks=True)
+                     v2=True, nonzero=True, numerical_checks=True, pattern_domain=False)
 
 
 def lean(name):
@@ -132,17 +132,19 @@ def canonical(tree):
     return 'app2', op, *sorted(args)
 
 
-sections = {
-    '1.1.2.5': ('CollectUnweightedBinomialPole', 'TwoBinomialFinitePole', 'SplitThreeBinomialSecondKind', 'UnweightedQuadraticConic', 'UnweightedQuadraticConicSlope', 'LowerUnweightedBinomialOrder', 'RaiseUnweightedQuadraticPole'),
-    '1.1.2.6': ('CollectWeightedBinomialPole', 'RaiseWeightAtBinomialPole', 'LowerWeightAtBinomialPole', 'RaiseQuadraticPole', 'RaiseMonomialPole', 'QuadraticConic', 'ThreeBinomialFirstKind', 'ThreeBinomialSecondKind', 'ThreeBinomialInfinityPole', 'RaiseWeightedQuadraticPole', 'WeightedMonomial', 'SplitWeightedQuadraticPoles', 'SplitWeightedTwoQuadraticPoles', 'SplitWeightedQuadraticNumerator', 'QuadraticConicSlope', 'LowerWeightedBinomialOrder', 'LowerMonomialDegree', 'ThreeBinomialFourthMoment'),
-}
-
-
 def written_rules():
-    for section, names in sections.items():
+    label = r'\(\* integration\.rubiExtension01_01_02(\w+) \*\)'
+    seen = set()
+    for section in ('1.1.2.5', '1.1.2.6'):
         written = (ROOT / f'rubi-extension/{section}.m').read_text()
-        written = re.sub(r'\(\*.*?\*\)', '', written, flags=re.S).strip()
-        yield from zip(names, re.split(r'\n\s*\n(?=Int\[)', written), strict=True)
+        labeled = re.split(label, written)
+        assert not re.search(r'^Int\[', labeled[0], re.M), section
+        for name, chunk in zip(labeled[1::2], labeled[2::2], strict=True):
+            assert name not in seen, name
+            seen.add(name)
+            rule = re.sub(r'\(\*.*?\*\)', '', chunk, flags=re.S).strip()
+            assert len(re.findall(r'^Int\[', rule, re.M)) == 1, name
+            yield name, rule
 
 
 def term(tree, bindings):
@@ -174,14 +176,9 @@ if __name__ == '__main__':
         assert a['x'] == b['x']
         assert set(a['independent']) == set(b['independent'])
         assert [(h, canonical(e)) for h, e in a['substs']] == [(h, canonical(e)) for h, e in b['substs']]
-        # Optional patterns and the nonzero exponent implicit in x^m may
-        # narrow literal matching, not the algebraic interpretation.
-        syntax = {('ne', ('var', v), ('int', 0)) for head, v, value in a['pattern_conditions']
-                  if head == 'NeQ' and value == 0}
-        optional_or_ordered = {'m'} | set(a['optional']) | {c[2][1] for c in b['conditions']
-                                                  if c[:2] in (('gt', ('int', -1)), ('gt', ('int', 0)))}
-        assert syntax <= {('ne', ('var', v), ('int', 0)) for v in optional_or_ordered}, (syntax, optional_or_ordered)
-        assert [canonical(c) for c in a['conditions'] if c not in syntax] == [canonical(c) for c in b['conditions']], (name, a['conditions'], b['conditions'])
+        # Compare the printed guards, not canonicalization restrictions
+        # inferred from Mathematica's literal pattern matching.
+        assert [canonical(c) for c in a['conditions']] == [canonical(c) for c in b['conditions']], (name, a['conditions'], b['conditions'])
         for k in ('body', 'result'):
             assert canonical(a[k]) == canonical(b[k]), (name, k, canonical(a[k]), canonical(b[k]))
         assert [(h, canonical(e)) for h, e in a['integrals']] == [(h, canonical(e)) for h, e in b['integrals']]

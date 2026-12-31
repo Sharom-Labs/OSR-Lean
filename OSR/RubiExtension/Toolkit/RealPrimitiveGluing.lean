@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
+import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.FDeriv.Extend
 
 @[expose] public section
@@ -94,5 +95,36 @@ theorem exists_hasDerivAt_join {a : ℝ} {left right source : ℝ → ℝ}
   obtain ⟨R, hR⟩ := exists_tendsto_of_bounded_deriv nhdsWithin_le_nhds
     (Ioc_mem_nhdsGT hac) (convex_Ioc a c) (fun _ hx => (hr hx).1) (fun _ hx => (hr hx).2)
   exact ⟨L, R, hL, hR, hasDerivAt_join hL hR dleft dright hs⟩
+
+/-- Opposite signs of a fixed local primitive can be matched at zero if
+applying those signs to the source gives a continuous extension. -/
+theorem exists_hasDerivAt_signed_join {F A source : ℝ → ℝ}
+    (hF : ∀ᶠ x in 𝓝 (0 : ℝ), HasDerivAt F (A x) x)
+    (he : ∀ᶠ x in 𝓝[≠] (0 : ℝ), source x = if x < 0 then -A x else A x)
+    (hc : ContinuousAt source 0) :
+    ∃ L R : ℝ, ∀ᶠ x in 𝓝 (0 : ℝ),
+      HasDerivAt (fun t => if t < 0 then -F t - L else if 0 < t then F t - R else 0) (source x) x := by
+  have dl : ∀ᶠ x in 𝓝[<] (0 : ℝ), HasDerivAt (fun t => -F t) (source x) x := by
+    filter_upwards [hF.filter_mono nhdsWithin_le_nhds, he.filter_mono (nhdsLT_le_nhdsNE 0),
+      self_mem_nhdsWithin] with x hx hsrc hxneg
+    change x < 0 at hxneg
+    rw [hsrc, ite_eq_left hxneg]
+    exact HasDerivAt.fun_neg hx
+  have dr : ∀ᶠ x in 𝓝[>] (0 : ℝ), HasDerivAt F (source x) x := by
+    filter_upwards [hF.filter_mono nhdsWithin_le_nhds, he.filter_mono (nhdsGT_le_nhdsNE 0),
+      self_mem_nhdsWithin] with x hx hsrc hxpos
+    change 0 < x at hxpos
+    rwa [hsrc, ite_eq_right hxpos.not_gt]
+  obtain ⟨L,R,_,_,h⟩ := exists_hasDerivAt_join dl dr hc
+  refine ⟨L,R,?_⟩
+  filter_upwards [eventually_nhdsWithin_iff.mp dl, eventually_nhdsWithin_iff.mp dr] with x hl hr
+  rcases lt_trichotomy x 0 with hx | rfl | hx
+  · apply HasDerivAt.congr_of_eventuallyEq ((hl hx).sub_const L)
+    filter_upwards [Iio_mem_nhds hx] with t ht
+    exact ite_eq_left ht
+  · exact h
+  · apply HasDerivAt.congr_of_eventuallyEq ((hr hx).sub_const R)
+    filter_upwards [Ioi_mem_nhds hx] with t ht
+    exact (ite_eq_right ht.not_gt).trans (ite_eq_left ht)
 
 end OSR.RubiExtension.RealPrimitiveGluing
