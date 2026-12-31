@@ -9,6 +9,7 @@ import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.SquareRootCalc
 import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.SubstitutionPowers
+public import OSR.Toolkit.VariantCoverage
 
 @[expose] public section
 
@@ -422,6 +423,53 @@ private theorem on_factor_cuts (literal : Bool) (E : HeadInterpretation ℂ) (ρ
     (True ∧ Chart E ρ (.pow (baseFor literal (root (discrFor literal))) _)) ↔ _
   rw [hh _ h.2, hh _ h.1]
   tauto
+
+/-- The complex split is usable at the original point if both scaled factors
+are on the principal slit plane there; continuity makes the same chart valid
+locally. The constant discriminant is not subject to a moving cut. -/
+theorem complex_factor_applies_at (literal : Bool) (E : HeadInterpretation ℂ)
+    (G : Expr) (vars : List String) (sectionId : String) (env : String → ℂ) (t : ℂ) :
+    let S := CoverageReading.complex E
+    let J := complexShape literal G vars sectionId
+    let U := baseFor literal (root (discrFor literal))
+    let V := baseFor literal (neg (root (discrFor literal)))
+    let I := FieldInterpretation.complex.withHeadInterpretation E
+    let P := PowerExtension.complexWithHeads E
+    let value := evalWithPowers I P (Function.update env "x" t)
+    S.AppliesAt J env t ↔ S.SourceAt J env t ∧
+      value U ∈ Complex.slitPlane ∧ value V ∈ Complex.slitPlane := by
+  dsimp only
+  let U := baseFor literal (root (discrFor literal))
+  let V := baseFor literal (neg (root (discrFor literal)))
+  let ρ := Function.update env "x"
+  have hcont (r : Expr) (hr : ∀ y, val E (ρ y) r = val E (ρ 0) r) :
+      Continuous (fun y : ℂ => val E (ρ y) (baseFor literal r)) := by
+    have h₂ (z : ℂ) : (PowerExtension.complexWithHeads E).pow z 2 = z ^ 2 := eval_int_two_pow E z
+    have eq (y : ℂ) : val E (ρ y) (baseFor literal r) = 2 * env "c" * y ^ 2 +
+        (if literal then 0 else env "b") + val E (ρ 0) r := by
+      rw [← hr y]
+      cases literal <;> simp [val, ρ, baseFor, evenBase, base, b, c, x, add, mul, sq, evalWithPowers, h₂]
+    simp only [eq]
+    fun_prop
+  have hr (y : ℂ) : val E (ρ y) (root (discrFor literal)) = val E (ρ 0) (root (discrFor literal)) := by
+    cases literal <;> simp [val, ρ, root, discrFor, evenDiscr, discr, a, b, c, add, neg, mul, sq, evalWithPowers]
+  have hs (y : ℂ) : val E (ρ y) (neg (root (discrFor literal))) =
+      val E (ρ 0) (neg (root (discrFor literal))) := by
+    simpa only [show ∀ v, val E (ρ v) (neg (root (discrFor literal))) =
+      (-1 : ℂ) * val E (ρ v) (root (discrFor literal)) from
+      fun v => by simp [val, neg, mul, evalWithPowers]] using congrArg ((-1 : ℂ) * ·) (hr y)
+  change (_ ∧ ∀ᶠ y in 𝓝 t, Chart E (ρ y) (undefinedOnBranchCutsOf (mul G (pwr (quarticFor literal))) [U, V])) ↔
+    (_ ∧ ∀ᶠ y in 𝓝 t, Chart E (ρ y) (mul G (pwr (quarticFor literal)))) ∧ _ ∧ _
+  constructor
+  · rintro ⟨hg, h⟩
+    have h' := h.mono fun y hy => (on_factor_cuts literal E (ρ y)).1 hy
+    exact ⟨⟨hg, h'.mono fun _ hy => hy.1⟩, h'.self_of_nhds.2⟩
+  · rintro ⟨⟨hg, h⟩, hU, hV⟩
+    refine ⟨hg, ?_⟩
+    filter_upwards [h,
+      (hcont _ hr).continuousAt.eventually (Complex.isOpen_slitPlane.mem_nhds hU),
+      (hcont _ hs).continuousAt.eventually (Complex.isOpen_slitPlane.mem_nhds hV)] with y hy h₁ h₂
+    exact (on_factor_cuts literal E (ρ y)).2 ⟨hy, h₁, h₂⟩
 
 private theorem power_chart (E : HeadInterpretation ℂ) (ρ : String → ℂ) (B : Expr)
     (hv : B.variesWith ["x", "I1"] = true) :

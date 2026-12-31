@@ -275,3 +275,11 @@ with nonnegative upper intercept also uses ordinary factors. The
 remaining case uses the absolute-value fallback. This is coverage of
 the factorization step, not a claim that the receiving rules integrate
 every absolute-value residual.
+
+`complex_factor_applies_at` checks the precise local domain of the complex
+factor rule. On a regular principal source chart it applies at the same
+point exactly when both factor bases are in the slit plane. Nearby usable
+points do not make a point on a factor cut usable. For example, take
+`a=2,b=-3,c=1,p=-1/2,x=1/2`: both scaled factors are negative, while the
+unsplit quartic is positive and its principal power is regular. The
+existing complex factor rule does not cover that point.
