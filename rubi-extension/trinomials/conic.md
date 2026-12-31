@@ -281,6 +281,12 @@ with separate real and principal-complex primitive statements:
   nonzero discriminant and, over the reals, nonnegative leading
   coefficient; other real split charts use the factoring route.
 
+`ConicHandoff.linear_quadratic_weight_primitive_real` and
+`linear_quadratic_weight_primitive_complex` also verify this terminal
+handoff for arbitrary polynomial quotients with nonzero denominator at
+the source point. The inverse chart sends the image point back to that
+source point, so substituting into the quotient introduces no new pole.
+
 The handoff proves local differentiation against the original integrands.
 It does not add any Rubi definitions or certify dispatch in a Rubi run.
 

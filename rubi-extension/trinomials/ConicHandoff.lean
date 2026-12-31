@@ -1,7 +1,9 @@
 module
 
 public import OSR.RubiExtension.Chapter01.Section01_02_02_04.ConicSubstitution
-public import OSR.RubiExtension.Toolkit.RationalIntegral public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import OSR.RubiExtension.Chapter01.Section01_02_02_04.LinearQuadraticConic
+public import OSR.RubiExtension.Toolkit.RationalIntegral
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.RCLike.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.Complex.SqrtDeriv
@@ -134,12 +136,12 @@ private theorem degenerate_chart {a b c d e f x y : K} (i j k : ℤ)
     exact ⟨F, by simpa only [hyx] using hF⟩
   · exact terminal (hNum.div_const y)
 
-private theorem linear_quadratic_chart {a b c t ρ : K} {Y : K → K} (i k : ℤ)
+private theorem linear_quadratic_chart {a b c t ρ : K} {Y : K → K} (N D : Polynomial K) (k : ℤ)
     (hΔ : b ^ 2 - 4*a*c ≠ 0) (hρ : ρ ^ 2 = c) (hs : Y t ^ 2 = a + b*t + c*t^2)
     (hy : Y t ≠ 0) (hY : HasDerivAt Y ((b + 2*c*t) / (2*Y t)) t)
-    (hi : i < 0 → t ≠ 0)
+    (hD : D.eval t ≠ 0)
     (terminal : ∀ {z : K} {G : K → K}, RationalGerm z G → ∃ F : K → K, HasDerivAt F (G z) z) :
-    ∃ F : K → K, HasDerivAt F (t^i * (a + b*t + c*t^2)^k / Y t) t := by
+    ∃ F : K → K, HasDerivAt F ((N.eval t / D.eval t) * (a + b*t + c*t^2)^k / Y t) t := by
   let z := ρ*t + Y t
   let den := fun v => b + 2*ρ*v
   let u := fun v => (v^2-a) / den v
@@ -151,12 +153,13 @@ private theorem linear_quadratic_chart {a b c t ρ : K} {Y : K → K} (i k : ℤ
     simpa only [zpow_ofNat] using hgU.zpow 2 (by omega)
   have hgQ : RationalGerm z (fun v => a + b*u v + c*u v^2) :=
     ((RationalGerm.constant a).add (hgU.const_mul b)).add (hgU₂.const_mul c)
-  have hNum := (hgU.zpow i (by simpa only [hu] using hi)).mul
+  have hR := (hgU.poly_comp N).div (hgU.poly_comp D) (show D.eval (u z) ≠ 0 by rwa [hu])
+  have hNum := hR.mul
     (hgQ.zpow k (by rw [hu]; exact fun _ h => hy (sq_eq_zero_iff.mp (hs.trans h))))
   obtain ⟨F,hF⟩ := terminal ((hNum.const_mul 2).div hgD hd)
   have hZ := ((hasDerivAt_id t).const_mul ρ).fun_add hY
   refine ⟨_, (hF.comp t hZ).congr_deriv ?_⟩
-  change (2 * (u z^i * (a + b*u z + c*u z^2)^k) / den z) * (ρ * 1 + (b + 2*c*t) / (2*Y t)) = _
+  change (2 * ((N.eval (u z) / D.eval (u z)) * (a + b*u z + c*u z^2)^k) / den z) * (ρ * 1 + (b + 2*c*t) / (2*Y t)) = _
   rw [hu, mul_one]
   have heq : 2 / den z * (ρ + (b + 2*c*t) / (2*Y t)) = (Y t)⁻¹ := by
     rw [← one_div]
@@ -165,8 +168,8 @@ private theorem linear_quadratic_chart {a b c t ρ : K} {Y : K → K} (i k : ℤ
     change 2 * (b + 2*ρ*z)⁻¹ * (ρ + (b + 2*c*t) * (2*Y t)⁻¹) * Y t = 1
     linear_combination hkey
   calc
-    _ = (t^i * (a + b*t + c*t^2)^k) * (2 / den z * (ρ + (b + 2*c*t) / (2*Y t))) := by ring
-    _ = _ := by rw [heq, div_eq_mul_inv]
+    _ = ((N.eval t / D.eval t) * (a + b*t + c*t^2)^k) * (2 / den z * (ρ + (b + 2*c*t) / (2*Y t))) := by ring
+    _ = _ := by rw [heq]; simp only [div_eq_mul_inv]
 
 end Chart
 
@@ -249,17 +252,26 @@ theorem single_conic_primitive_complex {a b c d e f x : ℂ} (i j k : ℤ)
 
 /-- The general quadratic radical also closes by the rational terminal
 on the real slope chart used after the square substitution. -/
-theorem linear_quadratic_primitive_real {a b c t : ℝ} (i k : ℤ) (hΔ : b^2 - 4*a*c ≠ 0)
-    (hc : 0 ≤ c) (hp : 0 < a + b*t + c*t^2) (hi : i < 0 → t ≠ 0) :
-    ∃ F : ℝ → ℝ, HasDerivAt F (t^i * (a + b*t + c*t^2)^k / Real.sqrt (a + b*t + c*t^2)) t := by
+theorem linear_quadratic_weight_primitive_real {a b c t : ℝ} (N D : Polynomial ℝ) (k : ℤ) (hΔ : b^2 - 4*a*c ≠ 0)
+    (hc : 0 ≤ c) (hp : 0 < a + b*t + c*t^2) (hD : D.eval t ≠ 0) :
+    ∃ F : ℝ → ℝ, HasDerivAt F ((N.eval t / D.eval t) * (a + b*t + c*t^2)^k / Real.sqrt (a + b*t + c*t^2)) t := by
   have hQ : HasDerivAt (fun v => a + b*v + c*v^2) (b + 2*c*t) t := by
     have h := (((hasDerivAt_id t).const_mul b).const_add a).fun_add
       (((hasDerivAt_id t).fun_pow 2).const_mul c)
     convert h using 1
     · rfl
     · simp only [id_eq, mul_one, Nat.cast_ofNat, Nat.reduceSub, pow_one]; ring
-  exact linear_quadratic_chart (t := t) (Y := fun v => Real.sqrt (a + b*v + c*v^2)) i k hΔ (Real.sq_sqrt hc) (Real.sq_sqrt hp.le)
-    (Real.sqrt_pos.2 hp).ne' (hQ.sqrt hp.ne') hi fun h => h.real_integral
+  exact linear_quadratic_chart (t := t) (Y := fun v => Real.sqrt (a + b*v + c*v^2)) N D k hΔ (Real.sq_sqrt hc) (Real.sq_sqrt hp.le)
+    (Real.sqrt_pos.2 hp).ne' (hQ.sqrt hp.ne') hD fun h => h.real_integral
+
+theorem linear_quadratic_primitive_real {a b c t : ℝ} (i k : ℤ) (hΔ : b^2 - 4*a*c ≠ 0)
+    (hc : 0 ≤ c) (hp : 0 < a + b*t + c*t^2) (hi : i < 0 → t ≠ 0) :
+    ∃ F : ℝ → ℝ, HasDerivAt F (t^i * (a + b*t + c*t^2)^k / Real.sqrt (a + b*t + c*t^2)) t := by
+  have h := LinearQuadraticConic.monomial_weight i t hi
+  dsimp only at h
+  obtain ⟨hD, hR⟩ := h
+  obtain ⟨F, hF⟩ := linear_quadratic_weight_primitive_real (X^i.toNat) (X^(-i).toNat) k hΔ hc hp hD
+  exact ⟨F, by simpa only [hR] using hF⟩
 
 /-- A nonconstant monomial radical with zero intercept leaves one
 quadratic radical in the square variable, whose residual is rationalized
@@ -285,9 +297,9 @@ theorem zero_intercept_double_half_real {a b c e f x : ℝ} (j k l : ℤ)
 
 /-- The principal-complex quadratic chart also feeds a rational residual
 to the shared terminal. The slope root is constant, so its radicand can lie on the cut. -/
-theorem linear_quadratic_primitive_complex {a b c t : ℂ} (i k : ℤ) (hΔ : b^2 - 4*a*c ≠ 0)
-    (hp : a + b*t + c*t^2 ∈ Complex.slitPlane) (hi : i < 0 → t ≠ 0) :
-    ∃ F : ℂ → ℂ, HasDerivAt F (t^i * (a + b*t + c*t^2)^k / Complex.sqrt (a + b*t + c*t^2)) t := by
+theorem linear_quadratic_weight_primitive_complex {a b c t : ℂ} (N D : Polynomial ℂ) (k : ℤ) (hΔ : b^2 - 4*a*c ≠ 0)
+    (hp : a + b*t + c*t^2 ∈ Complex.slitPlane) (hD : D.eval t ≠ 0) :
+    ∃ F : ℂ → ℂ, HasDerivAt F ((N.eval t / D.eval t) * (a + b*t + c*t^2)^k / Complex.sqrt (a + b*t + c*t^2)) t := by
   let Q := fun v : ℂ => a + b*v + c*v^2
   let Y := fun v => Complex.sqrt (Q v)
   have hs : Y t ^ 2 = Q t := complex_sqrt_sq _
@@ -305,8 +317,17 @@ theorem linear_quadratic_primitive_complex {a b c t : ℂ} (i k : ℤ) (hΔ : b^
     refine ((Complex.hasDerivAt_sqrt hp).comp (h := Q) t hQ).congr_deriv ?_
     rw [hInv]
     field_simp [hy]
-  exact linear_quadratic_chart (t := t) (Y := Y) i k hΔ (complex_sqrt_sq c) hs hy hY hi
+  exact linear_quadratic_chart (t := t) (Y := Y) N D k hΔ (complex_sqrt_sq c) hs hy hY hD
     fun h => h.complex_integral
+
+theorem linear_quadratic_primitive_complex {a b c t : ℂ} (i k : ℤ) (hΔ : b^2 - 4*a*c ≠ 0)
+    (hp : a + b*t + c*t^2 ∈ Complex.slitPlane) (hi : i < 0 → t ≠ 0) :
+    ∃ F : ℂ → ℂ, HasDerivAt F (t^i * (a + b*t + c*t^2)^k / Complex.sqrt (a + b*t + c*t^2)) t := by
+  have h := LinearQuadraticConic.monomial_weight i t hi
+  dsimp only at h
+  obtain ⟨hD, hR⟩ := h
+  obtain ⟨F, hF⟩ := linear_quadratic_weight_primitive_complex (X^i.toNat) (X^(-i).toNat) k hΔ hp hD
+  exact ⟨F, by simpa only [hR] using hF⟩
 
 /-- The zero-intercept complex rule retains the phase of the moving
 monomial radical, rather than replacing it by a separately chosen root. -/
