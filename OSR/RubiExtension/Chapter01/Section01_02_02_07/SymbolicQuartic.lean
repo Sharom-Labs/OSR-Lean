@@ -57,14 +57,25 @@ def symbolicQuarticPrimitive (A B C r s scale : K) (term : K → ℕ → K → K
   scale * (simplePole A B C r s * term r 1 x + doublePole A B C r s * term r 2 x +
     simplePole A B C s r * term s 1 x + doublePole A B C s r * term s 2 x)
 
+def DormantPole (A B C r s : K) : Prop :=
+  simplePole A B C r s = 0 ∧ doublePole A B C r s = 0
+
+private theorem scaled_term {c d x : F} {f : F → F}
+    (h : c ≠ 0 → HasDerivAt f d x) : HasDerivAt (fun v => c * f v) (c*d) x := by
+  by_cases hc : c = 0
+  · simpa only [hc, zero_mul] using hasDerivAt_const x (0 : F)
+  · exact (h hc).const_mul c
+
 private theorem symbolic_quartic_pullback {A B C r s scale W x : F} {term : F → ℕ → F → F}
     (hr : r ≠ 0) (hs : s ≠ 0) (hrs : r ≠ s) (hxr : x^2 ≠ r) (hxs : x^2 ≠ s)
-    (hR : ∀ n, HasDerivAt (term r n) (W*(1-x^2/r)⁻¹^n) x)
-    (hS : ∀ n, HasDerivAt (term s n) (W*(1-x^2/s)⁻¹^n) x) :
+    (hR : ¬ DormantPole A B C r s → ∀ n, HasDerivAt (term r n) (W*(1-x^2/r)⁻¹^n) x)
+    (hS : ¬ DormantPole A B C s r → ∀ n, HasDerivAt (term s n) (W*(1-x^2/s)⁻¹^n) x) :
     HasDerivAt (symbolicQuarticPrimitive A B C r s scale term)
       (scale*W*(poleWeight A B C (x^2) / ((x^2-r)*(x^2-s))^2)) x := by
-  have hd := ((((hR 1).const_mul (simplePole A B C r s)).fun_add ((hR 2).const_mul (doublePole A B C r s))).fun_add
-    ((hS 1).const_mul (simplePole A B C s r))).fun_add ((hS 2).const_mul (doublePole A B C s r))
+  have hd := (((scaled_term fun h => hR (fun h0 => h h0.1) 1).fun_add
+    (scaled_term fun h => hR (fun h0 => h h0.2) 2)).fun_add
+    (scaled_term fun h => hS (fun h0 => h h0.1) 1)).fun_add
+    (scaled_term fun h => hS (fun h0 => h h0.2) 2)
   refine (hd.const_mul scale).congr_deriv ?_
   rw [square_quartic_partial_fractions hr hs hrs hxr hxs]
   simp only [div_eq_mul_inv, pow_one, inv_pow]
@@ -74,16 +85,16 @@ private theorem symbolic_quartic_pullback {A B C r s scale W x : F} {term : F �
 separated roots. This does not impose any cut from a product of roots. -/
 theorem real_symbolic_quartic {A B C a b c d e q r s x : ℝ} (hd : 0 < d)
     (hr : r ≠ 0) (hs : s ≠ 0) (hrs : r ≠ s) (hQ : ∀ u, poleWeight a b c u = c*((u-r)*(u-s)))
-    (hD : (-e/d)*x^2 < 1) (hR : r⁻¹*x^2 < 1) (hS : s⁻¹*x^2 < 1) :
+    (hD : (-e/d)*x^2 < 1) (hxr : x^2 ≠ r) (hxs : x^2 ≠ s)
+    (hR : ¬ DormantPole A B C r s → r⁻¹*x^2 < 1)
+    (hS : ¬ DormantPole A B C s r → s⁻¹*x^2 < 1) :
     HasDerivAt (symbolicQuarticPrimitive A B C r s (d^q/c^2)
       (fun z n => realTerm (-e/d) z⁻¹ q n))
       (poleWeight A B C (x^2) * (d+e*x^2)^q / (poleWeight a b c (x^2))^2) x := by
-  have hxr : x^2 ≠ r := by intro he; rw [he, inv_mul_cancel₀ hr] at hR; exact (lt_irrefl _ hR)
-  have hxs : x^2 ≠ s := by intro he; rw [he, inv_mul_cancel₀ hs] at hS; exact (lt_irrefl _ hS)
   have h := symbolic_quartic_pullback (A := A) (B := B) (C := C) (scale := d^q/c^2)
     (term := fun z n => realTerm (-e/d) z⁻¹ q n) (W := (1-(-e/d)*x^2)^q) hr hs hrs hxr hxs
-    (fun n => by simpa only [div_eq_mul_inv, mul_comm (x^2)] using realTerm_deriv n (Or.inl hD) hR)
-    (fun n => by simpa only [div_eq_mul_inv, mul_comm (x^2)] using realTerm_deriv n (Or.inl hD) hS)
+    (fun ha n => by simpa only [div_eq_mul_inv, mul_comm (x^2)] using realTerm_deriv n (Or.inl hD) (hR ha))
+    (fun ha n => by simpa only [div_eq_mul_inv, mul_comm (x^2)] using realTerm_deriv n (Or.inl hD) (hS ha))
   have hD' : d+e*x^2 = d*(1-(-e/d)*x^2) := by field_simp [hd.ne']; ring
   refine h.congr_deriv ?_
   rw [hQ, hD', Real.mul_rpow hd.le (sub_pos.2 hD).le]
@@ -96,24 +107,16 @@ theorem complex_symbolic_quartic {A B C a b c d e q r s x : ℂ} (hd : d ≠ 0)
     (hr : r ≠ 0) (hs : s ≠ 0) (hrs : r ≠ s) (hQ : ∀ u, poleWeight a b c u = c*((u-r)*(u-s)))
     (hD : 1-(-e/d)*x^2 ∈ Complex.slitPlane)
     (hphase : d.arg+(1-(-e/d)*x^2).arg ∈ Set.Ioc (-Real.pi) Real.pi)
-    (hR : 1-r⁻¹*x^2 ∈ Complex.slitPlane) (hS : 1-s⁻¹*x^2 ∈ Complex.slitPlane) :
+    (hxr : x^2 ≠ r) (hxs : x^2 ≠ s)
+    (hR : ¬ DormantPole A B C r s → 1-r⁻¹*x^2 ∈ Complex.slitPlane)
+    (hS : ¬ DormantPole A B C s r → 1-s⁻¹*x^2 ∈ Complex.slitPlane) :
     HasDerivAt (symbolicQuarticPrimitive A B C r s (d^q/c^2)
       (fun z n => complexTerm (-e/d) z⁻¹ q n))
       (poleWeight A B C (x^2) * (d+e*x^2)^q / (poleWeight a b c (x^2))^2) x := by
-  have hxr : x^2 ≠ r := by
-    intro he
-    have hz := Complex.slitPlane_ne_zero hR
-    rw [he, inv_mul_cancel₀ hr, sub_self] at hz
-    exact hz rfl
-  have hxs : x^2 ≠ s := by
-    intro he
-    have hz := Complex.slitPlane_ne_zero hS
-    rw [he, inv_mul_cancel₀ hs, sub_self] at hz
-    exact hz rfl
   have h := symbolic_quartic_pullback (A := A) (B := B) (C := C) (scale := d^q/c^2)
     (term := fun z n => complexTerm (-e/d) z⁻¹ q n) (W := (1-(-e/d)*x^2)^q) hr hs hrs hxr hxs
-    (fun n => by simpa only [div_eq_mul_inv, mul_comm (x^2)] using complexTerm_deriv n (Or.inl hD) hR)
-    (fun n => by simpa only [div_eq_mul_inv, mul_comm (x^2)] using complexTerm_deriv n (Or.inl hD) hS)
+    (fun ha n => by simpa only [div_eq_mul_inv, mul_comm (x^2)] using complexTerm_deriv n (Or.inl hD) (hR ha))
+    (fun ha n => by simpa only [div_eq_mul_inv, mul_comm (x^2)] using complexTerm_deriv n (Or.inl hD) (hS ha))
   have hD' : d+e*x^2 = d*(1-(-e/d)*x^2) := by field_simp; ring
   refine h.congr_deriv ?_
   rw [hQ,hD',Complex.mul_cpow hphase]

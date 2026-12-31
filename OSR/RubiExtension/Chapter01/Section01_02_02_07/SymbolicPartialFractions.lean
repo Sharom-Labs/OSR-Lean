@@ -1,8 +1,11 @@
 module
 
-public import OSR.RubiExtension.Toolkit.CubicHermiteReduction
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Topology.Algebra.Module.ModuleTopology
 public import OSR.RubiExtension.Chapter01.Section01_02_02_03.SharedFactorTerminal
-import Mathlib.Analysis.Calculus.Deriv.Add
+import OSR.RubiExtension.Toolkit.CubicHermiteReduction
+import OSR.Toolkit.MathlibImports
 
 @[expose] public section
 

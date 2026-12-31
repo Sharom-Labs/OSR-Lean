@@ -50,7 +50,8 @@ def RealQuarticSymbolicStatement (pure linear : Bool) : Prop :=
   let delta := Real.sqrt (quarticDiscriminant a b c)
   let r := quarticRoot b c delta
   let s := quarticRoot b c (-delta)
-  (-e/d)*x^2 < 1 → r⁻¹*x^2 < 1 → s⁻¹*x^2 < 1 →
+  (-e/d)*x^2 < 1 → x^2 ≠ r → x^2 ≠ s →
+  (¬ DormantPole A B C r s → r⁻¹*x^2 < 1) → (¬ DormantPole A B C s r → s⁻¹*x^2 < 1) →
   HasDerivAt (symbolicQuarticPrimitive A B C r s (d^q/c^2)
     (fun z n => realTerm (-e/d) z⁻¹ q n))
     (poleWeight A B C (x^2) * (d+e*x^2)^q / (poleWeight a b c (x^2))^2) x
@@ -67,25 +68,27 @@ def ComplexQuarticSymbolicStatement (pure linear : Bool) : Prop :=
   let r := quarticRoot b c delta
   let s := quarticRoot b c (-delta)
   1-(-e/(d : ℂ))*x^2 ∈ Complex.slitPlane →
-  1-r⁻¹*x^2 ∈ Complex.slitPlane → 1-s⁻¹*x^2 ∈ Complex.slitPlane →
+  x^2 ≠ r → x^2 ≠ s →
+  (¬ DormantPole A B C r s → 1-r⁻¹*x^2 ∈ Complex.slitPlane) →
+  (¬ DormantPole A B C s r → 1-s⁻¹*x^2 ∈ Complex.slitPlane) →
   HasDerivAt (symbolicQuarticPrimitive A B C r s ((d : ℂ)^q/c^2)
     (fun z n => complexTerm (-e/(d : ℂ)) z⁻¹ q n))
     (poleWeight A B C (x^2) * ((d : ℂ)+e*x^2)^q / (poleWeight a b c (x^2))^2) x
 
 private theorem real_chart (pure linear : Bool) : RealQuarticSymbolicStatement pure linear := by
-  intro A B C a b c d e q x b' C' hd ha hc hDisc _ delta r s hD hR hS
+  intro A B C a b c d e q x b' C' hd ha hc hDisc _ delta r s hD hxr hxs hR hS
   obtain ⟨hr,hs,hrs,hQ⟩ := quartic_roots_regular ha hc two_ne_zero (Real.sq_sqrt hDisc.le) hDisc.ne'
-  exact real_symbolic_quartic hd hr hs hrs hQ hD hR hS
+  exact real_symbolic_quartic hd hr hs hrs hQ hD hxr hxs hR hS
 
 private theorem complex_chart (pure linear : Bool) : ComplexQuarticSymbolicStatement pure linear := by
-  intro A B C a b c e q x d b' C' hd ha hc hDisc _ delta r s hD hR hS
+  intro A B C a b c e q x d b' C' hd ha hc hDisc _ delta r s hD hxr hxs hR hS
   obtain ⟨hr,hs,hrs,hQ⟩ := quartic_roots_regular ha hc two_ne_zero
     (OSR.SymbolicDerivative.FnC.sqrt_sq (quarticDiscriminant a b' c)) hDisc
   have hd' : (d : ℂ) ≠ 0 := by exact_mod_cast hd.ne'
   have hp : (d : ℂ).arg + (1 - (-e/(d : ℂ))*x^2).arg ∈ Set.Ioc (-Real.pi) Real.pi := by
     rw [Complex.arg_ofReal_of_nonneg hd.le,zero_add]
     exact Complex.arg_mem_Ioc _
-  exact complex_symbolic_quartic hd' hr hs hrs hQ hD hp hR hS
+  exact complex_symbolic_quartic hd' hr hs hrs hQ hD hp hxr hxs hR hS
 
 theorem weighted_symbolic_holds_real : RealQuarticSymbolicStatement false false := real_chart false false
 
