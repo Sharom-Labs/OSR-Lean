@@ -87,6 +87,15 @@ Int[x_^2/(Sqrt[a_+b_.*x_^2]*Sqrt[c_+d_.*x_^2]*Sqrt[e_+f_.*x_^2]),x_Symbol] :=
       (Sqrt[a]*Sqrt[right])] /;
   FreeQ[{a,b,c,d,e,f},x] && GtQ[a,0] && LtQ[e,0] && GtQ[c*f-e*d,0]
 
+(* Real exterior chart with ordered branch differences, including three negative intercepts. *)
+(* integration.rubiExtension01_01_02ThreeBinomialOrderedPole *)
+Int[x_^2/(Sqrt[a_+b_.*x_^2]*Sqrt[c_+d_.*x_^2]*Sqrt[e_+f_.*x_^2]),x_Symbol] :=
+  With[{delta=a*f-b*e,theta=b*c-a*d,gamma=c*f-d*e},
+    With[{ell=theta/gamma},
+      With[{phi=ArcSin[Sqrt[ell]*Sqrt[e+f*x^2]/Sqrt[a+b*x^2]],k=a/(e*ell),n=b/(f*ell)},
+        (x/Sqrt[x^2])*((delta/f)*EllipticPi[n,phi,k]-a*EllipticF[phi,k])/(b*Sqrt[(-e)*theta])]]] /;
+  FreeQ[{a,b,c,d,e,f},x] && LtQ[e,0] && NeQ[b,0] && GtQ[a*f-b*e,0] && GtQ[b*c-a*d,0]
+
 (* Raise a higher pole after expanding the rational part of a weighted product. *)
 (* integration.rubiExtension01_01_02RaiseWeightedQuadraticPole *)
 Int[(g_.*x_)^m_.*(a_+b_.*x_^2)^p_,x_Symbol] :=

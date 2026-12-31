@@ -984,3 +984,6 @@ there. Removing `e<0` admits `e=1` at `x=1/3`, with `w²=6`. Each source
 is regular but the stated result is undefined. Letting `b=x` violates
 `FreeQ` and gives a different derivative at `x=1`. The rule is real-only:
 `a=c=f=1`, `e=b=−1`, `d=1`, `x=1+i` has regular complex roots but `L=0`.
+
+The [ordered exterior chart](exterior-charts.md) also gives a written
+third-kind moment terminal when all three intercepts are negative.

@@ -76,9 +76,19 @@ exterior_subject = ('Multiply', x2, ('Power', ('Multiply',
     ('Sqrt', ('Add', 9, ('Multiply', -1, x2))),
     ('Sqrt', ('Add', -1, x2)),
     ('Sqrt', ('Add', -4, x2))), -1))
-rules = read_rules()
+rules = list(read_rules())
 exterior = next(r for r in rules if r.id.endswith('ThreeBinomialExteriorPole'))
 interior = next(r for r in rules if r.id.endswith('ThreeBinomialInfinityPole'))
 assert applicable(freeze(exterior.pattern[1]), freeze(exterior.guards), exterior_subject)
 assert not applicable(freeze(interior.pattern[1]), freeze(interior.guards), exterior_subject)
 print('Work 12791 second moment: exterior matches; positive-intercept terminal does not')
+
+ordered_subject = ('Multiply', x2, ('Power', ('Multiply',
+    ('Sqrt', ('Add', -2, x2)),
+    ('Sqrt', ('Add', -1, x2)),
+    ('Sqrt', ('Add', -4, x2))), -1))
+ordered = next(r for r in rules if r.id.endswith('ThreeBinomialOrderedPole'))
+assert applicable(freeze(ordered.pattern[1]), freeze(ordered.guards), ordered_subject)
+assert not applicable(freeze(exterior.pattern[1]), freeze(exterior.guards), ordered_subject)
+assert not applicable(freeze(interior.pattern[1]), freeze(interior.guards), ordered_subject)
+print('Three negative intercepts: ordered terminal matches; the positive-intercept charts do not')
