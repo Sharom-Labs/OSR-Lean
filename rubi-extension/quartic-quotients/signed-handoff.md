@@ -23,3 +23,11 @@ The probes include negative and positive real points, complex points on
 both sides of the real axis, and the regular center for the first four
 rows. The branch-pole example excludes the original pole. These are
 specialized witnesses, not coverage counts for general source parameters.
+
+The `--work-probes` run checks 146 sources (438 probes) at split or
+centered specializations. It does not establish general parameter or
+written-rule coverage. The `--released-shape-candidates` run finds 24
+literal grade-A candidates: 39347–39354 and 39479–39494. In every one,
+`t D(t) T(t)` has a repeated factor, so none is eligible for the
+squarefree elliptic path. Their released degeneracy handling stays first;
+the candidate scan is not a substitute for the final dispatch audit.
