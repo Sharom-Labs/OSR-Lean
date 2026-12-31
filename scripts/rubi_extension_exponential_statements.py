@@ -125,6 +125,17 @@ SIGNATURES = {
     (hΦ : HasDerivAt Φ (W t * (P.pow (S t) m * P.pow (C t) n)) t) :
     HasDerivAt (fun x => P.pow (U x) p / (P.pow (S x) m * P.pow (C x) n) * Φ x)
       (W t * P.pow (U t) p) t""",
+    'OSR.RubiExtension.Exponentials.normalize_to_reciprocal_chart': """(K : PowerDerivativeLaws I P) (K₀ : PowerAlgebraLaws I P)
+    {U W E Φ : 𝕜 → 𝕜} {t ℓ r f g p q : 𝕜}
+    (hU : HasLogarithmicDerivativeAsLeftFactorAt U ℓ t)
+    (hW : HasLogarithmicDerivativeAsLeftFactorAt W r t)
+    (hE : HasLogarithmicDerivativeAsLeftFactorAt E r t)
+    (hf : P.powDefined (f * U t) p) (hg : P.powDefined (g * (U t)⁻¹) q)
+    (hR : P.powDefined (U t)⁻¹ (q - p))
+    (hΦ : HasDerivAt Φ (E t * P.pow (U t)⁻¹ (q - p)) t) :
+    HasDerivAt (fun x => (W x * P.pow (f * U x) p * P.pow (g * (U x)⁻¹) q /
+        (E x * P.pow (U x)⁻¹ (q - p))) * Φ x)
+      (W t * P.pow (f * U t) p * P.pow (g * (U t)⁻¹) q) t""",
     'OSR.RubiExtension.Exponentials.normalize_two_angle_orders': """(K : PowerDerivativeLaws I P) (K₀ : PowerAlgebraLaws I P)
     {U V S C W Φ : 𝕜 → 𝕜} {t ℓs ℓc p q m n a b c d : 𝕜}
     (hm : m = p * a + q * c) (hn : n = p * b + q * d)

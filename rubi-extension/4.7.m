@@ -94,3 +94,276 @@ Int[E^(r_.*x_)*G_[c_.+d_.*x_]^n_.,x_Symbol] :=
       ConditionalExpression[k^n*E^(-I*n*(c+d*x))*E^(r*x)/p*Hypergeometric2F1[n,q,1+q,z],
         Not[Element[q,Integers] && LessEqual[q,0]] && (Unequal[Arg[z],0] || Less[Abs[z],1])]]] /;
   FreeQ[{r,c,d,n},x] && MemberQ[{Sec,Csc},G] && IGtQ[n,0] && NeQ[d,0]
+(* Extends 4.7.7 F^(c (a+b x)) trig(d+e x)^n.m. These proposals are not part of released Rubi. *)
+
+(* Exponential times a power of a sum. Place after released rules for this family.
+   As elsewhere, a result is used only on its written domain; no branch of a
+   power is distributed over a product. The first matching orientation wins. *)
+
+
+(* Normalize equal orders before using a special function. *)
+
+(* integration.rubiExtension04_07NormalizeEqualSinCsc *)
+Int[F_^ex_*(f_.*Sin[d_.+e_.*x_])^p_*(g_.*Csc[d_.+e_.*x_])^q_, x_Symbol] :=
+  (f*Sin[d+e*x])^p*(g*Csc[d+e*x])^q*Int[F^ex,x] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,g,p,q},x] && EqQ[p,q]
+
+(* integration.rubiExtension04_07NormalizeEqualCosSec *)
+Int[F_^ex_*(f_.*Cos[d_.+e_.*x_])^p_*(g_.*Sec[d_.+e_.*x_])^q_, x_Symbol] :=
+  (f*Cos[d+e*x])^p*(g*Sec[d+e*x])^q*Int[F^ex,x] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,g,p,q},x] && EqQ[p,q]
+
+(* integration.rubiExtension04_07NormalizeEqualCosTanReflected *)
+Int[F_^ex_*(f_.*Cos[d_.+e_.*x_])^p_*(g_.*Tan[d_.+e_.*x_])^q_, x_Symbol] :=
+  ((f*Cos[d+e*x])^p*(g*Tan[d+e*x])^q/(Sin[-d-e*x])^p)*Int[F^ex*(Sin[-d-e*x])^p,x] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,g,p,q},x] && EqQ[p,q] && LtQ[f*g,0]
+
+(* integration.rubiExtension04_07NormalizeEqualCosTan *)
+Int[F_^ex_*(f_.*Cos[d_.+e_.*x_])^p_*(g_.*Tan[d_.+e_.*x_])^q_, x_Symbol] :=
+  ((f*Cos[d+e*x])^p*(g*Tan[d+e*x])^q/(Sin[d+e*x])^p)*Int[F^ex*(Sin[d+e*x])^p,x] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,g,p,q},x] && EqQ[p,q]
+
+(* integration.rubiExtension04_07NormalizeEqualSinCotReflected *)
+Int[F_^ex_*(f_.*Sin[d_.+e_.*x_])^p_*(g_.*Cot[d_.+e_.*x_])^q_, x_Symbol] :=
+  ((f*Sin[d+e*x])^p*(g*Cot[d+e*x])^q/(Cos[Pi+d+e*x])^p)*Int[F^ex*(Cos[Pi+d+e*x])^p,x] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,g,p,q},x] && EqQ[p,q] && LtQ[f*g,0]
+
+(* integration.rubiExtension04_07NormalizeEqualSinCot *)
+Int[F_^ex_*(f_.*Sin[d_.+e_.*x_])^p_*(g_.*Cot[d_.+e_.*x_])^q_, x_Symbol] :=
+  ((f*Sin[d+e*x])^p*(g*Cot[d+e*x])^q/(Cos[d+e*x])^p)*Int[F^ex*(Cos[d+e*x])^p,x] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,g,p,q},x] && EqQ[p,q]
+
+(* At normalized rate one the Gauss head is unnecessary. *)
+
+(* integration.rubiExtension04_07TrigSumRateOnePositiveMode *)
+Int[F_^ex_*(g_.*Cos[d_.+e_.*x_]+f_.*Sin[d_.+e_.*x_])^n_, x_Symbol] :=
+  With[{q=-((g+I*f)/(g-I*f))*Exp[-2*(I*(d+e*x))]},
+    -(F^ex*(g*Cos[d+e*x]+f*Sin[d+e*x])^n/(q*(1-q)^n))*
+      (1-q)^(n+1)/((-2*I*e)*(n+1))] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,g,n},x] && NeQ[F,0] && NeQ[e,0] && NeQ[n,-1] && Not[IGtQ[n,0]] &&
+    NeQ[g-I*f,0] && NeQ[g+I*f,0] && EqQ[Coeff[ex,x,1]*Log[F]+((n+2)*I*e),0]
+
+(* integration.rubiExtension04_07TrigSumRateOneNegativeMode *)
+Int[F_^ex_*(g_.*Cos[d_.+e_.*x_]+f_.*Sin[d_.+e_.*x_])^n_, x_Symbol] :=
+  With[{q=-((g-I*f)/(g+I*f))*Exp[-2*(-I*(d+e*x))]},
+    -(F^ex*(g*Cos[d+e*x]+f*Sin[d+e*x])^n/(q*(1-q)^n))*
+      (1-q)^(n+1)/((2*I*e)*(n+1))] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,g,n},x] && NeQ[F,0] && NeQ[e,0] && NeQ[n,-1] && Not[IGtQ[n,0]] &&
+    NeQ[g+I*f,0] && NeQ[g-I*f,0] && EqQ[Coeff[ex,x,1]*Log[F]+(-(n+2)*I*e),0]
+
+(* integration.rubiExtension04_07TrigSumPositiveMode *)
+Int[F_^ex_*(g_.*Cos[d_.+e_.*x_]+f_.*Sin[d_.+e_.*x_])^n_, x_Symbol] :=
+  With[{u=I*(d+e*x), q=-((g+I*f)/(g-I*f))*Exp[-2*(I*(d+e*x))], beta=(Coeff[ex,x,1]*Log[F]+n*(I*e))/(-2*(I*e))},
+    ((g*Cos[d+e*x]+f*Sin[d+e*x])^n/(Exp[n*u]*(1-q)^n))*
+      (F^ex*Exp[n*u]*Hypergeometric2F1[-n,beta,1+beta,q]/(-2*I*e*beta)) /;
+    Not[ILtQ[beta,1]]] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,g,n},x] && NeQ[F,0] && NeQ[e,0] && Not[IGtQ[n,0]] && NeQ[g-I*f,0] && NeQ[g+I*f,0]
+
+(* integration.rubiExtension04_07TrigSumNegativeMode *)
+Int[F_^ex_*(g_.*Cos[d_.+e_.*x_]+f_.*Sin[d_.+e_.*x_])^n_, x_Symbol] :=
+  With[{u=-I*(d+e*x), q=-((g-I*f)/(g+I*f))*Exp[-2*(-I*(d+e*x))], beta=(Coeff[ex,x,1]*Log[F]+n*(-I*e))/(-2*(-I*e))},
+    ((g*Cos[d+e*x]+f*Sin[d+e*x])^n/(Exp[n*u]*(1-q)^n))*
+      (F^ex*Exp[n*u]*Hypergeometric2F1[-n,beta,1+beta,q]/(-2*(-I*e)*beta)) /;
+    Not[ILtQ[beta,1]]] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,g,n},x] && NeQ[F,0] && NeQ[e,0] && Not[IGtQ[n,0]] && NeQ[g-I*f,0] && NeQ[g+I*f,0]
+
+(* Normalize the remaining source heads to one sine and one cosine.
+   An order that simplifies to zero drops out before the residual is evaluated. *)
+
+(* integration.rubiExtension04_07NormalizeSinTan *)
+Int[F_^ex_*(f_.*Sin[d_.+e_.*x_])^p_*(g_.*Tan[d_.+e_.*x_])^q_, x_Symbol] :=
+  With[{normalized=Sin[d+e*x]^(p+q)*Cos[d+e*x]^(-q)}, ((f*Sin[d+e*x])^p*(g*Tan[d+e*x])^q/normalized)*Int[F^ex*normalized,x]] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,p,g,q},x]
+
+(* integration.rubiExtension04_07NormalizeSinCot *)
+Int[F_^ex_*(f_.*Sin[d_.+e_.*x_])^p_*(g_.*Cot[d_.+e_.*x_])^q_, x_Symbol] :=
+  With[{normalized=Sin[d+e*x]^(p-q)*Cos[d+e*x]^(q)}, ((f*Sin[d+e*x])^p*(g*Cot[d+e*x])^q/normalized)*Int[F^ex*normalized,x]] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,p,g,q},x] && NeQ[p,q]
+
+(* integration.rubiExtension04_07NormalizeSinSec *)
+Int[F_^ex_*(f_.*Sin[d_.+e_.*x_])^p_*(g_.*Sec[d_.+e_.*x_])^q_, x_Symbol] :=
+  With[{normalized=Sin[d+e*x]^(p)*Cos[d+e*x]^(-q)}, ((f*Sin[d+e*x])^p*(g*Sec[d+e*x])^q/normalized)*Int[F^ex*normalized,x]] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,p,g,q},x]
+
+(* integration.rubiExtension04_07NormalizeSinCscToReciprocal *)
+Int[F_^ex_*(f_.*Sin[d_.+e_.*x_])^p_*(g_.*Csc[d_.+e_.*x_])^q_, x_Symbol] :=
+  With[{normalized=Csc[d+e*x]^(q-p), rate=Coeff[ex,x,1]*Log[F]},
+    (F^ex*(f*Sin[d+e*x])^p*(g*Csc[d+e*x])^q/(Exp[rate*x]*normalized))*
+      Int[Exp[rate*x]*normalized,x]] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,g,p,q},x] && NeQ[F,0] && NeQ[e,0] && IGtQ[q-p,0]
+
+(* integration.rubiExtension04_07NormalizeSinCsc *)
+Int[F_^ex_*(f_.*Sin[d_.+e_.*x_])^p_*(g_.*Csc[d_.+e_.*x_])^q_, x_Symbol] :=
+  With[{normalized=Sin[d+e*x]^(p-q)*Cos[d+e*x]^(0)}, ((f*Sin[d+e*x])^p*(g*Csc[d+e*x])^q/normalized)*Int[F^ex*normalized,x]] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,p,g,q},x] && NeQ[p,q]
+
+(* integration.rubiExtension04_07NormalizeCosTan *)
+Int[F_^ex_*(f_.*Cos[d_.+e_.*x_])^p_*(g_.*Tan[d_.+e_.*x_])^q_, x_Symbol] :=
+  With[{normalized=Sin[d+e*x]^(q)*Cos[d+e*x]^(p-q)}, ((f*Cos[d+e*x])^p*(g*Tan[d+e*x])^q/normalized)*Int[F^ex*normalized,x]] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,p,g,q},x] && NeQ[p,q]
+
+(* integration.rubiExtension04_07NormalizeCosCot *)
+Int[F_^ex_*(f_.*Cos[d_.+e_.*x_])^p_*(g_.*Cot[d_.+e_.*x_])^q_, x_Symbol] :=
+  With[{normalized=Sin[d+e*x]^(-q)*Cos[d+e*x]^(p+q)}, ((f*Cos[d+e*x])^p*(g*Cot[d+e*x])^q/normalized)*Int[F^ex*normalized,x]] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,p,g,q},x]
+
+(* integration.rubiExtension04_07NormalizeCosSecToReciprocal *)
+Int[F_^ex_*(f_.*Cos[d_.+e_.*x_])^p_*(g_.*Sec[d_.+e_.*x_])^q_, x_Symbol] :=
+  With[{normalized=Sec[d+e*x]^(q-p), rate=Coeff[ex,x,1]*Log[F]},
+    (F^ex*(f*Cos[d+e*x])^p*(g*Sec[d+e*x])^q/(Exp[rate*x]*normalized))*
+      Int[Exp[rate*x]*normalized,x]] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,g,p,q},x] && NeQ[F,0] && NeQ[e,0] && IGtQ[q-p,0]
+
+(* integration.rubiExtension04_07NormalizeCosSec *)
+Int[F_^ex_*(f_.*Cos[d_.+e_.*x_])^p_*(g_.*Sec[d_.+e_.*x_])^q_, x_Symbol] :=
+  With[{normalized=Sin[d+e*x]^(0)*Cos[d+e*x]^(p-q)}, ((f*Cos[d+e*x])^p*(g*Sec[d+e*x])^q/normalized)*Int[F^ex*normalized,x]] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,p,g,q},x] && NeQ[p,q]
+
+(* integration.rubiExtension04_07NormalizeCosCsc *)
+Int[F_^ex_*(f_.*Cos[d_.+e_.*x_])^p_*(g_.*Csc[d_.+e_.*x_])^q_, x_Symbol] :=
+  With[{normalized=Sin[d+e*x]^(-q)*Cos[d+e*x]^(p)}, ((f*Cos[d+e*x])^p*(g*Csc[d+e*x])^q/normalized)*Int[F^ex*normalized,x]] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,p,g,q},x]
+
+(* integration.rubiExtension04_07NormalizeTanTan *)
+Int[F_^ex_*(f_.*Tan[d_.+e_.*x_])^p_*(g_.*Tan[d_.+e_.*x_])^q_, x_Symbol] :=
+  With[{normalized=Sin[d+e*x]^(p+q)*Cos[d+e*x]^(-p-q)}, ((f*Tan[d+e*x])^p*(g*Tan[d+e*x])^q/normalized)*Int[F^ex*normalized,x]] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,p,g,q},x]
+
+(* integration.rubiExtension04_07NormalizeTanCot *)
+Int[F_^ex_*(f_.*Tan[d_.+e_.*x_])^p_*(g_.*Cot[d_.+e_.*x_])^q_, x_Symbol] :=
+  With[{normalized=Sin[d+e*x]^(p-q)*Cos[d+e*x]^(-p+q)}, ((f*Tan[d+e*x])^p*(g*Cot[d+e*x])^q/normalized)*Int[F^ex*normalized,x]] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,p,g,q},x]
+
+(* integration.rubiExtension04_07NormalizeTanSec *)
+Int[F_^ex_*(f_.*Tan[d_.+e_.*x_])^p_*(g_.*Sec[d_.+e_.*x_])^q_, x_Symbol] :=
+  With[{normalized=Sin[d+e*x]^(p)*Cos[d+e*x]^(-p-q)}, ((f*Tan[d+e*x])^p*(g*Sec[d+e*x])^q/normalized)*Int[F^ex*normalized,x]] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,p,g,q},x]
+
+(* integration.rubiExtension04_07NormalizeTanCsc *)
+Int[F_^ex_*(f_.*Tan[d_.+e_.*x_])^p_*(g_.*Csc[d_.+e_.*x_])^q_, x_Symbol] :=
+  With[{normalized=Sin[d+e*x]^(p-q)*Cos[d+e*x]^(-p)}, ((f*Tan[d+e*x])^p*(g*Csc[d+e*x])^q/normalized)*Int[F^ex*normalized,x]] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,p,g,q},x]
+
+(* integration.rubiExtension04_07NormalizeCotCot *)
+Int[F_^ex_*(f_.*Cot[d_.+e_.*x_])^p_*(g_.*Cot[d_.+e_.*x_])^q_, x_Symbol] :=
+  With[{normalized=Sin[d+e*x]^(-p-q)*Cos[d+e*x]^(p+q)}, ((f*Cot[d+e*x])^p*(g*Cot[d+e*x])^q/normalized)*Int[F^ex*normalized,x]] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,p,g,q},x]
+
+(* integration.rubiExtension04_07NormalizeCotSec *)
+Int[F_^ex_*(f_.*Cot[d_.+e_.*x_])^p_*(g_.*Sec[d_.+e_.*x_])^q_, x_Symbol] :=
+  With[{normalized=Sin[d+e*x]^(-p)*Cos[d+e*x]^(p-q)}, ((f*Cot[d+e*x])^p*(g*Sec[d+e*x])^q/normalized)*Int[F^ex*normalized,x]] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,p,g,q},x]
+
+(* integration.rubiExtension04_07NormalizeCotCsc *)
+Int[F_^ex_*(f_.*Cot[d_.+e_.*x_])^p_*(g_.*Csc[d_.+e_.*x_])^q_, x_Symbol] :=
+  With[{normalized=Sin[d+e*x]^(-p-q)*Cos[d+e*x]^(p)}, ((f*Cot[d+e*x])^p*(g*Csc[d+e*x])^q/normalized)*Int[F^ex*normalized,x]] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,p,g,q},x]
+
+(* integration.rubiExtension04_07NormalizeSecSec *)
+Int[F_^ex_*(f_.*Sec[d_.+e_.*x_])^p_*(g_.*Sec[d_.+e_.*x_])^q_, x_Symbol] :=
+  With[{normalized=Sin[d+e*x]^(0)*Cos[d+e*x]^(-p-q)}, ((f*Sec[d+e*x])^p*(g*Sec[d+e*x])^q/normalized)*Int[F^ex*normalized,x]] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,p,g,q},x]
+
+(* integration.rubiExtension04_07NormalizeSecCsc *)
+Int[F_^ex_*(f_.*Sec[d_.+e_.*x_])^p_*(g_.*Csc[d_.+e_.*x_])^q_, x_Symbol] :=
+  With[{normalized=Sin[d+e*x]^(-q)*Cos[d+e*x]^(-p)}, ((f*Sec[d+e*x])^p*(g*Csc[d+e*x])^q/normalized)*Int[F^ex*normalized,x]] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,p,g,q},x]
+
+(* integration.rubiExtension04_07NormalizeCscCsc *)
+Int[F_^ex_*(f_.*Csc[d_.+e_.*x_])^p_*(g_.*Csc[d_.+e_.*x_])^q_, x_Symbol] :=
+  With[{normalized=Sin[d+e*x]^(-p-q)*Cos[d+e*x]^(0)}, ((f*Csc[d+e*x])^p*(g*Csc[d+e*x])^q/normalized)*Int[F^ex*normalized,x]] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,p,g,q},x]
+
+(* integration.rubiExtension04_07NormalizeTan *)
+Int[F_^ex_*(f_.*Tan[d_.+e_.*x_])^p_, x_Symbol] :=
+  With[{normalized=Sin[d+e*x]^(p)*Cos[d+e*x]^(-p)}, ((f*Tan[d+e*x])^p/normalized)*Int[F^ex*normalized,x]] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,p},x]
+
+(* integration.rubiExtension04_07NormalizeCot *)
+Int[F_^ex_*(f_.*Cot[d_.+e_.*x_])^p_, x_Symbol] :=
+  With[{normalized=Sin[d+e*x]^(-p)*Cos[d+e*x]^(p)}, ((f*Cot[d+e*x])^p/normalized)*Int[F^ex*normalized,x]] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,p},x]
+
+(* The double-angle coordinate leaves one binomial at equal orders. *)
+
+(* integration.rubiExtension04_07TrigEqualAnglePositiveMode *)
+Int[F_^ex_*(f_.*Sin[d_.+e_.*x_])^p_*(g_.*Cos[d_.+e_.*x_])^q_, x_Symbol] :=
+  With[{u=2*I*(d+e*x), z=Exp[-2*(2*I*(d+e*x))], beta=(Coeff[ex,x,1]*Log[F]+p*(2*I*e))/(-2*(2*I*e))},
+    ((f*Sin[d+e*x])^p*(g*Cos[d+e*x])^q/(Exp[p*u]*(1-z)^p))*
+      (F^ex*Exp[p*u]*Hypergeometric2F1[-p,beta,beta+1,z]/((-2*(2*I*e))*beta)) /;
+    Not[ILtQ[beta,1]]] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,g,p,q},x] && EqQ[p,q] && NeQ[F,0] && NeQ[e,0]
+
+(* integration.rubiExtension04_07TrigEqualAngleNegativeMode *)
+Int[F_^ex_*(f_.*Sin[d_.+e_.*x_])^p_*(g_.*Cos[d_.+e_.*x_])^q_, x_Symbol] :=
+  With[{u=-2*I*(d+e*x), z=Exp[-2*(-2*I*(d+e*x))], beta=(Coeff[ex,x,1]*Log[F]+p*(-2*I*e))/(-2*(-2*I*e))},
+    ((f*Sin[d+e*x])^p*(g*Cos[d+e*x])^q/(Exp[p*u]*(1-z)^p))*
+      (F^ex*Exp[p*u]*Hypergeometric2F1[-p,beta,beta+1,z]/((-2*(-2*I*e))*beta)) /;
+    Not[ILtQ[beta,1]]] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,g,p,q},x] && EqQ[p,q] && NeQ[F,0] && NeQ[e,0]
+
+(* A linear angle factor expands to two single-power residuals. *)
+
+(* integration.rubiExtension04_07NormalizeLinearSin *)
+Int[F_^ex_*(f_.*Cos[d_.+e_.*x_])^p_*g_.*Sin[d_.+e_.*x_], x_Symbol] :=
+  g/(2*I)*(Int[Exp[ex*Log[F]+I*(d+e*x)]*(f*Cos[d+e*x])^p,x] - Int[Exp[ex*Log[F]-I*(d+e*x)]*(f*Cos[d+e*x])^p,x]) /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,g,p},x] && NeQ[F,0]
+
+(* integration.rubiExtension04_07NormalizeLinearCos *)
+Int[F_^ex_*(f_.*Sin[d_.+e_.*x_])^p_*g_.*Cos[d_.+e_.*x_], x_Symbol] :=
+  g/2*(Int[Exp[ex*Log[F]+I*(d+e*x)]*(f*Sin[d+e*x])^p,x]  +  Int[Exp[ex*Log[F]-I*(d+e*x)]*(f*Sin[d+e*x])^p,x]) /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,g,p},x] && NeQ[F,0]
+
+(* Two distinct, nonzero orders after the one-binomial rules.
+   The coordinate is chosen by parameters; the written result has its own domain. *)
+
+(* integration.rubiExtension04_07TrigAppellPositiveMode *)
+Int[F_^ex_*(f_.*Sin[d_.+e_.*x_])^p_.*(g_.*Cos[d_.+e_.*x_])^q_., x_Symbol] :=
+  With[{u=I*(d+e*x), z=Exp[-2*(I*(d+e*x))], beta=(Coeff[ex,x,1]*Log[F]+(p+q)*(I*e))/(-2*(I*e))},
+    ((f*Sin[d+e*x])^p*(g*Cos[d+e*x])^q/(Exp[(p+q)*u]*(1-z)^p*(1+z)^q))*
+      (F^ex*Exp[(p+q)*u]*AppellF1[beta,-p,-q,beta+1,z,-z]/((-2*(I*e))*beta)) /;
+    Not[ILtQ[beta,1]]] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,g,p,q},x] && NeQ[F,0] && NeQ[e,0] && NeQ[p*q*(p-q),0]
+
+(* integration.rubiExtension04_07TrigAppellNegativeMode *)
+Int[F_^ex_*(f_.*Sin[d_.+e_.*x_])^p_.*(g_.*Cos[d_.+e_.*x_])^q_., x_Symbol] :=
+  With[{u=-I*(d+e*x), z=Exp[-2*(-I*(d+e*x))], beta=(Coeff[ex,x,1]*Log[F]+(p+q)*(-I*e))/(-2*(-I*e))},
+    ((f*Sin[d+e*x])^p*(g*Cos[d+e*x])^q/(Exp[(p+q)*u]*(1-z)^p*(1+z)^q))*
+      (F^ex*Exp[(p+q)*u]*AppellF1[beta,-p,-q,beta+1,z,-z]/((-2*(-I*e))*beta)) /;
+    Not[ILtQ[beta,1]]] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,g,p,q},x] && NeQ[F,0] && NeQ[e,0] && NeQ[p*q*(p-q),0]
+
+(* Reciprocal heads that represent a written order of -1. *)
+
+(* integration.rubiExtension04_07TrigAppellCscPositiveMode *)
+Int[F_^ex_*Csc[d_.+e_.*x_]*(g_.*Cos[d_.+e_.*x_])^q_., x_Symbol] :=
+  With[{u=I*(d+e*x), z=Exp[-2*(I*(d+e*x))], beta=(Coeff[ex,x,1]*Log[F]+((-1)+q)*(I*e))/(-2*(I*e))},
+    (Csc[d+e*x]*(g*Cos[d+e*x])^q/(Exp[((-1)+q)*u]*(1-z)^(-1)*(1+z)^q))*
+      (F^ex*Exp[((-1)+q)*u]*AppellF1[beta,-(-1),-q,beta+1,z,-z]/((-2*(I*e))*beta)) /;
+    Not[ILtQ[beta,1]]] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,g,q},x] && NeQ[F,0] && NeQ[e,0] && NeQ[(-1)*q*((-1)-q),0]
+
+(* integration.rubiExtension04_07TrigAppellCscNegativeMode *)
+Int[F_^ex_*Csc[d_.+e_.*x_]*(g_.*Cos[d_.+e_.*x_])^q_., x_Symbol] :=
+  With[{u=-I*(d+e*x), z=Exp[-2*(-I*(d+e*x))], beta=(Coeff[ex,x,1]*Log[F]+((-1)+q)*(-I*e))/(-2*(-I*e))},
+    (Csc[d+e*x]*(g*Cos[d+e*x])^q/(Exp[((-1)+q)*u]*(1-z)^(-1)*(1+z)^q))*
+      (F^ex*Exp[((-1)+q)*u]*AppellF1[beta,-(-1),-q,beta+1,z,-z]/((-2*(-I*e))*beta)) /;
+    Not[ILtQ[beta,1]]] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,g,q},x] && NeQ[F,0] && NeQ[e,0] && NeQ[(-1)*q*((-1)-q),0]
+
+
+(* integration.rubiExtension04_07TrigAppellSecPositiveMode *)
+Int[F_^ex_*(f_.*Sin[d_.+e_.*x_])^p_.*Sec[d_.+e_.*x_], x_Symbol] :=
+  With[{u=I*(d+e*x), z=Exp[-2*(I*(d+e*x))], beta=(Coeff[ex,x,1]*Log[F]+(p+(-1))*(I*e))/(-2*(I*e))},
+    ((f*Sin[d+e*x])^p*Sec[d+e*x]/(Exp[(p+(-1))*u]*(1-z)^p*(1+z)^(-1)))*
+      (F^ex*Exp[(p+(-1))*u]*AppellF1[beta,-p,-(-1),beta+1,z,-z]/((-2*(I*e))*beta)) /;
+    Not[ILtQ[beta,1]]] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,p},x] && NeQ[F,0] && NeQ[e,0] && NeQ[p*(-1)*(p-(-1)),0]
+
+(* integration.rubiExtension04_07TrigAppellSecNegativeMode *)
+Int[F_^ex_*(f_.*Sin[d_.+e_.*x_])^p_.*Sec[d_.+e_.*x_], x_Symbol] :=
+  With[{u=-I*(d+e*x), z=Exp[-2*(-I*(d+e*x))], beta=(Coeff[ex,x,1]*Log[F]+(p+(-1))*(-I*e))/(-2*(-I*e))},
+    ((f*Sin[d+e*x])^p*Sec[d+e*x]/(Exp[(p+(-1))*u]*(1-z)^p*(1+z)^(-1)))*
+      (F^ex*Exp[(p+(-1))*u]*AppellF1[beta,-p,-(-1),beta+1,z,-z]/((-2*(-I*e))*beta)) /;
+    Not[ILtQ[beta,1]]] /;
+  LinearQ[ex,x] && FreeQ[{F,d,e,f,p},x] && NeQ[F,0] && NeQ[e,0] && NeQ[p*(-1)*(p-(-1)),0]
