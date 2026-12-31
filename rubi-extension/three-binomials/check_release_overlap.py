@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Check a release overlap and the two fallback insertion anchors.
+"""Check a release overlap, a signed-chart gap, and the insertion anchors.
 
-This checks patterns and guards on one literal overlap; it does not model
-Rubi downvalue order or read a benchmark corpus.
+The literal pattern and guard checks do not model Rubi downvalue order.
 """
 import csv
 import re
@@ -54,9 +53,9 @@ def numeric_comparisons(t):
     return (head, *args)
 
 
-def applicable(pattern, guards):
+def applicable(pattern, guards, integrand=subject):
     return any(eval_term(numeric_comparisons(guards), e) is True
-               for e in match(pattern, subject, {'x': 'x'}))
+               for e in match(pattern, integrand, {'x': 'x'}))
 
 
 released_pi = section(5)[16]
@@ -70,3 +69,16 @@ new_pi = next(r for r in read_rules() if r.id.endswith('TwoBinomialFinitePole'))
 assert applicable(freeze(new_pi.pattern[1]), freeze(new_pi.guards))
 print('Release overlap: §1.1.2.5 #17 and TwoBinomialFinitePole both match; '
       'terminal insertion anchors are #40 and §1.1.2.6 #20')
+
+# The moment of the radical kernel of work 12791. Its two negative
+# intercepts rule out the positive-intercept terminal under any permutation.
+exterior_subject = ('Multiply', x2, ('Power', ('Multiply',
+    ('Sqrt', ('Add', 9, ('Multiply', -1, x2))),
+    ('Sqrt', ('Add', -1, x2)),
+    ('Sqrt', ('Add', -4, x2))), -1))
+rules = read_rules()
+exterior = next(r for r in rules if r.id.endswith('ThreeBinomialExteriorPole'))
+interior = next(r for r in rules if r.id.endswith('ThreeBinomialInfinityPole'))
+assert applicable(freeze(exterior.pattern[1]), freeze(exterior.guards), exterior_subject)
+assert not applicable(freeze(interior.pattern[1]), freeze(interior.guards), exterior_subject)
+print('Work 12791 second moment: exterior matches; positive-intercept terminal does not')
