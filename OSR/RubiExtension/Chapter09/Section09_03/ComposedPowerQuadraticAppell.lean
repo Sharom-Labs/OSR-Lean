@@ -25,7 +25,7 @@ noncomputable def conicAppellChild (P : PowerExtension I) (F : K → K → K →
   let J := P.pow H E * P.pow V p / (P.pow (1-z₁) E * P.pow (1-z₂) p)
   J * (r*squareAppellMoment F m E p y z₁ z₂ + B*squareAppellMoment F (m+2) E p y z₁ z₂)
 
-private theorem conic_appell_child (L : InterpretationLaws I P) (A : AppellF1DerivativeLaws I P F Off)
+theorem conic_appell_child (L : InterpretationLaws I P) (A : AppellF1DerivativeLaws I P F Off)
     (defOff : ∀ z p, Off z → P.powDefined (1-z) p)
     {B C D r p y : K} {m : ℤ} (hr : r ≠ 0) (hV0 : C+D*r ≠ 0) (hm : Even m)
     (hy : 0 ≤ m ∨ y ≠ 0) :

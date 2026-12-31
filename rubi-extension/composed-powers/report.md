@@ -80,6 +80,13 @@ lattice order instead of an even monomial in the signed chart. Reading
 the Euler and quadratic-product selectors checks why the new path must
 not replace those continuations.
 
+The pattern `x_^m_.` has no match in an integrand without a power of
+`x`, because the default of an exponent is 1. Both Q and QA therefore
+have a second rule for `m=0`, with the elementary form
+`(r+b y²)(c+d r+d b y²)^p/Sqrt[2r+b y²]` of the child. These two also hold
+at the origin, and neither needs `b≠0`. `check_unweighted_conic.py`
+differentiates them for real and complex parameters.
+
 ## Reciprocal square and linear reciprocal
 
 At zero lattice order S2 transfers to a reciprocal of the inner base,

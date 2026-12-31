@@ -290,7 +290,7 @@ def check_exponential(rule, name):
     if 'EqQ' in by_kind:
         derivative_failure(rule, by_kind['EqQ'], base | {'a': base['a']+D(1)/2}, x, False, real=real)
         tested.add('EqQ')
-    if 'Reflected' in name:
+    if 'Reflected' in name and 'LeQ' in by_kind:
         selector, env = 'LeQ', base | {'a': 1, 'b': -2, 'c': -1}
     elif name.endswith('ComplementDenominator'):
         selector, env = 'LeQ', base | {'a': 3, 'b': 1}

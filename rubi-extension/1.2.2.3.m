@@ -87,6 +87,35 @@ Int[(d_.+e_.*x_^2)*(a_.+c_.*x_^4)^p_, x_Symbol] :=
       Int[(d+e*x^2)^(p+1)*v^p, x], x]] /;
   FreeQ[{a,c,d,e,p}, x] && NeQ[e, 0] && EqQ[a*e^2+c*d*d, 0]
 
+(* An integral quartic order needs neither absolute factors nor a phase ratio.
+   These rules come before the conic charts, which turn a power of -2 or lower
+   into a rational function with an unfactored quartic. The two integer poles
+   are separated in 1.1.2.5. *)
+(* integration.rubiExtension01_02_02_03FactorIntegerGeneral *)
+Int[(d_.+e_.*x_^2)^q_.*(a_.+b_.*x_^2+c_.*x_^4)^p_, x_Symbol] :=
+  With[{s = Sqrt[b^2-4*a*c]},
+    Dist[(4*c)^(-p), Int[(d+e*x^2)^q*((2*c*x^2+b+s)^p*(2*c*x^2+b-s)^p), x], x]] /;
+  FreeQ[{a,b,c,d,e,p,q}, x] && NeQ[c, 0] && GeQ[b^2-4*a*c, 0] && IntegerQ[p]
+
+(* integration.rubiExtension01_02_02_03FactorIntegerReal *)
+Int[(d_.+e_.*x_^2)^q_.*(a_.+c_.*x_^4)^p_, x_Symbol] :=
+  With[{s = Sqrt[-(4*a*c)]},
+    Dist[(4*c)^(-p), Int[(d+e*x^2)^q*((2*c*x^2+s)^p*(2*c*x^2-s)^p), x], x]] /;
+  FreeQ[{a,c,d,e,p,q}, x] && NeQ[c, 0] && GeQ[-(4*a*c), 0] && IntegerQ[p]
+
+(* The same over the complex numbers for every discriminant, for symbols too. *)
+(* integration.rubiExtension01_02_02_03FactorIntegerComplex *)
+Int[(d_.+e_.*x_^2)^q_.*(a_.+b_.*x_^2+c_.*x_^4)^p_, x_Symbol] :=
+  With[{s = Sqrt[b^2-4*a*c]},
+    Dist[(4*c)^(-p), Int[(d+e*x^2)^q*((2*c*x^2+b+s)^p*(2*c*x^2+b-s)^p), x], x]] /;
+  FreeQ[{a,b,c,d,e,p,q}, x] && NeQ[c, 0] && IntegerQ[p]
+
+(* integration.rubiExtension01_02_02_03FactorIntegerLiteralComplex *)
+Int[(d_.+e_.*x_^2)^q_.*(a_.+c_.*x_^4)^p_, x_Symbol] :=
+  With[{s = Sqrt[-(4*a*c)]},
+    Dist[(4*c)^(-p), Int[(d+e*x^2)^q*((2*c*x^2+s)^p*(2*c*x^2-s)^p), x], x]] /;
+  FreeQ[{a,c,d,e,p,q}, x] && NeQ[c, 0] && IntegerQ[p]
+
 (* Real conic charts. Use the finite chart when d is positive; otherwise
    the infinity chart covers the real locus with a nonzero radicand. *)
 
@@ -164,19 +193,6 @@ Int[(d_.+e_.*x_^2)^q_.*(a_.+b_.*x_^2+c_.*x_^4)^p_, x_Symbol] :=
   FreeQ[{a,b,c,d,e,p,q},x] && EqQ[d,0] && IntegerQ[q+1/2]
 
 (* Unweighted fallback. The shared-factor definitions above have priority. *)
-
-(* Integral quartic order needs neither absolute factors nor a phase ratio. *)
-(* integration.rubiExtension01_02_02_03FactorIntegerGeneral *)
-Int[(d_.+e_.*x_^2)^q_.*(a_.+b_.*x_^2+c_.*x_^4)^p_, x_Symbol] :=
-  With[{s = Sqrt[b^2-4*a*c]},
-    Dist[(4*c)^(-p), Int[(d+e*x^2)^q*((2*c*x^2+b+s)^p*(2*c*x^2+b-s)^p), x], x]] /;
-  FreeQ[{a,b,c,d,e,p,q}, x] && NeQ[c, 0] && GeQ[b^2-4*a*c, 0] && IntegerQ[p]
-
-(* integration.rubiExtension01_02_02_03FactorIntegerReal *)
-Int[(d_.+e_.*x_^2)^q_.*(a_.+c_.*x_^4)^p_, x_Symbol] :=
-  With[{s = Sqrt[-(4*a*c)]},
-    Dist[(4*c)^(-p), Int[(d+e*x^2)^q*((2*c*x^2+s)^p*(2*c*x^2-s)^p), x], x]] /;
-  FreeQ[{a,c,d,e,p,q}, x] && NeQ[c, 0] && GeQ[-(4*a*c), 0] && IntegerQ[p]
 
 (* integration.rubiExtension01_02_02_03FactorPositiveReal *)
 Int[(d_.+e_.*x_^2)^q_.*(a_.+b_.*x_^2+c_.*x_^4)^p_, x_Symbol] :=

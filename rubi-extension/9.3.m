@@ -126,6 +126,30 @@ Int[x_^m_.*(c_+d_.*Sqrt[a_+b_.*x_^2])^p_,x_Symbol] :=
           Unequal[1-z1,0] && Less[Abs[Arg[1-z1]],Pi] && Unequal[1-z2,0] && Less[Abs[Arg[1-z2]],Pi]]]]] /;
   FreeQ[{a,b,c,d,m,p},x] && NeQ[b*a*(c+d*Sqrt[a]),0] && IntegerQ[m/2]
 
+(* `x_^m_.` doesn't match an integrand without a power of x, so m = 0 has rules of its own. They hold at x = 0. *)
+(* integration.rubiExtension09_03ComposedSignedConicUnweighted *)
+Int[(c_+d_.*Sqrt[a_+b_.*x_^2])^p_,x_Symbol] :=
+  With[{r=Sqrt[a],u=Sqrt[a+b*x^2]},
+    With[{y=x/Sqrt[u+r]},
+      ConditionalExpression[2*Subst[Int[(r+b*x^2)*(c+d*r+d*b*x^2)^p/Sqrt[2*r+b*x^2],x],x,y],
+        Equal[r^2,a] && Unequal[a+b*x^2,0] && Less[Abs[Arg[a+b*x^2]],Pi] &&
+        Unequal[u+r,0] && Less[Abs[Arg[u+r]],Pi] &&
+        Unequal[c+d*u,0] && (Element[p,Integers] || Less[Abs[Arg[c+d*u]],Pi])]]] /;
+  FreeQ[{a,b,c,d,p},x]
+
+(* integration.rubiExtension09_03ComposedSignedConicAppellUnweighted *)
+Int[(c_+d_.*Sqrt[a_+b_.*x_^2])^p_,x_Symbol] :=
+  With[{r=Sqrt[a],u=Sqrt[a+b*x^2]},
+    With[{y=x/Sqrt[u+r],v0=c+d*r},
+      With[{z1=-(b/(2*r))*y^2,z2=-(d*b/v0)*y^2,v=v0+d*b*y^2,h=2*r+b*y^2},
+        ConditionalExpression[2*(v^p*Sqrt[1-z1]/(Sqrt[h]*(1-z2)^p))*
+          (r*(y*AppellF1[1/2,1/2,-p,3/2,z1,z2])+b*(y^3/3*AppellF1[3/2,1/2,-p,5/2,z1,z2])),
+          Equal[r^2,a] && Unequal[a+b*x^2,0] && Less[Abs[Arg[a+b*x^2]],Pi] &&
+          Unequal[u+r,0] && Less[Abs[Arg[u+r]],Pi] &&
+          Unequal[c+d*u,0] && (Element[p,Integers] || Less[Abs[Arg[c+d*u]],Pi]) &&
+          Unequal[1-z1,0] && Less[Abs[Arg[1-z1]],Pi] && Unequal[1-z2,0] && Less[Abs[Arg[1-z2]],Pi]]]]] /;
+  FreeQ[{a,b,c,d,p},x] && NeQ[a*(c+d*Sqrt[a]),0]
+
 (* integration.rubiExtension09_03ComposedLinearReciprocal *)
 Int[x_^m_.*(a_.+b_./(c_+d_.*x_))^p_,x_Symbol] :=
   With[{t=a+b/(c+d*x),z1=-(d/c)*x,z2=-(a*d/(a*c+b))*x},

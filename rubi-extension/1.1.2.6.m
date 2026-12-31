@@ -114,6 +114,21 @@ Int[x_^2/(Sqrt[a_+b_.*x_^2]*Sqrt[c_+d_.*x_^2]*Sqrt[e_+f_.*x_^2]),x_Symbol] :=
         (x/Sqrt[x^2])*((delta/f)*EllipticPi[n,phi,k]-a*EllipticF[phi,k])/(b*Sqrt[(-e)*theta])]]] /;
   FreeQ[{a,b,c,d,e,f},x] && LtQ[e,0] && NeQ[b,0] && GtQ[a*f-b*e,0] && GtQ[b*c-a*d,0]
 
+(* The same moment for coefficients of any sign, also symbolic ones, by one substitution. The normalized
+   radicands have intercept 1. *)
+(* integration.rubiExtension01_01_02ThreeBinomialPoleComplex *)
+Int[x_^2/(Sqrt[a_+b_.*x_^2]*Sqrt[c_+d_.*x_^2]*Sqrt[e_+f_.*x_^2]),x_Symbol] :=
+  a*Sqrt[c+d*x^2]*Sqrt[a*(e+f*x^2)/(e*(a+b*x^2))]/(c*Sqrt[e+f*x^2]*Sqrt[a*(c+d*x^2)/(c*(a+b*x^2))])*
+    Subst[Int[x^2/((1-b*x^2)*Sqrt[1-(b*c-a*d)*x^2/c]*Sqrt[1-(b*e-a*f)*x^2/e]),x],x,x/Sqrt[a+b*x^2]] /;
+  FreeQ[{a,b,c,d,e,f},x] && NeQ[a,0] && NeQ[c,0] && NeQ[e,0]
+
+(* Its real reading: the quotients of the radicands stay positive whatever the signs of the intercepts are. *)
+(* integration.rubiExtension01_01_02ThreeBinomialPoleReal *)
+Int[x_^2/(Sqrt[a_+b_.*x_^2]*Sqrt[c_+d_.*x_^2]*Sqrt[e_+f_.*x_^2]),x_Symbol] :=
+  Sqrt[c+d*x^2]*Sqrt[(e+f*x^2)/(a+b*x^2)]/(Sqrt[e+f*x^2]*Sqrt[(c+d*x^2)/(a+b*x^2)])*
+    Subst[Int[x^2/((1-b*x^2)*Sqrt[c/a+(d-b*c/a)*x^2]*Sqrt[e/a+(f-b*e/a)*x^2]),x],x,x/Sqrt[a+b*x^2]] /;
+  FreeQ[{a,b,c,d,e,f},x] && NeQ[a,0]
+
 (* Raise a higher pole after expanding the rational part of a weighted product. *)
 (* integration.rubiExtension01_01_02RaiseWeightedQuadraticPole *)
 Int[(g_.*x_)^m_.*(a_+b_.*x_^2)^p_,x_Symbol] :=
