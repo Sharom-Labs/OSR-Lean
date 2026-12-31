@@ -116,10 +116,10 @@ theorem rubi01_01_02_03Rule053SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewr
 
 /-- Every regular point of the written source admits the root-of-quotient reduction. -/
 theorem rubi01_01_02_03Rule053SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingAsPrinted_covered_by_variants_real :
-    CalculusRule.CoveredByVariants rubi01_01_02_03Rule053SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingAsPrinted rubi01_01_02_03Rule053SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingAsPrinted.heads [rubi01_01_02_03Rule053SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingAsOneRoot] .real := by
+    CalculusRule.CoveredByVariants rubi01_01_02_03Rule053SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingAsPrinted [] [rubi01_01_02_03Rule053SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingAsOneRoot] .real := by
   let E : HeadInterpretation ℝ := .none
   let env : String → ℝ := fun k => if k = "a" then -1 else 1
-  refine ⟨by simp, ?_, ⟨E, env, 2, by simp [HeadInterpretation.Admits, rubi01_01_02_03Rule053SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingAsPrinted.heads], ?_, ?_⟩, ?_⟩
+  refine ⟨by simp, ?_, ⟨E, env, 2, by simp [HeadInterpretation.Admits], ?_, ?_⟩, ?_⟩
   · intro v hv
     obtain rfl := List.mem_singleton.1 hv
     exact ⟨rfl, rfl, rfl⟩
