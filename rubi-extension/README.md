@@ -40,3 +40,11 @@ common checker still enforces one row per rule, compares the translated
 fields, checks the theorem domain, and rejects missing or extra semantics.
 The logarithm profile delegates signature generation to its family generator;
 it does not delegate acceptance of ledger rows or rule fields.
+
+A result with a written local `ConditionalExpression` can use a
+`ConditionalForm` in its family profile. Specify the lexical bindings,
+value, condition and selectors, the domain-specific theorem proposition,
+and the definitions used by that proposition. The checker compares the
+condition separately from the value; a written cut cannot be discarded or
+replaced with an untracked Lean hypothesis. Keep result-only bindings
+inside the value when evaluating one could meet an excluded point.
