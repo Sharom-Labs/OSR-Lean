@@ -118,6 +118,41 @@ def checked(files: list[Path], *options: str) -> dict[Path, Answer]:
     return out
 
 
+class Compiled(NamedTuple):
+    """What `loial build` says about a file."""
+    errors: list[tuple[int, str]]  # (line, text), of the file or, with line 0, of what it imports; none if it is built
+    rejected: list[str]  # the modules that have errors themselves
+
+
+def compile_files(files: list[Path]) -> dict[Path, Compiled]:
+    """Build files of the project and what they import.  `sorry` is no error here."""
+    os.environ["LAKE_ARTIFACT_CACHE"] = "false"  # as in `build`
+    done = subprocess.run([loial(), "build", "--json", *map(str, files)], cwd=ROOT, env=environment(), capture_output=True, text=True)
+    if not done.stdout.startswith("{"):  # an import that is no file, for example
+        if len(files) > 1:
+            return {f: found for one in files for f, found in compile_files([one]).items()}
+        return {files[0]: Compiled([(0, done.stderr.strip()[-1500:] or f"loial stopped with exit code {done.returncode}")], [])}
+    answer, waiting = json.loads(done.stdout), set()
+    waiting.update(answer["waiting"])
+    failed = {}
+    for u in answer["unfinished"]:
+        failed[u["module"]] = [(m["pos"]["line"], m["data"]) for m in u["messages"] if m["severity"] == "error"] or [(0, str(u["reason"]))]
+    out = {}
+    for f in files:
+        module = ".".join(f.resolve().relative_to(ROOT.resolve()).with_suffix("").parts)
+        errors = failed.get(module, [])
+        if module in waiting:
+            errors = [(0, f"{m} is not built: {text}") for m, found in failed.items() for _, text in found[:1]]
+        out[f] = Compiled(errors, sorted(failed) if errors else [])
+    return out
+
+
+def admission() -> list[str]:
+    """Wait until the machine has room for one more Lean process, if `one-lean` is there to say so.  For the few that
+    don't run under Loial."""
+    return [found, "--admit-only"] if (found := shutil.which("one-lean")) else []
+
+
 def lean(path: Path, **options) -> subprocess.CompletedProcess:
     """Run Lean on a file outside the library whose imports are built.  `lake lean` first reads the whole project again
     and repeats the stored messages, but only it sees modules that Lake keeps only in its artifact cache."""
