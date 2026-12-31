@@ -7505,6 +7505,13 @@
 =cb174f4b5d	written: This statement uses the printed selectors and degree divisor, without the translator’s added nonzero coefficient or degree-divisor tests.
 =ff23c61b17	written: Use the published discriminant and order tests without adding a nonzero square-root divisor.
 =9aa29033f9	written: Use the published selectors without additional nonzero coefficient or constant real root tests.
+=59e327ee32	corrected: divide both auxiliary radicands by the moving positive source radicand instead of by their intercepts; the coordinate needs only a nonzero intercept.
+=655665492d	corrected: retain the actual affine radicand in the residual instead of dividing it by the endpoint scale.
+=204f64f12d	corrected: split the powered affine factor into two residuals without changing the radical weights or dividing by the affine determinants.
+=6ecd8e3c91	corrected: use a linear scaling when the first radicand is a monomial, preserving the original radical weights.
+=c6509e325f	strengthened: retain exactly the release selectors and remove the inferred nonzero slope tests.
+=cbd3908a1b	strengthened: retain only the printed negative ratio and positive intercept.
+=691bbfb88c	strengthened: retain the printed formula under the release selectors alone.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -27550,3 +27557,44 @@ integration.rubi01_02_03_04Rule005TwoXPowersTimesTrinomialPowerRewritingAsWritte
 integration.rubi01_02_03_04Rule006TwoXPowersTimesBinomialPowerRewritingAsWritten	=e6049ba1e5
 integration.rubi01_02_03_04Rule111XPowerTimesTwoBinomialPowersRewritingAsWritten	=e6049ba1e5
 integration.rubi01_02_03_04Rule114XPowerTimesBinomialPowerTimesPowerOfXPowerSumRewritingAsWritten	=e6049ba1e5
+integration.rubi01_01_02_03Rule016TwoQuadraticBinomialPowersClosedFormByRaisingBothOrders	corrected: raise one quadratic order in each of two residuals using the tested determinant instead of a reciprocal of the intercept product.
+integration.rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedFormByReciprocalChart	corrected: invert the coordinate and exchange the radicals for negative second intercept. The sign of the Jacobian applies on both exterior intervals.
+integration.rubi01_01_02_03Rule008OneOverTwoSqrtsOfQuadraticBinomialClosedFormAsWritten	strengthened: use the printed balance and positive scales without the inferred nonzero and positive-intercept restrictions.
+integration.rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormAsPrinted	strengthened: keep the printed Gauss formula on the written balance test alone, including zero coefficients and orders.
+integration.rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormByReciprocalAffineCoordinate	corrected: use the reciprocal of the moving affine base instead of the Gauss form. The residual is a quadratic power on the new coordinate and requires no additional cut.
+integration.rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormWithConstantAffineBase	corrected: extract the power of the constant affine factor and leave the quadratic power in the residual.
+integration.rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitutionOffResidualCut	strengthened: remove the constant logarithm test while retaining the varying cut forced by the literal residual power.
+integration.rubi01_01_01_03Rule056LinearPowerOverTwoCubeRootsOfLinearReductionOnWrittenSelectors	=c6509e325f
+integration.rubi01_01_01_03Rule056LinearPowerOverTwoCubeRootsOfLinearReductionOnWrittenSelectorsByBinomialOrderSplitting	=204f64f12d
+integration.rubi01_01_01_04Rule024LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearReductionOnWrittenSelectors	=c6509e325f
+integration.rubi01_01_01_04Rule024LinearPowerTimesTwoSqrtsOfLinearOverSqrtLinearReductionOnWrittenSelectorsByBinomialOrderSplitting	=204f64f12d
+integration.rubi01_01_01_04Rule033LinearPowerOverThreeSqrtsOfLinearReductionOnWrittenSelectors	=c6509e325f
+integration.rubi01_01_01_04Rule033LinearPowerOverThreeSqrtsOfLinearReductionOnWrittenSelectorsByBinomialOrderSplitting	=204f64f12d
+integration.rubi01_01_01_04Rule039LinearPowerTimesSqrtLinearOverTwoSqrtsOfLinearReductionOnWrittenSelectors	=c6509e325f
+integration.rubi01_01_01_04Rule039LinearPowerTimesSqrtLinearOverTwoSqrtsOfLinearReductionOnWrittenSelectorsByBinomialOrderSplitting	=204f64f12d
+integration.rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitutionAsPrinted	=691bbfb88c
+integration.rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitutionWithMovingRadicalScale	=59e327ee32
+integration.rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionAsPrinted	=691bbfb88c
+integration.rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionWithMovingRadicalScale	=59e327ee32
+integration.rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitutionAsPrinted	=691bbfb88c
+integration.rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitutionWithMovingRadicalScale	=59e327ee32
+integration.rubi01_01_02_05Rule033OneOverThreeSqrtsOfQuadraticBinomialSubstitutionWithMonomialRadicalScale	=6ecd8e3c91
+integration.rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionWithMonomialRadicalScale	=6ecd8e3c91
+integration.rubi01_01_02_05Rule034SqrtQuadraticBinomialOverTwoSqrtsOfQuadraticBinomialSubstitutionAtZeroRadicand	corrected: the source is identically zero on its original domain when the numerator radicand vanishes.
+integration.rubi01_01_02_05Rule035ThreeQuadraticBinomialPowersSubstitutionWithMonomialRadicalScale	=6ecd8e3c91
+integration.rubi01_01_02_07Rule059SqrtLinearOverSqrtQuadraticBinomialSubstitutionAsPrinted	=cbd3908a1b
+integration.rubi01_01_02_07Rule059SqrtLinearOverSqrtQuadraticBinomialSubstitutionWithActualLinearRadicand	=655665492d
+integration.rubi01_01_02_07Rule062OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialSubstitutionAsPrinted	=cbd3908a1b
+integration.rubi01_01_02_07Rule062OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialSubstitutionWithActualLinearRadicand	=655665492d
+integration.rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitutionAsPrinted	strengthened: restore the printed order and exponent tests without the added nonzero intercept; k is bound to the written Denominator[p].
+integration.rubi01_01_02_02Rule033XPowerTimesQuadraticBinomialPowerSubstitutionByBinomialOrderSplitting	corrected: split the binomial into two order-lowered residuals instead of using a root quotient that becomes constant at zero intercept.
+integration.rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionAsPrinted	strengthened: state only the printed selectors, without adding a determinant or a quartic normalization guard.
+integration.rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionWithUnnormalizedQuartic	range: the quotient coordinate requires a nonzero affine determinant.	corrected: retain the unnormalized quartic, even when its constant coefficient vanishes.
+integration.rubi01_01_02_09Rule102OneOverProductOfTwoSqrtsOfLinearAndSqrtQuadraticBinomialSubstitutionWithCoincidentRoots	range: this chart uses a zero affine determinant.	corrected: combine the proportional affine roots in the original variable instead of substituting a constant.
+integration.rubi01_01_02_05Rule019ThreeQuadraticBinomialPowersClosedFormAsPrinted	strengthened: state the printed positive slope ratio without adding intercept or slope nonzero tests.
+integration.rubi01_01_02_05Rule019ThreeQuadraticBinomialPowersClosedFormByRationalizingNumerator	corrected: rationalize the numerator radical and split its quadratic between two residual primitives without normalizing the denominator intercepts.
+integration.rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitutionAsPrinted	strengthened: state the written source without the added nonzero quadratic coefficient tests.
+integration.rubi01_01_02_01Rule008OneOverFractionalPowerOfQuadraticBinomialSubstitutionByReciprocalPowerSplitting	corrected: keep the same complex powered base and lower its order in two residual integrals without using a cut-dependent root quotient.
+integration.rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormAsPrintedOnWrittenSelectors	strengthened: state the unrestricted written source without inferred nonzero tests or cuts on the result.
+integration.rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormByRationalizingNumerator	range: the affine numerator is not identically zero.	corrected: rationalize the numerator using the same square root and distribute the affine factor between two residuals.
+integration.rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormWithZeroNumerator	range: the affine numerator is identically zero.	corrected: use the zero primitive on every regular source component.
