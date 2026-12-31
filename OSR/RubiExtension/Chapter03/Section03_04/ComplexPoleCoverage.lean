@@ -27,6 +27,23 @@ theorem complex_pole_log_chart {T : ℂ → ℂ} {x τ a : ℂ}
   apply ((Complex.hasDerivAt_log hcut).comp x ((hT.sub_const a).div_const (T x-a))).congr_deriv
   rw [div_self (sub_ne_zero.2 ha), inv_one, one_mul]
 
+/-- The bare pole needs only two alternatives, both in the source variable.
+Neither the reference point nor its value has to appear in the primitive:
+freeze the sign on any open subset where the corresponding log is regular. -/
+theorem complex_pole_log_two_charts {T : ℂ → ℂ} {x τ a : ℂ}
+    (hT : HasDerivAt T τ x) (ha : T x ≠ a) :
+    (T x-a ∈ Complex.slitPlane ∧
+      HasDerivAt (fun t => Complex.log (T t-a)) (τ/(T x-a)) x) ∨
+    (-(T x-a) ∈ Complex.slitPlane ∧
+      HasDerivAt (fun t => Complex.log (-(T t-a))) (τ/(T x-a)) x) := by
+  rcases slit_or_neg (sub_ne_zero.2 ha) with h | h
+  · refine .inl ⟨h, ?_⟩
+    apply ((Complex.hasDerivAt_log h).comp x (hT.sub_const a)).congr_deriv
+    rw [div_eq_inv_mul]
+  · refine .inr ⟨h, ?_⟩
+    apply ((Complex.hasDerivAt_log h).comp x (hT.sub_const a).neg).congr_deriv
+    rw [inv_neg, neg_mul_neg, div_eq_inv_mul]
+
 /-- The direct dilogarithm pair, useful when the two log letters are nonreal. -/
 theorem complex_direct_letter {T : ℂ → ℂ} {x τ a r : ℂ}
     (hT : HasDerivAt T τ x) (hr : r ≠ a) (ha : T x ≠ a) :
@@ -86,8 +103,13 @@ theorem complex_finite_letters_cover {ι : Type} (letters : Finset ι)
     (hL : HasDerivAt L (∑ j ∈ letters, β j*(τ/(T x-r j))) x) :
     ∃ F : ℂ → ℂ, HasDerivAt F (L x*(τ/(T x-a))) x := by
   classical
-  let E := fun t => Complex.log ((T t-a)/(T x-a))
-  have dE := complex_pole_log_chart hT ha
+  obtain ⟨negate, dE⟩ : ∃ negate : Bool,
+      HasDerivAt (fun t => if negate then Complex.log (-(T t-a))
+        else Complex.log (T t-a)) (τ/(T x-a)) x := by
+    rcases complex_pole_log_two_charts hT ha with ⟨_, h⟩ | ⟨_, h⟩
+    · exact ⟨false, h⟩
+    · exact ⟨true, h⟩
+  let E := fun t => if negate then Complex.log (-(T t-a)) else Complex.log (T t-a)
   have h (j : ι) (hj : j ∈ letters) : ∃ B G : ℂ → ℂ,
       HasDerivAt B (τ/(T x-r j)) x ∧ HasDerivAt G (B x*(τ/(T x-a))) x := by
     by_cases hja : r j = a

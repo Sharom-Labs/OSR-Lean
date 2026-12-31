@@ -260,8 +260,10 @@ The parts rule above also handles polynomial orders `m≥0` and then admits
 charts wherever the written nondegenerate sources are regular. The root
 sign and the reciprocal choice stay fixed on the neighborhood. For K,
 `ComplexPoleCoverage.lean` proves coverage of distinct and coincident
-complex pole letters with a frozen direct or reciprocal choice and a
-normalized pole logarithm. This removes the fold's result-only
+complex pole letters with a frozen direct or reciprocal choice and either
+`Log[x-q]` or `Log[q-x]` for the bare pole in the source variable. The
+proof selects the sign locally; no reference point appears in the formula.
+This removes the fold's result-only
 exclusions at theorem level, not from the written single-form rules.
 `ComplexPoleObstruction.lean` shows that this is necessarily a local
 coverage result. For `Log[1+x^2]/(x-1)` the source logarithm is analytic
