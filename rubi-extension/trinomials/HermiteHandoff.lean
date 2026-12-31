@@ -62,7 +62,8 @@ theorem reciprocal_reduction_uniform {a b c d e f : ℝ} (j k l : ℤ) (hc : 0 <
     unfold cubicSlope q₁ q₂
     ring
   have heval (i : Fin 3) : (G i).eval u ≠ 0 := factors_eval_ne_zero hu hy hs i
-  obtain ⟨hAg, hAd⟩ := hA (fun i _ => heval i) hy hs' hY'
+  obtain ⟨hAg, hAd'⟩ := hA (fun i _ => heval i)
+  have hAd := hAd' hy hs' hY'
   rw [h₂eq u, ← eval_reciprocal_fraction j k l hc hΔ hd he hu] at hAd
   exact ⟨hAg, hAd⟩
 
@@ -247,7 +248,8 @@ theorem constant_binomial_center {a b c f M : ℝ} {j : ℤ} (l : ℤ) (hj : 0 �
       rw [show P.derivative.eval v = cubicSlope c 0 α β v from eval_derivative c 0 α β v]
       unfold cubicSlope q₁ q₂
       ring
-    obtain ⟨hg, hd⟩ := hA (fun i _ => heval hv i) (Real.sqrt_pos.2 hp).ne' hs hY
+    obtain ⟨hg, hd'⟩ := hA (fun i _ => heval hv i)
+    have hd := hd' (Real.sqrt_pos.2 hp).ne' hs hY
     refine ⟨hg, ?_⟩
     simpa only [F, eval_prod, eval_pow, eval_add, eval_mul, eval_C, eval_X, hzero, eval_zero,
       zero_div, Finset.sum_const_zero, add_zero] using hd
