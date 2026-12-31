@@ -1,7 +1,10 @@
 # Part 2 proposal: two circular angles with different slopes
 
-Plan only. No Part 2 rules, proofs, or held-aside runs. The work examples are
-from Nasser M. Abbasi's [12000.org collection](https://12000.org/). Write
+This is the original proposal. The [terminal audit](harmonics.md) and
+[final report](report.md) record the implementation and one-time holdout.
+This round implements B0 and the secant/cosecant B1 chart; B2 remains open.
+
+The work examples are from Nasser M. Abbasi's [12000.org collection](https://12000.org/). Write
 `U = a+b*x` and `V = c+d*x`, with independent affine parameters. Stationary
 angles and `d = ±b` are not new cases. As in Part 1, preserve the original
 poles even if a transformation cancels one.
