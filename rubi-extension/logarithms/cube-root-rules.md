@@ -106,9 +106,15 @@ principal value without claiming a derivative of the log on that cut.
 This is a constant-value identity, not a change to the written domain of
 the unsimplified input.
 
-This is coverage of the local formulas on the source domain. The
-written extension still selects its direct formula by positive real
-`e/d`; it does not inspect a running `y` to choose a complex chart.
+The positive-real-ratio rule remains the real fallback. The complex
+`AffineLogAtZeroDirectChart` result additionally covers a regular inverse
+cube-root coordinate with arbitrary nonzero complex slope and intercept.
+It keeps `Log[y]` and `PolyLog[2,z]` in the result, whose condition tests
+`y` and `1-z` against the log cut. The released `Log[z]` chart stays first
+where regular, and `affineAtZeroConditionalChart_cover` verifies the two
+conditions jointly. For instance, take `d=1`, `y=1+I/2` and
+`e=2/y`. Then `z=-2` rejects the released logarithm but the direct result
+is regular. No test of a running `y` is used as an `Int` selector.
 
 The written pole pattern requires a literal affine intercept `d_`, not an
 optional zero intercept. This leaves monomial logs such as `Log[c*x^n]/x`

@@ -10,6 +10,7 @@ from rubi_extension_match import freeze
 
 Q = {
     'AffineLogAtZero': ({'d': 2, 'e': 3}, 1),
+    'AffineLogAtZeroDirectChart': ({'e': (8-4*I)/5}, 1+I/2),
     'AffinePowerLogParts': ({'h': 2, 'm': -2}, 1),
     'ArcsinhBasePositiveQuadratic': ({}, 1),
     'ArctanhBaseInward': ({'f': 4, 'g': -1, 'u': 4, 'v': -1}, 1),

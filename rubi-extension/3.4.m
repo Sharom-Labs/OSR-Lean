@@ -376,3 +376,13 @@ Int[(a_.+b_.*Log[c_.*(d_+e_.*x_)^p_.])/x_,x_Symbol] :=
   With[{L=a+b*Log[c*(d+e*x)^p],z=-e*x/d},
     (L-b*p*Log[1-z])*Log[x]-b*p*PolyLog[2,z]] /;
   FreeQ[{a,b,c,d,e,p},x] && GtQ[e/d,0]
+
+(* integration.rubiExtension03_04AffineLogAtZeroDirectChart *)
+Int[(a_.+b_.*Log[c_.*(d_+e_.*x_)^p_.])/x_,x_Symbol] :=
+  With[{d0=d+e*x,z=-e*x/d},
+    With[{w0=c*d0^p},
+      ConditionalExpression[(a+b*Log[w0]-b*p*Log[1-z])*Log[x]-b*p*PolyLog[2,z],
+        Unequal[d0,0] && (Element[p,Integers] || Less[Abs[Arg[d0]],Pi]) &&
+        Unequal[w0,0] && Less[Abs[Arg[w0]],Pi] && Unequal[x,0] && Less[Abs[Arg[x]],Pi] &&
+        Unequal[1-z,0] && Less[Abs[Arg[1-z]],Pi]]]] /;
+  FreeQ[{a,b,c,d,e,p},x] && NeQ[d*e,0]

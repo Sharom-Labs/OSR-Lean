@@ -159,4 +159,35 @@ theorem released_affine_log_at_zero_complex (a b c d e p x : ℂ)
   field_simp [hq, hx, hd]
   ring
 
+/-- The direct affine terminal on a written open result guard, usable for
+complex slopes as well as for the positive-real-ratio rule. -/
+def affineAtZeroConditionalStatement : Prop :=
+  ∀ (a b c d e p x : ℂ), d ≠ 0 → e ≠ 0 →
+    PowerExtension.complex.powDefined (d+e*x) p →
+    affineLogArg PowerExtension.complex c d e p x ∈ Complex.slitPlane →
+    x ∈ Complex.slitPlane → 1-(-e*x/d) ∈ Complex.slitPlane →
+    let L := affineLog PowerExtension.complex Complex.log a b c d e p
+    let z := fun t => -e*t/d
+    HasDerivAt (fun t => (L t-b*p*Complex.log (1-z t))*Complex.log t-
+      b*p*Heads.complexPolyLog 2 (z t)) (L x/x) x
+
+theorem rubiExtension03_04AffineLogAtZeroDirectChart_holds_complex :
+    affineAtZeroConditionalStatement := by
+  intro a b c d e p x hd he hQ hA hx hz
+  have hpoly : -e*x/d ∈ Heads.polyLogPlane := by
+    rcases hz with h | h
+    · exact .inr (by simpa only [Complex.sub_re, Complex.one_re, sub_pos] using h)
+    · exact .inl (by simpa only [Complex.sub_im, Complex.one_im, zero_sub, neg_ne_zero] using h)
+  exact rubiExtension03_04AffineLogAtZero_holds_complex a b c d e p x hd he hx hpoly hQ hA
+
+/-- The released chart and the new direct result jointly cover the regular
+complex affine terminal on the principal inverse-cube-root coordinate. -/
+theorem affineAtZeroConditionalChart_cover {d e x : ℂ}
+    (hx : x ∈ Complex.slitPlane) :
+    -e*x/d ∈ Complex.slitPlane ∨ (x ∈ Complex.slitPlane ∧ 1-(-e*x/d) ∈ Complex.slitPlane) := by
+  by_cases hz : -e*x/d ∈ Complex.slitPlane
+  · exact .inl hz
+  · have hn : ¬ 0 < (-e*x/d).re := fun hp => hz (.inl hp)
+    exact .inr ⟨hx, .inl (by rw [Complex.sub_re, Complex.one_re]; linarith)⟩
+
 end OSR.RubiExtension.Logarithms
