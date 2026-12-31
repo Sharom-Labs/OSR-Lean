@@ -7,6 +7,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
+from rubi_extension_conditional import ConditionalForm
+
 
 @dataclass(frozen=True)
 class TypedRecord:
@@ -23,6 +25,7 @@ class RecordForm:
     constructor_fields: bool = False
     applied: bool = False
     holds: str | None = None
+    conditional: Callable[[object], ConditionalForm | None] = lambda rule: None
     typed: Callable[[Path, object, dict, str], TypedRecord | None] | None = None
     complex_cuts: Callable[[object, object], tuple] = lambda rule, result: ()
     shared_heads: Callable[[object, str, str, set], set] = lambda rule, domain, heads, wanted: wanted
