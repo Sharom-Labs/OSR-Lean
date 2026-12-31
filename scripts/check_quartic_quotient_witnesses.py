@@ -372,10 +372,12 @@ def written_cubic_residual(result, u):
     assert at(integral, 'Int') and variable == integral[2] == 'x'
     residual = normalize_downvalue(integral[1])
     args = residual[1:] if at(residual, 'Multiply') else (residual,)
-    [root] = (arg for arg in args if at(arg, 'Power') and arg[2] == Fraction(-1, 2))
-    cubic = sp.cancel(polynomial(root[1], {}, u))
-    weight = sp.cancel(polynomial(mul(*(arg for arg in args if arg is not root)), {}, u))
-    return cubic, weight, guard, phase, chart
+    # A linear and a quadratic radicand, each under its own root.
+    roots = [arg for arg in args if at(arg, 'Power') and arg[2] == Fraction(-1, 2)]
+    assert len(roots) == 2
+    radicands = [sp.cancel(polynomial(root[1], {}, u)) for root in roots]
+    weight = sp.cancel(polynomial(mul(*(arg for arg in args if arg not in roots)), {}, u))
+    return radicands, weight, guard, phase, chart
 
 
 @lru_cache(maxsize=512)
@@ -609,21 +611,28 @@ def reciprocal_probe(body, data, fixture, t, *, conjugate=False):
     [(rule_id, result)] = written_matches(rules, body, fixture)
     u = sp.Symbol('u')
     center = 1/data['D'].subs(t, 0)
-    cubic, weight, guard, phase, chart = written_cubic_residual(result, u)
-    v, reference_cubic, reference_weight = elliptic_weight(data, t)
-    assert sp.cancel(reference_cubic.subs(v, u)-cubic) == 0
+    radicands, weight, guard, phase, chart = written_cubic_residual(result, u)
+    v, cubic, reference_weight = elliptic_weight(data, t)
+    cubic = cubic.subs(v, u)
+    # The product of the two roots is e^2 times the root of the cubic, up to a locally constant sign.
+    scale = data['D'].diff(t)**2
+    assert sp.cancel(scale**2*cubic-sp.prod(radicands)) == 0
+    weight = sp.cancel(weight/scale)
     assert sp.cancel(reference_weight.subs(v, u)-weight) == 0
+    roots = [sp.lambdify(u, r, 'mpmath') for r in (*radicands, cubic)]
     reduced = hermite(weight, cubic, u)
     points = (mp.mpf('-.25'), mp.mpf('.2'), mp.mpc('.31', '.11'), mp.mpc('-.22', '-.08'))
     for x in points:
         anchor = evaluate(chart, {'x': x})
         primitive = reciprocal_cubic(cubic, u, center, *reduced[:2], not x.imag)(anchor)
+        left, right, joint = (mp.sqrt(r(anchor)) for r in roots)
+        sheets = numeric(scale)*joint/(left*right)
 
         def composed(z):
             env = {'x': z}
             if not evaluate(guard, env):
                 raise WrittenConditionExcluded(guard)
-            return evaluate(phase, env)*primitive(evaluate(chart, env))
+            return sheets*evaluate(phase, env)*primitive(evaluate(chart, env))
 
         composed(x)
         check(body, fixture, composed, x, 1+1j if x.imag else 1)

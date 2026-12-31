@@ -2,7 +2,8 @@
 from rubi_extension_conditional import ConditionalForm
 from rubi_extension_forms import RecordForm
 
-SECTIONS = ('1.2.2.7.m', '1.2.2.8.m')
+# The rules of 1.2.1.3 finish what the reciprocal charts leave.
+SECTIONS = ('1.2.1.3.m', '1.2.2.7.m', '1.2.2.8.m')
 NS = 'OSR.RubiExtension.QuarticQuotients.'
 SYMBOLIC_NS = 'OSR.RubiExtension.Trinomials.SymbolicBinomialOrder.'
 
@@ -72,17 +73,23 @@ def reciprocal_form(section, variant):
     pattern = f'Int[{mono}({wt})*(d_.+e_.*x_^2)^q_*({den})^p_,x]'
     m = 't^(m/2)*' if monomial else ''
     poly = '+'.join(a + (f'*t^{i}' if i > 1 else '*t' if i else '') for i, a in enumerate(coefficients))
-    def cubic(v):
-        h = f'(1-d*{v})'
-        return f'{h}*(a*e^2*{v}^2+{b}*e*{v}*{h}+c*{h}^2)/e^3'
+    lower = '-2*c*d' if pure else '(b*e-2*c*d)'
+    upper = 'a*e^2+c*d^2' if pure else 'a*e^2-b*d*e+c*d^2'
+    def radicands(v):
+        return f'e-d*e*{v}', f'c{"" if pure else "+"}{lower}*{v}+({upper})*{v}^2'
     source_quartic = 'a+c*x^4' if pure else 'a+b*x^2+c*x^4'
-    residual = f'(-({m}({poly})*(d+e*t)^(q+1/2)*(a+{b}*t+c*t^2)^(p+1/2)))/(2*e*Sqrt[{cubic("x")}])'
+    source_t = 'a+c*t^2' if pure else 'a+b*t+c*t^2'
+    left, right = radicands('x')
+    residual = (f'-(e*{m}({poly})*(d+e*t)^(q+1/2)*({source_t})^(p+1/2))/'
+                f'(2*Sqrt[{left}]*Sqrt[{right}])')
+    left, right = radicands('u')
     result = f'''With[{{u = 1/(d+e*x^2), t = (1-d*x)/(e*x)}},
-    With[{{f = {cubic('u')}}},
+    With[{{v = {left}, w = {right}}},
       ConditionalExpression[
-        (Sqrt[f]/(u^2*x*Sqrt[d+e*x^2]*Sqrt[{source_quartic}]))*
+        (Sqrt[v]*Sqrt[w]/(e^2*u^2*x*Sqrt[d+e*x^2]*Sqrt[{source_quartic}]))*
           Subst[Int[{residual},x],x,u],
-        Unequal[x,0] && Unequal[f,0] && Less[Abs[Arg[f]],Pi]]]]'''
+        Unequal[x,0] && Unequal[v,0] && Less[Abs[Arg[v]],Pi] &&
+        Unequal[w,0] && Less[Abs[Arg[w]],Pi]]]]'''
     params = list('acde' if pure else 'abcde') + list(coefficients) + ['p', 'q'] + (['m'] if monomial else [])
     discr = '-4*a*c' if pure else 'b^2-4*a*c'
     common = 'a+c*(d/e)^2' if pure else 'a-b*d/e+c*(d/e)^2'
@@ -90,15 +97,17 @@ def reciprocal_form(section, variant):
                  f'NeQ[{discr},0] && NeQ[{common},0] && IntegerQ[q+1/2] && IntegerQ[p+1/2]'
                  + (' && IntegerQ[m/2]' if monomial else ''))
     modes = f'{str(pure).lower()} {str(monomial).lower()} {degree}'
-    start = f'reciprocal_{section}_{variant.removesuffix("Reciprocal").lower()}'
+    start = f'split_reciprocal_{section}_{variant.removesuffix("Reciprocal").lower()}'
     statements = {domain: (RECIPROCAL_NS + start + '_holds_' + domain,
-                           f': ReciprocalStatement PowerExtension.{domain} {guard} {modes}')
+                           f': SplitReciprocalStatement PowerExtension.{domain} {guard} {modes}')
                   for domain, guard in [('real', '(0 < ·)'), ('complex', '(· ∈ Complex.slitPlane)')]}
     return ConditionalForm(pattern, result, selectors, statements, RECIPROCAL_DEFINITIONS)
 
 
 def conditional(rule):
     prefix = 'rubiExtension01_02_02_'
+    if not rule.name.startswith(prefix):
+        return None
     section, name = rule.name[len(prefix):len(prefix)+2], rule.name[len(prefix)+2:]
     if section == '07' and name in VARIANTS:
         return symbolic_form(name)
@@ -164,11 +173,16 @@ RECIPROCAL_DEFINITIONS = {
     RECIPROCAL_NS + 'rationalWeight': ''' (a b c d e : K) (w : K → K) (m j k : ℤ) (u : K) : K :=
   let t := inverseSquare d e u
   (-(t^m * w t * (linear d e t)^j * (quadratic a b c t)^k)) / (2*e)''',
-    RECIPROCAL_NS + 'chartPhase': ''' (I : FieldInterpretation K) (a b c d e x : K) : K :=
-  I.root (cubic a b c d e (reciprocalCoordinate d e x)) 2 / reciprocalSheet I a b c d e x''',
+    RECIPROCAL_NS + 'linearRadicand': ''' (d e u : K) : K := e*(1-d*u)''',
+    RECIPROCAL_NS + 'quadraticRadicand': ''' (a b c d e u : K) : K :=
+  c+(b*e-2*c*d)*u+(a*e^2-b*d*e+c*d^2)*u^2''',
+    RECIPROCAL_NS + 'splitSheet': ''' (I : FieldInterpretation K) (a b c d e u : K) : K :=
+  I.root (linearRadicand d e u) 2 * I.root (quadraticRadicand a b c d e u) 2''',
+    RECIPROCAL_NS + 'splitPhase': ''' (I : FieldInterpretation K) (a b c d e x : K) : K :=
+  splitSheet I a b c d e (reciprocalCoordinate d e x) / (e^2 * reciprocalSheet I a b c d e x)''',
     RECIPROCAL_NS + 'polynomialWeight': ''' (degree : ℕ) (A B C E t : K) : K :=
   A+B*t+(if degree < 2 then 0 else C*t^2)+(if degree < 3 then 0 else E*t^3)''',
-    RECIPROCAL_NS + 'ReciprocalStatement': ''' (P : PowerExtension I) (Off : K → Prop) (pure monomial : Bool) (degree : ℕ) : Prop :=
+    RECIPROCAL_NS + 'SplitReciprocalStatement': ''' (P : PowerExtension I) (Off : K → Prop) (pure monomial : Bool) (degree : ℕ) : Prop :=
   ∀ (A B C E a b c d e x : K) (M j k : ℤ),
     let b := if pure then 0 else b
     let m := if monomial then M else 0
@@ -176,11 +190,12 @@ RECIPROCAL_DEFINITIONS = {
     a*c*d*e ≠ 0 → b^2-4*a*c ≠ 0 → quadratic a b c (-d/e) ≠ 0 →
     P.powDefined (linear d e (x^2)) (2⁻¹ + ((j-1 : ℤ) : K)) →
     P.powDefined (quadratic a b c (x^2)) (2⁻¹ + ((k-1 : ℤ) : K)) →
-    x ≠ 0 → Off (cubic a b c d e (reciprocalCoordinate d e x)) →
+    x ≠ 0 → Off (linearRadicand d e (reciprocalCoordinate d e x)) →
+    Off (quadraticRadicand a b c d e (reciprocalCoordinate d e x)) →
     ∀ G : K → K,
-      HasDerivAt G (rationalWeight a b c d e w m j k (reciprocalCoordinate d e x) /
-        I.root (cubic a b c d e (reciprocalCoordinate d e x)) 2) (reciprocalCoordinate d e x) →
-      HasDerivAt (fun v => chartPhase I a b c d e v * G (reciprocalCoordinate d e v))
+      HasDerivAt G (e^2 * rationalWeight a b c d e w m j k (reciprocalCoordinate d e x) /
+        splitSheet I a b c d e (reciprocalCoordinate d e x)) (reciprocalCoordinate d e x) →
+      HasDerivAt (fun v => splitPhase I a b c d e v * G (reciprocalCoordinate d e v))
         (poweredSource P a b c d e w m j k x) x''',
     NS + 'reciprocalCoordinate': ''' (d e x : K) : K := (linear d e (x ^ 2))⁻¹''',
     NS + 'reciprocalSheet': ''' (I : FieldInterpretation K) (a b c d e x : K) : K :=
@@ -192,6 +207,4 @@ RECIPROCAL_DEFINITIONS = {
     NS + 'linear': ''' (d e t : K) : K := d + e * t''',
     NS + 'quadratic': ''' (a b c t : K) : K := a + b * t + c * t ^ 2''',
     NS + 'sheet': ''' (x r s : K) : K := x * r * s\n\nomit [CharZero K] in''',
-    NS + 'cubic': ''' (a b c d e u : K) : K :=
-  (1 - d * u) * (a * e ^ 2 * u ^ 2 + b * e * u * (1 - d * u) + c * (1 - d * u) ^ 2) / e ^ 3\n\nomit [CharZero K] in''',
 }

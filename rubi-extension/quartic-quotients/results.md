@@ -16,6 +16,13 @@ parameter component, or of precedence in a full released dispatcher.
 - The elliptic rules carry the signed sheet into `u=1/(d+e*x²)`.
   `ReciprocalWritten.lean` proves the phase quotient locally constant and
   identifies the written weight with the polynomial-fraction weight.
+  `ReciprocalSplitRoots.lean` proves the written rules, whose residual has
+  one root for the linear factor and one for the quadratic. With both under
+  one root, the released rules did not finish it with symbols for coefficients.
+  The rules of `1.2.1.3.m` (`SplitLinearPoles.lean` and
+  `SplitQuadraticFromPole.lean`) take a pole apart from half-integer orders
+  below −1, for which 1.2.1.3 has no released rule;
+  [`check_split_poles.py`](check_split_poles.py) checks both steps.
   `SplitFraction.lean` and `ConjugateTerminal.lean` construct the fractions;
   `ReciprocalReceiver.lean` links the real split, real conjugate-pair, and
   complex split cubic primitives to the written pullback. The shared cubic
