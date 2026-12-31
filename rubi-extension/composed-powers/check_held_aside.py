@@ -112,11 +112,22 @@ def check_input(body, rules):
 def main():
     arg = argparse.ArgumentParser(description=__doc__)
     arg.add_argument('corpus', type=Path)
-    source = arg.parse_args().corpus
+    arg.add_argument('--after', type=int, help='resume after the last fully reported ID')
+    args = arg.parse_args()
+    source = args.corpus
     if source.name != 'kept-aside.json':
         arg.error('supply only the held-aside input file')
     rows = json.loads(source.read_text())
     assert len(rows) == len({row['id'] for row in rows})
+    if args.after is not None:
+        ids = [row['id'] for row in rows]
+        if args.after not in ids:
+            arg.error('resume ID not in the input file')
+        rows = rows[ids.index(args.after)+1:]
+    # Pole sums can lose digits to cancellation before the stencil divides
+    # by the step. Leave working precision for both effects.
+    formula.mp.mp.dps = 70
+    formula.STEP = D('1e-17')
     rules = load_rules()
     for row in rows:
         body = parse(row['integrand'])

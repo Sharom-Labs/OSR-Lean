@@ -106,3 +106,30 @@ is after §9.3 #67 and before #68, so the current normalization and
 expansion retries (#63 and #64) also come first. A continuation that already closes
 there retains precedence. This is a source-level comparison of the
 selectors and known solved shapes, not a dispatched integration run.
+
+## Reserved inputs
+
+On the sampled local charts, 13 of 15 inputs closed in both domains:
+
+| Chart | Input IDs |
+| --- | --- |
+| S1, followed by the rational split and power or pole primitives | 25236, 25237, 25251, 25333, 25346, 25347, 25350, 25357 |
+| QA, the two signed-conic Appell moments | 25240, 25241, 25242, 25255, 25256 |
+
+Two did not close:
+
+- **25039:** the written L selector takes `x^m`, not `(e*x)^m`.
+  The screen does not introduce a fractional product-power split. It
+  found no matching extension for the scaled source as written.
+- **25339:** S transfers at lattice order `k=-1`, but `q=-2` has no
+  integer reciprocal for S1, S+ requires positive order, and S2 requires
+  zero order. The child of S was not closed by a checked terminal here.
+
+The check substituted fixed parameters and used two points per domain,
+with centered differences along both coordinate directions in the
+complex case. After the first 11 inputs, cancellation in the S1 pole
+sum exceeded the numerical error budget on the next input. That input
+and the three remaining inputs were checked at 70 decimal digits and
+step `10^-17`, without repeating completed inputs or changing any rule.
+These are local witnesses, not a claim about all parameter choices or
+about full release dispatch. The gaps in the ledger remain open.

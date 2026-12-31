@@ -369,6 +369,15 @@ def boundary_examples():
     c = D('.7')
     v = -1/c
     assert 1+c*v == 0 and 1-c*v == 2 and 2+v*v > 0
+    V = lambda x: 1/(c-2*c*x)
+    child = local_primitive(lambda w: power(2+w*w, p)/(w*(1-c*w)), v)
+    check('S2 artificial pole, unsplit', lambda x: -child(V(x)),
+          lambda x: power(2+V(x)**2, p)/x, D(1), False)
+    # Either L letter can be cut while the other and the source are regular.
+    for d, c, b, expected in ((2, -1, 3, (False, True)), (1, 1, -3, (True, False))):
+        a, b, c, d = map(D, (2, b, c, d))
+        assert a+b/(c+d) > 0
+        assert (off(-d/c), off(-a*d/(a*c+b))) == expected
     # Q can have a real source off the proposed chart or its Appell charts.
     assert -1+2*D(1)**2 > 0
     u = mp.sqrt(1 + D(2)**2)
