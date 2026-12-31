@@ -36,4 +36,4 @@ domains. Family notes go in `rubi-extension/exponentials/`.
 on two signed local charts. Its residuals use elementary moments where
 available, or the existing `HypergeometricPFQ` head. See the
 [family plan](../rubi-extension/lambert-w/plan.md) and
-[first verification](../rubi-extension/lambert-w/first-verification.md).
+[verification report](../rubi-extension/lambert-w/report.md).
