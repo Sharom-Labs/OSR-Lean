@@ -265,3 +265,23 @@ the quadratic coefficient formulas is zero (here `T` is viewed in `x²`).
 
 A general rational numerator still has to be reduced in `u` before the
 signed pullback. This one-pole rule does not replace the shared reduction.
+
+### Example: a pole at the whole quadratic branch
+
+For work problem 37902 take `D=1+x²` and `T=1+x⁴`. Then
+`u=1/D`, `Q=(u-1/2)²+1/4`, `P=-2*(u-1)*Q`, and the normalized
+numerator is `N=-u²/(4*Q)`. The conjugate roots are never used separately.
+The whole-quadratic pole correction is `A=u/(4*Q)`; the exact identity
+`N=P*A'+P'*A/2-1/2+u/4` demonstrates that it leaves no nonbranch pole.
+After centering the remainder at `r=1`, the coefficients of `1` and
+`u-r` are `-1/4` and `1/4`.
+
+With `q=-1/Sqrt[2]`, `g=Sqrt[2*(-q)^3]`, `k=(1-q)/2`, and the signed
+coordinate `w=x*Sqrt[u/(-q)]`, pull back those two moments using the
+written first- and second-kind terminal expressions. If `F` and `E`
+denote the two normalized primitives at `w`, the result is
+`A(u)*W+(q/(4*g))*(-F+q*E)`, where `W=u²*x*Sqrt[D*T]`.
+`CubicExample.lean` proves its derivative at every real `x`, including
+zero. The numerical replay evaluates the written terminal expressions
+on both sides and at zero; it supplies the checked correction above and
+does not claim that Rubi selects a shared reduction rule.

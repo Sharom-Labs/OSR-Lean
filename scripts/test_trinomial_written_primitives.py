@@ -112,6 +112,23 @@ class CubicTerminals(unittest.TestCase):
             for x in map(mp.mpf, ('-2', '-0.5', '0', '0.5', '2')):
                 self.close(mp.diff(primitive, x), mp.sqrt((1+x*x)*(1+x**4)))
 
+    def test_unsplit_work_37902_keeps_the_quadratic_branch_whole(self):
+        with mp.workdps(60):
+            q = -1 / mp.sqrt(2)
+            g = mp.sqrt(2 * (-q)**3)
+            k = (1-q)/2
+
+            def primitive(x):
+                u = 1/(1+x*x)
+                w = x * mp.sqrt(u/(-q))
+                W = u*u*x*mp.sqrt((1+x*x)*(1+x**4))
+                Q = (u-mp.mpf('0.5'))**2 + mp.mpf('0.25')
+                return W*u/(4*Q) + q/(4*g)*(-self.value('First', w, k=k)
+                                            + q*self.value('Second', w, k=k))
+
+            for x in map(mp.mpf, ('-2', '-0.5', '0', '0.5', '2')):
+                self.close(mp.diff(primitive, x), 1/(mp.sqrt(1+x*x)*(1+x**4)**mp.mpf('1.5')))
+
 
 class SharedFactorHandoff(unittest.TestCase):
     def test_bounded_work_37450_reaches_the_released_appell_result(self):

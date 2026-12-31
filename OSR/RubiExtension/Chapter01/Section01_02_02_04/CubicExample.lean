@@ -71,6 +71,65 @@ theorem unsplit_double_radical_example (x : ℝ) :
       (Real.sqrt_pos.2 (show 0 < 1 + x ^ 4 by positivity)).ne')).2
     rw [← pow_two, mul_pow, h₁, h₂]
 
+/-- Work problem 37902 on the real specialization `d=e=a=1, c=-1`
+in its minus-sign convention. Reduction keeps the conjugate pair in one
+quadratic and leaves only first- and second-kind moments. -/
+theorem unsplit_quadratic_branch_pole_example (x : ℝ) :
+    let Q : ℝ → ℝ := fun u => (u - 1 / 2) ^ 2 + (1 / 2) ^ 2
+    let q := orientation (-2) * distance 1 (1 / 2) (1 / 2)
+    let g := scale (-2) 1 (1 / 2) (1 / 2)
+    let k := modulus (-2) 1 (1 / 2) (1 / 2)
+    HasDerivAt (fun v =>
+      let u := reciprocal 1 1 v
+      let w := signed 1 1 1 (1 / 2) (1 / 2) v
+      let φ := amplitude w
+      u / (4 * Q u) * sheet (-2) 1 (1 / 2) (1 / 2) w +
+        (q / g) * (-first k φ / 4 + q * second k φ / 4))
+      (1 / (sqrt (1 + x ^ 2) * ((1 + x ^ 4) * sqrt (1 + x ^ 4)))) x := by
+  intro Q q g k
+  let u := reciprocal 1 1 x
+  let A : ℝ → ℝ := fun v => v / (4 * Q v)
+  let slope := (Q u - u * (2 * (u - 1 / 2))) / (4 * Q u ^ 2)
+  have hD : 0 < linear 1 1 (x ^ 2) := by unfold linear; positivity
+  have hu : u ≠ 0 := div_ne_zero one_ne_zero hD.ne'
+  have hQ : 0 < Q u := by dsimp [Q]; positivity
+  have ha : HasDerivAt A slope u := by
+    have hQ' : HasDerivAt Q (2 * (u - 1 / 2)) u := by
+      simpa only [Q, Nat.cast_ofNat, Nat.reduceSub, pow_one, mul_one, id_eq, Pi.pow_apply] using
+        (((hasDerivAt_id u).sub_const (1 / 2)).pow 2).add_const ((1 / 2 : ℝ) ^ 2)
+    refine ((hasDerivAt_id u).fun_div (hQ'.const_mul 4) (mul_ne_zero (by norm_num) hQ.ne')).congr_deriv ?_
+    dsimp [slope]
+    field_simp [hQ.ne']
+  have hDec : numerator 1 0 1 1 1 1 0 0 (-1) u =
+      cubic (-2) 1 (1 / 2) (1 / 2) u * slope +
+      cubicSlope (-2) 1 (1 / 2) (1 / 2) u * A u / 2 + (-1 / 2 + 1 / 4 * u + 0 / u) := by
+    unfold numerator cubic cubicSlope A slope anchor quad
+    simp only [zpow_zero, zpow_neg_one, Int.reduceNeg, Int.reduceMul, Int.sub_zero, mul_one, zero_div, add_zero]
+    norm_num at *
+    field_simp [hQ.ne', hu]
+    dsimp [Q]
+    ring
+  have h := hermite_terminal (a := 1) (b := 0) (c := 1) (d := 1) (e := 1) (f := 1)
+    (h₀ := -1 / 2) (h₁ := 1 / 4) (h₂ := 0) (j := 0) (k := 0) (l := -1)
+    (A := A) (A' := slope) (by norm_num) (by norm_num) (by norm_num) (by norm_num) hD
+  dsimp only at h
+  rw [show -(1 : ℝ) * quad 1 0 1 (anchor 1 1) = -2 by norm_num [quad, anchor],
+    show (1 : ℝ) / 1 = 1 by norm_num,
+    show center 1 0 1 (anchor 1 1) = 1 / 2 by norm_num [center, quad, anchor],
+    show height 1 0 1 (anchor 1 1) = 1 / 2 by
+      unfold height
+      rw [show (4 : ℝ) * 1 * 1 - 0 ^ 2 = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+      norm_num [quad, anchor]] at h
+  obtain ⟨J, _, hF⟩ := h ha hDec
+  refine (hF.congr_of_eventuallyEq (.of_forall fun v => ?_)).congr_deriv ?_
+  · dsimp only [A, q, k, g]
+    simp only [zero_div, zero_mul, add_zero]
+    ring
+  · simp only [quad, linear, mul_one, one_mul, zero_mul, add_zero, ← pow_mul, Nat.reduceMul,
+      mul_zero, zpow_zero, zpow_neg_one]
+    simp only [div_eq_mul_inv, mul_inv, one_mul]
+    ring
+
 /-- A family of unsplit examples covering all four pole guards. The only
 pole after substitution is simple, so there is no algebraic correction. -/
 theorem simple_pole_examples {e β x : ℝ} (he : e ≠ 0) (hβ : 0 < β) (hx : 0 < 1 + e * x ^ 2) :
