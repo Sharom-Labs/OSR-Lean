@@ -442,3 +442,6 @@ integration.rubi01_02_01_05Version4_16Rule007QuadraticBinomialPowerTimesQuadrati
 
 # The two endpoint order reductions use the original trinomial base.
 integration.rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction
+
+# Keep the affine factor inside its original variable power.
+integration.rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAsPrinted
