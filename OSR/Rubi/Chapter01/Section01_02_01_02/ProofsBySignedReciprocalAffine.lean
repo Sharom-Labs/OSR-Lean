@@ -4,6 +4,9 @@ public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRule063AndVersion4_16R
 public import OSR.Toolkit.BalancedAffineReciprocal
 public import OSR.Toolkit.VariantCoverage
 import OSR.FractionalPower.RealCounterexample
+-- The coverage source row also exports the existing refutations.
+import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsOfWrittenNegativeDiscriminants -- shake: keep
+import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsReciprocalAffineQuadraticComplex -- shake: keep
 
 @[expose] public section
 noncomputable section
@@ -38,7 +41,14 @@ open SignedReciprocalAffine
 /-- Take the reciprocal of the moving affine factor. No discriminant root,
 Gauss head, or sign restriction on a defined quadratic power is required. -/
 def rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedFormByReciprocalAffine : CalculusRule :=
-  { movingRule rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedForm true with conditions := movingConditions }
+  { rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedForm with
+    id := rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedForm.id ++ "ByReciprocalAffine"
+    shape := .antiderivSubst
+    conditions := movingConditions
+    result := mul factor (v "I1")
+    integrals := [("I1", power (radicand true) (v "p"))]
+    substs := [("I1", coordinate)]
+    offCutReal := [], offCutComplex := [], excluded := [] }
 
 theorem rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedFormByReciprocalAffine_holds_real : rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedFormByReciprocalAffine.HoldsForAllExponents .real :=
   movingRule_holds_real_of_conditions rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedForm true rfl rfl (fun _ hc =>

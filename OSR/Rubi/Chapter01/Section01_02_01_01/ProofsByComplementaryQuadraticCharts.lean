@@ -24,15 +24,19 @@ open QuadraticGaussOppositeCharts (v z add mul quadraticExpr disc discTest order
 
 /-- The principal stationary root with the corresponding local Gauss chart. -/
 def rubi01_02_01_01Rule024QuadraticPowerClosedFormOnPrincipalRootChart : CalculusRule :=
-  { QuadraticGaussOppositeCharts.chart false with
+  { rubi01_02_01_01Rule024QuadraticPowerClosedForm with
     id := rubi01_02_01_01Rule024QuadraticPowerClosedForm.id ++ "OnPrincipalRootChart"
-    legacyId := rubi01_02_01_01Rule024QuadraticPowerClosedForm.legacyId }
+    conditions := QuadraticGaussOppositeCharts.tests
+    result := QuadraticGaussOppositeCharts.result false
+    offCutComplex := [QuadraticGaussOppositeCharts.cut false] }
 
 /-- The opposite stationary root gives the complementary local Gauss chart. -/
 def rubi01_02_01_01Rule024QuadraticPowerClosedFormOnOppositeRootChart : CalculusRule :=
-  { QuadraticGaussOppositeCharts.chart true with
+  { rubi01_02_01_01Rule024QuadraticPowerClosedForm with
     id := rubi01_02_01_01Rule024QuadraticPowerClosedForm.id ++ "OnOppositeRootChart"
-    legacyId := rubi01_02_01_01Rule024QuadraticPowerClosedForm.legacyId }
+    conditions := QuadraticGaussOppositeCharts.tests
+    result := QuadraticGaussOppositeCharts.result true
+    offCutComplex := [QuadraticGaussOppositeCharts.cut true] }
 
 def rubi01_02_01_01Rule024QuadraticPowerClosedFormOnPrincipalRootChart.heads : List HeadSemantics := rubi01_02_01_01Rule024QuadraticPowerClosedForm.heads
 
