@@ -34,16 +34,17 @@ class TimeBudget(Exception):
 
 @contextmanager
 def time_budget(seconds):
+    """Stop after so many seconds of processor time, however busy the machine is."""
     def expire(*_):
         raise TimeBudget
 
-    old = signal.signal(signal.SIGALRM, expire)
-    signal.setitimer(signal.ITIMER_REAL, seconds)
+    old = signal.signal(signal.SIGPROF, expire)
+    signal.setitimer(signal.ITIMER_PROF, seconds)
     try:
         yield
     finally:
-        signal.setitimer(signal.ITIMER_REAL, 0)
-        signal.signal(signal.SIGALRM, old)
+        signal.setitimer(signal.ITIMER_PROF, 0)
+        signal.signal(signal.SIGPROF, old)
 
 
 def emit(row, domain, d, verdict='not examined', witness='', reason=''):
