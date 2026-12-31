@@ -101,6 +101,19 @@ theorem negative_moment_step [CharZero 𝕜] (C : TrigAndExpLaws I) {J : 𝕜 �
   field_simp
   ring
 
+/-- `negativeMoment E J₀ r k` is the finite recurrence for order `-k`. -/
+noncomputable def negativeMoment [CharZero 𝕜] (E J₀ : 𝕜 → 𝕜) (r : 𝕜) : ℕ → 𝕜 → 𝕜
+  | 0 => J₀
+  | k + 1 => fun v => (r * negativeMoment E J₀ r k v - E (r * v) / v ^ (k + 1)) / (↑k + 1)
+
+/-- Induction closes every nonpositive integer order from the logarithmic base. -/
+theorem negative_moment_all_orders [CharZero 𝕜] (C : TrigAndExpLaws I) {J₀ : 𝕜 → 𝕜}
+    {r t : 𝕜} (k : ℕ) (ht : t ≠ 0) (h₀ : HasDerivAt J₀ (I.exp (r * t) / t) t) :
+    HasDerivAt (negativeMoment I.exp J₀ r k) (I.exp (r * t) / t ^ (k + 1)) t := by
+  induction k with
+  | zero => simpa [negativeMoment] using h₀
+  | succ k ih => exact negative_moment_step C k ht ih
+
 /-- The written ordinary moment over `ℝ`. -/
 theorem ordinary_moment_holds_real {s r t : ℝ} (hs : ¬IsNonpositiveInteger s)
     (hp : PowerExtension.real.powDefined t s) :
