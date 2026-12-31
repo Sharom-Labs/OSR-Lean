@@ -27529,3 +27529,5 @@ integration.rubi01_02_03_04Rule006TwoXPowersTimesBinomialPowerRewritingAsWritten
 integration.rubi01_02_03_04Rule111XPowerTimesTwoBinomialPowersRewritingAsWritten	=e6049ba1e5
 integration.rubi01_02_03_04Rule114XPowerTimesBinomialPowerTimesPowerOfXPowerSumRewritingAsWritten	=e6049ba1e5
 integration.rubi01_02_03_03Rule056TwoBinomialPowersRewritingByNestedRationalBase	corrected: Clear the negative coordinate order inside the base without splitting its principal power or imposing additional cuts.
+integration.rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReductionByLowerEndpoint	corrected: Isolate the lowest monomial by differentiating x times the weight times the raised original trinomial power, divided by x^q. The original trinomial remains the base of both powers.
+integration.rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReductionByUpperEndpoint	corrected: Isolate the highest monomial by differentiating x times the weight times the raised original trinomial power, divided by x^r. The original trinomial remains the base of both powers.
