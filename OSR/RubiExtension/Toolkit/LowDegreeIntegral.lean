@@ -164,4 +164,45 @@ theorem complex_low_degree_square_pullback {x y : ℂ} {R Y : ℂ → ℂ} {P S 
     · exact mul_ne_zero (hx (by simpa only [Bool.not_eq_true] using h)) hy
   exact square_pullback_low_degree j odd hx hj hy hY hr (complex_low_degree_integral hP hQ hdeg hn hYd hs)
 
+/-- A collision in a real cubic or quartic automatically takes the
+rational/conic path. The source's rational part is not altered before the
+original sheet is normalized. -/
+theorem real_collision_square_pullback {x y : ℝ} {R Y : ℝ → ℝ} {P : Polynomial ℝ}
+    (j : ℤ) (odd : Bool) (hx : odd = false → x ≠ 0) (hj : j < 0 → x ≠ 0) (hy : y ≠ 0)
+    (hY : Y (x^2) = if odd then y else x*y) (hYd : DifferentiableAt ℝ Y (x^2))
+    (hs : (fun t => Y t^2) =ᶠ[𝓝 (x^2)] P.eval) (hr : RationalGerm (x^2) R)
+    (hP : P.natDegree ≤ 4) (hc : ¬Squarefree P) :
+    ∃ F : ℝ → ℝ, HasDerivAt (fun t => (2 : ℝ)⁻¹*F (t^2))
+      (x^(2*j+(if odd then 1 else 0 : ℤ))*R (x^2)/y) x := by
+  have hne : Y (x^2) ≠ 0 := by
+    rw [hY]
+    split <;> rename_i ho
+    · exact hy
+    · exact mul_ne_zero (hx (by simpa only [Bool.not_eq_true] using ho)) hy
+  have hP₀ : P ≠ 0 := by
+    intro h
+    exact (pow_ne_zero 2 hne) (by simpa [h] using hs.self_of_nhds)
+  obtain ⟨S,Q,_,hQ,he,hd⟩ := polynomial_collision_low_degree hP₀ hP hc
+  exact real_low_degree_square_pullback j odd hx hj hy hY hYd hs hr he hQ hd
+
+/-- The complex collision also takes the conic path without any elliptic
+chart choice, while keeping the original complex sheet. -/
+theorem complex_collision_square_pullback {x y : ℂ} {R Y : ℂ → ℂ} {P : Polynomial ℂ}
+    (j : ℤ) (odd : Bool) (hx : odd = false → x ≠ 0) (hj : j < 0 → x ≠ 0) (hy : y ≠ 0)
+    (hY : Y (x^2) = if odd then y else x*y) (hYd : DifferentiableAt ℂ Y (x^2))
+    (hs : (fun t => Y t^2) =ᶠ[𝓝 (x^2)] P.eval) (hr : RationalGerm (x^2) R)
+    (hP : P.natDegree ≤ 4) (hc : ¬Squarefree P) :
+    ∃ F : ℂ → ℂ, HasDerivAt (fun t => (2 : ℂ)⁻¹*F (t^2))
+      (x^(2*j+(if odd then 1 else 0 : ℤ))*R (x^2)/y) x := by
+  have hne : Y (x^2) ≠ 0 := by
+    rw [hY]
+    split <;> rename_i ho
+    · exact hy
+    · exact mul_ne_zero (hx (by simpa only [Bool.not_eq_true] using ho)) hy
+  have hP₀ : P ≠ 0 := by
+    intro h
+    exact (pow_ne_zero 2 hne) (by simpa [h] using hs.self_of_nhds)
+  obtain ⟨S,Q,_,hQ,he,hd⟩ := polynomial_collision_low_degree hP₀ hP hc
+  exact complex_low_degree_square_pullback j odd hx hj hy hY hYd hs hr he hQ hd
+
 end OSR.RubiExtension.Toolkit

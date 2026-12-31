@@ -65,6 +65,47 @@ theorem polynomial_squarefree_decomposition {K : Type*} [Field K]
         omega
     _ = S^2*Q := by dsimp [S,Q]; ac_rfl
 
+/-- A meeting of two labeled branch roots makes the monic product
+non-squarefree, including a binomial root meeting the monomial root. -/
+theorem not_squarefree_split_collision {ι K : Type*} [Field K]
+    (T : Finset ι) (ρ : ι → K) (q : K) {i j : ι}
+    (hi : i ∈ T) (hj : j ∈ T) (hij : i ≠ j) (he : ρ i = ρ j) :
+    ¬ Squarefree (C q * ∏ k ∈ T, (X-C (ρ k))) := by
+  classical
+  let f (k : ι) := X-C (ρ k)
+  have hJ : j ∈ T.erase i := Finset.mem_erase.mpr ⟨hij.symm,hj⟩
+  intro hs
+  have hu : IsUnit (f i) := by
+    refine hs (f i) ⟨C q * ∏ k ∈ (T.erase i).erase j, f k, ?_⟩
+    change C q * (∏ k ∈ T, f k) = _
+    rw [← T.mul_prod_erase f hi, ← (T.erase i).mul_prod_erase f hJ]
+    have h : f j = f i := by simp only [f,he]
+    rw [h]
+    ac_rfl
+  have hd := degree_eq_zero_of_isUnit hu
+  rw [show (f i).degree = 1 by simp [f]] at hd
+  exact one_ne_zero hd
+
+/-- If a radicand of degree at most four has a repeated factor, its
+squarefree part has degree at most two. In particular this does not require
+choosing roots, or deciding which pair of radicand factors collided. -/
+theorem polynomial_collision_low_degree {K : Type*} [Field K]
+    {P : Polynomial K} (hP : P ≠ 0) (hd : P.natDegree ≤ 4) (hc : ¬Squarefree P) :
+    ∃ S Q : Polynomial K, S.Monic ∧ Squarefree Q ∧ P = S^2*Q ∧ Q.natDegree ≤ 2 := by
+  obtain ⟨S,Q,hS,hQ,he⟩ := polynomial_squarefree_decomposition hP
+  have hS₀ : S.natDegree ≠ 0 := by
+    intro h
+    have h₁ : S = 1 := by
+      rw [eq_C_of_natDegree_eq_zero h]
+      have hcoeff := hS.coeff_natDegree
+      rw [h] at hcoeff
+      simp [hcoeff]
+    apply hc
+    simpa only [he, h₁, one_pow, one_mul] using hQ
+  have hdeg : P.natDegree = 2*S.natDegree + Q.natDegree := by
+    rw [he, natDegree_mul (pow_ne_zero _ hS.ne_zero) hQ.ne_zero, natDegree_pow]
+  exact ⟨S,Q,hS,hQ,he,by omega⟩
+
 /-- Divide the original sheet by the removed square factor. At a regular
 point, division by that factor cannot introduce a pole. The rational
 coefficient acquires exactly the same divisor as the sheet. -/

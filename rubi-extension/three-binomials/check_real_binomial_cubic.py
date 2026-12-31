@@ -48,4 +48,19 @@ for x in map(mp.mpf, ('-2.2', '2.8')):
     F = primitive(tuple(map(mp.mpf, (1, 4, 9))), -1, x*x, Y(x*x), 0, 0, [(mp.mpf(0), 1)])
     got = mp.diff(lambda z: F(z*z)/2, x)
     assert abs(got-1/(x*Y(x*x))) < mp.mpf('1e-55'), (x, got)
-print('Real binomial cubics: exact Hermite split and nine derivative checks passed')
+# The chart has a branch at t=0, but the source is regular there. The
+# third binomial leaves a genuine Pi term along with both F and E.
+R0 = (1+t)*(4+t)/(1+2*t)
+assert sp.apart(R0, t) == t/2+sp.Rational(9, 4)+sp.Rational(7, 4)/(1+2*t)
+F0 = primitive(tuple(map(mp.mpf, (-4, -1, 0))), 1, mp.mpf(1), mp.sqrt(10),
+               mp.mpf(9)/4, mp.mpf(1)/2, [(-mp.mpf(1)/2, mp.mpf(7)/8)])
+
+
+def joined_cubic(x):
+    return mp.sign(x)*(F0(x*x)-F0(0))/2
+
+
+for x in map(mp.mpf, ('-0.4', '0', '0.4')):
+    expected = mp.sqrt(1+x*x)*mp.sqrt(4+x*x)/(1+2*x*x)
+    assert abs(mp.diff(joined_cubic, x)-expected) < mp.mpf('1e-55'), x
+print('Real binomial cubics: exact Hermite splits and twelve derivative checks passed')

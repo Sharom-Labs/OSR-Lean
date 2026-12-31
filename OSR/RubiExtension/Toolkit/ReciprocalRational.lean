@@ -52,30 +52,22 @@ private theorem reciprocal_factor {s x r : K} (hx : x ≠ s) (hr : r ≠ s) :
 
 /-- Transport of a split rational coefficient. `none` indexes the new
 pole at zero; the moved center itself is deleted from the old index set. -/
-theorem reciprocal_split_rational {ι : Type*} {S : Finset ι} {ρ : ι → K} {s x : K}
-    (hs : x ≠ s) (hρ : Set.Pairwise ↑S fun i j => ρ i ≠ ρ j) (hx : ∀ i ∈ S, x ≠ ρ i)
+theorem reciprocal_split_rational_uniform {ι : Type*} {S : Finset ι} {ρ : ι → K} {s : K}
+    (hρ : Set.Pairwise ↑S fun i j => ρ i ≠ ρ j)
     (n : ι → ℕ) (N : Polynomial K) :
-    let v := (x-s)⁻¹
     let T := (S.filter fun i => ρ i ≠ s).insertNone
     let τ (i : Option ι) := i.elim 0 fun j => (ρ j-s)⁻¹
     let e (i : Option ι) := i.elim N.natDegree n
-    Set.Pairwise ↑T (fun i j => τ i ≠ τ j) ∧ (∀ i ∈ T, v ≠ τ i) ∧
-      ∃ M : Polynomial K,
+    Set.Pairwise ↑T (fun i j => τ i ≠ τ j) ∧ ∃ M : Polynomial K,
+      ∀ x, x ≠ s → (∀ i ∈ S, x ≠ ρ i) →
+      let v := (x-s)⁻¹
+      (∀ i ∈ T, v ≠ τ i) ∧
         M.eval v / (∏ i ∈ T, (v-τ i)^e i) = N.eval x / (∏ i ∈ S, (x-ρ i)^n i) := by
   classical
-  intro v T τ e
+  intro T τ e
   let S₀ := S.filter fun i => ρ i ≠ s
-  have hV : v ≠ 0 := inv_ne_zero (sub_ne_zero.mpr hs)
   have hm (i : ι) (h : some i ∈ T) : i ∈ S ∧ ρ i ≠ s := Finset.mem_filter.mp (Finset.some_mem_insertNone.mp h)
-  have hτ (i : ι) (hi : i ∈ S) : v ≠ (ρ i-s)⁻¹ := by
-    intro he
-    exact hx i hi (sub_left_inj.mp (inv_injective he))
-  have ht : ∀ i ∈ T, v ≠ τ i := by
-    intro i hi
-    cases i with
-    | none => exact hV
-    | some i => exact hτ i (hm i hi).1
-  refine ⟨?_,ht,?_⟩
+  refine ⟨?_,?_⟩
   · intro i hi j hj hij
     cases i with
     | none =>
@@ -91,6 +83,18 @@ theorem reciprocal_split_rational {ι : Type*} {S : Finset ι} {ρ : ι → K} {
         exact hρ (hm i hi).1 (hm j hj).1 hij' (sub_left_inj.mp (inv_injective he))
   · let L := ∏ i ∈ S₀, (s-ρ i)^n i
     let E := ∑ i ∈ S, n i
+    refine ⟨C L⁻¹ * X^E * reciprocalNumerator N s, ?_⟩
+    intro x hs hx v
+    have hV : v ≠ 0 := inv_ne_zero (sub_ne_zero.mpr hs)
+    have hτ (i : ι) (hi : i ∈ S) : v ≠ (ρ i-s)⁻¹ := by
+      intro he
+      exact hx i hi (sub_left_inj.mp (inv_injective he))
+    have ht : ∀ i ∈ T, v ≠ τ i := by
+      intro i hi
+      cases i with
+      | none => exact hV
+      | some i => exact hτ i (hm i hi).1
+    refine ⟨ht,?_⟩
     have hL : L ≠ 0 := Finset.prod_ne_zero_iff.mpr fun i hi =>
       pow_ne_zero _ (sub_ne_zero.mpr (Finset.mem_filter.mp hi).2.symm)
     have hD : (∏ i ∈ S, (x-ρ i)^n i)*v^E = L*(∏ i ∈ S₀, (v-(ρ i-s)⁻¹)^n i) := by
@@ -104,7 +108,6 @@ theorem reciprocal_split_rational {ι : Type*} {S : Finset ι} {ρ : ι → K} {
         change ((x-s)*(x-s)⁻¹)^n i = 1
         rw [mul_inv_cancel₀ (sub_ne_zero.mpr hs), one_pow]
       · rw [ite_eq_left hi, mul_comm (x-ρ i) v, reciprocal_factor hs hi, mul_pow]
-    refine ⟨C L⁻¹ * X^E * reciprocalNumerator N s, ?_⟩
     simp only [eval_mul, eval_C, eval_pow, eval_X, T, Finset.prod_insertNone]
     simp only [τ, e, Option.elim_none, Option.elim_some, sub_zero]
     rw [eval_reciprocalNumerator N hs]
@@ -117,5 +120,19 @@ theorem reciprocal_split_rational {ι : Type*} {S : Finset ι} {ρ : ι → K} {
     simp only [one_div]
 
     linear_combination v^N.natDegree * N.eval x * hD
+
+/-- Evaluate the fixed reciprocal rational coefficient at a regular point. -/
+theorem reciprocal_split_rational {ι : Type*} {S : Finset ι} {ρ : ι → K} {s x : K}
+    (hs : x ≠ s) (hρ : Set.Pairwise ↑S fun i j => ρ i ≠ ρ j) (hx : ∀ i ∈ S, x ≠ ρ i)
+    (n : ι → ℕ) (N : Polynomial K) :
+    let v := (x-s)⁻¹
+    let T := (S.filter fun i => ρ i ≠ s).insertNone
+    let τ (i : Option ι) := i.elim 0 fun j => (ρ j-s)⁻¹
+    let e (i : Option ι) := i.elim N.natDegree n
+    Set.Pairwise ↑T (fun i j => τ i ≠ τ j) ∧ (∀ i ∈ T, v ≠ τ i) ∧
+      ∃ M : Polynomial K,
+        M.eval v / (∏ i ∈ T, (v-τ i)^e i) = N.eval x / (∏ i ∈ S, (x-ρ i)^n i) := by
+  obtain ⟨hT,M,h⟩ := reciprocal_split_rational_uniform (s := s) hρ n N
+  exact ⟨hT,(h x hs hx).1,M,(h x hs hx).2⟩
 
 end OSR.RubiExtension.Toolkit

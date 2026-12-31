@@ -783,3 +783,32 @@ it no longer needs an independent limit calculation for each chart.
 components and both sheets, and a signed square pullback at zero. The
 fixed-anchor and gluing results are toolkit lemmas, not additional Rubi
 rules.
+
+### Real square-chart endpoints
+
+`real_two_radical_even_at_zero` in `RealBinomialCubic.lean` and
+`real_three_binomial_even_at_zero` in `RealThreeBinomialEven.lean` concern distinct
+nonzero binomial roots, positive intercepts of the fractional factors,
+and nonnegative even monomial order. They prove the derivative on a whole
+neighborhood of `x=0`, not just at the join. The positive `t=x²` primitive
+has a fixed anchor; its two signed pullbacks have opposite orientations.
+`RealSquareEndpoint.lean` matches their constants without differentiating
+a principal square root at zero. In the quartic case the rational transport
+and Hermite coefficients are fixed even if the least root is zero and the
+reciprocal chart goes to infinity as `x → 0`.
+
+The cubic Python check includes a genuine third-kind term at the endpoint;
+the quartic check includes a least root of zero and compares a stable
+complementary-amplitude evaluation with the fixed-anchor formula. Each
+checks both sides and the derivative at zero. These are real coverage
+lemmas, not changes to the written rules or complex chart selection.
+
+The collision test is now sufficient to select B4 in the toolkit. In
+`SquarefreeSheet.lean`, two equal labeled roots of a split radicand make
+its polynomial non-squarefree, including when one root is the monomial
+root at zero. For degree at most four, non-squarefreeness forces at least
+two degrees into the removed square, so the remaining curve is rational
+or conic. The real and complex collision pullbacks in
+`LowDegreeIntegral.lean` no longer require the caller to supply the square
+factor or prove a bound on the reduced degree. They apply on the regular
+source sheet, not at a point where the sheet itself vanishes.

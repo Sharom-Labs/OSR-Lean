@@ -2,6 +2,7 @@ module
 
 public import OSR.RubiExtension.Toolkit.RealSplitCubicIntegral
 import OSR.RubiExtension.Toolkit.RealBinomialNormalization
+import OSR.RubiExtension.Toolkit.RealSquareEndpoint
 import OSR.RubiExtension.Toolkit.SquareNormalization
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Fin.VecNotation
@@ -157,6 +158,123 @@ theorem real_two_radical_even_primitive {x : ℝ} (hx : x ≠ 0)
   rw [real_half_order hU p,real_half_order hV q]
   change x^(2*j)*(U (x^2)^(p+1)*V (x^2)^(q+1)*W (x^2)^r)/(Real.sqrt (U (x^2))*Real.sqrt (V (x^2))) = _
   simp only [div_eq_mul_inv,mul_inv]
+  ring
+
+/-- At zero the two-radical even-weight case has a branch in `t=x²`,
+not a source singularity. Choose a single cubic primitive for positive
+`t` near zero and match its two signed pullbacks in the original variable. -/
+theorem real_two_radical_even_at_zero (a b c d e f : ℝ) (j p q r : ℤ)
+    (hb : b ≠ 0) (hd : d ≠ 0) (hf : f ≠ 0) (ha : 0 < a) (hc : 0 < c) (hj : 0 ≤ j)
+    (hinj : Function.Injective ![0, -a/b, -c/d, -e/f]) :
+    let ρ : Fin 4 → ℝ := ![0, -a/b, -c/d, -e/f]
+    let σ (i : Fin 3) := ρ i.castSucc
+    let Y (t : ℝ) := Real.sqrt t*(Real.sqrt (a+b*t)*Real.sqrt (c+d*t))
+    ∃ l m s : ℝ, l < m ∧ m < s ∧ (∀ t, (∏ i, (t-σ i)) = (t-l)*(t-m)*(t-s)) ∧
+      let poles := (Finset.univ : Finset (Fin 4)).filter fun i => ρ i ≠ l ∧ ρ i ≠ m ∧ ρ i ≠ s
+      ∃ (w : ℝ) (D : ℝ → ℝ) (A B : ℝ) (C : Fin 4 → ℝ) (L R : ℝ), 0 < w ∧
+        let G (x : ℝ) := (2 : ℝ)⁻¹ * (D (x^2)*Y (x^2) +
+          realSplitCubicPrimitive poles ρ C l m s (b*d) w (Y w) A B (x^2))
+        ∀ᶠ x in 𝓝 (0 : ℝ),
+          HasDerivAt (fun t => if t < 0 then -G t - L else if 0 < t then G t - R else 0)
+            (x^(2*j)*(a+b*x^2)^((1/2 : ℝ)+(p : ℝ))*(c+d*x^2)^((1/2 : ℝ)+(q : ℝ))*(e+f*x^2)^r) x := by
+  intro ρ σ Y
+  let n (i : Fin 4) := (-(![j,p+1,q+1,r] i : ℤ)).toNat
+  let U (t : ℝ) := a+b*t
+  let V (t : ℝ) := c+d*t
+  let W (t : ℝ) := e+f*t
+  let y (t : ℝ) := Real.sqrt (U t)*Real.sqrt (V t)
+  have hUf (t : ℝ) : U t = b*(t-ρ 1) := by change a+b*t = b*(t-(-a/b)); field_simp [hb]; ring
+  have hVf (t : ℝ) : V t = d*(t-ρ 2) := by change c+d*t = d*(t-(-c/d)); field_simp [hd]; ring
+  have hWf (t : ℝ) : W t = f*(t-ρ 3) := by change e+f*t = f*(t-(-e/f)); field_simp [hf]; ring
+  obtain ⟨l,m,s,hlm,hms,hsort⟩ := sorted_three_factors σ (hinj.comp (Fin.castSucc_injective 3))
+  have hdu (t : ℝ) : DifferentiableAt ℝ U t := by dsimp [U]; fun_prop
+  have hdv (t : ℝ) : DifferentiableAt ℝ V t := by dsimp [V]; fun_prop
+  have hdw (t : ℝ) : DifferentiableAt ℝ W t := by dsimp [W]; fun_prop
+  have hU₀ : 0 < U 0 := by simpa [U] using ha
+  have hV₀ : 0 < V 0 := by simpa [V] using hc
+  have hposU : ∀ᶠ t in 𝓝 0, 0 < U t := continuousAt_const.eventually_lt (hdu 0).continuousAt hU₀
+  have hposV : ∀ᶠ t in 𝓝 0, 0 < V t := continuousAt_const.eventually_lt (hdv 0).continuousAt hV₀
+  have hρ₀ (i : Fin 4) (hi : i ≠ 0) : (0 : ℝ) ≠ ρ i := fun h => hi (hinj h.symm)
+  have he : e ≠ 0 := by
+    intro hz
+    have h3 := hρ₀ 3 (by decide)
+    apply h3
+    change 0 = -e/f
+    simp [hz]
+  have hreg : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∀ i, t ≠ ρ i := by
+    rw [Filter.eventually_all]
+    intro i
+    by_cases hi : i = 0
+    · subst i
+      exact (show ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < t from self_mem_nhdsWithin).mono fun _ h => h.ne'
+    · exact (continuousAt_id.eventually_ne (hρ₀ i hi)).filter_mono nhdsWithin_le_nhds
+  have hQ₀ (t : ℝ) : t*U t*V t = (b*d)*((t-l)*(t-m)*(t-s)) := by
+    rw [← hsort, Fin.prod_univ_succ, Fin.prod_univ_succ, Fin.prod_univ_one, hUf, hVf]
+    change t*(b*(t-ρ 1))*(d*(t-ρ 2)) = (b*d)*((t-0)*((t-ρ 1)*(t-ρ 2)))
+    ring
+  have hY : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < Y t ∧ Y t ^ 2 = (b*d)*((t-l)*(t-m)*(t-s)) ∧
+      HasDerivAt Y ((b*d)*((t-m)*(t-s)+(t-l)*(t-s)+(t-l)*(t-m))/(2*Y t)) t ∧
+      ∀ i ∈ (Finset.univ : Finset (Fin 4)), t ≠ ρ i := by
+    filter_upwards [hposU.filter_mono nhdsWithin_le_nhds, hposV.filter_mono nhdsWithin_le_nhds,
+      hreg, (show ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < t from self_mem_nhdsWithin)] with t hu hv ht ht₀
+    have hp : 0 < Y t := mul_pos (Real.sqrt_pos.mpr ht₀) (mul_pos (Real.sqrt_pos.mpr hu) (Real.sqrt_pos.mpr hv))
+    have hy : DifferentiableAt ℝ Y t := (Real.hasDerivAt_sqrt ht₀.ne').differentiableAt.mul
+      (((Real.hasDerivAt_sqrt hu.ne').differentiableAt.comp _ (hdu t)).mul
+        ((Real.hasDerivAt_sqrt hv.ne').differentiableAt.comp _ (hdv t)))
+    have hQ : HasDerivAt (fun x => (b*d)*((x-l)*(x-m)*(x-s)))
+        ((b*d)*((t-m)*(t-s)+(t-l)*(t-s)+(t-l)*(t-m))) t := by
+      have h := ((((hasDerivAt_id t).sub_const l).fun_mul ((hasDerivAt_id t).sub_const m)).fun_mul
+        ((hasDerivAt_id t).sub_const s)).const_mul (b*d)
+      refine h.congr_deriv ?_
+      simp only [id_eq]
+      ring
+    have hS : (fun x => Y x^2) =ᶠ[𝓝 t] fun x => (b*d)*((x-l)*(x-m)*(x-s)) := by
+      filter_upwards [continuousAt_const.eventually_lt (hdu t).continuousAt hu,
+        continuousAt_const.eventually_lt (hdv t).continuousAt hv,
+        continuousAt_const.eventually_lt continuousAt_id ht₀] with x hxU hxV hx₀
+      change (Real.sqrt x*(Real.sqrt (U x)*Real.sqrt (V x)))^2 = _
+      change 0 < x at hx₀
+      rw [mul_pow, mul_pow, Real.sq_sqrt hx₀.le, Real.sq_sqrt hxU.le, Real.sq_sqrt hxV.le, ← mul_assoc, hQ₀]
+    exact ⟨hp,hS.self_of_nhds,hasDerivAt_of_sheet_square hy.hasDerivAt hQ hp.ne' hS,fun i _ => ht i⟩
+  let E : Fin 4 → ℤ := ![j,p+1,q+1,r]
+  let k := b^(p+1)*d^(q+1)*f^r
+  let N : Polynomial ℝ := Polynomial.C k * ∏ i : Fin 4, (Polynomial.X-Polynomial.C (ρ i))^(E i).toNat
+  let B₀ (t : ℝ) := U t^(p+1)*V t^(q+1)*W t^r
+  have hnum (t : ℝ) : N.eval t/(∏ i : Fin 4, (t-ρ i)^n i) = t^j*B₀ t := by
+    change _ / (∏ i : Fin 4, (t-ρ i)^(-(E i)).toNat) = _
+    rw [split_zpow_polynomial ρ E k t,Fin.prod_univ_succ,Fin.prod_univ_succ,Fin.prod_univ_succ,Fin.prod_univ_one]
+    change k*((t-0)^j*((t-ρ 1)^(p+1)*((t-ρ 2)^(q+1)*(t-ρ 3)^r))) = _
+    simp only [B₀,hUf,hVf,hWf,mul_zpow,sub_zero,k]
+    ring
+  obtain ⟨w,D,A,B,C,hw,hF⟩ := real_split_cubic_hermite_right_germ hlm hms hY
+    (fun i _ u _ hiu => hinj.ne hiu) n N
+  let poles := (Finset.univ : Finset (Fin 4)).filter fun i => ρ i ≠ l ∧ ρ i ≠ m ∧ ρ i ≠ s
+  let F (v : ℝ) := D v*Y v + realSplitCubicPrimitive poles ρ C l m s (b*d) w (Y w) A B v
+  have hF' : ∀ᶠ t in 𝓝[>] (0 : ℝ), HasDerivAt F (t^j*B₀ t/(Real.sqrt t*y t)) t := by
+    filter_upwards [hF] with t ht
+    simpa only [F, hnum] using ht
+  have hy₀ : y 0 ≠ 0 := mul_ne_zero (Real.sqrt_pos.mpr hU₀).ne' (Real.sqrt_pos.mpr hV₀).ne'
+  have hyc : ContinuousAt y 0 := (hdu 0).continuousAt.sqrt.mul (hdv 0).continuousAt.sqrt
+  have hy : ∀ᶠ t in 𝓝[>] (0 : ℝ), y t ≠ 0 := (hyc.eventually_ne hy₀).filter_mono nhdsWithin_le_nhds
+  have hBc : ContinuousAt B₀ 0 := (((hdu 0).continuousAt.zpow₀ _ (Or.inl hU₀.ne')).mul
+    ((hdv 0).continuousAt.zpow₀ _ (Or.inl hV₀.ne'))).mul
+      ((hdw 0).continuousAt.zpow₀ _ (Or.inl (by simpa [W] using he)))
+  have hx : ContinuousAt (fun x : ℝ => x^2) 0 := continuousAt_id.pow 2
+  have hcont : ContinuousAt (fun x : ℝ => x^(2*j)*B₀ (x^2)/y (x^2)) 0 := by
+    have hBc' : ContinuousAt B₀ ((0 : ℝ)^2) := by simpa using hBc
+    have hyc' : ContinuousAt y ((0 : ℝ)^2) := by simpa using hyc
+    exact (((continuousAt_id.zpow₀ _ (Or.inr (by omega : 0 ≤ 2*j))).mul (hBc'.comp (f := fun x : ℝ => x^2) hx)).div
+      (hyc'.comp (f := fun x : ℝ => x^2) hx) (by simpa using hy₀))
+  obtain ⟨L,R,h⟩ := real_square_endpoint j hF' hy hcont
+  refine ⟨l,m,s,hlm,hms,hsort,w,D,A,B,C,L,R,hw,?_⟩
+  have ht : Tendsto (fun x : ℝ => x^2) (𝓝 0) (𝓝 0) := by
+    simpa only [zero_pow two_ne_zero] using hx.tendsto
+  filter_upwards [h,ht.eventually hposU,ht.eventually hposV] with x hx hu hv
+  refine hx.congr_deriv ?_
+  change 0 < a+b*x^2 at hu
+  change 0 < c+d*x^2 at hv
+  rw [real_half_order hu p, real_half_order hv q]
+  simp only [y, B₀, U,V,W,div_eq_mul_inv,mul_inv]
   ring
 
 /-- Three half-order factors and odd integral weight. No signed square
