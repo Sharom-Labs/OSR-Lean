@@ -33,12 +33,13 @@ structure. Most rules in a section share one proof shape.
 
 ## 3. The inner loop: one theorem in a scratch file
 
-The resident checker keeps the imports loaded, but it re-elaborates the
-**whole file** you give it. Never iterate inside `Proofs<k>.lean`.
+`just check-file` keeps the imports loaded, and runs a file again from the first
+changed command on, but the first check of a file runs **all of it**. Iterate in a
+scratch file, not inside `Proofs<k>.lean`.
 
 ```bash
 just scratch integration.rubi01_01_01_02Rule006TwoLinearPowersReduction real fractional   # writes .scratch/<rule>_holds_real.lean
-just check-file .scratch/<rule>_holds_real.lean --resident
+just check-file .scratch/<rule>_holds_real.lean
 ```
 
 The scratch file has the unit's imports, the namespace, and the theorem with
@@ -47,7 +48,6 @@ therefore fails and prints the goal. Edit the proof and re-run. `.scratch/`
 is ignored by git.
 
 Changing imports reloads them. Use the scratch file until the proof is finished.
-`just check-file --stop` releases the resident checker when done.
 
 ## 4. What not to touch
 
@@ -93,7 +93,7 @@ whole library. Save the full audit for a finished change.
    the unit imports it, and may have no proofs yet) and the closest proved
    rule's proof.
 3. Run `just scratch <id> <real|complex> <v1|fractional|v2|v2fractional>`.
-4. Check, edit, and check again with `--resident` until it passes.
+4. Check, edit, and check again until it passes.
 5. If the rule looks false, try a witness. A counterexample is
    `<rule>_not_holds_real` with a docstring naming the witness
    ([CONTRIBUTING.md](CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn)).
@@ -129,7 +129,7 @@ or temporary Lean commands in the hand-in. Do not add attribution lines.
 
 | Trap | Symptom | Fix |
 |---|---|---|
-| Iterating in the unit file | every check re-elaborates 25 proofs (6 to 7 s resident, 12 to 140 s plain) | scratch file (step 3) |
+| Iterating in the unit file | the first check runs 25 proofs | scratch file (step 3) |
 | Importing an aggregate module (`OSR.Integration`, `OSR.Generated.All`) | its closure is about 1,370 modules: every first build and import load takes minutes and gigabytes | import the exact modules you need: the unit's `Stated`, `Lemmas`, and the toolkits it uses |
 | `simp` with a large simp set on `eval`/`Defined` of a whole rule | one `simp` takes seconds to tens of seconds, or hits `maxHeartbeats` | `simp only [the rule, eval, Defined, FieldInterpretation.real, …]` with the exact lemmas; unfold one layer with `show` first; `simp?` once in the scratch file, then paste its `simp only` |
 | `field_simp` or `ring` on a big goal with many atoms | slow, or does not close | `generalize` the opaque parts (powers, logarithms) to variables first, as existing proofs do (`generalize P.pow t n = y at *`); then `field_simp`; finish with `linear_combination` |
@@ -137,7 +137,7 @@ or temporary Lean commands in the hand-in. Do not add attribution lines.
 | `decide` on large terms (lists of conditions, big numbers) | timeouts or deep recursion | `simp` with the specific definitions, or `norm_num`; `native_decide` is forbidden |
 | `maxHeartbeats` timeout | `(deterministic) timeout` | find the slow tactic (`set_option profiler true` in the scratch file); split the proof into lemmas; never raise above 400000 |
 | One generic proof needed for ℝ and ℂ | the same proof written twice | prove once over a field with the toolkit structure (`PowerDerivativeLaws`) and instantiate twice, as the proofs in `OSR/Rubi/Chapter01/Section01_01_01_01/` do |
-| Rebuilding an imported module during the loop | the next resident check reloads imports (about 6 to 12 s) | finish the helpers first, build them once, then iterate on proofs |
+| Rebuilding an imported module during the loop | the next check reloads imports | finish the helpers first, build them once, then iterate on proofs |
 
 ## Hard rules
 

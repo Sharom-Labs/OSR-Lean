@@ -7470,6 +7470,10 @@
 =da72eda242	corrected: integration.rubi01_02_01_03Rule003TwoLinearPowersTimesQuadraticPowerRewriting. Use the orientation that admits the transferred real power; extract both constant powers when stationary.
 =a19ac302c7	The unrestricted real source need not have a local primitive: u(0)=2 and u(x)=3 elsewhere gives a regular-valued isolated spike. The weighted rule retains the spike at x=0 when all scalar parameters are one.
 =48a12d2ce7	complex: Even with the quotient P/Q = x off its own power cut near x = 1, c = −1 makes the principal logarithm jump in a regular written source neighborhood. The source itself can fail to have any local complex primitive.
+=eb79f42c15	corrected: extract the positive affine coefficient scale |c| + |d|. This keeps the quadratic power intact and covers the written real source without a sign test on c.
+=ec9875374d	corrected: split one binomial factor and lower its order in each residual integral. The integrand is unchanged, and the split uses no signed normalization or singular special-function value.
+=7473736ef6	range: this separate statement records the printed result and selectors before adding the guard needed for the displayed residual or auxiliary function.
+=0d904d9515	strengthened: the same closed form for nonzero b and determinant, with nonnegative integral n or nonnegative d divided by the determinant. This allows zero n and constant second factors; a negative n requires an off-cut argument on the entire source chart.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -27336,3 +27340,20 @@ integration.rubi04_05_02_02Rule003CscTimesSqrtOfLinearInCscOverSqrtOfLinearInCsc
 integration.rubi04_05_02_02Rule003CscTimesSqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormAtConstantPhase	corrected: corrects integration.rubi04_05_02_02Rule003CscTimesSqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm: Multiply the unchanged source value by x when f=0.
 integration.rubi04_05_02_02Rule003CscTimesSqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormHalfAngleForm	corrected: corrects integration.rubi04_05_02_02Rule003CscTimesSqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm: Use the rational sine half-angle coordinate when f≠0, preserving the separate numerator and denominator radicands.
 integration.rubi07_03_06Rule086FunctionTimesQuadraticPowerTimesExpOfArccothOfLinearRewritingOnPrincipalFactors	corrected: corrects integration.rubi07_03_06Rule086FunctionTimesQuadraticPowerTimesExpOfArccothOfLinearRewriting: Split Exp[n*ArcTanh[z]] into the two principal powers of 1+z and 1−z, with z=1/(a+b*x). Keep the original quadratic power rather than normalizing by c/(1−a²).
+integration.rubi01_01_01_02Rule048TwoLinearPowersClosedFormOnWrittenSelectors	corrected: record the release’s literal Gauss result, including the determinant reciprocal, on the written selectors for both refutations.
+integration.rubi01_01_01_02Rule048TwoLinearPowersClosedFormOnWrittenSelectorsByBinomialOrderSplitting	=ec9875374d
+integration.rubi01_01_01_02Version4_16Rule030TwoLinearPowersClosedFormOnWrittenSelectors	corrected: record the earlier edition’s literal Gauss result, including the determinant reciprocal, on that edition’s written selectors for the cut refutation.
+integration.rubi01_01_01_02Version4_16Rule030TwoLinearPowersClosedFormOnWrittenSelectorsByBinomialOrderSplitting	=ec9875374d
+integration.rubi01_01_01_02Rule048TwoLinearPowersClosedFormOnTheWholeSourceChart	=0d904d9515
+integration.rubi01_01_01_02Version4_16Rule030TwoLinearPowersClosedFormOnTheWholeSourceChart	=0d904d9515
+integration.rubi01_01_01_02Rule003FunctionTimesTwoLinearPowersRewritingOnWrittenSelectors	corrected: record the printed residual with its function factor u(x), rather than the constant-factor reading of the base rule; the written selectors are used for the counterexample.
+integration.rubi01_01_01_02Rule003FunctionTimesTwoLinearPowersRewritingOnWrittenSelectorsByBinomialOrderSplitting	=ec9875374d
+integration.rubi01_01_01_02Version4_16Rule032TwoLinearPowersRewritingOnWrittenSelectors	corrected: record the printed residual with its signed normalized affine base and integer-part term, rather than the guarded residual; the written selectors are used for the counterexample.
+integration.rubi01_01_01_02Version4_16Rule032TwoLinearPowersRewritingOnWrittenSelectorsByBinomialOrderSplitting	corrected: split one binomial factor and lower its order in each residual integral. The integrand is unchanged, and the split uses no signed normalization or singular special-function value. The now unused integer-part test is redundant for this replacement.
+integration.rubi01_01_02_07Rule022LinearPowerTimesQuadraticBinomialPowerRewritingWithPositiveAffineScale	=eb79f42c15
+integration.rubi01_01_02_07Rule023LinearPowerTimesQuadraticBinomialPowerRewritingWithPositiveAffineScale	=eb79f42c15
+integration.rubi01_01_02_07Rule024LinearPowerTimesQuadraticBinomialPowerRewritingWithPositiveAffineScale	=eb79f42c15
+integration.rubi01_01_02_07Rule022LinearPowerTimesQuadraticBinomialPowerRewritingAsPrinted	=7473736ef6
+integration.rubi01_01_02_07Rule023LinearPowerTimesQuadraticBinomialPowerRewritingAsPrinted	=7473736ef6
+integration.rubi01_01_02_07Rule024LinearPowerTimesQuadraticBinomialPowerRewritingAsPrinted	=7473736ef6
+integration.rubi01_01_03_02Rule084XPowerTimesTwoBinomialPowersSubstitutionAsWritten	strengthened: restore the written coefficient cancellation, the integral double quotient, and the nonintegral double order. The integrand and substitution are unchanged; the written selectors suffice over the reals.

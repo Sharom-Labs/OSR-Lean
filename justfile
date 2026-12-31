@@ -59,18 +59,15 @@ doc:
 check: gen
 	python3 scripts/aggregate.py modules | xargs -P "${OSR_CHECK_JOBS:-1}" -I{} sh -c 'lake env leanchecker {} || exit 255'
 
-# Elaborate one file with lean directly, without Lake's replay of every trace
-# (about 15 s): `just check-file OSR/Rubi/Chapter02/Section02_01/ProofsRules002To015OfLinearPower.lean`.  Builds the file's
-# imports with the chosen builder if one of them is older than its source.  --resident
-# keeps the imports loaded between runs and also rejects sorry, native_decide and
-# new axioms (--lenient: exit like lean); `just check-file --stop` frees it.  It
-# needs Angreal's angreal-check (CONTRIBUTING.md, "Checking one file").
+# Check a file that you are working on, also one outside the library, such as `.scratch/x.lean`:
+# `just check-file OSR/Rubi/Chapter02/Section02_01/ProofsRules002To015OfLinearPower.lean`.  It keeps Mathlib and the
+# imports loaded between runs, and rejects sorry and new axioms (scripts/check_file.py).
 check-file file *options: gen setup-builder
 	python3 scripts/check_file.py {{file}} {{options}}
 
 # Write a one-theorem scratch file for a rule, with its unit's imports, under
 # .scratch/ (ignored): `just scratch integration.rubi01_01_01_02Rule006TwoLinearPowersReduction [real|complex]
-# [v1|fractional|v2|v2fractional]`.  Check it with `just check-file .scratch/<file> --resident`.
+# [v1|fractional|v2|v2fractional]`.  Check it with `just check-file .scratch/<file>`.
 scratch rule *args:
 	python3 scripts/work/scratch.py {{rule}} {{args}}
 
