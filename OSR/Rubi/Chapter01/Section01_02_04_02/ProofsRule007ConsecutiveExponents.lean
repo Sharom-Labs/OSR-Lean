@@ -93,18 +93,18 @@ private theorem not_int_half_complex (n : ℤ) : (2⁻¹ : ℂ) ≠ n := fun h =
   have h2 : 2 * n = 1 := by exact_mod_cast h1
   omega
 
-private def rule007_sample {K : Type} [Field K] : String → K :=
+private def rule007Sample {K : Type} [Field K] : String → K :=
   fun s => if s = "a" then -12 else if s = "q" then -1 else if s = "r" then 3 else if s = "p" then 1 / 2 else 1
 
 private theorem rule007_sample_conditions_real :
-    ∀ c ∈ rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction.conditions, ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real (rule007_sample (K := ℝ)) c := by
-  simp [rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, rule007_sample, PowerExtension.real, FieldInterpretation.real]
+    ∀ c ∈ rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction.conditions, ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real (rule007Sample (K := ℝ)) c := by
+  simp [rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, rule007Sample, PowerExtension.real, FieldInterpretation.real]
   exact ⟨by norm_num, fun n hn => not_int_half_real n ((intValue?_eq_some_iff _ _).1 hn), by norm_num, ⟨1, (intValue?_eq_some_iff _ _).2 (by norm_num)⟩,
     ⟨1, by norm_num⟩, ⟨2⁻¹, by norm_num⟩, ⟨-1, by norm_num⟩⟩
 
 private theorem rule007_sample_body_real :
-    ∀ᶠ v in 𝓝 (2 : ℝ), DefinedWithPowers FieldInterpretation.real PowerExtension.real (Function.update (rule007_sample (K := ℝ)) "x" v) rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction.body := by
-  simp [rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction, DefinedWithPowers, evalWithPowers, rule007_sample, PowerExtension.real, FieldInterpretation.real, Function.update]
+    ∀ᶠ v in 𝓝 (2 : ℝ), DefinedWithPowers FieldInterpretation.real PowerExtension.real (Function.update (rule007Sample (K := ℝ)) "x" v) rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction.body := by
+  simp [rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction, DefinedWithPowers, evalWithPowers, rule007Sample, PowerExtension.real, FieldInterpretation.real, Function.update]
   have h0 : ∀ᶠ v : ℝ in 𝓝 2, 0 < v := lt_mem_nhds (by norm_num)
   have h1 : ∀ᶠ v : ℝ in 𝓝 2, 0 < -(12 * v ^ (-1 : ℝ)) + v + v ^ 3 := by
     have hc : ContinuousAt (fun v : ℝ => -(12 * v ^ (-1 : ℝ)) + v + v ^ 3) 2 := by fun_prop (disch := norm_num)
@@ -118,25 +118,25 @@ private theorem rule007_sample_body_real :
 residual integrand is `√(-6)`. -/
 theorem rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction_not_holds_real : ¬rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction.HoldsForAllExponents .real := by
   intro h
-  let env := rule007_sample (K := ℝ)
+  let env := rule007Sample (K := ℝ)
   have hcs := rule007_sample_conditions_real
   have hF := rule007_sample_body_real
   have hG := ((h env hcs 2 hF).1 _ (List.mem_singleton.2 rfl)).self_of_nhds
-  simp [rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction, DefinedWithPowers, evalWithPowers, env, rule007_sample, PowerExtension.real, FieldInterpretation.real, Function.update] at hG
+  simp [rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction, DefinedWithPowers, evalWithPowers, env, rule007Sample, PowerExtension.real, FieldInterpretation.real, Function.update] at hG
   rw [show (1 + 1 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast] at hG
   rcases hG with hG | ⟨-, k, hk⟩
   · norm_num at hG
   · exact not_int_half_real k hk
 
 private theorem rule007_sample_conditions_complex :
-    ∀ c ∈ rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction.conditions, ConditionHoldsWithPowers FieldInterpretation.complex PowerExtension.complex (rule007_sample (K := ℂ)) c := by
-  simp [rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, rule007_sample, PowerExtension.complex, FieldInterpretation.complex]
+    ∀ c ∈ rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction.conditions, ConditionHoldsWithPowers FieldInterpretation.complex PowerExtension.complex (rule007Sample (K := ℂ)) c := by
+  simp [rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, rule007Sample, PowerExtension.complex, FieldInterpretation.complex]
   exact ⟨by norm_num, fun n hn => not_int_half_complex n ((intValue?_eq_some_iff _ _).1 hn), by norm_num, ⟨1, (intValue?_eq_some_iff _ _).2 (by norm_num)⟩,
     ⟨1, by norm_num⟩, ⟨2⁻¹, by norm_num⟩, ⟨-1, by norm_num⟩⟩
 
 private theorem rule007_sample_body_complex :
-    ∀ᶠ v in 𝓝 (2 : ℂ), DefinedWithPowers FieldInterpretation.complex PowerExtension.complex (Function.update (rule007_sample (K := ℂ)) "x" v) rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction.body := by
-  simp [rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction, DefinedWithPowers, evalWithPowers, rule007_sample, PowerExtension.complex, FieldInterpretation.complex, Function.update]
+    ∀ᶠ v in 𝓝 (2 : ℂ), DefinedWithPowers FieldInterpretation.complex PowerExtension.complex (Function.update (rule007Sample (K := ℂ)) "x" v) rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction.body := by
+  simp [rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction, DefinedWithPowers, evalWithPowers, rule007Sample, PowerExtension.complex, FieldInterpretation.complex, Function.update]
   have h0 : ∀ᶠ v : ℂ in 𝓝 2, v ∈ Complex.slitPlane := Complex.isOpen_slitPlane.mem_nhds (by simp [])
   have h1 : ∀ᶠ v : ℂ in 𝓝 2, -(12 * v ^ (-1 : ℂ)) + v + v ^ 3 ∈ Complex.slitPlane := by
     have h2 : (2 : ℂ) ∈ Complex.slitPlane := by simp []
@@ -153,11 +153,11 @@ private theorem rule007_sample_body_complex :
 residual integrand is `√(-6)`. -/
 theorem rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction_not_holds_complex : ¬rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction.HoldsForAllExponents .complex := OSR.Calculus.CalculusRule.HoldsForAllExponents.not_of_off_all_cuts (by decide) <| by
   intro h
-  let env := rule007_sample (K := ℂ)
+  let env := rule007Sample (K := ℂ)
   have hcs := rule007_sample_conditions_complex
   have hF := rule007_sample_body_complex
   have hG := ((h env hcs 2 hF).1 _ (List.mem_singleton.2 rfl)).self_of_nhds
-  simp [rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction, DefinedWithPowers, evalWithPowers, env, rule007_sample, PowerExtension.complex, FieldInterpretation.complex, Function.update] at hG
+  simp [rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction, DefinedWithPowers, evalWithPowers, env, rule007Sample, PowerExtension.complex, FieldInterpretation.complex, Function.update] at hG
   rw [show (1 + 1 : ℂ) = ((2 : ℕ) : ℂ) by norm_num, Complex.cpow_natCast] at hG
   rcases hG with hG | ⟨-, k, hk⟩
   · norm_num [Complex.mem_slitPlane_iff] at hG
@@ -272,7 +272,7 @@ theorem rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction_covered_by_va
   refine ⟨by simp, ?_, ?_, fun E _ => coversAt_real E⟩
   · simp only [List.mem_cons, List.mem_nil_iff, or_false]
     rintro _ (rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
-  · refine ⟨.none, rule007_sample, 2, by simp [HeadInterpretation.Admits], ?_, ?_⟩
+  · refine ⟨.none, rule007Sample, 2, by simp [HeadInterpretation.Admits], ?_, ?_⟩
     · exact rule007_sample_conditions_real
     · exact rule007_sample_body_real
 
@@ -281,7 +281,7 @@ theorem rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction_covered_by_va
   refine ⟨by simp, ?_, ?_, fun E _ => coversAt_complex E⟩
   · simp only [List.mem_cons, List.mem_nil_iff, or_false]
     rintro _ (rfl | rfl) <;> exact ⟨rfl, rfl, rfl⟩
-  · refine ⟨.none, rule007_sample, 2, by simp [HeadInterpretation.Admits], ?_, ?_⟩
+  · refine ⟨.none, rule007Sample, 2, by simp [HeadInterpretation.Admits], ?_, ?_⟩
     · intro test ht
       exact conditionHoldsWithPrincipalValues_of_conditionHoldsWithPowers PrincipalValueLaws.complex
         (List.all_eq_true.1 (by decide : rubi01_02_04_02Rule007XPowerTimesPowerOfXPowerSumReduction.conditions.all Condition.hasNoConstantBases = true) test ht)
