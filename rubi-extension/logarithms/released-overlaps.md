@@ -25,6 +25,12 @@ and four match rule 18:
 | 51838–51840, 51844–51849 | Rule 9 when `(m+1)/2` is an integer and its other selectors hold; rule 10 otherwise. The monomial scale is 1, the log order is 1, and the inner binomial order is 2. |
 | 52021–52022, 52026–52027 | Rule 18: affine weight order `3, 2, −2, −3`, respectively; the inner binomial has rational order 2. |
 
+The screen now fails on any change in the selected earlier row for these
+13 ids, any unplaced or undecided match in the screened fragment, or a
+missing placement for affine parts in the ledger. Of the 37 release
+neighbors named in the compatibility plan, 33 are present; none of those
+33 overlaps in this fragment.
+
 Before requiring the literal intercept in `AffineLogAtZero`, the screen
 also encountered an unevaluable ratio on five released monomial inputs:
 49384, 49691, 49733, 51347 and 51353. Those inputs have no affine

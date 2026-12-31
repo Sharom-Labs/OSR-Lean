@@ -139,6 +139,38 @@ def matching_rules(body, rules):
             yield rule_id, applicable
 
 
+
+AFFINE_PARTS = 'integration.rubiExtension03_04AffinePowerLogParts'
+
+# Previously identified selectors, checked by id rather than just by a
+# histogram: a change in dispatch can preserve the aggregate counts.
+EXPECTED_AFFINE = {
+    **dict.fromkeys((51839, 51845, 51847, 51849), '9'),
+    **dict.fromkeys((51838, 51840, 51844, 51846, 51848), '10'),
+    **dict.fromkeys((52021, 52022, 52026, 52027), '18'),
+}
+
+# Nearby release cases singled out by the compatibility plan. Some do not
+# occur in this corpus; check every one that is present and report the scope.
+RELEASE_NEIGHBORS = (set(range(52329, 52334)) | set(range(52335, 52339)) |
+                     set(range(52566, 52586)) |
+                     {52590, 52591, 52596, 52597, 52602, 52603, 52608, 52609})
+
+
+def verify_screen(ids, counts, hits, earlier, undecided, errors, child_hits,
+                  child_undecided, child_unplaced):
+    assert len(ids) == counts['rows'] == counts['parsed'] == 3114, counts
+    assert not (errors or undecided or child_undecided or child_unplaced)
+    assert hits == {key: {AFFINE_PARTS} for key in EXPECTED_AFFINE}, hits
+    assert earlier == EXPECTED_AFFINE, earlier
+    assert not child_hits, child_hits
+    with (shared.ROOT / 'data' / 'rubi-extension.tsv').open() as stream:
+        ledger = {r['id']: r for r in csv.DictReader(stream, delimiter='\t')}
+    assert 'After released 3.4 rules 9, 10 and 18' in ledger[AFFINE_PARTS]['placement']
+    neighbors = ids & RELEASE_NEIGHBORS
+    assert neighbors and not (neighbors & (hits.keys() | child_hits.keys()))
+    print(f'{len(neighbors)}/{len(RELEASE_NEIGHBORS)} specified release neighbors present and disjoint in the screen')
+
 def main():
     arg = argparse.ArgumentParser()
     arg.add_argument('corpus', type=Path)
@@ -154,12 +186,14 @@ def main():
     converted = released_precedence('rubi-rules.tsv', ('6', '7', '14'))
     raw_ids = {'9': '6', '10': '7', '18': '14'}
     counts = Counter()
-    earlier = Counter()
+    ids = set()
+    earlier = {}
     hits, undecided, errors = {}, {}, {}
     child_hits, child_undecided, child_unplaced = {}, {}, {}
     for row in json.loads(source.read_text()):
         key, integrand = row['id'], row['integrand']
         counts['rows'] += 1
+        ids.add(key)
         try:
             body = normal(freeze(term(integrand)))
         except (ValueError, IndexError, TypeError, ArithmeticError) as err:
@@ -169,11 +203,11 @@ def main():
         for rule_id, applicable in matching_rules(body, rules):
             if applicable is True:
                 hits.setdefault(key, set()).add(rule_id)
-                if rule_id == 'integration.rubiExtension03_04AffinePowerLogParts':
+                if rule_id == AFFINE_PARTS:
                     first = first_released(body, raw, raw_ids)
                     assert first is not None, (key, rule_id)
                     assert raw_ids[first] == first_released(body, converted, raw_ids.values()), key
-                    earlier[first] += 1
+                    earlier[key] = first
             elif applicable is not False:
                 undecided.setdefault(key, set()).add(rule_id)
         for child in linearity_descendants(body):
@@ -182,7 +216,7 @@ def main():
                 if applicable is True:
                     child_hits.setdefault(key, set()).add(rule_id)
                     first = first_released(child, raw, raw_ids)
-                    if rule_id != 'integration.rubiExtension03_04AffinePowerLogParts' or first is None:
+                    if rule_id != AFFINE_PARTS or first is None:
                         child_unplaced.setdefault(key, set()).add(rule_id)
                     else:
                         assert raw_ids[first] == first_released(child, converted, raw_ids.values()), key
@@ -196,10 +230,12 @@ def main():
         print(f'{len(group)} inputs: {label}')
         for key, names in sorted(group.items()):
             print(f'  {key}: {", ".join(sorted(names))}')
-    print('Earlier §3.4 selectors for affine parts:', dict(sorted(earlier.items())))
+    print('Earlier §3.4 selectors for affine parts:', dict(sorted(Counter(earlier.values()).items())))
     print(f'{len(errors)} parse failures')
     for key, error in sorted(errors.items()):
         print(f'  {key}: {error}')
+    verify_screen(ids, counts, hits, earlier, undecided, errors, child_hits,
+                  child_undecided, child_unplaced)
 
 
 if __name__ == '__main__':
