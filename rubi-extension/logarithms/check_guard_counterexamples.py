@@ -170,6 +170,105 @@ def check_first_pole(rule):
     return 3
 
 
+# Additional witnesses for the closed angle bases. Selectors are indexed
+# by position because two distinct sign tests can use the same predicate.
+ANGLE_CASES = {
+    'ArcsinhBasePositiveQuadratic': [(2, {'f': 0, 'u': 0}, 1, 'Sqrt'),
+                                     (3, {'g': 0, 'v': 0}, 1, 'Sqrt')],
+    'ArctanhBaseInward': [(2, {'f': 0, 'u': 0}, I, 'Sqrt'),
+                          (3, {'g': 1, 'v': 1}, 1, 'Atanh')],
+    'ArctanhBaseOutward': [(2, {'f': 0, 'u': 0}, 1, 'Sqrt'),
+                           (3, {'f': 4, 'u': 4, 'g': -1, 'v': -1}, 1, 'Atanh')],
+    'ExteriorArcsinhBase': [(2, {'f': 0, 'u': 0}, 2, 'Sqrt')],
+    'CircularArcsinhPair': [(2, {'f': 0, 'u': 0}, I/2, 'Sqrt'),
+                             (3, {'g': 0, 'v': 0}, 1, 'Sqrt')],
+    'ExteriorArctanhPair': [(2, {'f': 0, 'u': 0}, 1, 'Sqrt')],
+}
+
+
+def result_failure(rule, target, env, x, head, *, real=False):
+    clauses = conjunctions(freeze(rule.guards))
+    env = {k: scale(v) for k, v in env.items()}
+    assert all(value(g, env, x) == (g != target) for g in clauses), (rule.name, target)
+    assert mp.isfinite(value(freeze(rule.pattern[1]), env, x, real=real))
+    try:
+        value(freeze(rule.result), env, x, x, real=real)
+    except AssertionError as exc:
+        assert exc.args[0][0] == head, (rule.name, exc.args)
+    except ZeroDivisionError:
+        assert head == 'division', rule.name
+    else:
+        raise AssertionError((rule.name, target, 'expected a result failure'))
+
+
+def check_angle(rule, name):
+    clauses = conjunctions(freeze(rule.guards))
+    coeffs, point = Q[name]
+    base = dict.fromkeys('a b c f g p u v'.split(), 1) | coeffs
+    x = scale(point)
+    assert [g[0] for g in clauses[:2]] == ['FreeQ', 'EqQ']
+    derivative_failure(rule, clauses[0], base | {'a': lambda t: 1+t-x}, x, False, real=False)
+    derivative_failure(rule, clauses[1], base | {'u': base['u']+1}, x, False, real=False)
+    for index, changed, point, head in ANGLE_CASES[name]:
+        result_failure(rule, clauses[index], base | changed, scale(point), head)
+    # With f<0 and g=0 the source root is constant on its cut. Its
+    # pointwise principal value may exist; the varying-root witness
+    # evaluator cannot certify that special case.
+    assert len(clauses) == 2+len(ANGLE_CASES[name])+(name == 'ExteriorArcsinhBase')
+    return 2+len(ANGLE_CASES[name])
+
+
+POLE_CASES = {
+    'SimplePoleRealRoots': [(2, {'f': 1}, 'Sqrt'), (3, {'e': 1}, 'division')],
+    'SimplePoleConjugateRoots': [(2, {'f': -1, 'e': 2}, 'Sqrt'),
+                                 (3, {'e': -I}, 'division')],
+    'SimplePoleAtRoot': [(1, {'e': 0, 'f': 0}, 'division')],
+    'SimplePoleDoubleLogRoot': [(1, {'e': 0}, 'division')],
+}
+
+
+def check_pole_letters(rule, name):
+    clauses = conjunctions(freeze(rule.guards))
+    coeffs, point = Q[name]
+    base = dict.fromkeys('a b c e f g h p'.split(), 1) | coeffs
+    x = scale(point)
+    derivative_failure(rule, clauses[0], base | {'a': lambda t: 1+t-x}, x, False, real=False)
+    for index, changed, head in POLE_CASES[name]:
+        result_failure(rule, clauses[index], base | changed, x, head)
+    if name == 'SimplePoleAtRoot':
+        derivative_failure(rule, clauses[2], base | {'f': 1}, x, False, real=False)
+    # In the distinct-letter rules, setting g or h to zero makes the
+    # remaining root-ratio or pole-coincidence tests undefined too.
+    return 1+len(POLE_CASES[name])+(name == 'SimplePoleAtRoot')
+
+
+def check_split_pole(rule):
+    _, _, divisor = conjunctions(freeze(rule.guards))
+    base = dict.fromkeys('a b c f g p u v'.split(), 1)
+    # The partial-fraction identity itself does not need alignment or
+    # constant L. Those tests belong to the residual's closure condition.
+    derivative_failure(rule, divisor, base | {'f': 0, 'u': 0}, D(1), True)
+    return 1
+
+
+ZERO_AND_AFFINE_CASES = {
+    'Homogeneous': [(3, {'m': 0}, True)],
+    'HomogeneousLogSquare': [(2, {'m': 1}, False), (3, {'b': 0}, True)],
+    'AffinePowerLogParts': [(2, {'m': -1}, True)],
+}
+
+
+def check_zero_or_affine(rule, name):
+    clauses = conjunctions(freeze(rule.guards))
+    coeffs, point = Q[name]
+    base = dict.fromkeys('a b c e f g h p v'.split(), 1) | coeffs
+    x = scale(point)
+    derivative_failure(rule, clauses[0], base | {'a': lambda t: 1+t-x}, x, False)
+    for index, changed, singular in ZERO_AND_AFFINE_CASES[name]:
+        derivative_failure(rule, clauses[index], base | changed, x, singular)
+    return 1+len(ZERO_AND_AFFINE_CASES[name])
+
+
 def check_exponential(rule, name):
     clauses = conjunctions(freeze(rule.guards))
     by_kind = {g[0]: g for g in clauses}
@@ -219,6 +318,10 @@ def main():
     q2_count, q2_seen = 0, set()
     pole_count, pole_seen = 0, set()
     e_count, e_seen = 0, set()
+    angle_count, angle_seen = 0, set()
+    split_count = 0
+    letter_count, letter_seen = 0, set()
+    zero_count, zero_seen = 0, set()
     for rule in shared.read_rules():
         if rule.name.startswith('rubiExtension03_05'):
             e_name = rule.name.removeprefix('rubiExtension03_05')
@@ -236,6 +339,17 @@ def main():
             elif q_name == 'RaiseQuadraticOrderAtXResonance':
                 q2_count += check_resonance(rule)
                 q2_seen.add(q_name)
+            elif q_name in ANGLE_CASES:
+                angle_count += check_angle(rule, q_name)
+                angle_seen.add(q_name)
+            elif q_name in ZERO_AND_AFFINE_CASES:
+                zero_count += check_zero_or_affine(rule, q_name)
+                zero_seen.add(q_name)
+            elif q_name in POLE_CASES:
+                letter_count += check_pole_letters(rule, q_name)
+                letter_seen.add(q_name)
+            elif q_name == 'SplitReciprocalPole':
+                split_count += check_split_pole(rule)
             elif q_name in ('AffineLogAtZero', 'FirstXOrderPole'):
                 pole_count += (check_c_pole if q_name == 'AffineLogAtZero' else check_first_pole)(rule)
                 pole_seen.add(q_name)
@@ -255,10 +369,17 @@ def main():
     assert q2_seen == Q2_BASES | {'RaiseQuadraticOrderAtXResonance'}
     assert pole_seen == {'AffineLogAtZero', 'FirstXOrderPole'}
     assert e_seen == E.keys()
+    assert zero_seen == ZERO_AND_AFFINE_CASES.keys()
+    assert letter_seen == POLE_CASES.keys()
+    assert angle_seen == ANGLE_CASES.keys() and split_count == 1
     print(f'{count} independent selector counterexamples for {len(seen)} Möbius rules')
     print(f'{q_count} independent selector counterexamples for Q1 and Q3')
     print(f'{q2_count} independent selector counterexamples for Q2')
     print(f'{pole_count} independent selector counterexamples for the first-order and affine poles')
+    print(f'{angle_count} independent selector counterexamples for {len(angle_seen)} angle rules')
+    print(f'{zero_count} independent selector counterexamples for Q0 and affine parts')
+    print(f'{letter_count} independent selector counterexamples for {len(letter_seen)} K pole rules')
+    print(f'{split_count} zero-divisor counterexample for the reciprocal split')
     print(f'{e_count} independent selector counterexamples for {len(e_seen)} exponential rules')
 
 
