@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_02_03.RefutationsOfOppositeQuadraticRadicalCharts
+public import OSR.Rubi.Chapter01.Section01_01_02_03.ProofsThatOppositeQuadraticRadicalChartsFail
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_01_02_03.ProofsRules008To049InClosedForm
 import OSR.Toolkit.EllipticReal
