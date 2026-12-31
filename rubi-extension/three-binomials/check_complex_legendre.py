@@ -47,3 +47,33 @@ check('signed fixed complex Legendre chart', signed_primitive,
       lambda w: source_value(w*w)/signed_root(w),
       [mp.mpc(0), mp.mpc('0.18', '0.32'), mp.mpc('-0.18', '-0.32')])
 print('Signed chart: exact branch-pole reduction and derivatives at zero and two nonreal points')
+
+# A genuine third-kind contribution after the fixed substitution x/sqrt(W).
+# U=1+x², V=1+2x², W=2+8x², orders (1/2,-3/2,1/2).
+# The pole from V is at a branch; only the image of old infinity survives.
+source = (1-u)/((1-k*u)*(1-sp.Rational(4, 3)*u))
+H, affine, poles = reduce_hermite(source, Q)
+assert set(poles) == {(sp.Rational(3, 4), 1)}
+assert sp.cancel(Q*H.diff(u) + Q.diff(u)*H/2 + affine.as_expr()
+                 + sum(c/(u-r) for (r, _), c in poles.items()) - source) == 0
+boundary = fn(H)
+constant, linear = fn(affine.nth(0))(0), fn(affine.nth(1))(0)
+residue = fn(poles[sp.Rational(3, 4), 1])(0)
+scale = 1/mp.sqrt(6)
+pole = mp.mpf(3)/4
+
+
+def three_radical_primitive(x):
+    w = x/mp.sqrt(2+8*x*x)/scale
+    phi = mp.asin(w)
+    first = mp.ellipf(phi, parameter)
+    second = mp.ellipe(phi, parameter)
+    third = mp.ellippi(1/pole, phi, parameter)
+    return 2*scale*(boundary(w*w)*w*signed_root(w)/2 + constant*first
+                    + linear*(first-second)/parameter - residue*third/pole)
+
+
+check('signed three-radical pullback', three_radical_primitive,
+      lambda x: mp.sqrt(1+x*x)*mp.sqrt(2+8*x*x)/mp.sqrt(1+2*x*x)**3,
+      [mp.mpc(0), mp.mpc('0.13', '0.21'), mp.mpc('-0.13', '-0.21')])
+print('Three-radical pullback: exact pole reduction and derivatives at zero and two nonreal points')

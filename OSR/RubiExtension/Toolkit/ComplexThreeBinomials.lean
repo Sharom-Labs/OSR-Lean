@@ -620,4 +620,154 @@ theorem complex_two_radical_even_near_zero (a b c d e f : ℂ) (j : ℕ) (p q r 
   calc _ = (s*s⁻¹)*_ := by rw [mul_inv_cancel₀ hs,one_mul]
        _ = _ := by ring
 
+/-- For three distinct nonconstant radical factors, the fixed substitution
+`x/Sqrt[e+f*x²]` sends the third branch to infinity. The two-radical
+endpoint theorem then treats the image of old infinity as a potential
+ordinary finite pole. The same formula permits a constant third factor.
+No choice depends on the evaluation point. -/
+theorem complex_three_radical_even_near_zero (a b c d e f : ℂ) (j : ℕ) (p q r : ℤ)
+    (ha : a ∈ Complex.slitPlane) (hc : c ∈ Complex.slitPlane) (he : e ∈ Complex.slitPlane)
+    (hb : b*e-a*f ≠ 0) (hd : d*e-c*f ≠ 0) (hgap : a*d ≠ b*c) :
+    let b' := b*e-a*f
+    let d' := d*e-c*f
+    let τ := -a/b'
+    let k := τ/(-c/d')
+    let s := ComplexFunctions.sqrt τ
+    let h := (j : ℤ)+r+1
+    let l := -h-(p+1)-(q+1)
+    let ρ : Fin 4 → ℂ := ![0, 1, k⁻¹, if f = 0 then 0 else -1/((-f)*τ)]
+    let E : Fin 4 → ℤ := ![(j : ℤ),p+1,q+1,if f = 0 then 0 else l]
+    let T := (Finset.univ.image ρ).filter fun v => (∑ i : Fin 4 with ρ i = v, E i) < 0
+    ∃ (B : ℂ → ℂ) (c₀ c₁ : ℂ) (R : ℂ → ℂ), RationalGerm 0 B ∧
+      ∀ᶠ x in 𝓝 (0 : ℂ), HasDerivAt (fun t =>
+        e^h*(s/(ComplexFunctions.sqrt a*ComplexFunctions.sqrt c))*
+          complexSignedLegendrePrimitive T id R k B c₀ c₁ (t/ComplexFunctions.sqrt (e+f*t^2)/s))
+        (x^(2*j)*(a+b*x^2)^((1/2 : ℂ)+(p : ℂ))*(c+d*x^2)^((1/2 : ℂ)+(q : ℂ))*
+          (e+f*x^2)^((1/2 : ℂ)+(r : ℂ))) x := by
+  intro b' d' τ k s h l ρ E T
+  have he₀ := Complex.slitPlane_ne_zero he
+  have hgap' : a*d' ≠ b'*c := by
+    intro eq
+    apply hgap
+    apply sub_eq_zero.mp
+    apply (mul_eq_zero.mp (show e*(a*d-b*c) = 0 by dsimp [b',d'] at eq; linear_combination eq)).resolve_left he₀
+  obtain ⟨B,c₀,c₁,R,hB,hF⟩ := complex_two_radical_even_near_zero a b' c d' 1 (-f) j p q l
+    ha hc hb hd hgap' (fun _ => one_ne_zero)
+  let S := ComplexFunctions.sqrt
+  let U (t : ℂ) := a+b*t^2
+  let V (t : ℂ) := c+d*t^2
+  let W (t : ℂ) := e+f*t^2
+  let y (t : ℂ) := t/S (W t)
+  let A (t : ℂ) := a+b'*y t^2
+  let C (t : ℂ) := c+d'*y t^2
+  let D (t : ℂ) := 1+(-f)*y t^2
+  let Fn := OSR.SymbolicDerivative.FnC.sqrt_sq
+  have line (A B t : ℂ) : HasStrictDerivAt (fun x : ℂ => A+B*x^2) (2*B*t) t := by
+    convert (((hasStrictDerivAt_id t).fun_pow 2).const_mul B).const_add A using 1
+    · rfl
+    · simp [id_eq] <;> ring
+  have root (z : ℂ) (hz : z ∈ Complex.slitPlane) : HasDerivAt S (1/(2*S z)) z :=
+    (OSR.SymbolicDerivative.FnC.hasStrictDerivAt_sqrt_comp (hasStrictDerivAt_id z) hz).hasDerivAt
+  have ns (z : ℂ) (hz : z ∈ Complex.slitPlane) : S z ≠ 0 :=
+    OSR.SymbolicDerivative.FnC.sqrt_ne_zero hz
+  have dy (t : ℂ) (ht : W t ∈ Complex.slitPlane) : HasDerivAt y (e/(S (W t))^3) t := by
+    refine ((hasDerivAt_id t).fun_div ((root (W t) ht).comp t (line e f t).hasDerivAt) (ns _ ht)).congr_deriv ?_
+    simp only [Function.comp_apply,id_eq,one_mul]
+    change (S (W t)-t*(1/(2*S (W t))*(2*f*t)))/(S (W t))^2 = _
+    field_simp [ns _ ht]
+    rw [Fn]
+    dsimp [W]
+    ring
+  have y₀ : y 0 = 0 := by simp [y]
+  have cy : ContinuousAt y 0 := (dy 0 (by simpa [W] using he)).continuousAt
+  have hy : Tendsto y (𝓝 0) (𝓝 0) := by simpa only [y₀] using cy.tendsto
+  have cW : ContinuousAt W 0 := (line e f 0).hasDerivAt.continuousAt
+  have hW : ∀ᶠ t in 𝓝 0, W t ∈ Complex.slitPlane :=
+    cW.eventually (Complex.isOpen_slitPlane.mem_nhds (by simpa [W] using he))
+  have mat (t : ℂ) (ht : W t ≠ 0) :
+      y t^2 = t^2/W t ∧ D t = e/W t ∧ A t = U t*D t ∧ C t = V t*D t := by
+    have hy₂ : y t^2 = t^2/W t := by dsimp [y]; rw [div_pow,Fn]
+    have hD : D t = e/W t := by dsimp [D]; rw [hy₂]; field_simp [ht]; dsimp [W]; ring
+    refine ⟨hy₂,hD,?_,?_⟩
+    · dsimp [A]; rw [hy₂,hD]; field_simp [ht]; dsimp [U,W,b']; ring
+    · dsimp [C]; rw [hy₂,hD]; field_simp [ht]; dsimp [V,W,d']; ring
+  have branch (z m n : ℂ) (hz : z ∈ Complex.slitPlane)
+      (hm : ∀ᶠ t in 𝓝 0, z+n*y t^2 = (z+m*t^2)*D t) :
+      ∀ᶠ t in 𝓝 0, S (z+n*y t^2)*S (W t) = S (z+m*t^2)*S e := by
+    let P (t : ℂ) := S (z+n*y t^2)*S (W t)
+    let Q (t : ℂ) := S (z+m*t^2)*S e
+    have ca : ContinuousAt (fun t => z+n*y t^2) 0 :=
+      continuousAt_const.add (continuousAt_const.mul (cy.pow 2))
+    have cb : ContinuousAt (fun t : ℂ => z+m*t^2) 0 := (line z m 0).hasDerivAt.continuousAt
+    have cRa : ContinuousAt S (z+n*y 0^2) := by simpa [y₀] using (root z hz).continuousAt
+    have cRb : ContinuousAt S (z+m*(0 : ℂ)^2) := by simpa using (root z hz).continuousAt
+    have cRw : ContinuousAt S (W 0) := by simpa [W] using (root e he).continuousAt
+    have cP : ContinuousAt P 0 := (cRa.comp (f := fun t => z+n*y t^2) ca).mul (cRw.comp (f := W) cW)
+    have cQ : ContinuousAt Q 0 := (cRb.comp (f := fun t : ℂ => z+m*t^2) cb).mul continuousAt_const
+    have eq0 : Q 0 = S z*S e := by simp [Q]
+    have hpq : P 0 = Q 0 := by simp [P,Q,y₀,W]
+    have nq : Q 0 ≠ 0 := eq0 ▸ mul_ne_zero (ns _ hz) (ns _ he)
+    have hQ := cQ.eventually_ne nq
+    have hSq : ∀ᶠ t in 𝓝 0, (P t/Q t)^2 = 1 := by
+      filter_upwards [hm,hW,hQ] with t hm ht hQ
+      rw [div_pow,div_eq_one_iff_eq (pow_ne_zero _ hQ)]
+      dsimp [P,Q]
+      rw [mul_pow,mul_pow,Fn,Fn,Fn,Fn,hm,(mat t (Complex.slitPlane_ne_zero ht)).2.1]
+      field_simp [Complex.slitPlane_ne_zero ht]
+    filter_upwards [OSR.Toolkit.eventually_eq_of_sq (cP.div cQ nq) hSq one_ne_zero,hQ] with t ht hn
+    change P t = Q t
+    change P t/Q t = P 0/Q 0 at ht
+    simpa only [one_mul] using (div_eq_iff hn).mp (show P t/Q t = 1 by simpa only [hpq,div_self nq] using ht)
+  have hA : ∀ᶠ t in 𝓝 0, S (A t)*S (W t) = S (U t)*S e := by
+    apply branch a b b' ha
+    filter_upwards [hW] with t ht using (mat t (Complex.slitPlane_ne_zero ht)).2.2.1
+  have hC : ∀ᶠ t in 𝓝 0, S (C t)*S (W t) = S (V t)*S e := by
+    apply branch c d d' hc
+    filter_upwards [hW] with t ht using (mat t (Complex.slitPlane_ne_zero ht)).2.2.2
+  have hU : ∀ᶠ t in 𝓝 0, U t ∈ Complex.slitPlane :=
+    (line a b 0).hasDerivAt.continuousAt.eventually (Complex.isOpen_slitPlane.mem_nhds (by simpa using ha))
+  have hV : ∀ᶠ t in 𝓝 0, V t ∈ Complex.slitPlane :=
+    (line c d 0).hasDerivAt.continuousAt.eventually (Complex.isOpen_slitPlane.mem_nhds (by simpa using hc))
+  refine ⟨B,c₀,c₁,R,hB,?_⟩
+  filter_upwards [hy.eventually hF,hW,hA,hC,hU,hV] with t hF' ht hA' hC' htU htV
+  have hpull := ((hF'.comp t (dy t ht)).const_mul (e^h))
+  simp only [Function.comp_apply,neg_eq_zero,y] at hpull
+  refine (hpull.congr_of_eventuallyEq ?_).congr_deriv ?_
+  · exact .of_forall fun _ => mul_assoc _ _ _
+  change e^h*((y t^(2*j)*A t^((1/2 : ℂ)+(p : ℂ))*C t^((1/2 : ℂ)+(q : ℂ))*D t^l)*
+    (e/(S (W t))^3)) = _
+  change _ = t^(2*j)*U t^((1/2 : ℂ)+(p : ℂ))*V t^((1/2 : ℂ)+(q : ℂ))*W t^((1/2 : ℂ)+(r : ℂ))
+  have w₀ := Complex.slitPlane_ne_zero ht
+  have u₀ := Complex.slitPlane_ne_zero htU
+  have v₀ := Complex.slitPlane_ne_zero htV
+  obtain ⟨hy₂,hd',hAd,hCd⟩ := mat t w₀
+  have d₀ : D t ≠ 0 := hd' ▸ div_ne_zero he₀ w₀
+  have hAm : A t ≠ 0 := hAd ▸ mul_ne_zero u₀ d₀
+  have hCm : C t ≠ 0 := hCd ▸ mul_ne_zero v₀ d₀
+  have hyj : y t^(2*j) = t^(2*j)/(W t)^j := by rw [pow_mul,hy₂,div_pow,← pow_mul]
+  have hAs : S (A t) = S (U t)*S e/S (W t) := (eq_div_iff (ns _ ht)).2 hA'
+  have hCs : S (C t) = S (V t)*S e/S (W t) := (eq_div_iff (ns _ ht)).2 hC'
+  have hInt : e^h*D t^(p+1)*D t^(q+1)*D t^l/(W t)^j = W t^(r+1) := by
+    calc
+      _ = e^h*D t^((p+1)+(q+1)+l)/(W t)^j := by
+        rw [zpow_add₀ d₀ ((p+1)+(q+1)) l,zpow_add₀ d₀ (p+1) (q+1)]; ring
+      _ = _ := by
+        rw [show (p+1)+(q+1)+l = -h by dsimp [l]; ring,hd',div_zpow,zpow_neg,zpow_neg,inv_div_inv]
+        rw [← mul_div_assoc, mul_div_cancel_left₀ _ (zpow_ne_zero _ he₀)]
+        rw [← zpow_natCast, ← zpow_sub₀ w₀, show h-(j : ℤ) = r+1 by dsimp [h]; ring]
+  have hkernel : (S (U t)*S e/S (W t))⁻¹*(S (V t)*S e/S (W t))⁻¹*(e/(S (W t))^3) =
+      (S (U t))⁻¹*(S (V t))⁻¹*(S (W t))⁻¹ := by
+    field_simp [ns _ ht,ns _ htU,ns _ htV,ns _ he]
+    rw [show (S e)^2 = e from Fn e]
+  rw [hyj,complex_binomial_half_order hAm p,complex_binomial_half_order hCm q,
+    complex_binomial_half_order u₀ p,complex_binomial_half_order v₀ q,complex_binomial_half_order w₀ r]
+  simp only [S] at hAs hCs
+  rw [hAs,hCs,hAd,hCd,mul_zpow (U t),mul_zpow (V t)]
+  calc
+    _ = (e^h*D t^(p+1)*D t^(q+1)*D t^l/(W t)^j) *
+          (t^(2*j)*U t^(p+1)*V t^(q+1)) *
+          ((S (U t)*S e/S (W t))⁻¹*(S (V t)*S e/S (W t))⁻¹*(e/(S (W t))^3)) := by
+        simp only [div_eq_mul_inv]; ring
+    _ = _ := by rw [hInt,hkernel]; simp only [div_eq_mul_inv]; ring
+
 end OSR.RubiExtension.Toolkit

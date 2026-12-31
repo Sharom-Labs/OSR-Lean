@@ -954,3 +954,15 @@ Hermite reduction, fixes the two square-root multipliers at `x = 0`, and
 uses the signed amplitude `ArcSin[x/Sqrt[-a/b]]` throughout a neighborhood
 of zero. It neither asserts that direct evaluation covers removable poles
 of the input nor adds a Rubi downvalue.
+
+The same endpoint now covers three half-orders with nonnegative even
+weight. The fixed substitution `y=x/Sqrt[e+f*x²]` leaves intercepts `a,c`
+and slopes `be−af,de−cf` for the other two radicals, with integral
+coefficient `(1−fy²)^(-j−p−q−r−3)` when the source exponents are
+`p+1/2,q+1/2,r+1/2`. The proof compares the principal roots at zero and
+preserves their ratios on a neighborhood; it does not split a principal
+root globally. In `check_complex_legendre.py`, the orders
+`(1/2,−3/2,1/2)` and factors `1+x²,1+2x²,2+8x²` remove the branch pole
+but retain the pole above infinity. The exact subtraction and derivative
+at zero and at two nonreal points are checked. This is a coverage result
+for the fixed chart, not a dispatch rule or re-centering construction.
