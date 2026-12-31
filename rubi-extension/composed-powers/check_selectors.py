@@ -45,6 +45,8 @@ def main():
         '(e*x)^(3*n-1)*(a+b*(c+d*x^n)^q)^p': ('PositiveLattice', 'Lattice'),
         '1/(x^3*(c+d*Sqrt[a+b*x^2])^(3/2))': ('InnerPower',),
         'x^2*(c+d*Sqrt[a+b*x^2])^(1/2)': ('SignedConic', 'SignedConicAppell'),
+        '(a+b/(c+d*x^n)^2)^p/x': ('ReciprocalSquareSplit', 'ReciprocalSquare'),
+        'x^m*(a+b/(c+d*x))^p': ('LinearReciprocal',),
     }
     for body, expected in examples.items():
         actual = screen(parse(body), rules)
@@ -52,7 +54,9 @@ def main():
     for body, excluded in [('x^2/(x-2)^2', 'DirectPole'), ('(2+3*x^(-1))^(1/2)', 'Lattice'),
                            ('x^2*(2+3*(4+x^2)^(-1))^(1/2)', 'Lattice'),
                            ('x^(-1)*(2+3*(4+x^2)^(3/2))^(1/2)', 'PositiveLattice'),
-                           ('x^3*(c+d*Sqrt[a+b*x^2])^(1/2)', 'SignedConic')]:
+                           ('x^3*(c+d*Sqrt[a+b*x^2])^(1/2)', 'SignedConic'),
+                           ('x^(-2)*(a+b/(c+d*x^n)^2)^p', 'ReciprocalSquare'),
+                           ('x^3*(a+b/(c+d*x))^p', 'LinearReciprocal')]:
         actual = screen(parse(body), rules)
         assert excluded not in actual, (body, actual)
     print('Positive and negative selector witnesses passed')

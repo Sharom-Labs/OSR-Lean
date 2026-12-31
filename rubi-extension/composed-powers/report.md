@@ -79,3 +79,30 @@ linearity children. In particular the nearby odd orders give an integral
 lattice order instead of an even monomial in the signed chart. Reading
 the Euler and quadratic-product selectors checks why the new path must
 not replace those continuations.
+
+## Reciprocal square and linear reciprocal
+
+At zero lattice order S2 transfers to a reciprocal of the inner base,
+without taking a square root of a square. Its three-term split sends
+both affine-pole terms to P or the monomial terminal. The middle term
+has the two-quadratic shape of §1.1.2.3 #58; use that rule only where its
+own selector applies. The normalized Appell moment is checked separately
+on its own local charts.
+The extra zero `1+c v=0` belongs only to the split; the unsplit change
+of variables still holds there, but does not claim a closed terminal.
+L handles a nonintegral monomial order with a linear inner reciprocal.
+Both Appell arguments retain their own cuts, and the phase is kept in
+the quotient of powers. No terminal introduces a new function head.
+
+The final selector screen found six overlaps for both S2 forms:
+25044, 25052, 25060, 25068, 25077, 25214. The first five already have a
+linear reciprocal-square continuation; 25214 has an integral outer
+order and uses the rational path after the power-variable substitution.
+In particular §9.3 #53 takes the literal `u/x` for nonrational `u` before
+the new fallbacks; rational `u` stays with the rational continuations.
+There was no literal overlap for L, P, Q or QA. The preceding counts for
+S, S1, polynomial S and S+ did not change. The release insertion anchor
+is after §9.3 #67 and before #68, so the current normalization and
+expansion retries (#63 and #64) also come first. A continuation that already closes
+there retains precedence. This is a source-level comparison of the
+selectors and known solved shapes, not a dispatched integration run.

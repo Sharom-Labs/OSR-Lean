@@ -99,6 +99,40 @@ def conditional_form(rule):
             {dom: (NS+stem+'_holds_'+dom, f': {flavor}Statement PowerExtension.{dom}{suffix}')
              for dom, suffix in zip(('real', 'complex'), suffixes, strict=True)},
             {NS+k: DEFINITIONS[k] for k in names})
+    if flavor in ('ReciprocalSquare', 'ReciprocalSquareSplit'):
+        split = flavor == 'ReciprocalSquareSplit'
+        conditions = (regular('x', 'n'), 'Unequal[w,0]', 'Unequal[1-c*v,0]')
+        names = (flavor+'Statement', 'reciprocalCoordinate', 'reciprocalSquareBase',
+                 'reciprocalSquareWeight', 'innerBase')
+        if split:
+            first = 'Subst[Int[x^p/(x-a),x],x,t]/2'
+            second = 'c*Subst[Int[(a+b*x^2)^p/(1-c^2*x^2),x],x,v]'
+            third = 'c^2/(2*b)*Subst[Int[x^p/(1-(c^2/b)*(x-a)),x],x,t]'
+            value = '-If[EqQ[c,0],'+first+','+first+'+'+second+'+'+third+']/n'
+            conditions += ('Unequal[1+c*v,0]',)
+            names += ('reciprocalSplitChild',)
+        else:
+            value = '-Subst[Int[(a+b*x^2)^p/(x*(1-c*x)),x],x,v]/n'
+        result = bind('w=c+d*x^n', bind('v=1/w', bind('t=a+b*v^2',
+            conditional(value, *conditions, regular('t', 'p')))))
+        stem = 'reciprocal_square_split' if split else 'reciprocal_square'
+        return ConditionalForm(
+            'Int[(a_.+b_.*(c_.+d_.*x_^n_.)^(-2))^p_/x_,x]', result,
+            'FreeQ[{a,b,c,d,n,p},x] && '+('NeQ[b*d*n,0]' if split else 'NeQ[d*n,0]'),
+            {dom: (NS+stem+'_holds_'+dom, f': {flavor}Statement PowerExtension.{dom}')
+             for dom in ('real', 'complex')},
+            {NS+k: DEFINITIONS[k] for k in names})
+    if flavor == 'LinearReciprocal':
+        value = 't^p/((1-z1)^(-p)*(1-z2)^p)*(x^(m+1)/(m+1)*AppellF1[m+1,p,-p,m+2,z1,z2])'
+        return ConditionalForm(
+            'Int[x_^m_.*(a_.+b_./(c_+d_.*x_))^p_,x]',
+            bind('t=a+b/(c+d*x),z1=-(d/c)*x,z2=-(a*d/(a*c+b))*x', conditional(value,
+                slit('x'), 'Unequal[c+d*x,0]', regular('t', 'p'), slit('1-z1'), slit('1-z2'))),
+            'FreeQ[{a,b,c,d,m,p},x] && NeQ[c*(a*c+b),0] && Not[IntegerQ[m]]',
+            {dom: (NS+'linear_reciprocal_holds_'+dom, f': LinearReciprocalStatement PowerExtension.{dom} {suffix}')
+             for dom, suffix in (('real', 'realAppellF1 (· < 1)'),
+                                 ('complex', 'appellF1 (fun z => 1-z ∈ Complex.slitPlane)'))},
+            {NS+k: DEFINITIONS[k] for k in ('LinearReciprocalStatement', 'linearReciprocal')})
     if flavor not in ('InnerPower', 'Lattice'):
         return None
     inner = flavor == 'InnerPower'
@@ -233,4 +267,44 @@ DEFINITIONS = {
     (0 ≤ m ∨ t ≠ 0) → Off (-(B/(2*r))*y^2) → Off (-(D*B/(C+D*r))*y^2) →
     HasDerivAt (fun x => 2 * conicAppellChild P F B C D r p m (conicY I A B r x))
       (t^m * P.pow (C+D*u) p) t''',
+    'reciprocalCoordinate': '''(P : PowerExtension I) (c d n x : K) : K :=
+  (innerBase P c d n x)⁻¹''',
+    'reciprocalSquareBase': '''(a b v : K) : K := a+b*v^2''',
+    'reciprocalSquareWeight': '''(P : PowerExtension I) (a b c p v : K) : K :=
+  P.pow (reciprocalSquareBase a b v) p / (v*(1-c*v))''',
+    'ReciprocalSquareStatement': '''(P : PowerExtension I) : Prop :=
+  ∀ (a b c d n p t : K) (G : K → K),
+    d ≠ 0 → n ≠ 0 → P.powDefined t n → innerBase P c d n t ≠ 0 →
+    let V := reciprocalCoordinate P c d n
+    1-c*V t ≠ 0 → P.powDefined (reciprocalSquareBase a b (V t)) p →
+    HasDerivAt G (reciprocalSquareWeight P a b c p (V t)) (V t) →
+    HasDerivAt (fun x => -G (V x)/n) (t⁻¹ * P.pow (reciprocalSquareBase a b (V t)) p) t''',
+    'reciprocalSplitChild': '''(a b c : K) (F₁ F₂ F₃ : K → K) (v : K) : K := by
+  classical
+  let t := reciprocalSquareBase a b v
+  exact if c = 0 then F₁ t / 2 else F₁ t / 2 + c * F₂ v + c^2/(2*b) * F₃ t''',
+    'ReciprocalSquareSplitStatement': '''(P : PowerExtension I) : Prop :=
+  ∀ (a b c d n p t : K) (F₁ F₂ F₃ : K → K),
+    b ≠ 0 → d ≠ 0 → n ≠ 0 → P.powDefined t n → innerBase P c d n t ≠ 0 →
+    let V := reciprocalCoordinate P c d n
+    let U := reciprocalSquareBase a b
+    1-c*V t ≠ 0 → 1+c*V t ≠ 0 → P.powDefined (U (V t)) p →
+    HasDerivAt F₁ (P.pow (U (V t)) p / (U (V t)-a)) (U (V t)) →
+    (c ≠ 0 → HasDerivAt F₂ (P.pow (U (V t)) p / (1-c^2*(V t)^2)) (V t)) →
+    (c ≠ 0 → HasDerivAt F₃ (P.pow (U (V t)) p / (1-(c^2/b)*(U (V t)-a))) (U (V t))) →
+    HasDerivAt (fun x => -reciprocalSplitChild a b c F₁ F₂ F₃ (V x)/n)
+      (t⁻¹ * P.pow (U (V t)) p) t''',
+    'linearReciprocal': '''(a b c d x : K) : K := a+b/(c+d*x)''',
+    'LinearReciprocalStatement': '''(P : PowerExtension I) (F : K → K → K → K → K → K)
+    (Off : K → Prop) : Prop :=
+  ∀ (a b c d m p t : K),
+    c ≠ 0 → a*c+b ≠ 0 → (∀ j : ℤ, m ≠ j) → P.powDefined t m → c+d*t ≠ 0 →
+    P.powDefined (linearReciprocal a b c d t) p →
+    let Z₁ := fun x => -(d/c)*x
+    let Z₂ := fun x => -(a*d/(a*c+b))*x
+    Off (Z₁ t) → Off (Z₂ t) →
+    HasDerivAt (fun x => P.pow (linearReciprocal a b c d x) p /
+      (P.pow (1-Z₁ x) (-p) * P.pow (1-Z₂ x) p) *
+      (P.pow x (m+1)/(m+1) * F (m+1) p (-p) (Z₁ x) (Z₂ x)))
+      (P.pow t m * P.pow (linearReciprocal a b c d t) p) t''',
 }
