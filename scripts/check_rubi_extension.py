@@ -18,6 +18,7 @@ from rubi_extension_lean_fields import Reader, canonical
 from rubi_extension_angles import conclusion as angle_conclusion, lean_definitions, match_schema
 import rubi_extension_exponentials as exponentials
 import rubi_extension_harmonics as harmonics
+import rubi_extension_lambert as lambert
 import rubi_extension_reciprocal as reciprocal
 from rubi_restated import term
 from rubi_shapes import rewrite
@@ -373,9 +374,27 @@ def check_exponential(index, rule, row):
             raise ValueError(f'{rule.id}: exponential kernel statement differs: {name}')
 
 
+def check_lambert(index, rule, row):
+    kernel = lambert.check_rubi(rule)
+    if kernel == 'monomial_pullback':
+        check_definitions(index, {'Lambert.' + k: v for k, v in lambert.DEFINITIONS.items()})
+    for domain in ('real', 'complex'):
+        name = row['lean_' + domain]
+        short = f'{kernel}_holds_{domain}'
+        if name != lambert.NS + short or name not in index:
+            raise ValueError(f'{rule.id}: expected the {domain} Lambert W kernel {lambert.NS + short}')
+        source, decl = index[name]
+        expected = lambert.SIGNATURES[short]
+        if decl.kind != 'theorem' or compact(exponential_signature(source, decl)) != compact(expected):
+            raise ValueError(f'{rule.id}: Lambert W kernel statement differs: {name}')
+
+
 def check_statement(index, rule, data, row, root=ROOT):
     if rule.path.name in exponentials.FILES:
         check_exponential(index, rule, row)
+        return
+    if rule.path.name == lambert.FILE:
+        check_lambert(index, rule, row)
         return
     typed = TYPED_RULES.get(rule.id)
     schema = match_schema(rule) if data is None and not typed else None
@@ -450,7 +469,7 @@ def check(root, write=False):
         seen.add(r.id)
         # Optional blanks select syntax; the two-angle identities are valid on
         # their mathematical domain even when Mathematica simplifies a factor.
-        if r.path.name in exponentials.FILES:
+        if r.path.name in (*exponentials.FILES, lambert.FILE):
             data = None
         elif r.id in TYPED_RULES:
             TYPED_RULES[r.id].check_rubi(r)

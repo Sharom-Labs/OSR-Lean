@@ -31,3 +31,9 @@ same-angle normalization, and two exponential orientations for Gauss and
 Appell primitives. The typed check keeps the chart selectors (including
 negated sign tests) separate from Lean's local power and special-function
 domains. Family notes go in `rubi-extension/exponentials/`.
+
+**Lambert W (ProductLog).** The monomial pullback retains the source powers
+on two signed local charts. Its residuals use elementary moments where
+available, or the existing `HypergeometricPFQ` head. See the
+[family plan](../rubi-extension/lambert-w/plan.md) and
+[first verification](../rubi-extension/lambert-w/first-verification.md).
