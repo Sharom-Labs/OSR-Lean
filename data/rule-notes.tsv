@@ -7468,6 +7468,7 @@
 =26b2bc9ca7	strengthened: Use only the written parameter tests, with the source, residuals and result unchanged.
 =953a15aaa4	corrected: For nonzero slope, use the rational half-angle coordinate, retaining every original power base. No order divisor is needed.
 =da72eda242	corrected: integration.rubi01_02_01_03Rule003TwoLinearPowersTimesQuadraticPowerRewriting. Use the orientation that admits the transferred real power; extract both constant powers when stationary.
+=a19ac302c7	The unrestricted real source need not have a local primitive: u(0)=2 and u(x)=3 elsewhere gives a regular-valued isolated spike. The weighted rule retains the spike at x=0 when all scalar parameters are one.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -17219,8 +17220,8 @@ integration.rubi06_07_09Rule063XPowerTimesPowerOfSinhOfFunctionTimesPowerOfCoshO
 integration.rubi06_07_09Rule063XPowerTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewritingCorrected	corrected: the integral of integration.rubi06_07_09Rule063XPowerTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewriting is its own integrand, because RUBI's result only names the expansion. Here the integral has it: sinh[v(x)]^p and cosh[w(x)]^q as sums of exponentials. The sum is written with the head osr1#binomial_sum[s, t, n], where s and t are the two exponentials of the function.	=5794	=5821
 integration.rubi07_01_06Rule017ArcsinhOfFunctionReduction	=2397	=2574	=2399	=3095	=2633	=13	=3096	=2282	=2221
 integration.rubi07_01_06Rule018LinearPowerTimesLinearInArcsinhOfFunctionReduction	=2397	=2574	=2399	=3097	=3160	=2633	=13	=3098	=2282	=2221	=621
-integration.rubi07_02_06Rule022ArccoshOfFunctionReduction	=2397	=2574	=2399	=3095	=2633	=13	=3096	=2282	=2221	=1258	=cc147c2c8c
-integration.rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReduction	=2397	=2574	=2399	=3097	=3160	=2633	=13	=3098	=2282	=2221	=1258	=621	=cc147c2c8c
+integration.rubi07_02_06Rule022ArccoshOfFunctionReduction	=2397	=2574	=2399	=3095	=2633	=13	=3096	=2282	=2221	=1258	=cc147c2c8c	=a19ac302c7
+integration.rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReduction	=2397	=2574	=2399	=3097	=3160	=2633	=13	=3098	=2282	=2221	=1258	=621	=cc147c2c8c	=a19ac302c7
 integration.rubi07_03_07Rule069LinearPowerTimesLinearInArctanhOfFunctionReduction	=2397	=2574	=2399	=3099	=3160	=3100	=13	=3101	=2282	=2221	=621
 integration.rubi07_03_07Rule070LinearPowerTimesLinearInArccothOfFunctionReduction	=2397	=2574	=2399	=3099	=3160	=3100	=13	=3101	=2282	=2221	=621
 integration.rubi07_05_02Rule033ArcsechOfFunctionReduction	=2397	=2574	=2399	=3095	=2633	=13	=3096	=2282	=2221	=1258
